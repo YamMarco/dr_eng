@@ -30,12 +30,9 @@ const seconds = (ms: number) => Math.floor(ms / 1000);
 
 /** Creates the lesson's room, or updates its window if the lesson moved. Returns its URL. */
 export async function ensureRoom(lessonId: string, opens: number, closes: number): Promise<string> {
-	const properties = {
-		nbf: seconds(opens),
-		exp: seconds(closes),
-		eject_at_room_exp: true,
-		enable_recording: 'cloud'
-	};
+	// No recording setting here: Daily refuses one without a card on file. The owner's token
+	// carries it (joinToken).
+	const properties = { nbf: seconds(opens), exp: seconds(closes), eject_at_room_exp: true };
 	const name = roomName(lessonId);
 	let response = await daily(`/rooms/${name}`, {
 		method: 'POST',

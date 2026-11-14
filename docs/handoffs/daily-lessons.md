@@ -4,7 +4,7 @@ Design and setup: `docs/platform.md`, "Group lessons (Daily)". Branch `worktree-
 
 ## Setup
 
-1. Daily account (free: 10,000 participant-minutes a month). Recording needs a card on file.
+1. Daily account (free: 10,000 participant-minutes a month), domain `engup.daily.co`. Recording needs a card on file: without one, rooms and calls work, the record button doesn't.
 2. `DAILY_API_KEY` in `.env.local` (and Vercel when merging).
 3. `npm run db:migrate` (0016 adds `lessons`, 0017 drops `zoom_registrants`).
 
