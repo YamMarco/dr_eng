@@ -60,7 +60,7 @@ export function nextSlot(slots: LessonSlot[], now: number): LessonSlot | null {
 const ZONE = 'Asia/Jerusalem';
 const dayKey = (time: number) => new Date(time).toLocaleDateString('en-CA', { timeZone: ZONE });
 
-/** "היום · 18:00", "מחר · 18:00", else "יום שלישי 12.11 · 18:00" (Israel time). */
+/** "היום · 18:00", "מחר · 18:00", else "יום שלישי 12/11/2026 · 18:00" (Israel time). */
 export function lessonWhen(
 	start: string,
 	now: number,
@@ -77,8 +77,8 @@ export function lessonWhen(
 	if (day === dayKey(now)) return `${words.today} · ${time}`;
 	if (day === dayKey(now + 86_400_000)) return `${words.tomorrow} · ${time}`;
 	const weekday = date.toLocaleDateString('he-IL', { timeZone: ZONE, weekday: 'long' });
-	const [, month, dayOfMonth] = day.split('-').map(Number);
-	return `${weekday} ${dayOfMonth}.${month} · ${time}`;
+	const [year, month, dayOfMonth] = day.split('-').map(Number);
+	return `${weekday} ${dayOfMonth}/${month}/${year} · ${time}`;
 }
 
 /** Israel wall-clock parts of a moment. */
@@ -109,6 +109,27 @@ function icsLocal(time: number): string {
 export function israelLocal(time: number): string {
 	const p = israelParts(time);
 	return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+
+/** Israel date and time as the app writes them: { date: '12/11/2026', time: '18:00' }. */
+export function israelDateTime(time: number): { date: string; time: string } {
+	const [ymd, hm] = israelLocal(time).split('T');
+	const [year, month, day] = ymd.split('-').map(Number);
+	return { date: `${day}/${month}/${year}`, time: hm };
+}
+
+/** d/m/yyyy and H:mm (24h) typed by staff, as a datetime-local value; null when not a real
+ *  date or time. */
+export function parseDateTime(date: string, time: string): string | null {
+	const d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date.trim());
+	const t = /^(\d{1,2}):(\d{2})$/.exec(time.trim());
+	if (!d || !t) return null;
+	const [day, month, year, hour, minute] = [...d.slice(1), ...t.slice(1)].map(Number);
+	const check = new Date(Date.UTC(year, month - 1, day));
+	if (check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+	if (hour > 23 || minute > 59) return null;
+	const two = (n: number) => String(n).padStart(2, '0');
+	return `${year}-${two(month)}-${two(day)}T${two(hour)}:${two(minute)}`;
 }
 
 /** Israel's offset from UTC at a moment (ms). */

@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
 	fromIsraelLocal,
+	israelDateTime,
 	israelLocal,
 	joinOpen,
 	joinWindow,
@@ -12,6 +13,7 @@ import {
 	lessonWhen,
 	nextSlot,
 	NAME_PATTERN,
+	parseDateTime,
 	weeksLater
 } from '../src/lib/liveLesson.ts';
 
@@ -41,6 +43,19 @@ test('Israel wall-clock time round-trips, in winter and summer', () => {
 	assert.equal(israelLocal(at('2026-07-02T15:00:00Z')), '2026-07-02T18:00');
 });
 
+test('staff dates: d/m/yyyy and 24h in, real dates only', () => {
+	assert.equal(parseDateTime('12/11/2026', '18:00'), '2026-11-12T18:00');
+	assert.equal(parseDateTime(' 2/3/2027 ', '9:05'), '2027-03-02T09:05');
+	assert.equal(parseDateTime('31/2/2027', '18:00'), null);
+	assert.equal(parseDateTime('12/11/26', '18:00'), null);
+	assert.equal(parseDateTime('12/11/2026', '24:00'), null);
+	assert.equal(parseDateTime('12/11/2026', '6pm'), null);
+	assert.deepEqual(israelDateTime(at('2026-11-12T16:00:00Z')), {
+		date: '12/11/2026',
+		time: '18:00'
+	});
+});
+
 test('a weekly series keeps the wall-clock time across a DST switch', () => {
 	// Israel leaves DST on the last Sunday of October (25.10.2026).
 	const first = '2026-10-22T18:00';
@@ -62,7 +77,7 @@ test('date label in Israel time: today, tomorrow, else weekday and date', () => 
 	assert.equal(lessonWhen(slot.start, at('2026-11-11T08:00:00Z'), words), 'מחר · 18:00');
 	assert.equal(
 		lessonWhen(slot.start, at('2026-11-09T08:00:00Z'), words),
-		'יום חמישי 12.11 · 18:00'
+		'יום חמישי 12/11/2026 · 18:00'
 	);
 	// 23:30 UTC on the 11th is already the 12th in Israel.
 	assert.equal(lessonWhen(slot.start, at('2026-11-11T23:30:00Z'), words), 'היום · 18:00');

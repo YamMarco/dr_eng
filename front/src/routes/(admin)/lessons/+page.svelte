@@ -4,8 +4,9 @@
 	import AppBar from '$lib/components/AppBar.svelte';
 	import { apiFetch } from '$lib/api';
 	import {
-		israelLocal,
+		israelDateTime,
 		lessonWhen,
+		parseDateTime,
 		MINUTES_MAX,
 		MINUTES_MIN,
 		SERIES_MAX,
@@ -13,7 +14,8 @@
 	} from '$lib/liveLesson';
 
 	// Staff schedule of the group lessons, in the lessons table (/api/lessons/schedule).
-	// Add a weekly series, then move, cancel or delete single lessons. Times are Israel time.
+	// Add a weekly series, then move, cancel or delete single lessons. Times are Israel time,
+	// typed as d/m/yyyy and 24h (text fields: a date picker follows the browser's locale).
 	// Students see the next lesson on home and join it from 10 minutes before.
 
 	let lessons = $state<ScheduledLesson[]>([]);
@@ -21,11 +23,11 @@
 	let failed = $state<string | null>(null);
 	let now = $state(Date.now());
 
-	let series = $state({ start: '', minutes: 60, weeks: 12 });
+	let series = $state({ date: '', time: '', minutes: 60, weeks: 12 });
 	let adding = $state(false);
 
 	let editing = $state<string | null>(null);
-	let draft = $state({ start: '', minutes: 60 });
+	let draft = $state({ date: '', time: '', minutes: 60 });
 	let deleting = $state<string | null>(null);
 
 	const words = { today: 'היום', tomorrow: 'מחר' };
@@ -55,11 +57,18 @@
 		return !!res?.ok;
 	}
 
+	const badDate = 'תאריך או שעה לא תקינים. כותבים כך: 12/11/2026 ו-18:00.';
+
 	async function addSeries(event: SubmitEvent) {
 		event.preventDefault();
+		const start = parseDateTime(series.date, series.time);
+		if (!start) {
+			failed = badDate;
+			return;
+		}
 		adding = true;
-		if (await send('', 'POST', series)) {
-			series.start = '';
+		if (await send('', 'POST', { start, minutes: series.minutes, weeks: series.weeks })) {
+			series.date = series.time = '';
 			await load();
 		}
 		adding = false;
@@ -68,12 +77,17 @@
 	function edit(lesson: ScheduledLesson) {
 		editing = lesson.id;
 		deleting = null;
-		draft = { start: israelLocal(new Date(lesson.start).getTime()), minutes: lesson.minutes };
+		draft = { ...israelDateTime(new Date(lesson.start).getTime()), minutes: lesson.minutes };
 	}
 
 	async function saveEdit(event: SubmitEvent, id: string) {
 		event.preventDefault();
-		if (await send(`/${id}`, 'PATCH', draft)) {
+		const start = parseDateTime(draft.date, draft.time);
+		if (!start) {
+			failed = badDate;
+			return;
+		}
+		if (await send(`/${id}`, 'PATCH', { start, minutes: draft.minutes })) {
 			editing = null;
 			await load();
 		}
@@ -98,16 +112,33 @@
 
 <AppBar title="לוח שיעורים" back="/app/settings" />
 
+{#snippet dateInput(target: { date: string; time: string }, key: 'date' | 'time')}
+	<input
+		type="text"
+		inputmode="numeric"
+		required
+		dir="ltr"
+		placeholder={key === 'date' ? '12/11/2026' : '18:00'}
+		maxlength={key === 'date' ? 10 : 5}
+		bind:value={target[key]}
+		class="{field} {key === 'date' ? 'w-32' : 'w-20'} text-end tabular-nums"
+	/>
+{/snippet}
+
 <main class="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-28">
 	<form
 		onsubmit={addSeries}
 		class="mb-8 rounded-3xl bg-surface p-5 shadow-md ring-1 shadow-overlay/5 ring-line/70"
 	>
 		<h2 class="mb-3 text-lg font-bold">סדרה שבועית חדשה</h2>
-		<div class="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
+		<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 			<label class="flex flex-col gap-1 text-sm font-semibold">
-				שיעור ראשון (שעון ישראל)
-				<input type="datetime-local" required bind:value={series.start} class={field} />
+				שיעור ראשון
+				{@render dateInput(series, 'date')}
+			</label>
+			<label class="flex flex-col gap-1 text-sm font-semibold">
+				שעה (שעון ישראל)
+				{@render dateInput(series, 'time')}
 			</label>
 			<label class="flex flex-col gap-1 text-sm font-semibold">
 				דקות
@@ -174,8 +205,12 @@
 								class="flex flex-wrap items-end gap-2"
 							>
 								<label class="flex flex-col gap-1 text-sm font-semibold">
-									מועד (שעון ישראל)
-									<input type="datetime-local" required bind:value={draft.start} class={field} />
+									תאריך
+									{@render dateInput(draft, 'date')}
+								</label>
+								<label class="flex flex-col gap-1 text-sm font-semibold">
+									שעה
+									{@render dateInput(draft, 'time')}
 								</label>
 								<label class="flex flex-col gap-1 text-sm font-semibold">
 									דקות
