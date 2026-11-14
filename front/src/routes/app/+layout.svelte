@@ -15,8 +15,9 @@
 
 	let { children } = $props();
 
-	// The exam-run screen has its own fixed bottom action bar - no global nav.
-	const noNavPatterns = [/\/exam\/run$/];
+	// The exam-run screen has its own fixed bottom action bar, and the lesson call fills the
+	// screen - no global nav.
+	const noNavPatterns = [/\/exam\/run$/, /\/app\/lesson$/];
 
 	let signedIn = $derived(auth.loggedIn && !auth.recovering);
 	$effect(() => access.sync(auth.session?.user.id));

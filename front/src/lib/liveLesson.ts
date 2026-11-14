@@ -1,27 +1,34 @@
-// The weekly group Zoom lesson: what /api/lessons answers, and the pure rules the home card
-// uses (join window, date label, calendar file). Shared by client and server.
+// The weekly group lesson: what /api/lessons answers, and the pure rules the home card, the
+// lesson screen and the staff schedule use (join window, Israel time, calendar file).
+// Shared by client and server.
 
 /** One lesson: start (ISO) and length. */
 export type LessonSlot = { start: string; minutes: number };
 
-/** The latest lesson's cloud recording (the teacher's Zoom share link). */
-export type LessonRecording = { url: string; passcode: string | null; start: string };
+/** A row of the staff schedule (/lessons). */
+export type ScheduledLesson = LessonSlot & { id: string; cancelled: boolean };
 
 export type LessonsInfo =
 	| { status: 'locked' }
-	| { status: 'needs-name'; next: LessonSlot | null }
 	| {
-			status: 'ready';
+			status: 'open';
 			next: LessonSlot | null;
-			/** The student's personal join link. */
-			joinUrl: string;
-			recording: LessonRecording | null;
+			/** The latest lesson recording's start, if there is one (the link is asked apart). */
+			recording: { start: string } | null;
 	  };
+
+/** What the lesson screen gets to join the call. */
+export type LessonJoin = { url: string; token: string };
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 30;
 /** Letters (any script), spaces, apostrophe / geresh, dot and hyphen. */
 export const NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M} '׳.-]*$/u;
+
+/** Lesson lengths the staff can pick, and the longest series they can add at once. */
+export const MINUTES_MIN = 15;
+export const MINUTES_MAX = 180;
+export const SERIES_MAX = 40;
 
 /** The join button opens this long before the start, and stays until this long after the end. */
 const EARLY_MS = 10 * 60_000;
@@ -30,9 +37,15 @@ const LATE_MS = 30 * 60_000;
 const startOf = (slot: LessonSlot) => new Date(slot.start).getTime();
 const endOf = (slot: LessonSlot) => startOf(slot) + slot.minutes * 60_000;
 
-/** Joinable now: from 10 minutes before the start until 30 minutes after the end. */
+/** When the lesson's room opens and closes (ms): 10 minutes before the start, 30 after the end. */
+export function joinWindow(slot: LessonSlot): { opens: number; closes: number } {
+	return { opens: startOf(slot) - EARLY_MS, closes: endOf(slot) + LATE_MS };
+}
+
+/** Joinable now: inside the join window. */
 export function joinOpen(slot: LessonSlot, now: number): boolean {
-	return now >= startOf(slot) - EARLY_MS && now <= endOf(slot) + LATE_MS;
+	const { opens, closes } = joinWindow(slot);
+	return now >= opens && now <= closes;
 }
 
 /** The first lesson still ahead or still joinable. */
@@ -68,9 +81,9 @@ export function lessonWhen(
 	return `${weekday} ${dayOfMonth}.${month} · ${time}`;
 }
 
-/** Israel wall-clock time as iCalendar local time: 20261112T180000. */
-function icsLocal(time: number): string {
-	const parts = Object.fromEntries(
+/** Israel wall-clock parts of a moment. */
+function israelParts(time: number): Record<string, string> {
+	return Object.fromEntries(
 		new Intl.DateTimeFormat('en-GB', {
 			timeZone: ZONE,
 			year: 'numeric',
@@ -84,14 +97,41 @@ function icsLocal(time: number): string {
 			.formatToParts(new Date(time))
 			.map((p) => [p.type, p.value])
 	);
+}
+
+/** Israel wall-clock time as iCalendar local time: 20261112T180000. */
+function icsLocal(time: number): string {
+	const parts = israelParts(time);
 	return `${parts.year}${parts.month}${parts.day}T${parts.hour}${parts.minute}${parts.second}`;
+}
+
+/** Israel wall-clock time as a datetime-local value: 2026-11-12T18:00. */
+export function israelLocal(time: number): string {
+	const p = israelParts(time);
+	return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+
+/** Israel's offset from UTC at a moment (ms). */
+const israelOffset = (time: number) => Date.parse(israelLocal(time) + 'Z') - time;
+
+/** The moment (ms) of an Israel wall-clock datetime-local value, whatever the device's zone. */
+export function fromIsraelLocal(local: string): number {
+	const wall = Date.parse(local + 'Z');
+	const guess = wall - israelOffset(wall);
+	// Near a DST switch the first guess can sit on the other side of it.
+	return wall - israelOffset(guess);
+}
+
+/** The same Israel wall-clock time `weeks` weeks later (DST doesn't shift it). */
+export function weeksLater(local: string, weeks: number): string {
+	return new Date(Date.parse(local + 'Z') + weeks * 7 * 86_400_000).toISOString().slice(0, 16);
 }
 
 /** iCalendar text value: backslash, comma, semicolon and newline escaped. */
 const icsText = (value: string) => value.replace(/[\\,;]/g, '\\$&').replace(/\n/g, '\\n');
 
 /** A weekly calendar event from the next lesson, with a 30-minute alert. It links to the app,
- *  never to Zoom: the join link stays in the app. Israel time, so DST doesn't shift it. */
+ *  where the lesson opens. Israel time, so DST doesn't shift it. */
 export function lessonCalendar(
 	slot: LessonSlot,
 	text: { title: string; note: string },

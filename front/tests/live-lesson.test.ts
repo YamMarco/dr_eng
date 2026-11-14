@@ -1,13 +1,18 @@
-// The weekly group Zoom lesson: join window, next lesson, date label, calendar file, name rule.
+// The weekly group lesson: join window, next lesson, date label, Israel time, calendar file,
+// name rule.
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+	fromIsraelLocal,
+	israelLocal,
 	joinOpen,
+	joinWindow,
 	lessonCalendar,
 	lessonWhen,
 	nextSlot,
-	NAME_PATTERN
+	NAME_PATTERN,
+	weeksLater
 } from '../src/lib/liveLesson.ts';
 
 // Thursday 12.11.2026, 18:00 Israel time (UTC+2 in November).
@@ -20,6 +25,28 @@ test('join opens 10 minutes before and closes 30 minutes after the end', () => {
 	assert.equal(joinOpen(slot, at('2026-11-12T15:50:00Z')), true);
 	assert.equal(joinOpen(slot, at('2026-11-12T17:30:00Z')), true);
 	assert.equal(joinOpen(slot, at('2026-11-12T17:31:00Z')), false);
+});
+
+test('join window: the room opens and closes with the join button', () => {
+	assert.deepEqual(joinWindow(slot), {
+		opens: at('2026-11-12T15:50:00Z'),
+		closes: at('2026-11-12T17:30:00Z')
+	});
+});
+
+test('Israel wall-clock time round-trips, in winter and summer', () => {
+	assert.equal(fromIsraelLocal('2026-11-12T18:00'), at('2026-11-12T16:00:00Z'));
+	assert.equal(fromIsraelLocal('2026-07-02T18:00'), at('2026-07-02T15:00:00Z'));
+	assert.equal(israelLocal(at('2026-11-12T16:00:00Z')), '2026-11-12T18:00');
+	assert.equal(israelLocal(at('2026-07-02T15:00:00Z')), '2026-07-02T18:00');
+});
+
+test('a weekly series keeps the wall-clock time across a DST switch', () => {
+	// Israel leaves DST on the last Sunday of October (25.10.2026).
+	const first = '2026-10-22T18:00';
+	assert.equal(weeksLater(first, 1), '2026-10-29T18:00');
+	assert.equal(fromIsraelLocal(first), at('2026-10-22T15:00:00Z'));
+	assert.equal(fromIsraelLocal(weeksLater(first, 1)), at('2026-10-29T16:00:00Z'));
 });
 
 test('next lesson: the earliest one still ahead or still joinable', () => {
@@ -48,7 +75,6 @@ test('calendar: weekly, Israel wall-clock time, links to the app, text escaped',
 	assert.match(ics, /RRULE:FREQ=WEEKLY\r\n/);
 	assert.match(ics, /SUMMARY:שיעור\\, קבוצתי\r\n/);
 	assert.match(ics, /URL:https:\/\/x\.co\/app\r\n/);
-	assert.doesNotMatch(ics, /zoom/i);
 });
 
 test('lesson name: letters in any script, no symbols or links', () => {

@@ -113,6 +113,20 @@
       "when": 1794581742289,
       "tag": "0015_exam_attempt_drop_done_parts",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794655042721,
+      "tag": "0016_lessons",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1794655044922,
+      "tag": "0017_drop_zoom_registrants",
+      "breakpoints": true
     }
   ]
 }

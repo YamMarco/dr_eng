@@ -1,16 +1,16 @@
-# Graph Report - dr_eng  (2026-11-14)
+# Graph Report - daily-lessons  (2026-11-14)
 
 ## Corpus Check
-- 552 files · ~510,913 words
+- 562 files · ~514,778 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2658 nodes · 5332 edges · 195 communities (143 shown, 52 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 116 edges (avg confidence: 0.71)
+- 2689 nodes · 5423 edges · 193 communities (142 shown, 51 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 119 edges (avg confidence: 0.72)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a8cb0d2d`
+- Built from commit: `f8fb7e4c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,7 +20,7 @@
 - svelte-core-bestpractices/SKILL.md
 - lib/kanban.ts
 - EditModel
-- QuizReport.svelte
+- activity.svelte.ts
 - Checklist
 - What You Must Do When Invoked
 - AuthStore
@@ -44,7 +44,7 @@
 - graphify reference: incremental update and cluster-only
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
-- apiFetch
+- daily.ts
 - extraction-spec.md
 - GraphEditor.svelte
 - ExamEditWorkspace.svelte
@@ -55,7 +55,7 @@
 - plans.ts
 - checkAuth
 - checks/index.ts
-- api/lessons/+server.ts
+- liveLesson.ts
 - LessonScreen
 - examEditModel.svelte.ts
 - db/schema.ts
@@ -63,36 +63,36 @@
 - writingLint.ts
 - Handoff: before testers (owner's to-do)
 - chatSpeaking.ts
-- getDecks
+- edit-words/+page.svelte
 - Workflow
 - lessonProgress.svelte.ts
 - hooks.server.ts
-- $app/paths
+- lib/api.ts
 - rubrics/index.ts
-- miniMarkdown.ts
+- content/types.ts
 - (site)/+page.svelte
-- EditHistory
-- stats.ts
+- editModel.svelte.ts
+- quizzes.ts
 - deck/index.ts
 - test
 - speech.ts
 - progress.ts
-- reminders.svelte.ts
+- settings/+page.svelte
 - validate.ts
 - content-edit/api.ts
 - progressMerge.ts
 - snippet.md
 - passageMarks.ts
 - server/grade.ts
-- takeHistory.ts
-- option.ts
+- Speak.svelte
+- Mcq.svelte
 - content-edit — the `/edit` and `/edit-exam` authoring workspaces
-- typos.ts
+- checkout
 - create-coupon.mjs
 - measure-overflow.mjs
 - DebugStore
 - devDependencies
-- RemindersStore
+- apiFetch
 - content
 - checkout/+page.ts
 - lib/finance.ts
@@ -101,13 +101,13 @@
 - feedback/+server.ts
 - upload-vocab-images.mjs
 - lesson-screens/schema.ts
-- Recorder
+- language.ts
 - eslint-config-prettier
 - Handoff: About page, after launch
 - await-expressions.md
 - accounts.spec.ts
-- activeField.svelte.ts
-- context.ts
+- miniMarkdown.ts
+- score.svelte.ts
 - Handoff: `/mcp` endpoint (removed)
 - attach.md
 - ExamEditModel
@@ -115,13 +115,13 @@
 - .mcp.json
 - curriculum.ts
 - Platform: web, mobile, accounts
-- api/reminders/+server.ts
+- lessons.ts
 - completeRound
 - progressSync.svelte.ts
 - AGENTS.md
 - Rules
-- screenChecks.ts
-- ReviewNotesStore
+- cobe.test.ts
+- screenPath.ts
 - he.ts
 - storeItem
 - passageQuiz.ts
@@ -131,8 +131,8 @@
 - Submit → feedback framework
 - fixtures.ts
 - TitleEdits
-- nextRoundIndex
-- goalOptions.ts
+- finishNodeAndContinue
+- profile.svelte.ts
 - index.svelte.ts
 - WordImage.svelte
 - hydratable.md
@@ -140,27 +140,28 @@
 - Handoff: testing plan (open items only)
 - inspect.md
 - vercel.json
-- TakeCompare.svelte
+- ActivityStore
 - personas.spec.ts
 - gradeExam.ts
 - @sveltejs/adapter-auto
 - refund.ts
-- MarkdownInput.svelte
-- Handoff: Zoom group lessons, testing
-- InstallStore
+- planById
+- EditWorkspace.svelte
+- book/+page.svelte
+- Handoff: group lessons on Daily, testing
 - package.json
-- support.ts
+- motion.ts
 - Module E QA
 - render.md
-- Opener.svelte
-- moduleLocation.svelte.ts
+- payments.ts
+- takeHistory.ts
 - lessonIcon.ts
 - Handoff: text as blocks (future plan)
 - service-worker.ts
 - svelte-reactivity.md
 - lessons/+page.svelte
+- edit-exam/+page.svelte
 - feedback/types.ts
-- QuizAnswerSlot
 - screenshot.ts
 - @types/node
 - @types/nspell
@@ -169,12 +170,11 @@
 - UX principles
 - api.spec.ts
 - emailTypo.ts
-- scan.ts
 - prettier
 - brand.md
 - @playwright/test
 - auth/README.md
-- submitToLlm
+- MatchPairs.svelte
 - playwright.config.ts
 - acceptedAnswers.ts
 - app/+layout.ts
@@ -200,7 +200,7 @@
 2. `ExamEditModel` - 42 edges
 3. `LessonNode` - 36 edges
 4. `LessonScreen` - 32 edges
-5. `apiFetch()` - 28 edges
+5. `apiFetch()` - 29 edges
 6. `ScreenPath` - 28 edges
 7. `saveSynced()` - 23 edges
 8. `EditModelLike` - 22 edges
@@ -208,21 +208,21 @@
 10. `QuizNode` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `check()` --indirect_call--> `browserDictionaries()`  [INFERRED]
-  front/src/lib/feedback/gradeExam.ts → front/src/lib/checks/dictionaries.ts
-- `runLayer1()` --indirect_call--> `browserDictionaries()`  [INFERRED]
-  front/src/lib/feedback/layer1.ts → front/src/lib/checks/dictionaries.ts
-- `GET()` --calls--> `checkAuth()`  [EXTRACTED]
-  front/src/routes/api/finance/+server.ts → front/src/lib/content-edit/auth.ts
 - `issuesByNode()` --indirect_call--> `i()`  [INFERRED]
   front/src/lib/content-edit/validate.ts → front/src/lib/content-edit/fields/OptionFeedbackList.svelte
-- `validateExam()` --calls--> `screenProblems()`  [EXTRACTED]
-  front/src/lib/content-edit/validate.ts → front/src/lib/lesson-screens/screenChecks.ts
+- `uploadImage()` --calls--> `apiFetch()`  [EXTRACTED]
+  front/src/lib/content-edit/api.ts → front/src/lib/api.ts
+- `check()` --indirect_call--> `browserDictionaries()`  [INFERRED]
+  front/src/lib/feedback/gradeExam.ts → front/src/lib/checks/dictionaries.ts
+- `GET()` --calls--> `checkAuth()`  [EXTRACTED]
+  front/src/routes/api/finance/+server.ts → front/src/lib/content-edit/auth.ts
+- `phrase()` --calls--> `row()`  [INFERRED]
+  front/src/lib/lesson-screens/PhraseBank.svelte → front/src/lib/lesson-screens/MatchPairs.svelte
 
 ## Import Cycles
 - None detected.
 
-## Communities (195 total, 52 thin omitted)
+## Communities (193 total, 51 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.11
@@ -242,11 +242,11 @@ Nodes (28): PEOPLE, Person, personLabel, Priority, priorityLabel, Sort, SortKey,
 
 ### Community 4 - "EditModel"
 Cohesion: 0.08
-Nodes (6): clone(), EditModel, swapLevels(), versions(), getLessonsBySection(), moduleSections()
+Nodes (4): clone(), EditModel, swapLevels(), versions()
 
-### Community 5 - "QuizReport.svelte"
-Cohesion: 0.10
-Nodes (14): row(), groups, phrase(), anyFailed, closed, hasSpeaking, headline, level (+6 more)
+### Community 5 - "activity.svelte.ts"
+Cohesion: 0.18
+Nodes (6): load(), WEEKLY_GOAL, groups, phrase(), load(), onSyncedChange()
 
 ### Community 6 - "Checklist"
 Cohesion: 0.10
@@ -277,8 +277,8 @@ Cohesion: 0.50
 Nodes (3): App, Locals, PageState
 
 ### Community 17 - "RulesPanel.svelte"
-Cohesion: 0.12
-Nodes (21): applyBelow(), id, inherited, lessonId, lessons, moduleId, MODULES, own (+13 more)
+Cohesion: 0.10
+Nodes (24): applyBelow(), id, inherited, lessonId, lessons, moduleId, MODULES, own (+16 more)
 
 ### Community 18 - "graphify reference: query, path, explain"
 Cohesion: 0.33
@@ -286,19 +286,19 @@ Nodes (5): For /graphify explain, For /graphify path, graphify reference: query,
 
 ### Community 19 - "QuizRunner.svelte"
 Cohesion: 0.08
-Nodes (16): total(), slot(), i(), footerLabel, hiddenIndices, partBreaks, QuizAnswerSlot, quizHasPassage (+8 more)
+Nodes (20): total(), i(), footerLabel, hiddenIndices, partBreaks, QuizAnswerSlot, quizHasPassage, remainingSeconds (+12 more)
 
 ### Community 20 - "lesson-screens/types.ts"
-Cohesion: 0.04
-Nodes (51): active, checked, primaryAction(), announce(), announcement, mistakes, pick(), shuffleNotIdentity() (+43 more)
+Cohesion: 0.06
+Nodes (29): screenComponents, KEY, LessonSession, ClozePickScreen, MarkAllCategory, MarkAllScreen, MatchDefinitionsScreen, MatchPairsScreen (+21 more)
 
 ### Community 21 - "content/index.ts"
-Cohesion: 0.11
-Nodes (29): UNITS, c1Lessons, c2Lessons, c3Lessons, cobe1Lessons, cobe2Lessons, cobe3Lessons, d1Lessons (+21 more)
+Cohesion: 0.14
+Nodes (22): UNITS, c1Lessons, c2Lessons, c3Lessons, d1Lessons, d2Lessons, d3Lessons, d4Lessons (+14 more)
 
 ### Community 22 - "svelte/transition"
-Cohesion: 0.07
-Nodes (14): open, reducedMotion, words, previous, status(), lockedUntil, lockedWhen, row (+6 more)
+Cohesion: 0.12
+Nodes (7): emails, previous, ./$types, next, seen, loadQuote(), setCobe()
 
 ### Community 24 - "lesson-meta.mjs"
 Cohesion: 0.26
@@ -316,61 +316,61 @@ Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify refer
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 31 - "apiFetch"
-Cohesion: 0.20
-Nodes (6): AccessStore, apiFetch(), uploadImage(), BLANK, ReviewNote, reviewNotes
+### Community 31 - "daily.ts"
+Cohesion: 0.21
+Nodes (15): LessonsInfo, daily(), dailyEnabled, DailyError, ensureRoom(), joinToken(), latestRecording(), Recording (+7 more)
 
 ### Community 33 - "GraphEditor.svelte"
 Cohesion: 0.10
 Nodes (10): bands, canvasHeight, nodeHitbox(), nodePointerMove(), nodePointerUp(), pick(), selectedId, selectedIsRoot (+2 more)
 
 ### Community 34 - "ExamEditWorkspace.svelte"
-Cohesion: 0.11
-Nodes (13): addExam(), errorCount, exit(), issues, issuesFor, onKey(), openExam(), playQuiz (+5 more)
+Cohesion: 0.22
+Nodes (10): addExam(), errorCount, issues, issuesFor, onKey(), openExam(), playQuiz, save() (+2 more)
 
 ### Community 35 - "scoring.ts"
-Cohesion: 0.16
-Nodes (19): FILLER, isSentenceCompletionMatch(), normalize(), isMarkAllPass(), isOrderCorrect(), MATCH_PAIRS_MAX_MISTAKES, isAnswered(), pickCounted() (+11 more)
+Cohesion: 0.07
+Nodes (33): FILLER, isSentenceCompletionMatch(), normalize(), isMarkAllPass(), isOrderCorrect(), isScreenEmpty(), MATCH_PAIRS_MAX_MISTAKES, mcqCorrect() (+25 more)
 
 ### Community 36 - "WritingTask.svelte"
 Cohesion: 0.05
 Nodes (37): accepted, acceptedOk, allFilled, allOk, autoCheck, capitalIsError, checked, combinedText (+29 more)
 
 ### Community 37 - "data.ts"
-Cohesion: 0.11
-Nodes (37): byId, getLessonMeta(), getLessonMetaBySection(), LessonMeta, moduleSections(), progressScope(), sectionMeta, SectionMeta (+29 more)
+Cohesion: 0.13
+Nodes (31): getLessonMeta(), getLessonMetaBySection(), LessonMeta, moduleSections(), progressScope(), continueFrom(), ContinueItem, EXAM_READY (+23 more)
 
 ### Community 38 - "SlideStage.svelte"
-Cohesion: 0.19
-Nodes (5): TYPE_HE, cat(), MARK_ALL_DEFAULT, MARK_ALL_PALETTE, markAllSwatch
+Cohesion: 0.09
+Nodes (14): i(), htmlToMd(), pickIcon(), serialize(), sync(), TYPE_HE, cat(), MARK_ALL_DEFAULT (+6 more)
 
 ### Community 39 - "plans.ts"
-Cohesion: 0.07
-Nodes (33): APP, build(), charm(), COBE_ADDON, Cycle, CYCLE_MONTHS, CYCLE_OFF, CYCLES (+25 more)
+Cohesion: 0.08
+Nodes (25): APP, charm(), COBE_ADDON, Cycle, CYCLE_MONTHS, CYCLE_OFF, CYCLES, FEATURED_OFFER (+17 more)
 
 ### Community 40 - "checkAuth"
 Cohesion: 0.24
 Nodes (15): checkAuth(), getGithubFile(), ghHeaders(), putGithubFile(), repoUrl(), body, GET(), POST() (+7 more)
 
 ### Community 41 - "checks/index.ts"
-Cohesion: 0.13
-Nodes (24): base(), issue(), languageIssues(), MODALS, PAST, PHRASES, THIRD, UNCOUNTABLE (+16 more)
+Cohesion: 0.09
+Nodes (35): browserDictionaries(), bytes(), checkWriting(), countValidWords(), isCopiedWhole(), lengthReport(), MAX_WORDS, MIN_WORDS (+27 more)
 
-### Community 42 - "api/lessons/+server.ts"
-Cohesion: 0.10
-Nodes (34): addToCalendar(), register(), dayKey(), endOf(), icsLocal(), icsText(), joinOpen(), lessonCalendar() (+26 more)
+### Community 42 - "liveLesson.ts"
+Cohesion: 0.17
+Nodes (22): addToCalendar(), dayKey(), endOf(), icsLocal(), icsText(), israelLocal(), israelOffset(), israelParts() (+14 more)
 
 ### Community 43 - "LessonScreen"
-Cohesion: 0.09
-Nodes (10): LessonBucket, screenList(), EditModelLike, ScreenPath, blankScreen(), SCREEN_TYPE_GROUPS, SCREEN_TYPES, LessonContent (+2 more)
+Cohesion: 0.10
+Nodes (8): screenList(), EditModelLike, ScreenPath, blankScreen(), SCREEN_TYPE_GROUPS, SCREEN_TYPES, LessonRound, LessonScreen
 
 ### Community 44 - "examEditModel.svelte.ts"
-Cohesion: 0.21
-Nodes (13): cQuizzes, cobeQuizzes, eQuizzes, ExamPartKind, examParts(), partIdOf(), gQuizzes, getQuizNodesByModule() (+5 more)
+Cohesion: 0.22
+Nodes (12): cQuizzes, cobeQuizzes, eQuizzes, gQuizzes, getQuizNodesByModule(), RETAKE_WAIT_MS, StoredAttempt, QuizKind (+4 more)
 
 ### Community 45 - "db/schema.ts"
-Cohesion: 0.17
-Nodes (17): cronAuthorized(), db, examAttempts, llmUsage, orders, progress, pushSubscriptions, waitlist (+9 more)
+Cohesion: 0.11
+Nodes (24): cronAuthorized(), db, examAttempts, llmUsage, progress, pushSubscriptions, waitlist, isPushEndpoint() (+16 more)
 
 ### Community 46 - "1. Reading comprehension (grade-reading)"
 Cohesion: 0.08
@@ -385,48 +385,52 @@ Cohesion: 0.20
 Nodes (9): 2FA on every account, Alpha on production, GitHub token, Google AI Studio (Gemini fallback key's project), Handoff: before testers (owner's to-do), Privacy and terms, Supabase dashboard, Testers (+1 more)
 
 ### Community 49 - "chatSpeaking.ts"
-Cohesion: 0.06
-Nodes (53): toWavBase64(), BANTER_TOPICS, BanterTopic, chatOpener(), PART_A_TOPICS, PROJECT_POINTS, validChatTopics(), chatEnds() (+45 more)
+Cohesion: 0.07
+Nodes (46): BANTER_TOPICS, BanterTopic, chatOpener(), PART_A_TOPICS, PROJECT_POINTS, validChatTopics(), CobeRubric, chatEnds() (+38 more)
 
-### Community 50 - "getDecks"
-Cohesion: 0.24
-Nodes (9): activeDecks(), deckStats(), getDecks(), moduleWon(), load(), ssr, ./$types, load() (+1 more)
+### Community 50 - "edit-words/+page.svelte"
+Cohesion: 0.33
+Nodes (4): changed, invalidCount, saving, ./$types
 
 ### Community 51 - "Workflow"
 Cohesion: 0.17
 Nodes (11): 1. Gather context (if needed), 1. list-sections, 2. get-documentation, 2. Read the target file, 3. Make changes, 3. svelte-autofixer, 4. Validate changes, 5. Fix any issues (+3 more)
 
 ### Community 52 - "lessonProgress.svelte.ts"
-Cohesion: 0.09
-Nodes (15): activity, ActivityStore, dayKey(), load(), WEEKLY_GOAL, lessonProgress, LessonProgressStore, load() (+7 more)
+Cohesion: 0.16
+Nodes (12): activity, LEGACY_IDS, migrate(), PREFIXED, renamed(), rewriteJson(), lessonProgress, LessonProgressStore (+4 more)
 
 ### Community 53 - "hooks.server.ts"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (13): app(), APP_ORIGINS, cors(), handle, PUBLIC_APIS, accountsEnabled, adminClient(), noSession (+5 more)
 
-### Community 54 - "$app/paths"
+### Community 54 - "lib/api.ts"
 Cohesion: 0.07
-Nodes (17): emails, access, CheckoutError, fetchQuote(), placeOrder(), post(), Quote, COBE_OPEN (+9 more)
+Nodes (16): access, CheckoutError, fetchQuote(), placeOrder(), post(), Quote, auth, i() (+8 more)
 
 ### Community 55 - "rubrics/index.ts"
-Cohesion: 0.12
-Nodes (18): ApiError, PhraseGroup, phraseGroups, CobeBand, CobeCriterion, CobeRubric, essayRubric, Rubric (+10 more)
+Cohesion: 0.15
+Nodes (14): PhraseGroup, phraseGroups, CobeBand, CobeCriterion, essayRubric, Rubric, RubricCriterion, writingRubrics (+6 more)
 
-### Community 56 - "miniMarkdown.ts"
-Cohesion: 0.10
-Nodes (22): CALLOUT_ICONS, DEFAULT_CALLOUT_ICON, CALLOUT_BLOCK_CLASS, ESCAPE, escapeText(), isEnglishSentence(), isolateQuotes(), isolateSentences() (+14 more)
+### Community 56 - "content/types.ts"
+Cohesion: 0.27
+Nodes (8): loaded, Loader, SECTIONS, byId, sectionMeta, SectionMeta, Skill, SKILLS
 
 ### Community 57 - "(site)/+page.svelte"
 Cohesion: 0.15
 Nodes (5): focus(), i(), homeMedia, Media, d
 
-### Community 59 - "stats.ts"
-Cohesion: 0.09
-Nodes (21): moduleHook, I18n, allQuizNodes, avg(), examRows(), examStats, examTier, GREAT_PERCENT (+13 more)
+### Community 58 - "editModel.svelte.ts"
+Cohesion: 0.23
+Nodes (4): EditHistory, LessonBucket, getLessonsBySection(), moduleSections()
+
+### Community 59 - "quizzes.ts"
+Cohesion: 0.18
+Nodes (11): allQuizNodes, allQuizzes, AssortedQuiz, assortedQuizzes, getQuiz(), MinistryQuiz, ministryQuizzes, Quiz (+3 more)
 
 ### Community 60 - "deck/index.ts"
-Cohesion: 0.07
-Nodes (50): listA, listB, listC, listD, w(), eGlossAr, deckProgress, DeckProgressStore (+42 more)
+Cohesion: 0.06
+Nodes (63): listA, listB, listC, listD, w(), eGlossAr, homeMeters, moduleSkills() (+55 more)
 
 ### Community 61 - "test"
 Cohesion: 0.22
@@ -437,20 +441,20 @@ Cohesion: 0.24
 Nodes (9): browserVoice, chatVoice, hush(), RATE, RULES, say(), speak(), speechSupported() (+1 more)
 
 ### Community 63 - "progress.ts"
-Cohesion: 0.18
-Nodes (23): ExamGrade, load(), attemptKey(), clearInProgress(), ExamResult, getInProgress(), getLastAttempt(), getResults() (+15 more)
+Cohesion: 0.17
+Nodes (24): ExamGrade, attemptKey(), clearInProgress(), ExamResult, getInProgress(), getLastAttempt(), getResults(), hasStorage() (+16 more)
 
-### Community 64 - "reminders.svelte.ts"
-Cohesion: 0.11
-Nodes (12): deleteAccount(), deleting, failed, signOut(), t, install, InstallPromptEvent, Platform (+4 more)
+### Community 64 - "settings/+page.svelte"
+Cohesion: 0.08
+Nodes (14): deleteAccount(), deleting, failed, signOut(), t, EditStore, install, InstallPromptEvent (+6 more)
 
 ### Community 65 - "validate.ts"
-Cohesion: 0.26
-Nodes (8): onMove(), onUp(), bucketLabel(), Issue, screenIssues(), validateExam(), validateSection(), countQuestions()
+Cohesion: 0.12
+Nodes (19): onMove(), onUp(), bucketLabel(), Issue, issuesByNode(), screenIssues(), validateExam(), validateSection() (+11 more)
 
 ### Community 66 - "content-edit/api.ts"
-Cohesion: 0.22
-Nodes (12): post(), saveExamChanges(), saveLessonContent(), saveRules(), saveSection(), saveTitles(), saveWordGlossesAr(), saveWords() (+4 more)
+Cohesion: 0.33
+Nodes (10): post(), saveExamChanges(), saveLessonContent(), saveRules(), saveSection(), saveTitles(), saveWordGlossesAr(), saveWords() (+2 more)
 
 ### Community 67 - "progressMerge.ts"
 Cohesion: 0.24
@@ -461,28 +465,28 @@ Cohesion: 0.18
 Nodes (10): Explicit props, Exporting snippets, Implicit `children` snippet, Implicit props, Optional snippet props, Passing snippets to components, Programmatic snippets, Snippet scope (+2 more)
 
 ### Community 69 - "passageMarks.ts"
-Cohesion: 0.17
-Nodes (7): stripLineAttrs(), Highlight, MarkColor, PASSAGE_MARKS, PassageMarksStore, gutter, lines
+Cohesion: 0.25
+Nodes (4): Highlight, MarkColor, PASSAGE_MARKS, PassageMarksStore
 
 ### Community 70 - "server/grade.ts"
 Cohesion: 0.14
 Nodes (22): CONTENT_TAGS, FATAL_TAGS, TAG_IDS, TagDef, TAGS, EssayVerdict, SingleRequest, ask() (+14 more)
 
-### Community 71 - "takeHistory.ts"
-Cohesion: 0.22
-Nodes (12): primaryAction(), record(), stop(), toggle(), Entry, openDb(), readStats(), recordTake() (+4 more)
+### Community 71 - "Speak.svelte"
+Cohesion: 0.10
+Nodes (12): KEY, ScreenMode, primaryAction(), reached, record(), seconds, share, stop() (+4 more)
 
-### Community 72 - "option.ts"
-Cohesion: 0.22
-Nodes (8): i(), issuesByNode(), #each(), optFeedback(), Option, optText(), withFeedback(), i()
+### Community 72 - "Mcq.svelte"
+Cohesion: 0.17
+Nodes (7): active, checked, #each(), slot(), optText(), withFeedback(), i()
 
 ### Community 73 - "content-edit — the `/edit` and `/edit-exam` authoring workspaces"
 Cohesion: 0.22
 Nodes (8): content-edit — the `/edit` and `/edit-exam` authoring workspaces, Detach, Exam editor — `ExamEditWorkspace.svelte` / `ExamEditorView.svelte`, Graph — `GraphEditor.svelte`, Layout, Lesson editor — `LessonEditorView.svelte` (PowerPoint-style), Local dev vs. production, Model & save
 
-### Community 74 - "typos.ts"
-Cohesion: 0.18
-Nodes (13): browserDictionaries(), bytes(), ALLOWED, CONTRACTIONS, DictData, DictLoader, HYPHEN_PREFIXES, loadSpellers() (+5 more)
+### Community 74 - "checkout"
+Cohesion: 0.33
+Nodes (7): BillingError, checkout(), normalizeCode(), quote, checkoutBody(), POST(), POST()
 
 ### Community 75 - "create-coupon.mjs"
 Cohesion: 0.50
@@ -492,9 +496,9 @@ Nodes (3): code, sql, { values, positionals }
 Cohesion: 0.07
 Nodes (27): @axe-core/playwright, dictionary-en, dictionary-en-gb, drizzle-kit, devDependencies, @axe-core/playwright, dictionary-en, dictionary-en-gb (+19 more)
 
-### Community 79 - "RemindersStore"
-Cohesion: 0.29
-Nodes (5): currentSubscription(), REMINDER_HOURS, RemindersStore, storedHour(), worker()
+### Community 79 - "apiFetch"
+Cohesion: 0.06
+Nodes (25): AccessStore, ApiError, apiFetch(), toWavBase64(), BLANK, ReviewNote, reviewNotes, ReviewNotesStore (+17 more)
 
 ### Community 82 - "lib/finance.ts"
 Cohesion: 0.14
@@ -505,8 +509,8 @@ Cohesion: 0.25
 Nodes (7): COBE (4 and 5 points, oral), Material, Module C (4 points), Module D (4 points, literature), Module E (4 and 5 points), Module F (5 points, literature), Module G (5 points)
 
 ### Community 84 - "content-edit/+server.ts"
-Cohesion: 0.14
-Nodes (24): wordId(), emit(), extractArrayLiteral(), matchingBracketEnd(), mergeById(), parseArrayLiteral(), splitArrayHead(), sq() (+16 more)
+Cohesion: 0.17
+Nodes (21): wordId(), emit(), extractArrayLiteral(), matchingBracketEnd(), mergeById(), parseArrayLiteral(), splitArrayHead(), sq() (+13 more)
 
 ### Community 85 - "feedback/+server.ts"
 Cohesion: 0.31
@@ -514,7 +518,11 @@ Nodes (9): escape(), feedbackHtml(), FeedbackReport, feedbackSubject(), row(), a
 
 ### Community 87 - "lesson-screens/schema.ts"
 Cohesion: 0.05
-Nodes (40): autoCheck, clozePickSchema, dir, index, lessonScreenSchema, lineNumbers, markAllCategorySchema, markAllSchema (+32 more)
+Nodes (42): autoCheck, clozePickSchema, dir, index, lessonContentSchema, lessonNodeSchema, lineNumbers, markAllCategorySchema (+34 more)
+
+### Community 88 - "language.ts"
+Cohesion: 0.31
+Nodes (8): base(), issue(), languageIssues(), MODALS, PAST, PHRASES, THIRD, UNCOUNTABLE
 
 ### Community 90 - "Handoff: About page, after launch"
 Cohesion: 0.40
@@ -528,13 +536,13 @@ Nodes (8): Breaking changes, Caveats, Concurrency, Error handling, Forking, Indi
 Cohesion: 0.16
 Nodes (10): auth(), coupon, makeUser(), noSession, onSettings(), run, signedIn(), studentRoutes (+2 more)
 
-### Community 93 - "activeField.svelte.ts"
-Cohesion: 0.15
-Nodes (28): ActiveField, ActiveLine, applyBlockKind(), BLOCK_KIND_CLASS, BlockKind, currentBlock(), formatAlign(), formatBold() (+20 more)
+### Community 93 - "miniMarkdown.ts"
+Cohesion: 0.07
+Nodes (50): ActiveField, ActiveLine, applyBlockKind(), BLOCK_KIND_CLASS, BlockKind, currentBlock(), formatAlign(), formatBold() (+42 more)
 
-### Community 94 - "context.ts"
-Cohesion: 0.19
-Nodes (4): RulesStore, KEY, clearBelow(), Rules
+### Community 94 - "score.svelte.ts"
+Cohesion: 0.10
+Nodes (6): KEY, stripLineAttrs(), gutter, lines, KEY, LessonScore
 
 ### Community 95 - "Handoff: `/mcp` endpoint (removed)"
 Cohesion: 0.40
@@ -544,33 +552,29 @@ Nodes (4): Before reviving, Handoff: `/mcp` endpoint (removed), How it worked, R
 Cohesion: 0.25
 Nodes (7): Attachment factories, Conditional attachments, Controlling when attachments re-run, Converting actions to attachments, Creating attachments programmatically, Inline attachments, Passing attachments to components
 
-### Community 97 - "ExamEditModel"
-Cohesion: 0.08
-Nodes (3): Bucket, clone(), ExamEditModel
-
 ### Community 98 - "Handoff: legal (privacy, terms, accessibility)"
 Cohesion: 0.29
 Nodes (6): Accessibility (`/accessibility`), Facts the texts must match, Handoff: legal (privacy, terms, accessibility), Owner decisions (accepted, no lawyer review), Unfinished: owner, Unfinished: update the pages before opening each service
 
 ### Community 100 - "curriculum.ts"
-Cohesion: 0.15
-Nodes (13): CurriculumModule, CurriculumSection, getModule(), getUnitGroup(), modules, textSection, UnitGroup, unitGroups (+5 more)
+Cohesion: 0.11
+Nodes (15): CurriculumModule, CurriculumSection, getModule(), getUnitGroup(), modules, textSection, UnitGroup, unitGroups (+7 more)
 
 ### Community 101 - "Platform: web, mobile, accounts"
 Cohesion: 0.13
-Nodes (14): Accounts (Supabase Auth, email + password), Builds, Feedback reports, Group lessons (Zoom), Install and daily reminder (web), Plans, checkout, access, Platform: web, mobile, accounts, Progress sync (+6 more)
+Nodes (14): Accounts (Supabase Auth, email + password), Builds, Feedback reports, Group lessons (Daily), Install and daily reminder (web), Plans, checkout, access, Platform: web, mobile, accounts, Progress sync (+6 more)
 
-### Community 102 - "api/reminders/+server.ts"
-Cohesion: 0.22
-Nodes (12): jsonBody(), isPushEndpoint(), PUSH_HOSTS, pushEnabled, Subscription, DELETE(), endpoint, key (+4 more)
+### Community 102 - "lessons.ts"
+Cohesion: 0.18
+Nodes (21): fromIsraelLocal(), LessonSlot, MINUTES_MAX, MINUTES_MIN, ScheduledLesson, SERIES_MAX, weeksLater(), lessons (+13 more)
 
 ### Community 103 - "completeRound"
-Cohesion: 0.25
-Nodes (11): celebrateIfNewlyDone(), closeNode(), closeWritingLab(), completeRound(), exitRunner(), finishNode(), finishNodeAndContinue(), isDone() (+3 more)
+Cohesion: 0.28
+Nodes (9): celebrateIfNewlyDone(), closeNode(), closeWritingLab(), completeRound(), exitRunner(), finishNode(), isDone(), nextRound() (+1 more)
 
 ### Community 104 - "progressSync.svelte.ts"
-Cohesion: 0.17
-Nodes (11): Engagement, lastEngagement, LastEngagementStore, load(), localItem(), ProgressSync, readAt(), reloaders (+3 more)
+Cohesion: 0.15
+Nodes (12): Engagement, lastEngagement, LastEngagementStore, load(), MyPhrases, localItem(), ProgressSync, readAt() (+4 more)
 
 ### Community 105 - "AGENTS.md"
 Cohesion: 0.29
@@ -580,16 +584,16 @@ Nodes (6): content, mission, persona, read on demand (plain paths, don't preload
 Cohesion: 0.10
 Nodes (19): Accessibility, Animation, Anti-patterns (flag these), Content & Copy, Content Handling, Dark Mode & Theming, Focus States, Forms (+11 more)
 
-### Community 107 - "screenChecks.ts"
-Cohesion: 0.21
-Nodes (11): MarkAllSegment, markAllSegments(), checkScreen(), duplicates(), outOfRange(), ScreenCheck, ScreenProblem, screenProblems() (+3 more)
+### Community 107 - "cobe.test.ts"
+Cohesion: 0.31
+Nodes (4): cobe1Lessons, cobe2Lessons, cobe3Lessons, rubric
 
 ### Community 109 - "he.ts"
 Cohesion: 0.25
 Nodes (6): ar, Dictionary, DictionaryOverride, LegalDoc, titlesAr, titlesHe
 
 ### Community 110 - "storeItem"
-Cohesion: 0.15
+Cohesion: 0.19
 Nodes (5): prefaceSeen, PrefaceSeenStore, storeItem(), ThemeMode, ThemeStore
 
 ### Community 111 - "passageQuiz.ts"
@@ -616,17 +620,17 @@ Nodes (10): Exams, Gates (no API call, outright wrong), Layer 2, Next, One attem
 Cohesion: 0.13
 Nodes (9): Fixtures, GradeBody, Mocks, PartBody, PIXEL, playThrough(), states, app (+1 more)
 
-### Community 118 - "nextRoundIndex"
+### Community 118 - "finishNodeAndContinue"
 Cohesion: 0.25
-Nodes (8): enterRunner(), isUnlocked(), jumpToAnchor(), nextRoundIndex(), openNode(), remember(), roundsCompleted(), totalRounds()
+Nodes (9): enterRunner(), finishNodeAndContinue(), isUnlocked(), jumpToAnchor(), nextRoundIndex(), openNode(), remember(), roundsCompleted() (+1 more)
 
-### Community 119 - "goalOptions.ts"
-Cohesion: 0.20
-Nodes (9): sessionKey(), sessionOptions(), UNKNOWN_SESSION, examDate(), ExamSeason, ExamSession, SEASON_DATE, upcomingSessions() (+1 more)
+### Community 119 - "profile.svelte.ts"
+Cohesion: 0.09
+Nodes (17): COBE_OPEN, sessionKey(), sessionOptions(), UNKNOWN_SESSION, full, ignite, examDate(), ExamSeason (+9 more)
 
 ### Community 120 - "index.svelte.ts"
-Cohesion: 0.10
-Nodes (5): EditStore, full, ignite, pieces, dictionaries
+Cohesion: 0.07
+Nodes (6): pieces, open, dictionaries, words, status(), item()
 
 ### Community 123 - "scripts"
 Cohesion: 0.10
@@ -640,45 +644,45 @@ Nodes (3): Handoff: testing plan (open items only), Open decisions (owner), Stil
 Cohesion: 0.40
 Nodes (4): headers, installCommand, redirects, $schema
 
-### Community 128 - "TakeCompare.svelte"
-Cohesion: 0.50
-Nodes (3): delta, firstSeconds, newlyReached
-
 ### Community 129 - "personas.spec.ts"
 Cohesion: 0.22
 Nodes (4): StudentState, HOSTILE, SEED, STEPS
 
 ### Community 130 - "gradeExam.ts"
-Cohesion: 0.12
-Nodes (33): isLimit(), checkWriting(), writingRubricId, applyLength(), mechanicsCount(), gradeLesson(), check(), Checked (+25 more)
+Cohesion: 0.22
+Nodes (19): isLimit(), writingRubricId, check(), Checked, essayGrade(), essayPart(), failed(), gradeExam() (+11 more)
 
 ### Community 132 - "refund.ts"
 Cohesion: 0.27
 Nodes (8): israelDate(), cancelFee(), monthsLeft(), Refund, REFUND_FULL_DAYS, refundOf(), RefundOrder, pack6
 
-### Community 133 - "MarkdownInput.svelte"
-Cohesion: 0.29
-Nodes (4): htmlToMd(), pickIcon(), serialize(), sync()
+### Community 133 - "planById"
+Cohesion: 0.33
+Nodes (7): build(), defaultPlan(), planById(), planId(), withCobe(), resolve(), #each()
 
-### Community 135 - "Handoff: Zoom group lessons, testing"
-Cohesion: 0.25
-Nodes (7): Before production, Checks, Handoff: Zoom group lessons, testing, Names, Next, State, The issue
+### Community 136 - "Handoff: group lessons on Daily, testing"
+Cohesion: 0.40
+Nodes (4): Checks, Handoff: group lessons on Daily, testing, Open, Setup
 
 ### Community 137 - "package.json"
 Cohesion: 0.40
 Nodes (4): name, private, type, version
 
-### Community 138 - "support.ts"
-Cohesion: 0.29
-Nodes (4): SUPPORT_EMAIL, SUPPORT_WHATSAPP, TESTER_PHASE, TESTERS_GROUP
+### Community 138 - "motion.ts"
+Cohesion: 0.11
+Nodes (5): reducedMotion, SUPPORT_EMAIL, SUPPORT_WHATSAPP, TESTER_PHASE, TESTERS_GROUP
 
 ### Community 139 - "Module E QA"
 Cohesion: 0.25
 Nodes (7): Grades (10 = best), Module E QA, Official spec (Ministry 5-point handbook, Module E 16471), Part I - reading lessons, Practice exams (e-exam-1..4), Real papers (16471: winter 2024, winter 2025, summer 2025, and two more from 2023-2025), Word decks (lists 1-4)
 
-### Community 142 - "moduleLocation.svelte.ts"
-Cohesion: 0.15
-Nodes (11): LEGACY_IDS, migrate(), PREFIXED, renamed(), rewriteJson(), Entry, load(), LocationMap (+3 more)
+### Community 141 - "payments.ts"
+Cohesion: 0.50
+Nodes (3): PaymentRequest, PaymentStart, startPayment()
+
+### Community 142 - "takeHistory.ts"
+Cohesion: 0.11
+Nodes (17): delta, firstSeconds, newlyReached, Entry, load(), LocationMap, moduleLocation, ModuleLocationStore (+9 more)
 
 ### Community 143 - "lessonIcon.ts"
 Cohesion: 0.67
@@ -693,8 +697,8 @@ Cohesion: 0.10
 Nodes (18): activeNode, activeRoundIndex, anchorRow, canvasCenter, canvasHeight, canvasWidth, delayForY(), edgeDelay() (+10 more)
 
 ### Community 149 - "feedback/types.ts"
-Cohesion: 0.18
-Nodes (14): postGrade(), Layer1, Layer1Options, RuleSet, ExamPart, ExamRequest, ExamVerdicts, Feedback (+6 more)
+Cohesion: 0.14
+Nodes (21): applyLength(), mechanicsCount(), gradeLesson(), postGrade(), applyFixes(), Corrected, Fix, FIX_TAGS (+13 more)
 
 ### Community 156 - "UX principles"
 Cohesion: 0.17
@@ -704,17 +708,17 @@ Nodes (11): 1. Who and what for, 2. Tone, 3. The core loop, 4. Devices, 5. Motiv
 Cohesion: 0.70
 Nodes (3): COMMON, distance(), suggestEmail()
 
-### Community 159 - "scan.ts"
-Cohesion: 0.47
-Nodes (5): fillFromScan(), previewUrl(), scanHandwriting(), splitSentences(), toJpeg()
+### Community 168 - "MatchPairs.svelte"
+Cohesion: 0.14
+Nodes (15): primaryAction(), announce(), announcement, mistakes, pick(), row(), shuffleNotIdentity(), primaryAction() (+7 more)
 
 ### Community 171 - "acceptedAnswers.ts"
 Cohesion: 0.70
 Nodes (4): expandAccepted(), expandPattern(), matchesAccepted(), normalize()
 
 ### Community 174 - "llmGuard.ts"
-Cohesion: 0.20
-Nodes (15): cobeVisible(), access, billingEnabled, israelToday, burstLimited(), cobeThisMonth(), countAllToday(), countToday() (+7 more)
+Cohesion: 0.19
+Nodes (16): cobeVisible(), israelToday, llmConfigured(), burstLimited(), calls, cobeThisMonth(), countAllToday(), countToday() (+8 more)
 
 ### Community 177 - "Module G QA report"
 Cohesion: 0.08
@@ -725,32 +729,32 @@ Cohesion: 0.40
 Nodes (4): Motion and feedback are required, not polish, Overrides to the guidelines (this project), Procedure, UI review
 
 ### Community 202 - "grade/+server.ts"
-Cohesion: 0.13
-Nodes (19): ExamRef, MAX_TEXT, PartVerdict, getQuizNode(), examLocked(), exempt(), openAttempt(), saveAttempt() (+11 more)
+Cohesion: 0.11
+Nodes (22): ExamRef, MAX_TEXT, PartVerdict, ExamPartKind, examParts(), partIdOf(), getQuizNode(), examLocked() (+14 more)
 
 ### Community 217 - "billing.ts"
-Cohesion: 0.13
-Nodes (21): Plan, accessEnd(), accessUntil(), BillingError, checkout(), CheckoutResult, completeOrder(), Coupon (+13 more)
+Cohesion: 0.15
+Nodes (15): Plan, access, accessEnd(), accessUntil(), billingEnabled, CheckoutResult, completeOrder(), Coupon (+7 more)
 
 ## Knowledge Gaps
-- **853 isolated node(s):** `svelte`, `run`, `noSession`, `TestUser`, `users` (+848 more)
+- **856 isolated node(s):** `svelte`, `run`, `noSession`, `TestUser`, `users` (+851 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `apiFetch()` connect `apiFetch` to `reminders.svelte.ts`, `content-edit/api.ts`, `progressSync.svelte.ts`, `api/lessons/+server.ts`, `ReviewNotesStore`, `RemindersStore`, `RulesPanel.svelte`, `chatSpeaking.ts`, `feedback/types.ts`, `$app/paths`, `rubrics/index.ts`, `context.ts`, `scan.ts`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Why does `EditModel` connect `EditModel` to `ExamEditModel`, `ExamEditWorkspace.svelte`, `LessonScreen`, `RulesPanel.svelte`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `EditModel` connect `EditModel` to `EditWorkspace.svelte`, `LessonScreen`, `screenPath.ts`, `RulesPanel.svelte`, `editModel.svelte.ts`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Why does `he` connect `test` to `personas.spec.ts`, `he.ts`, `fixtures.ts`, `index.svelte.ts`, `accounts.spec.ts`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **What connects `svelte`, `run`, `noSession` to the rest of the system?**
-  _853 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _856 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `svelte-core-bestpractices/SKILL.md` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
 - **Should `lib/kanban.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.09659090909090909 - nodes in this community are weakly interconnected._
+- **Should `EditModel` be split into smaller, more focused modules?**
+  _Cohesion score 0.08484848484848485 - nodes in this community are weakly interconnected._

@@ -124,7 +124,7 @@ function parse(id: string): Parsed | undefined {
 export type Products = { app: boolean; cobe: boolean; lessons: boolean };
 
 /** What an order of this plan opens, whatever the date; undefined for an unknown id.
- *  `lessons`: the weekly group Zoom lesson. */
+ *  `lessons`: the weekly group lesson. */
 export function productsOf(id: string): Products | undefined {
 	const parsed = parse(id);
 	return (

@@ -11,6 +11,7 @@ One SvelteKit codebase (`front/`), two build targets.
 | `/app/...` | `routes/app` - the student app, client-only (`ssr = false`) | yes | yes (the whole bundle) |
 | `/edit`, `/edit-exam`, `/edit-words`, `/vocab-images` | `routes/(admin)` - authoring tools | yes | redirects to `/app`, links hidden |
 | `/kanban` | `routes/(admin)/kanban` - staff task board (to do / doing / done; assignee, priority, tags), table `kanban_tasks` via `/api/kanban`; on mobile the columns swipe (tabs on top) and a card select moves tasks | yes | redirects to `/app`, link hidden |
+| `/lessons` | `routes/(admin)/lessons` - staff schedule of the group lessons (see "Group lessons") | yes | redirects to `/app`, link hidden |
 | `/finance` | `routes/(admin)/finance` - staff finance page: running costs with monthly / yearly totals per currency; edit the list by hand in `lib/server/finance.ts` (server-only), served by `/api/finance` | yes | redirects to `/app`, link hidden |
 | `/api/...` | server routes | yes | absent - the app calls the web deployment |
 
@@ -56,7 +57,7 @@ Off until the env vars are set; the app then runs open, as before. Once set:
 Off until `DATABASE_URL` is set (and accounts are on): `/api/access` then answers "active" for everyone and the app stays open.
 
 - **Plans** live in `$lib/plans.ts`; copy in i18n `plans`. The server prices orders from there, never from the client. Every price is `app` (ours; coupons discount only this part) + `zoom` (the teacher's share: the group lessons).
-- **Offers:** עצמאי (the app), קבוצתי (+ weekly group Zoom, featured, anchored against a tutor's `TUTOR_HOUR`) and COBE alone. Ids: `<offer>-<month|pack3|pack6>`, `+ -cobe` for COBE added on. Longer cycles cost less a month, on both parts. The page shows each as a plain price, never as a discount.
+- **Offers:** עצמאי (the app), קבוצתי (+ the weekly group lesson, featured, anchored against a tutor's `TUTOR_HOUR`) and COBE alone. Ids: `<offer>-<month|pack3|pack6>`, `+ -cobe` for COBE added on. Longer cycles cost less a month, on both parts. The page shows each as a plain price, never as a discount.
 - **Cycles:** a month, 3 or 6 months, all from the day of purchase; access stacks, which is also how extensions work.
 - **Packs:** 3 or 6 months from the day of purchase.
 - **Pending promise:** `GUARANTEE` (a full-refund line on plans and checkout) is off until the terms match.
@@ -71,26 +72,22 @@ Off until `DATABASE_URL` is set (and accounts are on): `/api/access` then answer
 - **Coupons:** `node --env-file=.env.local scripts/create-coupon.mjs <RANDOM-CODE> --percent 100 --max 50 --expires 2027-01-01` (no code = list with use counts). The repo is public: a 100% code is random, never a word, and needs `--max` and `--expires`. Tester link: `<web>/checkout?coupon=<code>`.
 - **Migrations:** `npm run db:migrate` (needs `DATABASE_MIGRATE_URL`, the session pooler on 5432). Set `DATABASE_URL` (transaction pooler, 6543) on the host too.
 
-## Group lessons (Zoom)
+## Group lessons (Daily)
 
-One weekly group lesson for plans with the `lessons` product (`productsOf`: the group offer; staff pass). Students join from home's lesson card (`LiveLessonCard.svelte`); the meeting opens in Zoom, in a new tab.
+One weekly group lesson for plans with the `lessons` product (`productsOf`: the group offer; staff pass). Video is Daily Prebuilt (daily.co), embedded in the app: no Zoom, no accounts or installs for students.
 
-- **Personal links, no Zoom accounts:** the teacher's recurring meeting requires registration with manual approval. The first time, the student types the name the teacher will see; `/api/lessons` (POST) registers them through the Zoom API, approved at once, and keeps their personal join link in `zoom_registrants` (server-only). Anyone else who registers stays pending. Zoom gets an alias email per student (`aliasEmail` in `server/zoom.ts`), never the real one.
-- **`/api/lessons` (GET):** `locked` (no lessons in the plan; the card links to `/plans`, web only), `needs-name`, or `ready` with the next lesson, the join link and the latest recording. 503 (card hidden) without Zoom, the DB or a signed-in user.
-- **The teacher owns the schedule, in Zoom:** he changes the recurring meeting's time, moves or deletes single occurrences, and we only mirror it. There is one meeting id (`ZOOM_MEETING_ID`); several meetings or groups would need a change here.
-- **Schedule and recordings come from Zoom** (`schedule()`, cached 5 min per instance): the meeting's occurrences (a week the teacher deletes in Zoom is simply skipped) and its latest cloud recording's share link and passcode. Nothing is stored on our side.
-- **Card:** the next lesson's time (Israel), "ליומן" (a weekly `.ics` that links to `/app`, never to Zoom), the join button from 10 minutes before the start to 30 after the end (`joinOpen`, `$lib/liveLesson.ts`), and the latest recording.
-- **Access ends:** `/api/cron/lessons` (hourly, same workflow and `CRON_SECRET` as the reminders) cancels the registration of a student who has orders but no active lessons, so the link stops working. Registrants with no orders at all are staff and stay. Account deletion cancels it too.
+- **Schedule:** the `lessons` table, one row per lesson (start, minutes, cancelled). Staff edit it on `/lessons` (`/api/lessons/schedule`, staff-only): add a weekly series in Israel wall-clock time (DST doesn't shift it), then move, resize, cancel or delete single lessons. Cancel keeps the row; delete is for mistakes. One group for now; several would need a `group` column.
+- **Rooms:** one private Daily room per lesson (`lesson-<id>`), open from 10 minutes before the start to 30 after the end (`joinWindow`, `$lib/liveLesson.ts`); `ensureRoom` (`server/daily.ts`) creates it on the first join, or moves its window if the lesson moved.
+- **Joining:** home's card (`LiveLessonCard.svelte`) links to `/app/lesson` while the lesson is open. The student types the name others will see (remembered on the device only); `/api/lessons/join` checks the plan and returns the room URL and a meeting token valid until the room closes; the page embeds the call (`?t=` token). No token, no entry, so access ends with the plan: nothing to sync or revoke. Daily gets a hash of the user id, never an email. Staff join as owners (record, remove people).
+- **`/api/lessons` (GET):** `locked` (the card links to `/plans`, web only) or `open` with the next lesson and whether there is a recording. 503 (card hidden) without Daily, the DB or a signed-in user.
+- **Recordings:** the owner records to Daily's cloud from the call (after telling the students). `/api/lessons/recording` checks the plan and returns a link to the latest one, valid for an hour, asked on each click. The latest recording is cached 5 min per instance.
+- **Security headers:** CSP `frame-src` and `Permissions-Policy` (`vercel.json`) allow `https://*.daily.co` for the camera, microphone, screen share and fullscreen.
 
 ### Turning it on
 
-1. On the teacher's Zoom account, create one recurring meeting with fixed-time occurrences (weekly; he edits or skips any later, a "no fixed time" meeting has no schedule for the card; Zoom caps the occurrences, so renew it when they run out):
-   - Registration required: register once, attend any; approval: manual; registration emails to registrants off.
-   - Waiting room on, passcode on, no join before host, screen share host only, no private chat between participants, auto-recording off (record to the cloud by hand, after telling the students).
-   - Cloud recording sharing: passcode protected, never public; auto-delete after 30 days (Pro has 5 GB).
-2. In the Zoom App Marketplace (same account), create a Server-to-Server OAuth app with scopes to read the meeting, add / delete its registrants and read its recordings. Activate it.
-3. Set on the host (server only): `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, and `ZOOM_MEETING_ID` (digits, no spaces).
-4. `npm run db:migrate` (table `zoom_registrants`), then redeploy.
+1. Create a Daily account; set `DAILY_API_KEY` on the host (server only).
+2. `npm run db:migrate` (table `lessons`), then redeploy.
+3. Add the lessons on `/lessons`.
 
 ## Waitlist
 

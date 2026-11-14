@@ -87,7 +87,7 @@ async function couponProblem(
 }
 
 /** Without a plan, a coupon decides it (its own plan, else defaultPlan). A coupon takes off
- *  the app part only: the Zoom part is the teacher's. */
+ *  the app part only: the `zoom` part (the group lessons) is the teacher's. */
 async function resolve(tx: Tx | Db, planId: string | null, code: string | null, userId: string) {
 	const [coupon] = code ? await tx.select().from(coupons).where(eq(coupons.code, code)) : [];
 	const id = planId ?? coupon?.planId;
