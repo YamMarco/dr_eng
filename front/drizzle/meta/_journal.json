@@ -127,6 +127,13 @@
       "when": 1794655044922,
       "tag": "0017_drop_zoom_registrants",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794656445974,
+      "tag": "0018_drop_zoom_registrants_stopgap",
+      "breakpoints": true
     }
   ]
 }
