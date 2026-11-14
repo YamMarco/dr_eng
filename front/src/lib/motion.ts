@@ -1,5 +1,5 @@
 // Shared entrance-stagger helper for menu/list screens (home, unit, module,
-// settings, book, ...) — small delay per item, capped so a long list doesn't
+// settings, lessons, ...) — small delay per item, capped so a long list doesn't
 // drag the whole screen's appearance out. Mirrors the pattern already used
 // for the lesson path's node cascade.
 export const reducedMotion =

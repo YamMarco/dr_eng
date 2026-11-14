@@ -63,7 +63,7 @@
 
 <svelte:head><title>{t.title}</title></svelte:head>
 
-<AppBar title={t.title} back="/app" />
+<AppBar title={t.title} back="/app/lessons" />
 
 {#if call}
 	<iframe

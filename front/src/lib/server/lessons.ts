@@ -1,7 +1,7 @@
 // Server side of the group lessons: the student gate, the schedule reads, and the staff
 // schedule's input schemas. Video: server/daily.ts.
 import { error } from '@sveltejs/kit';
-import { and, asc, eq, gte } from 'drizzle-orm';
+import { and, asc, eq, gte, lte } from 'drizzle-orm';
 import { z } from 'zod';
 import { checkAuth } from '$lib/content-edit/auth';
 import { db } from '$lib/server/db';
@@ -12,6 +12,7 @@ import {
 	MINUTES_MAX,
 	MINUTES_MIN,
 	SERIES_MAX,
+	type CalendarLesson,
 	type LessonSlot,
 	type ScheduledLesson
 } from '$lib/liveLesson';
@@ -51,6 +52,28 @@ export async function upcoming(database: NonNullable<typeof db>, limit = 5) {
 		start: row.startsAt.toISOString(),
 		minutes: row.minutes
 	})) satisfies (LessonSlot & { id: string })[];
+}
+
+const DAY_MS = 86_400_000;
+
+/** The students' calendar: about a month back to half a year ahead, cancelled ones too. */
+export async function calendarLessons(database: NonNullable<typeof db>): Promise<CalendarLesson[]> {
+	const now = Date.now();
+	const rows = await database
+		.select({ startsAt: lessons.startsAt, minutes: lessons.minutes, cancelled: lessons.cancelled })
+		.from(lessons)
+		.where(
+			and(
+				gte(lessons.startsAt, new Date(now - 40 * DAY_MS)),
+				lte(lessons.startsAt, new Date(now + 190 * DAY_MS))
+			)
+		)
+		.orderBy(asc(lessons.startsAt));
+	return rows.map((row) => ({
+		start: row.startsAt.toISOString(),
+		minutes: row.minutes,
+		cancelled: row.cancelled
+	}));
 }
 
 /** The columns the staff page gets, as a ScheduledLesson. */

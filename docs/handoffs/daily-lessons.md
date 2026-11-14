@@ -12,15 +12,15 @@ Design and setup: `docs/platform.md`, "Group lessons (Daily)". Branch `worktree-
 
 | # | Do | Expect |
 |---|---|---|
-| 1 | Admin: settings > לוח שיעורים, add a series starting in 5 minutes, 30 min, 3 weeks | 3 lessons, same Israel time each week |
-| 2 | Move one, cancel one, delete one | List follows; home skips the cancelled one |
-| 3 | Home card before the window | Next lesson time + "ליומן" |
+| 1 | Admin: settings > לוח שיעורים, pick today on the calendar, add a lesson starting in 5 minutes, 30 min, 3 weeks | 3 dots on the calendar, same Israel time each week |
+| 2 | Move one, cancel one, delete one | Calendar and list follow; the cancelled day is struck through |
+| 3 | Student: home card, then the "שיעורים" tab | Card: when + "לוח השיעורים". Screen: next lesson, calendar, day's lessons, "ליומן" |
 | 4 | From 10 min before: "הצטרפות לשיעור" > name > כניסה | Call opens inside the app; camera / mic prompt; name shown in the call |
 | 5 | Same on a phone (Safari iOS, Chrome Android) | Works in the browser, no app install |
 | 6 | Admin joins | Owner controls (record, remove) |
-| 7 | Second account without the lessons plan, POST `/api/lessons/join` | 403; card shows the plans link |
+| 7 | Second account without the lessons plan | Card and the "שיעורים" tab show the offer with the plans link; POST `/api/lessons/join` is 403 |
 | 8 | Join after the window | 409 "השיעור עוד לא פתוח" |
-| 9 | Record, leave, wait for processing (up to 5 min cache), reload home | "צפייה בהקלטה" opens the video in a new tab |
+| 9 | Record, leave, wait for processing (up to 5 min cache), reload the "שיעורים" tab | "צפייה בהקלטה" opens the video in a new tab |
 | 10 | Built site (`npm run build && npm run preview`) | No CSP / permissions errors in the console with the call open |
 
 ## Open
@@ -29,3 +29,4 @@ Design and setup: `docs/platform.md`, "Group lessons (Daily)". Branch `worktree-
 - `Permissions-Policy` uses `https://*.daily.co`. If a browser ignores the wildcard (no camera inside the frame), use the account's exact domain.
 - The name is not unique or verified: the teacher can remove someone from the call.
 - Plans still call the teacher's share `zoom` (`plans.ts`, orders); rename separately if wanted.
+- Test order: `cheatchat14@gmail.com` has a free `group-month` order (id `59d1dcc4-034d-4992-86f0-2ee2e871685e`, until 21/11/2026). Delete it after testing.

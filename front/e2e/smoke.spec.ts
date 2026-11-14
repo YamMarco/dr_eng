@@ -8,7 +8,7 @@ const app = [
 	'/app',
 	'/app/settings',
 	'/app/streak',
-	'/app/book',
+	'/app/lessons',
 	'/app/install',
 	...['c', 'd', 'e'].flatMap((m) => [
 		`/app/unit/4/module/${m}`,

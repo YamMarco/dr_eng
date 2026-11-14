@@ -3,7 +3,7 @@ import { accountsEnabled, userFrom } from '$lib/server/supabase';
 import { userExists } from '$lib/server/userExists';
 
 // The app moved under /app; old bookmarks and installed shortcuts land there.
-const MOVED = /^\/(unit|settings|streak|book)(\/|$)/;
+const MOVED = /^\/(unit|settings|streak)(\/|$)/;
 
 // Every /api route needs a signed-in user (once accounts are on); a new route is
 // never public by accident. Matched on the resolved route id, not the raw path:

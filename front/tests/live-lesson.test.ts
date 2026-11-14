@@ -4,14 +4,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+	dayLabel,
 	fromIsraelLocal,
 	israelDateTime,
 	israelLocal,
 	joinOpen,
 	joinWindow,
 	lessonCalendar,
+	lessonOver,
+	lessonsOn,
+	lessonTimes,
 	lessonWhen,
 	nextSlot,
+	monthGrid,
 	NAME_PATTERN,
 	parseDateTime,
 	weeksLater
@@ -97,4 +102,24 @@ test('lesson name: letters in any script, no symbols or links', () => {
 		assert.ok(NAME_PATTERN.test(ok), ok);
 	for (const bad of [' דנה', '.דנה', 'a@b.com', 'http://x', 'דנה 2', '<b>'])
 		assert.ok(!NAME_PATTERN.test(bad), bad);
+});
+
+test('month grid: Sunday first, blanks before the 1st', () => {
+	// 1/11/2026 is a Sunday; 1/10/2026 a Thursday.
+	const november = monthGrid(2026, 11);
+	assert.equal(november[0], '2026-11-01');
+	assert.equal(november.length, 30);
+	const october = monthGrid(2026, 10);
+	assert.deepEqual(october.slice(0, 5), [null, null, null, null, '2026-10-01']);
+	assert.equal(october.at(-1), '2026-10-31');
+});
+
+test('lessons on a day (Israel), their times, and when one is over', () => {
+	const late = { start: '2026-11-11T22:30:00Z', minutes: 45 }; // 00:30 on the 12th in Israel
+	assert.deepEqual(lessonsOn([slot, late], '2026-11-12'), [late, slot]);
+	assert.deepEqual(lessonsOn([slot, late], '2026-11-11'), []);
+	assert.equal(lessonTimes(slot), '18:00-19:00');
+	assert.equal(lessonOver(slot, at('2026-11-12T17:30:00Z')), false);
+	assert.equal(lessonOver(slot, at('2026-11-12T17:31:00Z')), true);
+	assert.equal(dayLabel('2026-11-02'), '2/11/2026');
 });

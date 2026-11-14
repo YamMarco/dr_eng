@@ -15,10 +15,10 @@
 			external: false
 		},
 		{
-			href: '/app/book',
-			label: i18n.dict.nav.book,
-			match: (path: string) => path.startsWith('/app/book'),
-			icon: 'book',
+			href: '/app/lessons',
+			label: i18n.dict.nav.lessonsTab,
+			match: (path: string) => path.startsWith('/app/lessons'),
+			icon: 'lessons',
 			external: false
 		},
 		{
@@ -55,7 +55,7 @@
 	</svg>
 {/snippet}
 
-{#snippet bookIcon(active: boolean)}
+{#snippet lessonsIcon(active: boolean)}
 	<svg
 		viewBox="0 0 24 24"
 		fill="none"
@@ -131,8 +131,8 @@
 				<span class="inline-flex transition-transform duration-150 {active ? 'scale-110' : ''}">
 					{#if item.icon === 'home'}
 						{@render homeIcon(active)}
-					{:else if item.icon === 'book'}
-						{@render bookIcon(active)}
+					{:else if item.icon === 'lessons'}
+						{@render lessonsIcon(active)}
 					{:else}
 						{@render settingsIcon(active)}
 					{/if}

@@ -5,14 +5,18 @@
 /** One lesson: start (ISO) and length. */
 export type LessonSlot = { start: string; minutes: number };
 
+/** A lesson as students see it on the calendar: a cancelled one stays, crossed out. */
+export type CalendarLesson = LessonSlot & { cancelled: boolean };
+
 /** A row of the staff schedule (/lessons). */
-export type ScheduledLesson = LessonSlot & { id: string; cancelled: boolean };
+export type ScheduledLesson = CalendarLesson & { id: string };
 
 export type LessonsInfo =
 	| { status: 'locked' }
 	| {
 			status: 'open';
-			next: LessonSlot | null;
+			/** From about a month back to a few months ahead, earliest first. */
+			lessons: CalendarLesson[];
 			/** The latest lesson recording's start, if there is one (the link is asked apart). */
 			recording: { start: string } | null;
 	  };
@@ -58,7 +62,54 @@ export function nextSlot(slots: LessonSlot[], now: number): LessonSlot | null {
 }
 
 const ZONE = 'Asia/Jerusalem';
-const dayKey = (time: number) => new Date(time).toLocaleDateString('en-CA', { timeZone: ZONE });
+/** The Israel calendar day of a moment: 2026-11-12. */
+export const dayKey = (time: number) =>
+	new Date(time).toLocaleDateString('en-CA', { timeZone: ZONE });
+
+/** The lessons on an Israel calendar day, earliest first. */
+export function lessonsOn<T extends LessonSlot>(lessons: T[], day: string): T[] {
+	return lessons
+		.filter((lesson) => dayKey(startOf(lesson)) === day)
+		.sort((a, b) => startOf(a) - startOf(b));
+}
+
+/** Start and end, Israel 24h: "18:00-19:00". */
+export function lessonTimes(slot: LessonSlot): string {
+	const hm = (time: number) => israelLocal(time).slice(11);
+	return `${hm(startOf(slot))}-${hm(endOf(slot))}`;
+}
+
+/** What a calendar day holds: a lesson ahead, only ones that are over, or only cancelled. */
+export type DayMark = 'lesson' | 'past' | 'cancelled' | null;
+
+/** The mark for a day with these lessons. */
+export function dayMark(lessons: CalendarLesson[], now: number): DayMark {
+	const held = lessons.filter((lesson) => !lesson.cancelled);
+	if (!lessons.length) return null;
+	if (!held.length) return 'cancelled';
+	return held.some((lesson) => !lessonOver(lesson, now)) ? 'lesson' : 'past';
+}
+
+/** Ended (past the join window too). */
+export const lessonOver = (slot: LessonSlot, now: number) => now > joinWindow(slot).closes;
+
+/** A month's grid, Sunday first: day keys, with null for the blanks before the 1st.
+ *  `month` is 1-12. */
+export function monthGrid(year: number, month: number): (string | null)[] {
+	const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+	const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+	const two = (n: number) => String(n).padStart(2, '0');
+	return [
+		...Array<null>(first).fill(null),
+		...Array.from({ length: days }, (_, i) => `${year}-${two(month)}-${two(i + 1)}`)
+	];
+}
+
+/** A day key as the app writes it: 12/11/2026. */
+export function dayLabel(day: string): string {
+	const [year, month, date] = day.split('-').map(Number);
+	return `${date}/${month}/${year}`;
+}
 
 /** "היום · 18:00", "מחר · 18:00", else "יום שלישי 12/11/2026 · 18:00" (Israel time). */
 export function lessonWhen(

@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "front/src/lib/components/NavBar.svelte": {
-    "mtime": 1794654581.917679,
-    "ast_hash": "ab176599e960f2590ceba6376dec3862",
+    "mtime": 1794657709.490717,
+    "ast_hash": "f02c93b2f0891abe9011407df506de8c",
     "semantic_hash": ""
   },
   "front/src/lib/components/Sheet.svelte": {
@@ -85,13 +85,13 @@
     "semantic_hash": ""
   },
   "front/src/lib/i18n/locales/ar.ts": {
-    "mtime": 1794654582.0491374,
-    "ast_hash": "e4efd2fd2d205e8ae52e2fddc591fdd9",
+    "mtime": 1794657709.769032,
+    "ast_hash": "f488ea2042db6fc2dd4c8eedaed8f9e5",
     "semantic_hash": ""
   },
   "front/src/lib/i18n/locales/he.ts": {
-    "mtime": 1794655059.9398704,
-    "ast_hash": "571656a6a4607de65b77f1c60e02a282",
+    "mtime": 1794657709.6912508,
+    "ast_hash": "f71e09d24dcf4215067ff68832570732",
     "semantic_hash": ""
   },
   "front/src/lib/index.ts": {
@@ -560,8 +560,8 @@
     "semantic_hash": ""
   },
   "front/src/lib/motion.ts": {
-    "mtime": 1794654581.9109013,
-    "ast_hash": "7c17d8e9d9b26c10bb6f950b1573164d",
+    "mtime": 1794657533.6112623,
+    "ast_hash": "bbaadcd7b5ca0c468c52ec53784fb4f0",
     "semantic_hash": ""
   },
   "front/src/lib/lesson-screens/ClozePick.svelte": {
@@ -1285,8 +1285,8 @@
     "semantic_hash": ""
   },
   "front/src/hooks.server.ts": {
-    "mtime": 1794654823.733805,
-    "ast_hash": "d1bacf680222fb8822027706fa99519c",
+    "mtime": 1794657533.5005612,
+    "ast_hash": "bd7e6ae3b9276a83a3dcea48512a5de3",
     "semantic_hash": ""
   },
   "front/src/routes/(admin)/edit-exam/+page.svelte": {
@@ -1352,11 +1352,6 @@
   "front/src/routes/app/+page.svelte": {
     "mtime": 1794654581.9253843,
     "ast_hash": "19e0ac7ddc3f171c5fd38ad2e1908dea",
-    "semantic_hash": ""
-  },
-  "front/src/routes/app/book/+page.svelte": {
-    "mtime": 1794654581.928627,
-    "ast_hash": "56310a6bd40b077ea4ae4497118c842f",
     "semantic_hash": ""
   },
   "front/src/routes/app/settings/+page.svelte": {
@@ -1460,8 +1455,8 @@
     "semantic_hash": ""
   },
   "docs/platform.md": {
-    "mtime": 1794655151.8776872,
-    "ast_hash": "67f5b0805dc1f6561f1c438a3fca4d8d",
+    "mtime": 1794657915.8072143,
+    "ast_hash": "175d97b15bfbc05fb77900f92e910f56",
     "semantic_hash": ""
   },
   "front/scripts/create-admin.mjs": {
@@ -1600,8 +1595,8 @@
     "semantic_hash": ""
   },
   "front/drizzle/meta/_journal.json": {
-    "mtime": 1794655044.9220345,
-    "ast_hash": "ed2c8b09b2a29e58389bf0a701a4e373",
+    "mtime": 1794656445.9678779,
+    "ast_hash": "0a51e26d3150eac887a4f2c7933b4a03",
     "semantic_hash": ""
   },
   "front/scripts/create-coupon.mjs": {
@@ -2565,8 +2560,8 @@
     "semantic_hash": ""
   },
   "front/e2e/smoke.spec.ts": {
-    "mtime": 1794654581.9315429,
-    "ast_hash": "1fd1d1f7fca21bb1e48dd72808e26bb5",
+    "mtime": 1794657527.0281413,
+    "ast_hash": "7c7aaff12fc1b20ad50ef7bd0ee2110b",
     "semantic_hash": ""
   },
   "front/e2e/words.spec.ts": {
@@ -2715,13 +2710,13 @@
     "semantic_hash": ""
   },
   "front/src/lib/dashboard/LiveLessonCard.svelte": {
-    "mtime": 1794655059.496082,
-    "ast_hash": "fdbd38b1f1c6db992e36f738fdfea241",
+    "mtime": 1794657612.9207046,
+    "ast_hash": "6e5b04b2114a861efe7cd76b07efcfb0",
     "semantic_hash": ""
   },
   "front/src/lib/liveLesson.ts": {
-    "mtime": 1794655059.3856912,
-    "ast_hash": "8edab76a90a34f035868ff1107c5fecc",
+    "mtime": 1794657709.3578377,
+    "ast_hash": "a408ddf35abac8419daf699ee63c8441",
     "semantic_hash": ""
   },
   "front/src/lib/server/cron.ts": {
@@ -2730,13 +2725,13 @@
     "semantic_hash": ""
   },
   "front/src/routes/api/lessons/+server.ts": {
-    "mtime": 1794654801.8605413,
-    "ast_hash": "c71f139d664a3918f8ddd27551c728e9",
+    "mtime": 1794657477.813991,
+    "ast_hash": "29fb127cfc6e63540179af9e8aad9bd5",
     "semantic_hash": ""
   },
   "front/tests/live-lesson.test.ts": {
-    "mtime": 1794655059.9831567,
-    "ast_hash": "a6aeebcae401031130091bb23e2851c5",
+    "mtime": 1794657709.814096,
+    "ast_hash": "919801a17e2d66dc116239df916ef6ae",
     "semantic_hash": ""
   },
   "docs/handoffs/llm-prompts-draft.md": {
@@ -2855,18 +2850,18 @@
     "semantic_hash": ""
   },
   "front/src/lib/server/daily.ts": {
-    "mtime": 1794654713.634768,
-    "ast_hash": "8a5f6dd4fe85530010f0676d8548564b",
+    "mtime": 1794656233.7344723,
+    "ast_hash": "4987d3385fd0a32eba6d4613dd190f6b",
     "semantic_hash": ""
   },
   "front/src/lib/server/lessons.ts": {
-    "mtime": 1794654801.7243576,
-    "ast_hash": "f7c13e40d982ddf3aae3ae5de99b4e37",
+    "mtime": 1794657709.4064946,
+    "ast_hash": "161c309258f554911665d591e52b1967",
     "semantic_hash": ""
   },
   "front/src/routes/(admin)/lessons/+page.svelte": {
-    "mtime": 1794655059.6301794,
-    "ast_hash": "c0c14e6e630a16969da7d6989a8b1daf",
+    "mtime": 1794657806.3500803,
+    "ast_hash": "41c7f05de19dddbbd348f4a3fade8da8",
     "semantic_hash": ""
   },
   "front/src/routes/api/lessons/join/+server.ts": {
@@ -2890,13 +2885,38 @@
     "semantic_hash": ""
   },
   "front/src/routes/app/lesson/+page.svelte": {
-    "mtime": 1794654969.01328,
-    "ast_hash": "e81e1f9a4daa89640ce5cadb839c7211",
+    "mtime": 1794657620.274078,
+    "ast_hash": "0a96bd48a1fa98b72af3bcf094f58460",
     "semantic_hash": ""
   },
   "docs/handoffs/daily-lessons.md": {
-    "mtime": 1794655163.0570495,
-    "ast_hash": "f04f670bf2ac5309a02d9ef4e31df043",
+    "mtime": 1794657915.8082108,
+    "ast_hash": "91f0963b2245b27d8f764cc4c9f896d2",
+    "semantic_hash": ""
+  },
+  "front/drizzle/0018_drop_zoom_registrants_stopgap.sql": {
+    "mtime": 1794656446.1278152,
+    "ast_hash": "b39e63206dfc726f5e97870562534a43",
+    "semantic_hash": ""
+  },
+  "front/drizzle/meta/0018_snapshot.json": {
+    "mtime": 1794656445.9678779,
+    "ast_hash": "54f8088198349a0840ed6c533703a0dd",
+    "semantic_hash": ""
+  },
+  "front/src/lib/components/MonthCalendar.svelte": {
+    "mtime": 1794657708.8670695,
+    "ast_hash": "36cc31501a0b84ae2d6256076be87834",
+    "semantic_hash": ""
+  },
+  "front/src/lib/lessonActions.ts": {
+    "mtime": 1794657553.6402493,
+    "ast_hash": "c4a55dc8500794d3330c484b70e472e4",
+    "semantic_hash": ""
+  },
+  "front/src/routes/app/lessons/+page.svelte": {
+    "mtime": 1794657709.0342066,
+    "ast_hash": "c4c37eb8dd140d26b3fd7bc5461dc3fc",
     "semantic_hash": ""
   }
 }
