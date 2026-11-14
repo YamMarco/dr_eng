@@ -6,7 +6,7 @@ Design and setup: `docs/platform.md`, "Group lessons (Daily)". Branch `worktree-
 
 1. Daily account (free: 10,000 participant-minutes a month), domain `engup.daily.co`. Recording needs a card on file: without one, rooms and calls work, the record button doesn't.
 2. `DAILY_API_KEY` in `.env.local` (and Vercel when merging).
-3. `npm run db:migrate` (0016 adds `lessons`, 0017 drops `zoom_registrants`).
+3. `npm run db:migrate`: 0016-0017 are applied (`lessons` exists). An empty `zoom_registrants` was recreated by hand so main's Zoom code keeps working; 0018 drops it. Run migrate again only after this branch is deployed.
 
 ## Checks
 
