@@ -1,23 +1,44 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
+	import { resolve } from '$app/paths';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Loader from '$lib/components/Loader.svelte';
 	import { apiFetch } from '$lib/api';
+	import { auth } from '$lib/auth.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { profile } from '$lib/profile.svelte';
-	import { NAME_MAX, NAME_MIN, NAME_PATTERN, type LessonJoin } from '$lib/liveLesson';
+	import {
+		NAME_MAX,
+		NAME_MIN,
+		NAME_PATTERN,
+		type LessonJoin,
+		type LessonsInfo
+	} from '$lib/liveLesson';
 
-	// The group lesson screen: the name the teacher will see, then the Daily call (Prebuilt)
-	// embedded here. The server checks the plan and gives a short-lived token on each join
-	// (/api/lessons/join). The name is remembered on this device only.
+	// The group lesson screen: the name others will see, then the Daily call (Prebuilt)
+	// embedded here. The server checks the plan and gives a short-lived pass on each join
+	// (/api/lessons/join); students wait to be let in, hosts (staff, teachers) go straight in.
+	// A host can close the lesson for everyone (/api/lessons/end). While in the call the screen
+	// checks every 15 seconds whether a host closed it, and then leaves the call.
+	// The name is remembered on this device only.
 
 	let t = $derived(i18n.dict.lessonRoom);
 
 	const NAME_STORE = 'lesson-name';
+	const CHECK_MS = 15_000;
+
 	let name = $state(storedName() ?? profile.name ?? '');
 	let busy = $state(false);
 	let failed = $state<string | null>(null);
-	let call = $state<string | null>(null);
+	let joined = $state<(LessonJoin & { call: string }) | null>(null);
+	let ended = $state(false);
+
+	let confirming = $state(false);
+	/** Set when the confirmation is backed out of, so focus returns to the close button. */
+	let backedOut = $state(false);
+	let ending = $state(false);
+	let endFailed = $state(false);
 
 	function storedName(): string | null {
 		try {
@@ -46,7 +67,8 @@
 			const errors: Record<number, string> = {
 				400: t.errors.name,
 				403: t.errors.locked,
-				409: t.errors.closed
+				409: t.errors.closed,
+				410: t.errors.ended
 			};
 			failed = errors[response?.status ?? 0] ?? t.errors.failed;
 			return;
@@ -56,22 +78,131 @@
 		} catch {
 			// not remembered, still joins
 		}
-		const { url, token } = (await response.json()) as LessonJoin;
-		call = `${url}?t=${encodeURIComponent(token)}`;
+		const pass = (await response.json()) as LessonJoin;
+		joined = { ...pass, call: `${pass.url}?t=${encodeURIComponent(pass.token)}` };
+	}
+
+	/** Leaves the call for the ended screen. */
+	function leave() {
+		joined = null;
+		ended = true;
+	}
+
+	/** Closed by a host (this one or another)? A failed check changes nothing. */
+	async function check() {
+		if (!joined) return;
+		const response = await apiFetch('/api/lessons').catch(() => null);
+		if (!response?.ok || !joined) return;
+		const info = (await response.json()) as LessonsInfo;
+		const lesson =
+			info.status === 'open' ? info.lessons.find((l) => l.start === joined!.start) : null;
+		if (lesson?.ended) leave();
+	}
+
+	onMount(() => {
+		const timer = setInterval(check, CHECK_MS);
+		return () => clearInterval(timer);
+	});
+
+	async function endForAll() {
+		ending = true;
+		endFailed = false;
+		const response = await apiFetch('/api/lessons/end', { method: 'POST' }).catch(() => null);
+		ending = false;
+		// 409: already closed (another host, or the time ran out).
+		if (response?.ok || response?.status === 409) leave();
+		else endFailed = true;
+	}
+
+	/** Keyboard focus follows what replaced the button that had it. */
+	const focusOnMount = (node: HTMLElement) => node.focus();
+
+	function cancelEnd() {
+		confirming = false;
+		backedOut = true;
+	}
+
+	/** Esc backs out of the close confirmation. */
+	function cancelOnEscape(event: KeyboardEvent) {
+		if (event.key === 'Escape' && confirming && !ending) cancelEnd();
 	}
 </script>
 
-<svelte:head><title>{t.title}</title></svelte:head>
+<svelte:head><title>{ended ? t.ended : t.title}</title></svelte:head>
 
 <AppBar title={t.title} back="/app/lessons" />
 
-{#if call}
-	<iframe
-		src={call}
-		title={t.frameTitle}
-		allow="camera; microphone; fullscreen; display-capture; autoplay"
-		class="block h-[calc(100dvh-4rem)] w-full border-0 bg-ink"
-	></iframe>
+{#if joined}
+	<div class="flex h-[calc(100dvh-4rem)] flex-col bg-ink">
+		{#if joined.host}
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="flex shrink-0 flex-wrap items-center justify-end gap-2 bg-surface px-4 py-2 shadow-sm"
+				aria-live="polite"
+				onkeydown={cancelOnEscape}
+			>
+				{#if endFailed}
+					<p class="me-auto text-sm font-semibold text-miss" role="alert">{t.endFailed}</p>
+				{/if}
+				{#if confirming}
+					<p class="me-auto text-sm font-semibold" in:fly={{ y: 4, duration: 200 }}>
+						{t.endConfirm}
+					</p>
+					<button
+						type="button"
+						onclick={cancelEnd}
+						disabled={ending}
+						class="min-h-11 rounded-full bg-line/60 px-4 text-sm font-bold transition duration-100 hover:bg-line active:scale-[0.97]"
+						{@attach focusOnMount}
+					>
+						{t.endNo}
+					</button>
+					<button
+						type="button"
+						onclick={endForAll}
+						disabled={ending}
+						aria-busy={ending}
+						class="flex min-h-11 items-center gap-2 rounded-full bg-danger px-4 text-sm font-bold text-surface transition duration-100 hover:opacity-90 active:scale-[0.97]"
+					>
+						{#if ending}<Loader size="sm" inherit />{t.ending}{:else}{t.endYes}{/if}
+					</button>
+				{:else}
+					<button
+						type="button"
+						onclick={() => (confirming = true)}
+						class="min-h-11 rounded-full bg-danger px-4 text-sm font-bold text-surface transition duration-100 hover:opacity-90 active:scale-[0.97]"
+						{@attach (node) => {
+							if (backedOut) node.focus();
+						}}
+					>
+						{t.end}
+					</button>
+				{/if}
+			</div>
+		{/if}
+		<iframe
+			src={joined.call}
+			title={t.frameTitle}
+			allow="camera; microphone; fullscreen; display-capture; autoplay"
+			class="block w-full flex-1 border-0"
+		></iframe>
+	</div>
+{:else if ended}
+	<main
+		class="mx-auto flex w-full max-w-md flex-1 flex-col items-center px-4 pt-16 pb-16 text-center"
+		in:fly={{ y: 8, duration: 250 }}
+	>
+		<h2 class="text-2xl font-bold outline-none" tabindex="-1" {@attach focusOnMount}>
+			{t.ended}
+		</h2>
+		<p class="mt-2 text-muted">{t.endedSub}</p>
+		<a
+			href={resolve('/app/lessons')}
+			class="mt-6 flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98]"
+		>
+			{t.back}
+		</a>
+	</main>
 {:else}
 	<main class="mx-auto w-full max-w-md flex-1 px-4 pt-8 pb-16">
 		<form class="flex flex-col gap-1.5" onsubmit={join}>
@@ -104,7 +235,7 @@
 			>
 				{#if busy}<Loader size="sm" inherit />{t.joining}{:else}{t.join}{/if}
 			</button>
-			<p class="mt-2 text-center text-sm text-muted">{t.devices}</p>
+			<p class="mt-2 text-center text-sm text-muted">{auth.isHost ? '' : `${t.waitingHint} `}{t.devices}</p>
 		</form>
 	</main>
 {/if}

@@ -12,7 +12,7 @@ export const accountsEnabled = Boolean(url && key);
 
 const client = url && key ? createClient(url, key, noSession) : null;
 
-export type SessionUser = { id: string; isAdmin: boolean; email?: string };
+export type SessionUser = { id: string; isAdmin: boolean; isTeacher: boolean; email?: string };
 
 /** The signed-in user, or null when the token is missing, invalid or expired. */
 export async function userFrom(request: Request): Promise<SessionUser | null> {
@@ -25,6 +25,8 @@ export async function userFrom(request: Request): Promise<SessionUser | null> {
 		return {
 			id: data.claims.sub,
 			isAdmin: data.claims.app_metadata?.role === 'admin',
+			// Teaches the group lessons: hosts them (scripts/set-teacher.mjs).
+			isTeacher: data.claims.app_metadata?.teacher === true,
 			email: data.claims.email
 		};
 	} catch {

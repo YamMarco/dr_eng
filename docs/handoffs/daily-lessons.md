@@ -1,31 +1,32 @@
 # Handoff: group lessons on Daily, testing
 
-Design and setup: `docs/platform.md`, "Group lessons (Daily)". On `main`; not tested end to end yet. Zoom instead: `zoom-setup.md`.
+Design and setup: `docs/platform.md`, "Group lessons (Daily)". Live on `main`; basic joining checked with two accounts, hosts and closing not yet. Zoom instead: `zoom-setup.md`.
 
-## Setup
+## Setup (done)
 
-1. Daily account exists (free: 10,000 participant-minutes a month), domain `engup.daily.co`; the API key creates private rooms. Recording needs a card on file: without one, rooms and calls work, the record button doesn't.
-2. `DAILY_API_KEY` is in `.env.local`; add it to Vercel (Production), then redeploy. Without it the lessons card hides (503).
-3. `npm run db:migrate` after the deploy: 0019 (`lessons`, already there, safe to re-run) and 0020 (drops `zoom_registrants`). `lessons` holds 12 test rows: delete them on `/lessons` before real students.
+- Daily account, domain `engup.daily.co`, card on file (recording works). Free: 10,000 participant-minutes a month.
+- `DAILY_API_KEY` in Vercel (Production, Preview).
+- Before real students: delete the test lessons on `/lessons`, end the test order (below), mark the teacher (`scripts/set-teacher.mjs <email>`).
 
 ## Checks
 
 | # | Do | Expect |
 |---|---|---|
-| 1 | Admin: settings > לוח שיעורים, pick today on the calendar, add a lesson starting in 5 minutes, 30 min, 3 weeks | 3 dots on the calendar, same Israel time each week |
-| 2 | Move one, cancel one, delete one | Calendar and list follow; the cancelled day is struck through |
-| 3 | Student: home card, then the "שיעורים" tab | Card: when + "לוח השיעורים". Screen: next lesson, calendar, day's lessons, "ליומן" |
-| 4 | From 10 min before: "הצטרפות לשיעור" > name > כניסה | Call opens inside the app; camera / mic prompt; name shown in the call |
-| 5 | Same on a phone (Safari iOS, Chrome Android) | Works in the browser, no app install |
-| 6 | Admin joins | Owner controls (record, remove) |
-| 7 | Second account without the lessons plan | Card and the "שיעורים" tab show the offer with the plans link; POST `/api/lessons/join` is 403 |
-| 8 | Join after the window | 409 "השיעור עוד לא פתוח" |
-| 9 | Record, leave, wait for processing (up to 5 min cache), reload the "שיעורים" tab | "צפייה בהקלטה" opens the video in a new tab |
-| 10 | Built site (`npm run build && npm run preview`) | No CSP / permissions errors in the console with the call open |
+| 1 | Host on `/lessons`: add a lesson starting in 5 minutes, 30 min, 3 weeks | 3 dots on the calendar, same Israel time each week |
+| 2 | Teacher-only account (not staff): "שיעורים" tab | "ניהול לוח השיעורים" opens `/lessons`; settings has no staff section |
+| 3 | Student joins first | Name form says they'll wait; Daily's waiting screen; mic and camera off |
+| 4 | Teacher joins | Straight in as "🎓 מורה · <name>"; sees the student knocking, lets them in |
+| 5 | Teacher: mute the student, then "mute all" if offered; remove someone | Works from the people list |
+| 6 | Student tries to share the screen | No share button; the teacher can share |
+| 7 | Staff (not teacher) joins too | Straight in, plain name, same controls; both can share at once? note it |
+| 8 | Host: record, stop | "צפייה בהקלטה" on the tab after processing (up to 5 min cache) |
+| 9 | Host: "סיום השיעור לכולם" > ביטול, then again > כן | Cancel keeps the call; yes: everyone out, host sees "השיעור הסתיים", the student's screen follows within 15 s |
+| 10 | Student clicks join again | "השיעור הסתיים. נתראה בשיעור הבא."; the card and tab show next week |
+| 11 | Same on phones (Safari iOS, Chrome Android) | Works in the browser, no install |
+| 12 | Account without the plan | Offer with the plans link; POST `/api/lessons/join` is 403 |
 
 ## Open
 
-- Prebuilt's UI language: English by default; check whether Hebrew is offered (room/token `lang`).
 - `Permissions-Policy` uses `https://*.daily.co`. If a browser ignores the wildcard (no camera inside the frame), use the account's exact domain.
-- The name is not unique or verified: the teacher can remove someone from the call.
-- Test order: `cheatchat14@gmail.com` has a free `group-month` order (id `59d1dcc4-034d-4992-86f0-2ee2e871685e`, until 21/11/2026). Delete it after testing.
+- The name is not unique or verified; only the teacher mark is. A host can remove anyone.
+- Test order: `cheatchat14@gmail.com` has a free `group-month` order (id `59d1dcc4-034d-4992-86f0-2ee2e871685e`, until 30/12/2026). End it after testing: `update orders set access_until = now() where id = '59d1dcc4-034d-4992-86f0-2ee2e871685e';`

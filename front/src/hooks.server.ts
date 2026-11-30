@@ -18,8 +18,10 @@ const MOVED = /^\/(unit|settings|streak)(\/|$)/;
 // SvelteKit routes /api/%67rade to /api/grade, so a path regex can be skipped.
 // Student APIs are open to the mobile build's webview origins.
 const APP_ORIGINS = new Set(['https://localhost']);
-// Authoring, staff-board and lesson-schedule APIs: staff only, same-origin.
-const ADMIN_APIS = /^\/api\/(content-edit|kanban|finance|dashboard|lessons\/schedule)(\/|$)/;
+// Authoring and staff-board APIs: staff only, same-origin.
+const ADMIN_APIS = /^\/api\/(content-edit|kanban|finance|dashboard)(\/|$)/;
+// The lesson schedule: staff or teachers (the lesson hosts), same-origin.
+const HOST_APIS = /^\/api\/lessons\/schedule(\/|$)/;
 // Open to anyone, by name: the hourly crons (no user; they check CRON_SECRET themselves).
 const PUBLIC_APIS = new Set(['/api/cron/reminders', '/api/cron/renewals']);
 
@@ -41,7 +43,8 @@ const app: Handle = async ({ event, resolve }) => {
 	const routeId = event.route.id ?? '';
 	if (!routeId.startsWith('/api/') || PUBLIC_APIS.has(routeId)) return resolve(event);
 	const admin = ADMIN_APIS.test(routeId);
-	const student = !admin;
+	const host = HOST_APIS.test(routeId);
+	const student = !admin && !host;
 
 	const origin = event.request.headers.get('origin');
 	const headers = student && origin && APP_ORIGINS.has(origin) ? cors(origin) : {};
@@ -51,11 +54,14 @@ const app: Handle = async ({ event, resolve }) => {
 		const user = await userFrom(event.request);
 		if (!user) return new Response('sign in required', { status: 401, headers });
 		if (admin && !user.isAdmin) return new Response('staff only', { status: 403, headers });
+		if (host && !user.isAdmin && !user.isTeacher)
+			return new Response('hosts only', { status: 403, headers });
 		// Writes and LLM calls: the token may outlive a deleted account.
 		if (event.request.method !== 'GET' && !(await userExists(user.id)))
 			return new Response('account deleted', { status: 401, headers });
 		event.locals.userId = user.id;
 		event.locals.isAdmin = user.isAdmin;
+		event.locals.isTeacher = user.isTeacher;
 		event.locals.email = user.email;
 		// Errors carry the account id only, never the email.
 		Sentry.setUser({ id: user.id });

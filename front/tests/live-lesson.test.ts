@@ -19,6 +19,7 @@ import {
 	monthGrid,
 	NAME_PATTERN,
 	parseDateTime,
+	teacherName,
 	weeksLater
 } from '../src/lib/liveLesson.ts';
 
@@ -122,4 +123,20 @@ test('lessons on a day (Israel), their times, and when one is over', () => {
 	assert.equal(lessonOver(slot, at('2026-11-12T17:30:00Z')), false);
 	assert.equal(lessonOver(slot, at('2026-11-12T17:31:00Z')), true);
 	assert.equal(dayLabel('2026-11-02'), '2/11/2026');
+});
+
+test('a lesson a host closed is over: no join, not next, even inside its window', () => {
+	const during = at('2026-11-12T16:20:00Z');
+	const closed = { ...slot, ended: true };
+	assert.equal(joinOpen(closed, during), false);
+	assert.equal(lessonOver(closed, during), true);
+	const nextWeek = { start: '2026-11-19T16:00:00Z', minutes: 60 };
+	assert.equal(nextSlot([closed, nextWeek], during), nextWeek);
+	// Not closed: still joinable then.
+	assert.equal(joinOpen(slot, during), true);
+});
+
+test('teacher mark: first, so a typed name can never imitate it', () => {
+	assert.equal(teacherName('ד״ר הלון'), '🎓 מורה · ד״ר הלון');
+	assert.equal(NAME_PATTERN.test(teacherName('דנה')), false);
 });

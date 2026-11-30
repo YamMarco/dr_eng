@@ -2,11 +2,11 @@
 // lesson screen and the staff schedule use (join window, Israel time, calendar file).
 // Shared by client and server.
 
-/** One lesson: start (ISO) and length. */
-export type LessonSlot = { start: string; minutes: number };
+/** One lesson: start (ISO) and length. `ended`: a host closed it for everyone. */
+export type LessonSlot = { start: string; minutes: number; ended?: boolean };
 
 /** A lesson as students see it on the calendar: a cancelled one stays, crossed out. */
-export type CalendarLesson = LessonSlot & { cancelled: boolean };
+export type CalendarLesson = LessonSlot & { cancelled: boolean; ended: boolean };
 
 /** A row of the staff schedule (/lessons). */
 export type ScheduledLesson = CalendarLesson & { id: string };
@@ -21,8 +21,12 @@ export type LessonsInfo =
 			recording: { start: string } | null;
 	  };
 
-/** What the lesson screen gets to join the call. */
-export type LessonJoin = { url: string; token: string };
+/** What the lesson screen gets to join the call: the room, its pass, which lesson (its start) and
+ *  whether this person hosts it (may close it for everyone). */
+export type LessonJoin = { url: string; token: string; start: string; host: boolean };
+
+/** How a teacher shows in the call: the mark comes first, so nobody can pass as one. */
+export const teacherName = (name: string) => `🎓 מורה · ${name}`;
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 30;
@@ -46,17 +50,17 @@ export function joinWindow(slot: LessonSlot): { opens: number; closes: number } 
 	return { opens: startOf(slot) - EARLY_MS, closes: endOf(slot) + LATE_MS };
 }
 
-/** Joinable now: inside the join window. */
+/** Joinable now: inside the join window, and not closed by a host. */
 export function joinOpen(slot: LessonSlot, now: number): boolean {
 	const { opens, closes } = joinWindow(slot);
-	return now >= opens && now <= closes;
+	return !slot.ended && now >= opens && now <= closes;
 }
 
 /** The first lesson still ahead or still joinable. */
 export function nextSlot(slots: LessonSlot[], now: number): LessonSlot | null {
 	return (
 		slots
-			.filter((slot) => endOf(slot) + LATE_MS >= now)
+			.filter((slot) => !lessonOver(slot, now))
 			.sort((a, b) => startOf(a) - startOf(b))[0] ?? null
 	);
 }
@@ -90,8 +94,9 @@ export function dayMark(lessons: CalendarLesson[], now: number): DayMark {
 	return held.some((lesson) => !lessonOver(lesson, now)) ? 'lesson' : 'past';
 }
 
-/** Ended (past the join window too). */
-export const lessonOver = (slot: LessonSlot, now: number) => now > joinWindow(slot).closes;
+/** Over: closed by a host, or past its join window. */
+export const lessonOver = (slot: LessonSlot, now: number) =>
+	slot.ended === true || now > joinWindow(slot).closes;
 
 /** A month's grid, Sunday first: day keys, with null for the blanks before the 1st.
  *  `month` is 1-12. */

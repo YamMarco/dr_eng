@@ -148,6 +148,13 @@
       "when": 1796030916525,
       "tag": "0020_drop_zoom_registrants",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796033106154,
+      "tag": "0021_lesson_ended",
+      "breakpoints": true
     }
   ]
 }

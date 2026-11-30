@@ -165,5 +165,7 @@ export const lessons = pgTable('lessons', {
 	startsAt: timestamp({ withTimezone: true }).notNull(),
 	minutes: integer().notNull(),
 	cancelled: boolean().notNull().default(false),
+	/** A host closed it for everyone: nobody can join again. Past its window counts as over too. */
+	ended: boolean().notNull().default(false),
 	createdAt: timestamp({ withTimezone: true }).notNull().defaultNow()
 }).enableRLS();

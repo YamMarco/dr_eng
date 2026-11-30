@@ -2,12 +2,13 @@
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { CalendarPlus, ChevronLeft, PlayCircle, Video } from '@lucide/svelte';
+	import { CalendarCog, CalendarPlus, ChevronLeft, PlayCircle, Video } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Loader from '$lib/components/Loader.svelte';
 	import MonthCalendar from '$lib/components/MonthCalendar.svelte';
 	import { apiFetch } from '$lib/api';
+	import { auth } from '$lib/auth.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { downloadLessonCalendar, openLatestRecording } from '$lib/lessonActions';
 	import { staggerDelay } from '$lib/motion';
@@ -29,6 +30,7 @@
 	// The group lessons screen (nav tab): the next lesson with its join button or countdown,
 	// a month calendar of the lessons (cancelled ones crossed out), the chosen day's lessons
 	// and the latest recording. A plan without lessons gets the offer (plans link on web only).
+	// Hosts (staff, teachers) also get the link to the schedule they edit (web only).
 
 	let t = $derived(i18n.dict.lessonsPage);
 	let card = $derived(i18n.dict.liveLesson);
@@ -181,6 +183,13 @@
 				<p id="next-lesson-title" class="font-semibold text-muted">{t.empty}</p>
 			{/if}
 		</section>
+
+		{#if auth.isHost && !MOBILE_BUILD}
+			<a href={resolve('/lessons')} data-sveltekit-preload-data="off" class="{secondary} w-fit">
+				<CalendarCog size={16} aria-hidden="true" />
+				{t.manage}
+			</a>
+		{/if}
 
 		<div class="grid gap-4 lg:grid-cols-[3fr_2fr]">
 			<div in:fly={{ y: 8, duration: 250, delay: staggerDelay(1), easing: cubicOut }}>

@@ -7,6 +7,8 @@ declare global {
 			/** Supabase user id on every /api route, once accounts are on (see hooks.server.ts). */
 			userId?: string;
 			isAdmin?: boolean;
+			/** Teaches the group lessons (app_metadata.teacher): hosts them and edits their schedule. */
+			isTeacher?: boolean;
 			/** From the verified token (feedback reports reply to it). */
 			email?: string;
 		}

@@ -53,6 +53,12 @@ class AuthStore {
 		return !supabase || this.session?.user.app_metadata?.role === 'admin';
 	}
 
+	/** Hosts the group lessons and edits their schedule: staff, or a teacher (app_metadata.teacher,
+	 *  set server-side only). The server checks it again. */
+	get isHost() {
+		return this.isAdmin || this.session?.user.app_metadata?.teacher === true;
+	}
+
 	/** First name given at sign-up (account metadata). */
 	get name(): string | undefined {
 		const n = this.session?.user.user_metadata?.name;

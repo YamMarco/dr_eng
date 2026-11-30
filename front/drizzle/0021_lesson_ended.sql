@@ -1,0 +1,1 @@
+ALTER TABLE "lessons" ADD COLUMN "ended" boolean DEFAULT false NOT NULL;

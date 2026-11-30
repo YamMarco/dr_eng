@@ -180,6 +180,8 @@
 				<span class="text-sm text-muted tabular-nums">· {lesson.minutes} דק׳</span>
 				{#if lesson.cancelled}
 					<span class="ms-1 rounded-full bg-line px-2 py-0.5 text-xs font-bold">בוטל</span>
+				{:else if lesson.ended}
+					<span class="ms-1 rounded-full bg-line px-2 py-0.5 text-xs font-bold">הסתיים</span>
 				{/if}
 			</span>
 			<span class="flex flex-wrap items-center">

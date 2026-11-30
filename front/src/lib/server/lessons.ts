@@ -1,14 +1,16 @@
-// Server side of the group lessons: the student gate, the schedule reads, and the staff
-// schedule's input schemas. Video: server/daily.ts.
+// Server side of the group lessons: who gets in and who hosts, the schedule reads, and the
+// staff schedule's input schemas. Video: server/daily.ts.
+import { dev } from '$app/environment';
 import { error } from '@sveltejs/kit';
 import { and, asc, eq, gte, lte } from 'drizzle-orm';
 import { z } from 'zod';
-import { checkAuth } from '$lib/content-edit/auth';
 import { db } from '$lib/server/db';
 import { lessons } from '$lib/server/db/schema';
 import { access } from '$lib/server/billing';
 import { dailyEnabled } from '$lib/server/daily';
+import { accountsEnabled } from '$lib/server/supabase';
 import {
+	joinOpen,
 	MINUTES_MAX,
 	MINUTES_MIN,
 	SERIES_MAX,
@@ -17,18 +19,22 @@ import {
 	type ScheduledLesson
 } from '$lib/liveLesson';
 
+/** Hosts run the lessons: staff and teachers. All hosts have the same powers in the call. */
+const hosts = (locals: App.Locals) => locals.isAdmin === true || locals.isTeacher === true;
+
 /** Off (503) without Daily, the DB or a signed-in user. Fails closed: a failed access check
- *  throws, it never opens the lesson. Staff pass. */
+ *  throws, it never opens the lesson. Hosts pass. */
 export async function lessonAccess(locals: App.Locals) {
 	if (!dailyEnabled || !db || !locals.userId) error(503, 'lessons are not configured');
-	const staff = locals.isAdmin === true;
-	const ok = staff || !!(await access(locals.userId)).lessons;
-	return { db, userId: locals.userId, staff, ok };
+	const host = hosts(locals);
+	const ok = host || !!(await access(locals.userId)).lessons;
+	return { db, userId: locals.userId, host, teacher: locals.isTeacher === true, ok };
 }
 
-/** Staff only (second check after hooks.server.ts), and the schedule needs the database. */
+/** Hosts only (second check after hooks.server.ts; dev is open), and the schedule needs the
+ *  database. */
 export function scheduleDb(locals: App.Locals) {
-	if (!checkAuth(locals)) error(403, 'staff only');
+	if (!dev && !(accountsEnabled && hosts(locals))) error(403, 'hosts only');
 	if (!db) error(503, 'database is not configured');
 	return db;
 }
@@ -40,7 +46,12 @@ const RECENT_MS = (MINUTES_MAX + 30) * 60_000;
 /** The lessons that are not cancelled and may still be ahead or joinable, earliest first. */
 export async function upcoming(database: NonNullable<typeof db>, limit = 5) {
 	const rows = await database
-		.select({ id: lessons.id, startsAt: lessons.startsAt, minutes: lessons.minutes })
+		.select({
+			id: lessons.id,
+			startsAt: lessons.startsAt,
+			minutes: lessons.minutes,
+			ended: lessons.ended
+		})
 		.from(lessons)
 		.where(
 			and(eq(lessons.cancelled, false), gte(lessons.startsAt, new Date(Date.now() - RECENT_MS)))
@@ -50,8 +61,15 @@ export async function upcoming(database: NonNullable<typeof db>, limit = 5) {
 	return rows.map((row) => ({
 		id: row.id,
 		start: row.startsAt.toISOString(),
-		minutes: row.minutes
+		minutes: row.minutes,
+		ended: row.ended
 	})) satisfies (LessonSlot & { id: string })[];
+}
+
+/** The lesson whose join window is now, if any, even if a host closed it (`ended`). */
+export async function lessonNow(database: NonNullable<typeof db>) {
+	const now = Date.now();
+	return (await upcoming(database)).find((slot) => joinOpen({ ...slot, ended: false }, now));
 }
 
 const DAY_MS = 86_400_000;
@@ -60,7 +78,12 @@ const DAY_MS = 86_400_000;
 export async function calendarLessons(database: NonNullable<typeof db>): Promise<CalendarLesson[]> {
 	const now = Date.now();
 	const rows = await database
-		.select({ startsAt: lessons.startsAt, minutes: lessons.minutes, cancelled: lessons.cancelled })
+		.select({
+			startsAt: lessons.startsAt,
+			minutes: lessons.minutes,
+			cancelled: lessons.cancelled,
+			ended: lessons.ended
+		})
 		.from(lessons)
 		.where(
 			and(
@@ -72,7 +95,8 @@ export async function calendarLessons(database: NonNullable<typeof db>): Promise
 	return rows.map((row) => ({
 		start: row.startsAt.toISOString(),
 		minutes: row.minutes,
-		cancelled: row.cancelled
+		cancelled: row.cancelled,
+		ended: row.ended
 	}));
 }
 
@@ -81,7 +105,8 @@ export const scheduledColumns = {
 	id: lessons.id,
 	startsAt: lessons.startsAt,
 	minutes: lessons.minutes,
-	cancelled: lessons.cancelled
+	cancelled: lessons.cancelled,
+	ended: lessons.ended
 };
 
 export function toScheduled(row: {
@@ -89,12 +114,14 @@ export function toScheduled(row: {
 	startsAt: Date;
 	minutes: number;
 	cancelled: boolean;
+	ended: boolean;
 }): ScheduledLesson {
 	return {
 		id: row.id,
 		start: row.startsAt.toISOString(),
 		minutes: row.minutes,
-		cancelled: row.cancelled
+		cancelled: row.cancelled,
+		ended: row.ended
 	};
 }
 
