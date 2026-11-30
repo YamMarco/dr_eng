@@ -44,12 +44,14 @@ function csp(mode: string): KitConfig['csp'] {
 	const turnstile: Host[] = env.VITE_TURNSTILE_SITE_KEY
 		? ['https://challenges.cloudflare.com']
 		: [];
+	// Daily (group lessons): the video call screen, embedded on /app/lesson.
+	const daily: Host[] = ['https://*.daily.co'];
 	return {
 		mode: 'auto',
 		directives: {
 			'default-src': ['self'],
 			'script-src': ['self', ...turnstile],
-			'frame-src': ['self', ...turnstile],
+			'frame-src': ['self', ...turnstile, ...daily],
 			'style-src': ['self', 'unsafe-inline'],
 			'img-src': ['self', 'data:', 'blob:', ...supabase],
 			'media-src': ['self', 'blob:', ...supabase],

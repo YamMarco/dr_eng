@@ -96,7 +96,7 @@ async function couponProblem(
 /** The products of one checkout, priced. Without plans, a coupon decides (its own plan, else
  *  defaultPlan). At most one plan per product. COBE costs its with-app price when the app is
  *  in the cart or still running. The coupon takes off one item's app part (its own plan, else
- *  the app plan): the Zoom part is the teacher's. */
+ *  the app plan): the `teacher` part (the group lessons) is the teacher's. */
 async function resolve(tx: Tx | Db, planIds: string[], code: string | null, userId: string) {
 	const [coupon] = code ? await tx.select().from(coupons).where(eq(coupons.code, code)) : [];
 	const ids = planIds.length ? planIds : [coupon?.planId ?? defaultPlan().id];

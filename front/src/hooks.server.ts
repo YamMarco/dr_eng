@@ -11,17 +11,17 @@ const vercel = process.env.VERCEL_ENV;
 Sentry.init(sentryOptions(vercel === 'production' ? 'production' : vercel ? 'dev' : 'local'));
 
 // The app moved under /app; old bookmarks and installed shortcuts land there.
-const MOVED = /^\/(unit|settings|streak|book)(\/|$)/;
+const MOVED = /^\/(unit|settings|streak)(\/|$)/;
 
 // Every /api route needs a signed-in user (once accounts are on); a new route is
 // never public by accident. Matched on the resolved route id, not the raw path:
 // SvelteKit routes /api/%67rade to /api/grade, so a path regex can be skipped.
 // Student APIs are open to the mobile build's webview origins.
 const APP_ORIGINS = new Set(['https://localhost']);
-// Authoring and staff-board APIs: staff only, same-origin.
-const ADMIN_APIS = /^\/api\/(content-edit|kanban|finance|dashboard)(\/|$)/;
+// Authoring, staff-board and lesson-schedule APIs: staff only, same-origin.
+const ADMIN_APIS = /^\/api\/(content-edit|kanban|finance|dashboard|lessons\/schedule)(\/|$)/;
 // Open to anyone, by name: the hourly crons (no user; they check CRON_SECRET themselves).
-const PUBLIC_APIS = new Set(['/api/cron/reminders', '/api/cron/lessons', '/api/cron/renewals']);
+const PUBLIC_APIS = new Set(['/api/cron/reminders', '/api/cron/renewals']);
 
 function cors(origin: string): Record<string, string> {
 	return {

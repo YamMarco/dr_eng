@@ -23,7 +23,7 @@
 				{ "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
 				{
 					"key": "Permissions-Policy",
-					"value": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+					"value": "camera=(\"https://*.daily.co\"), microphone=(self \"https://*.daily.co\"), display-capture=(\"https://*.daily.co\"), fullscreen=(self \"https://*.daily.co\"), geolocation=(), payment=(), usb=()"
 				}
 			]
 		}

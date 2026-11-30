@@ -1,7 +1,7 @@
 // The plan catalogue, shared by the plans page, checkout and the server (which
 // prices orders from here, never from the client). Copy lives in i18n (`plans`).
 //
-// Every price has two parts: `app` (the app and COBE, ours) and `zoom` (the teacher's:
+// Every price has two parts: `app` (the app and COBE, ours) and `teacher` (the teacher's share:
 // the group lessons). Coupons take off the app part only.
 // Cycles: `month`, `pack3` and `pack6` (months from the day of purchase). Longer cycles
 // cost less a month.
@@ -11,7 +11,7 @@
 export type OfferId = 'premium' | 'group' | 'cobe';
 export type Cycle = 'month' | 'pack3' | 'pack6';
 export const CYCLES: Cycle[] = ['month', 'pack3', 'pack6'];
-type Split = { app: number; zoom: number };
+type Split = { app: number; teacher: number };
 
 /** Months a cycle buys. */
 const CYCLE_MONTHS: Record<Cycle, number> = { month: 1, pack3: 3, pack6: 6 };
@@ -32,11 +32,11 @@ const ladder = (month: number) =>
 		number
 	>;
 /** The teacher's part for the weekly group lesson. Launch: 80 on every cycle. */
-const GROUP_ZOOM = {
+const GROUP_TEACHER = {
 	regular: per(13000, 12000, 11500),
 	launch: per(8000, 8000, 8000)
 };
-export type Pricing = keyof typeof GROUP_ZOOM;
+export type Pricing = keyof typeof GROUP_TEACHER;
 /** What the site charges. */
 export const PRICING: Pricing = 'regular';
 /** The launch list's deadline (its copy says 31.12). */
@@ -52,14 +52,14 @@ const MONTHLY = Object.fromEntries(
 		pricing,
 		{
 			premium: split(ladder(6400), per(0, 0, 0)),
-			group: split(APP, GROUP_ZOOM[pricing]),
+			group: split(APP, GROUP_TEACHER[pricing]),
 			cobe: split(per(5900, 5500, 5000), per(0, 0, 0))
 		}
 	])
 ) as Record<Pricing, Record<OfferId, Record<Cycle, Split>>>;
 
-function split(app: Record<Cycle, number>, zoom: Record<Cycle, number>) {
-	return Object.fromEntries(CYCLES.map((c) => [c, { app: app[c], zoom: zoom[c] }])) as Record<
+function split(app: Record<Cycle, number>, teacher: Record<Cycle, number>) {
+	return Object.fromEntries(CYCLES.map((c) => [c, { app: app[c], teacher: teacher[c] }])) as Record<
 		Cycle,
 		Split
 	>;
@@ -88,10 +88,10 @@ export type Plan = {
 	id: string;
 	offer: OfferId;
 	cycle: Cycle;
-	/** Total in agorot = app + zoom. */
+	/** Total in agorot = app + teacher. */
 	price: number;
 	app: number;
-	zoom: number;
+	teacher: number;
 	/** Months paid for. */
 	months: number;
 	/** What it opens: the app (premium, group) or COBE. */
@@ -121,7 +121,7 @@ function parse(id: string): { offer: OfferId; cycle: Cycle } | undefined {
 export type Products = { app: boolean; cobe: boolean; lessons: boolean };
 
 /** What an order of this plan opens, whatever the date; undefined for an unknown id.
- *  `lessons`: the weekly group Zoom lesson. */
+ *  `lessons`: the weekly group lesson. */
 export function productsOf(id: string): Products | undefined {
 	const parsed = parse(id);
 	return (
@@ -148,8 +148,8 @@ export function planById(
 	const monthly = MONTHLY[pricing][offer][cycle];
 	const months = CYCLE_MONTHS[cycle];
 	const app = (cheaper ? COBE_ADDON[cycle] : monthly.app) * months;
-	const zoom = monthly.zoom * months;
-	return { id, offer, cycle, price: app + zoom, app, zoom, months, product, withApp: cheaper };
+	const teacher = monthly.teacher * months;
+	return { id, offer, cycle, price: app + teacher, app, teacher, months, product, withApp: cheaper };
 }
 
 export const planId = (offer: OfferId, cycle: Cycle) => `${offer}-${cycle}`;

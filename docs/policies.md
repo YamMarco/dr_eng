@@ -8,9 +8,9 @@
 - **Feedback reports:** not stored; emailed via Resend to support@, forwarded to Gmail by ImprovMX: text, URL, screen, viewport, language, browser, email, account id, pre-ticked screenshot (can show answers). Kept while needed, deleted on request.
 - **Sent to AI (OpenAI GPT only; Vercel AI Gateway, OpenAI API fallback; providers set in `llmModels.ts`):** written answers (`/api/grade`), handwriting photos (`/api/ocr`). COBE audio and chat turns (`/api/speak`, `/api/chat-speak`) have no provider yet (`docs/handoffs/cobe-audio.md`). No user ids; API data is not used for training; OpenAI keeps data per its terms. COBE attempts keep transcript + feedback, never audio. Another AI provider needs a policy update first.
 - **Device only:** lesson-practice recordings (IndexedDB), settings, theme, language.
-- **Third parties:** Supabase, Vercel, OpenAI, Google (team Gmail), browser push, Resend, ImprovMX, Cloudflare Turnstile, Sentry (EU, account id only), WhatsApp (external group). No ads. Texts promise only what we control; a provider's own handling is "לפי התנאים שלהם" plus its link (`links` in a legal section). New provider: add it with its link.
+- **Third parties:** Supabase, Vercel, OpenAI, Google (team Gmail), browser push, Resend, ImprovMX, Cloudflare Turnstile, Sentry (EU, account id only), Daily (lesson video; a user-id hash and the typed name), WhatsApp (external group). No ads. Texts promise only what we control; a provider's own handling is "לפי התנאים שלהם" plus its link (`links` in a legal section). New provider: add it with its link.
 - **Rights:** delete account in settings (`/api/account` DELETE: see `docs/platform.md` "Settings > account"; orders stay for tax records, said so). Export on email request.
-- **Other:** no DPO; liability capped at 12 months' payments; courts: Haifa district; Zoom is group only.
+- **Other:** no DPO; liability capped at 12 months' payments; courts: Haifa district; teacher lessons are group only.
 
 ## Accessibility
 
@@ -34,6 +34,6 @@ Terms "מסלולים ותשלום" and "ביטול והחזר כספי"; rule i
 
 - DPAs: Supabase, Vercel, Resend, Cloudflare. ImprovMX has DPAs on paid plans only (free stores no content, metadata 7 days).
 - Register the business before payments; name the owner in "מי אנחנו" (privacy + terms).
-- Zoom: one group lesson a week; a missed one is lost (terms say so). Open: what the student gets when the teacher cancels.
+- Group lessons: one a week; a missed one is lost (terms say so). Open: what the student gets when the teacher cancels.
 - Analytics: name the provider in the privacy list when installed.
 - Marketing email, before the first one: restore the unticked opt-in (`updates` saves `marketing_consent_at`), send only to opted-in users, one-click unsubscribe, record removals (no in-app toggle).

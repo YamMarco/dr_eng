@@ -6,8 +6,8 @@ What's left before taking payments and moving to paid Vercel / Supabase. Order: 
 
 - Register the עוסק פטור; name the owner in "מי אנחנו" (privacy + terms).
 - Lawyer / accountant: the questions in `payments.md`, plus: OpenAI's terms allow a service used by minors (parental consent at sign-up).
-- DPAs: Supabase, Vercel, Resend, Cloudflare, OpenAI.
-- Decide what a student gets when the teacher cancels a Zoom lesson.
+- DPAs: Supabase, Vercel, Resend, Cloudflare, OpenAI, Daily.
+- Decide what a student gets when the teacher cancels a group lesson.
 
 ## 2. AI provider
 
@@ -21,9 +21,9 @@ What's left before taking payments and moving to paid Vercel / Supabase. Order: 
 
 Choose one (requirements in `payments.md`), then build payment + webhook, renewal job, failed-charge rule, admin refund, cancel at the provider, privacy + terms copy.
 
-## 4. Zoom (`zoom-lessons.md`)
+## 4. Group lessons on Daily (`daily-lessons.md`)
 
-Teacher on Zoom Pro, move to the teacher's account, regenerate the Client Secret, remove unused scopes, run the checks table, delete test users / orders / registrants, find the stray 404 on `/app`.
+`DAILY_API_KEY` in Vercel, a card on Daily for recording, run the checks table, delete the test lessons and order. Zoom is not in the app; `zoom-setup.md` has how to bring it back.
 
 ## 5. Infra
 

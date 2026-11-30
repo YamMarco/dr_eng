@@ -10,6 +10,7 @@ import { sql } from 'drizzle-orm';
 import type { PartVerdict } from '$lib/feedback/types';
 import {
 	bigint,
+	boolean,
 	date,
 	index,
 	integer,
@@ -157,14 +158,12 @@ export const kanbanTasks = pgTable('kanban_tasks', {
 	updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow()
 }).enableRLS();
 
-/** Each student's registration in the weekly group Zoom lesson (server/zoom.ts). The join
- *  link is personal: it opens the meeting under the registered name, so it stays server-side
- *  and only goes to its own student. */
-export const zoomRegistrants = pgTable('zoom_registrants', {
-	userId: uuid().primaryKey(),
-	registrantId: text().notNull(),
-	joinUrl: text().notNull(),
-	/** The name the teacher sees in Zoom. */
-	displayName: text().notNull(),
+/** The group lesson schedule, one row per lesson (staff edit it on /lessons). Each lesson has
+ *  its own Daily room (server/daily.ts). A cancelled lesson stays, so it can be counted. */
+export const lessons = pgTable('lessons', {
+	id: uuid().primaryKey().defaultRandom(),
+	startsAt: timestamp({ withTimezone: true }).notNull(),
+	minutes: integer().notNull(),
+	cancelled: boolean().notNull().default(false),
 	createdAt: timestamp({ withTimezone: true }).notNull().defaultNow()
 }).enableRLS();

@@ -95,8 +95,8 @@ export const test = base.extend<Fixtures>({
 			// Navigating away aborts in-flight media/prefetch: not a bug.
 			if (!why.includes('ERR_ABORTED')) problems.push(`requestfailed: ${r.url()} ${why}`);
 		});
-		// Expected: /api/lessons answers 503 without Zoom (the lesson card hides), as in production
-		// before Zoom is set up. The browser also logs that 503 as a console error.
+		// Expected: /api/lessons answers 503 without Daily (the lesson card hides), as in an env
+		// without DAILY_API_KEY. The browser also logs that 503 as a console error.
 		const expected = (url: string, status: number) =>
 			status === 503 && new URL(url).pathname === '/api/lessons';
 		page.on('response', (r) => {
