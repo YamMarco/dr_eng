@@ -45,7 +45,7 @@ Reusable checklist for auditing this app (SvelteKit + Supabase + Drizzle + LLM r
 7. Tokens: supabase-js keeps them in `localStorage`, so XSS = token theft. Strong CSP and no `{@html}` on untrusted text are the real defence.
 
 ### Config and deployment (A02)
-8. Headers: CSP (start strict, loosen as needed), HSTS, `frame-ancestors 'none'` / `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera=(), geolocation=(), microphone=(self) for the speak screen).
+8. Headers: CSP (start strict, loosen as needed), HSTS, `frame-ancestors 'none'` / `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, screen share: `self` + Daily, see platform.md; everything else off).
 9. CORS: exact origin allowlist, never `*` on authenticated routes; `Allow-Credentials` only with specific origins.
 10. Production: no public source maps, `/.git` not served, error pages without stack traces, no verbose logging.
 11. Environments: preview deployments never use production DB, payment or LLM keys (previews are reachable by URL).

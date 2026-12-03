@@ -130,11 +130,27 @@
 
 <svelte:head><title>{ended ? t.ended : t.title}</title></svelte:head>
 
-<AppBar title={t.title} back="/app/lessons" />
+{#snippet endButton()}
+	{#if !confirming}
+		<button
+			type="button"
+			onclick={() => (confirming = true)}
+			class="min-h-11 rounded-full bg-danger px-4 text-sm font-bold text-surface transition duration-100 hover:opacity-90 active:scale-[0.97]"
+			{@attach (node) => {
+				if (backedOut) node.focus();
+			}}
+		>
+			{t.end}
+		</button>
+	{/if}
+{/snippet}
 
 {#if joined}
-	<div class="flex h-[calc(100dvh-4rem)] flex-col bg-ink">
-		{#if joined.host}
+	<!-- Fixed to the screen: the page never scrolls, so focus inside the call (its settings)
+	     can't scroll it either. -->
+	<div class="fixed inset-0 z-30 flex flex-col bg-canvas">
+		<AppBar title={t.title} back="/app/lessons" trailing={joined.host ? endButton : undefined} />
+		{#if joined.host && (confirming || endFailed)}
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
 				class="flex shrink-0 flex-wrap items-center justify-end gap-2 bg-surface px-4 py-2 shadow-sm"
@@ -166,17 +182,6 @@
 					>
 						{#if ending}<Loader size="sm" inherit />{t.ending}{:else}{t.endYes}{/if}
 					</button>
-				{:else}
-					<button
-						type="button"
-						onclick={() => (confirming = true)}
-						class="min-h-11 rounded-full bg-danger px-4 text-sm font-bold text-surface transition duration-100 hover:opacity-90 active:scale-[0.97]"
-						{@attach (node) => {
-							if (backedOut) node.focus();
-						}}
-					>
-						{t.end}
-					</button>
 				{/if}
 			</div>
 		{/if}
@@ -184,10 +189,11 @@
 			src={joined.call}
 			title={t.frameTitle}
 			allow="camera; microphone; fullscreen; display-capture; autoplay"
-			class="block w-full flex-1 border-0"
+			class="block min-h-0 w-full flex-1 border-0"
 		></iframe>
 	</div>
 {:else if ended}
+	<AppBar title={t.title} back="/app/lessons" />
 	<main
 		class="mx-auto flex w-full max-w-md flex-1 flex-col items-center px-4 pt-16 pb-16 text-center"
 		in:fly={{ y: 8, duration: 250 }}
@@ -204,6 +210,7 @@
 		</a>
 	</main>
 {:else}
+	<AppBar title={t.title} back="/app/lessons" />
 	<main class="mx-auto w-full max-w-md flex-1 px-4 pt-8 pb-16">
 		<form class="flex flex-col gap-1.5" onsubmit={join}>
 			<label for="lesson-name" class="font-semibold">{t.nameLabel}</label>

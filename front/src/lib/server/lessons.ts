@@ -28,7 +28,7 @@ export async function lessonAccess(locals: App.Locals) {
 	if (!dailyEnabled || !db || !locals.userId) error(503, 'lessons are not configured');
 	const host = hosts(locals);
 	const ok = host || !!(await access(locals.userId)).lessons;
-	return { db, userId: locals.userId, host, teacher: locals.isTeacher === true, ok };
+	return { db, userId: locals.userId, host, ok };
 }
 
 /** Hosts only (second check after hooks.server.ts; dev is open), and the schedule needs the

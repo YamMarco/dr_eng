@@ -1,6 +1,6 @@
 // POST { name }: a pass to join the lesson that is open now, under that name (the one others
 // see). Checked on every join, so a plan that ended, or a lesson a host closed, gets no pass.
-// Hosts (staff, teachers) join as the room's owners; a teacher's name gets the teacher mark.
+// Hosts (staff, teachers) join as the room's owners, their name with the teacher mark.
 // The user comes from the verified token (hooks.server.ts), never the body.
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ const nameBody = z.object({
 });
 
 export const POST: RequestHandler = async ({ request, locals }) => {
-	const { db, userId, host, teacher, ok } = await lessonAccess(locals);
+	const { db, userId, host, ok } = await lessonAccess(locals);
 	if (!ok) error(403, 'no group lessons in this plan');
 	const { name } = await jsonBody(request, nameBody);
 
@@ -26,7 +26,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const { opens, closes } = joinWindow(lesson);
 	try {
 		const url = await ensureRoom(lesson.id, opens, closes);
-		const token = await joinToken({ lessonId: lesson.id, userId, name, host, teacher, closes });
+		const token = await joinToken({ lessonId: lesson.id, userId, name, host, closes });
 		return json({ url, token, start: lesson.start, host } satisfies LessonJoin);
 	} catch {
 		error(502, 'video unavailable');

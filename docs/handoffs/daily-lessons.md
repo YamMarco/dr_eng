@@ -27,6 +27,6 @@ Design and setup: `docs/platform.md`, "Group lessons (Daily)". Live on `main`; b
 
 ## Open
 
-- `Permissions-Policy` uses `https://*.daily.co`. If a browser ignores the wildcard (no camera inside the frame), use the account's exact domain.
+- `Permissions-Policy` uses `self` + `https://*.daily.co` (without `self` the frame gets no camera or screen share). If a browser ignores the wildcard, use the account's exact domain.
 - The name is not unique or verified; only the teacher mark is. A host can remove anyone.
 - Test order: `cheatchat14@gmail.com` has a free `group-month` order (id `59d1dcc4-034d-4992-86f0-2ee2e871685e`, until 30/12/2026). End it after testing: `update orders set access_until = now() where id = '59d1dcc4-034d-4992-86f0-2ee2e871685e';`

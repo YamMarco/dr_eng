@@ -59,14 +59,13 @@ export async function ensureRoom(lessonId: string, opens: number, closes: number
 
 /** A join token for one person, valid until the room closes. The id Daily sees is a hash.
  *  A host (staff or teacher) owns the room: straight in, mutes and removes people, lets them
- *  in, shares the screen, records. A teacher's name carries the teacher mark. A student
+ *  in, shares the screen, records, and their name carries the teacher mark. A student
  *  knocks and waits to be let in, and can't share the screen. */
 export async function joinToken(input: {
 	lessonId: string;
 	userId: string;
 	name: string;
 	host: boolean;
-	teacher: boolean;
 	closes: number;
 }): Promise<string> {
 	const response = await daily('/meeting-tokens', {
@@ -74,7 +73,7 @@ export async function joinToken(input: {
 		body: JSON.stringify({
 			properties: {
 				room_name: roomName(input.lessonId),
-				user_name: input.teacher ? teacherName(input.name) : input.name,
+				user_name: input.host ? teacherName(input.name) : input.name,
 				user_id: createHash('sha256').update(input.userId).digest('hex').slice(0, 20),
 				is_owner: input.host,
 				exp: seconds(input.closes),
