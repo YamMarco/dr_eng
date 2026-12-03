@@ -140,6 +140,30 @@
 	/>
 {/snippet}
 
+<!-- Digits only, the colon comes by itself: 1945 -> 19:45; 945 -> 9:45 on leaving the field. -->
+{#snippet timeInput(target: { time: string })}
+	<input
+		type="text"
+		inputmode="numeric"
+		required
+		dir="ltr"
+		placeholder="18:00"
+		maxlength={5}
+		value={target.time}
+		oninput={(event) => {
+			const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 4);
+			target.time = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
+			event.currentTarget.value = target.time;
+		}}
+		onblur={(event) => {
+			const digits = target.time.replace(/\D/g, '');
+			if (digits.length === 3) target.time = `${digits[0]}:${digits.slice(1)}`;
+			event.currentTarget.value = target.time;
+		}}
+		class="{field} w-20 text-end tabular-nums"
+	/>
+{/snippet}
+
 {#snippet minutesInput(target: { minutes: number })}
 	<input
 		type="number"
@@ -160,7 +184,7 @@
 			</label>
 			<label class="flex flex-col gap-1 text-sm font-semibold">
 				שעה
-				{@render textInput(draft, 'time', '18:00', 'w-20')}
+				{@render timeInput(draft)}
 			</label>
 			<label class="flex flex-col gap-1 text-sm font-semibold">
 				דקות
@@ -257,7 +281,7 @@
 					<div class="flex flex-wrap items-end gap-2">
 						<label class="flex flex-col gap-1 text-sm font-semibold">
 							שעה
-							{@render textInput(series, 'time', '18:00', 'w-20')}
+							{@render timeInput(series)}
 						</label>
 						<label class="flex flex-col gap-1 text-sm font-semibold">
 							דקות

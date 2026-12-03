@@ -35,8 +35,7 @@
 	let ended = $state(false);
 
 	let confirming = $state(false);
-	/** Set when the confirmation is backed out of, so focus returns to the close button. */
-	let backedOut = $state(false);
+	let endButtonEl = $state<HTMLButtonElement>();
 	let ending = $state(false);
 	let endFailed = $state(false);
 
@@ -119,7 +118,9 @@
 
 	function cancelEnd() {
 		confirming = false;
-		backedOut = true;
+		endFailed = false;
+		// Focus returns to the close button.
+		endButtonEl?.focus();
 	}
 
 	/** Esc backs out of the close confirmation. */
@@ -130,40 +131,32 @@
 
 <svelte:head><title>{ended ? t.ended : t.title}</title></svelte:head>
 
+<!-- The close button, its confirmation dropping down over the call (the layout stays put). -->
 {#snippet endButton()}
-	{#if !confirming}
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div class="relative" onkeydown={cancelOnEscape}>
 		<button
 			type="button"
-			onclick={() => (confirming = true)}
+			bind:this={endButtonEl}
+			aria-expanded={confirming}
+			aria-controls="end-confirm"
+			onclick={() => (confirming ? cancelEnd() : (confirming = true))}
 			class="min-h-11 rounded-full bg-danger px-4 text-sm font-bold text-surface transition duration-100 hover:opacity-90 active:scale-[0.97]"
-			{@attach (node) => {
-				if (backedOut) node.focus();
-			}}
 		>
 			{t.end}
 		</button>
-	{/if}
-{/snippet}
-
-{#if joined}
-	<!-- Fixed to the screen: the page never scrolls, so focus inside the call (its settings)
-	     can't scroll it either. -->
-	<div class="fixed inset-0 z-30 flex flex-col bg-canvas">
-		<AppBar title={t.title} back="/app/lessons" trailing={joined.host ? endButton : undefined} />
-		{#if joined.host && (confirming || endFailed)}
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
+		{#if confirming}
 			<div
-				class="flex shrink-0 flex-wrap items-center justify-end gap-2 bg-surface px-4 py-2 shadow-sm"
+				id="end-confirm"
+				class="absolute end-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-4 shadow-lg ring-1 ring-line/70"
 				aria-live="polite"
-				onkeydown={cancelOnEscape}
+				in:fly={{ y: -4, duration: 150 }}
 			>
+				<p class="text-sm font-semibold">{t.endConfirm}</p>
 				{#if endFailed}
-					<p class="me-auto text-sm font-semibold text-miss" role="alert">{t.endFailed}</p>
+					<p class="mt-2 text-sm font-semibold text-miss" role="alert">{t.endFailed}</p>
 				{/if}
-				{#if confirming}
-					<p class="me-auto text-sm font-semibold" in:fly={{ y: 4, duration: 200 }}>
-						{t.endConfirm}
-					</p>
+				<div class="mt-3 flex justify-end gap-2">
 					<button
 						type="button"
 						onclick={cancelEnd}
@@ -182,9 +175,17 @@
 					>
 						{#if ending}<Loader size="sm" inherit />{t.ending}{:else}{t.endYes}{/if}
 					</button>
-				{/if}
+				</div>
 			</div>
 		{/if}
+	</div>
+{/snippet}
+
+{#if joined}
+	<!-- Fixed to the screen: the page never scrolls, so focus inside the call (its settings)
+	     can't scroll it either. -->
+	<div class="fixed inset-0 z-30 flex flex-col bg-canvas">
+		<AppBar title={t.title} back="/app/lessons" trailing={joined.host ? endButton : undefined} />
 		<iframe
 			src={joined.call}
 			title={t.frameTitle}
