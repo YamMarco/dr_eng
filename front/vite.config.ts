@@ -114,7 +114,9 @@ export default defineConfig(({ mode, command }) => ({
 			...(command === 'build' && { csp: csp(mode) }),
 			// Install + push reminders are a web feature (src/service-worker.ts).
 			serviceWorker: { register: mode !== 'mobile' },
-			version: { name: VERSION },
+			// Polling lets Kit see a newer deploy and do a full reload on the next navigation, instead of
+			// importing chunks of the old build that no longer exist.
+			version: { name: VERSION, pollInterval: mode === 'mobile' ? 0 : 300_000 },
 
 			// Svelte inspector: hold Alt (Option on Mac) and click any element in
 			// the dev server to jump straight to its source in your editor.

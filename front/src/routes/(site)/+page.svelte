@@ -75,13 +75,6 @@
 		class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-16 lg:pb-24"
 	>
 		<div class="flex flex-col items-start gap-6">
-			<span
-				class="flex items-center gap-2 rounded-full bg-surface py-1.5 ps-2.5 pe-3.5 text-sm font-semibold shadow-sm ring-1 ring-line motion-safe:animate-rise"
-			>
-				<span class="live-dot h-2 w-2 rounded-full bg-brand"></span>
-				{t.badge}
-				<span class="text-muted">· {t.badgeUnits}</span>
-			</span>
 			<h1
 				class="text-[2.6rem] leading-[1.08] font-black tracking-tight text-balance motion-safe:animate-rise sm:text-6xl lg:text-7xl"
 				style="animation-delay: {staggerDelay(1)}ms"
