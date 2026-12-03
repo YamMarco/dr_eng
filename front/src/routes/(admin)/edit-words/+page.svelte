@@ -63,8 +63,6 @@
 	}
 </script>
 
-<svelte:head><title>עריכת מילים · רשימה {data.deck.letter}</title></svelte:head>
-
 <svelte:window
 	onbeforeunload={(e) => {
 		if (changed.length) e.preventDefault();

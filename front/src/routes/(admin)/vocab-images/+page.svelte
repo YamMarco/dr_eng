@@ -63,8 +63,6 @@
 	);
 </script>
 
-<svelte:head><title>תמונות אוצר מילים</title></svelte:head>
-
 <AppBar title="תמונות אוצר מילים" back="/" />
 
 <main class="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-28">

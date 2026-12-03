@@ -21,6 +21,11 @@
 		'-ms-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-line/70 active:scale-95';
 </script>
 
+<!-- The screen's title names the browser tab too. -->
+<svelte:head>
+	{#if title}<title>{title} | {i18n.dict.appTitle}</title>{/if}
+</svelte:head>
+
 <header
 	class="sticky top-0 z-20 border-b border-line/70 bg-canvas/85 backdrop-blur supports-backdrop-filter:bg-canvas/70"
 >

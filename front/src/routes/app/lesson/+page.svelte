@@ -129,8 +129,6 @@
 	}
 </script>
 
-<svelte:head><title>{ended ? t.ended : t.title}</title></svelte:head>
-
 <!-- The close button, its confirmation dropping down over the call (the layout stays put). -->
 {#snippet endButton()}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -243,7 +241,9 @@
 			>
 				{#if busy}<Loader size="sm" inherit />{t.joining}{:else}{t.join}{/if}
 			</button>
-			<p class="mt-2 text-center text-sm text-muted">{auth.isHost ? '' : `${t.waitingHint} `}{t.devices}</p>
+			<p class="mt-2 text-center text-sm text-muted">
+				{auth.isHost ? '' : `${t.waitingHint} `}{t.devices}
+			</p>
 		</form>
 	</main>
 {/if}

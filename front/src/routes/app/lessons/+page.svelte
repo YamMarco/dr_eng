@@ -105,8 +105,6 @@
 	const panel = 'rounded-3xl bg-surface p-4 shadow-md ring-1 shadow-overlay/5 ring-line/70 lg:p-5';
 </script>
 
-<svelte:head><title>{t.title}</title></svelte:head>
-
 <AppBar title={t.title} />
 
 <main class="app-col flex flex-1 flex-col gap-4 px-4 pt-4 pb-28 lg:pt-6">

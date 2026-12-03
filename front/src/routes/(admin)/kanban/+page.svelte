@@ -150,8 +150,6 @@
 	/>
 {/snippet}
 
-<svelte:head><title>לוח משימות</title></svelte:head>
-
 <AppBar title="לוח משימות" back="/app/settings" />
 
 <main class="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28">

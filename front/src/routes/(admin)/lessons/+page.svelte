@@ -231,8 +231,6 @@
 	{/if}
 {/snippet}
 
-<svelte:head><title>לוח שיעורים</title></svelte:head>
-
 <AppBar title="לוח שיעורים" back="/app/settings" />
 
 <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28">

@@ -21,6 +21,9 @@
 	// requested (guarded in layout.css instead of here, since the transition
 	// still needs to resolve either way).
 	onNavigate((navigation) => {
+		// A screen's title (AppBar, or its own <title>) stays after it closes: a new screen
+		// starts from the app name and sets its own, if it has one.
+		if (navigation.from?.route.id !== navigation.to?.route.id) document.title = i18n.dict.appTitle;
 		if (!document.startViewTransition) return;
 		return new Promise((resolve) => {
 			const transition = document.startViewTransition(async () => {

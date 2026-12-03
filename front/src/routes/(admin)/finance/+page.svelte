@@ -59,8 +59,6 @@
 	});
 </script>
 
-<svelte:head><title>כספים</title></svelte:head>
-
 <AppBar title="כספים" back="/app/settings" />
 
 <main class="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-28">
