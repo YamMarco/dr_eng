@@ -48,185 +48,163 @@ export const he = {
 		home: {
 			metaTitle: 'EngUp - מורה פרטי לאנגלית משלכם',
 			metaDescription:
-				'הכנה לבגרות באנגלית ב־4 או 5 יחידות: טכניקה למינימום סטרס ומקסימום ציון, מבחנים בתנאי אמת ופידבק מיידי ואישי.',
-			titleLead: 'מגיעים לבגרות אחרי שכבר',
-			titleMark: 'עברתם',
-			titleTail: 'אותה.',
+				'הכנה לבגרות באנגלית ב-4 או 5 יחידות: שיעורים של כמה דקות, הטכניקות של מורים לבגרות, מבחנים בתנאי אמת ומשוב מדויק על כל תשובה.',
+			heroKicker: 'הכנה לבגרות באנגלית · 4 ו-5 יחידות',
+			titleLead: 'לגשת לבגרות',
+			titleMark: 'אחרי שכבר עברתם אותה',
 			intro:
-				'לא סתם פותרים: מקבלים טכניקה למינימום סטרס ומקסימום ציון במבחן, כל זאת עם פידבק מיידי ואישי.',
-			ctaHero: 'התחילו עכשיו',
-			ctaPerks: 'לבחירת מסלול',
-			ctaFinal: 'בואו נתחיל',
-			heroAlt: 'תלמידה לומדת אנגלית בטלפון',
-			mock: {
-				label: 'תצוגה של מסך הבית באפליקציה',
-				greeting: 'בוקר טוב!',
-				week: 'השבוע: 3 מתוך 4 ימים',
-				continueTitle: 'The Lost Village',
-				continueSub: 'מודול C · קריאה',
-				modules: [
-					{ name: 'מודול C', hook: 'מבחן שכדאי לעשות עכשיו', score: '86', bar: 82 },
-					{ name: 'מודול E', hook: '12 מילים לחזרה היום', score: '72', bar: 56 },
-					{ name: 'בעל פה', hook: 'עוד 3 שיעורים עד המבחן', score: '', bar: 24, cobe: true },
-					// Fills the third row while COBE is closed.
-					{ name: 'מודול G', hook: 'חיבור אחד עד היעד השבועי', score: '', bar: 30 }
-				],
-				untested: 'טרם',
-				chipScore: 'שיא חדש במבחן',
-				chipWords: 'מילים לחזרה',
-				chipWordsCount: '12',
-				chipStreak: 'ימים השבוע'
+				'שיעורים של כמה דקות, הטכניקות שמורים לבגרות מלמדים, ומשוב מיידי על כל תשובה. מהטלפון או מהמחשב, מתי שנוח לכם.',
+			ctaPlans: 'לבחירת מסלול',
+			ctaHow: 'איך זה עובד',
+			heroAlt: 'שני תלמידים מחייכים בבית קפה בתל אביב. היא מראה בטלפון תרגיל שפתרה נכון.',
+			// The live screen on the phone in the hero photo (a real lesson question).
+			phone: {
+				title: 'מילות תוכן: התפתחות ולמידה',
+				explain: 'הסבר',
+				round: 'סבב 3 מתוך 5',
+				chip: 'תרגיל: שאלה אמריקאית',
+				question: 'Schools and universities are part of the ______ system.',
+				options: ['education', 'skills', 'educate', 'improve'],
+				verdict: 'מעולה!',
+				next: 'הבא'
 			},
-			momentsKicker: 'רגעים קטנים, התקדמות גדולה',
-			momentsTitle: 'חמש דקות פה, עשר דקות שם.',
-			momentsBody: 'הלמידה מתאימה את עצמה ליום שלכם, לא להפך.',
-			moments: [
-				{ id: 'break', when: 'בהפסקה', chip: '8 מילים לחזרה', alt: 'תלמידים צוחקים בהפסקה בחוץ' },
-				{
-					id: 'bus',
-					when: 'באוטובוס',
-					chip: 'שיעור של 4 דקות',
-					alt: 'תלמיד עם אוזניות ברכבת, טלפון ביד'
-				},
-				{
-					id: 'evening',
-					when: 'בערב, ליד המחשב',
-					chip: 'משוב על החיבור',
-					alt: 'תלמידה עם אוזניות כותבת לאור מנורה'
-				},
-				{
-					id: 'exam',
-					when: 'שבוע לפני הבגרות',
-					chip: 'מבחן מלא · 75 דקות',
-					alt: 'תלמידות מתרגלות מבחן בכיתה'
-				},
-				{
-					id: 'oral',
-					when: 'לפני הבגרות בעל פה',
-					chip: 'הקלטה ומשוב (בקרוב)',
-					alt: 'תלמידה מדברת בטלפון ומחייכת'
-				}
-			],
-			loopKicker: 'המסלול',
-			loopTitle: 'שלוש שנים של אנגלית. מיומנות קטנה אחת בכל פעם.',
-			steps: [
-				{
-					title: 'שיעורים קצרים, בקצב שלכם',
-					body: 'הסבר קצר ותרגול מיד אחריו, עד שזה יושב. בלי לחכות לכיתה.'
-				},
-				{
-					title: 'מילים שלא נשכחות',
-					body: 'כל 856 המילים של מודול E מחכות לכם, וכל מילה חוזרת בדיוק לפני שאתם שוכחים אותה.'
-				},
-				{
-					title: 'מבחנים בתנאי אמת',
-					body: 'טיימר, ציון ושאלות במבנה של הבגרות. ביום עצמו אין הפתעות.'
-				},
-				{
-					title: 'משוב, לא רק ציון',
-					body: 'כל תשובה, גם פתוחה, מקבלת הסבר מה חסר ואיך לתקן. מיד.'
-				}
-			],
-			vignette: {
-				tipWord: 'eventually',
-				tipMeaning: 'בסוף',
-				tipLabel: 'הסבר',
-				question: 'The plan _____ worked.',
-				options: ['eventually', 'weird', 'attach'],
-				lessonProgress: 'התקדמות בשיעור',
-				cardWord: 'to get rid of',
-				cardMeaning: 'להיפטר מ־',
-				memory: 'זיכרון',
-				forget: 'כאן שוכחים',
-				reviewDays: ['יום 1', 'יום 3', 'יום 7', 'יום 14'],
-				timerLabel: 'מבחן מודול E',
-				timerQuestion: (n: number) => `שאלה ${n} מתוך 9`,
-				feedbackQuestion:
-					"Why did Maya's family leave the village? Give TWO reasons. (lines 10-14)",
-				feedbackAnswers: [
+			pace: {
+				kicker: 'בקצב שלכם',
+				title: 'מכל מקום, מתי שנוח לכם',
+				body: 'שיעור לוקח כמה דקות. בהפסקה, באוטובוס או בערב מול המחשב, ממשיכים בדיוק מאיפה שעצרתם.',
+				chips: ['שיעור של כמה דקות', 'טלפון ומחשב', 'ממשיכים מאיפה שעצרתם'],
+				lesson: 'שיעור 4 · קריאה',
+				saved: 'ההתקדמות נשמרה'
+			},
+			methods: {
+				kicker: 'הטכניקות',
+				title: 'מה שמורים לבגרות מלמדים, צעד אחר צעד',
+				body: 'השיטות שעובדות בבחינה, מפורקות לשיעורים קצרים. לא רק מה לענות, אלא איך לחשוב.',
+				soon: 'בקרוב',
+				items: [
 					{
-						answer: 'Because life in the village was boring.',
-						score: '0/8',
-						note: 'זה לא כתוב בטקסט. חפשו בשורות 10-14 מה קרה לבית הספר.'
+						kind: 'writing',
+						tag: 'כתיבה · Module C, G',
+						title: 'אף אחד לא נולד יודע לכתוב חיבור.',
+						body: 'גם תלמידים חזקים קופאים מול דף ריק. כאן לומדים מה לכתוב עוד לפני שמתחילים את החיבור.',
+						soon: false
 					},
 					{
-						answer: 'The school closed.',
-						score: '4/8',
-						note: 'נכון, אבל ביקשו שתי סיבות. מה עוד כתוב שם על העבודה של האבא?'
+						kind: 'reading',
+						tag: 'קריאה · Module C, E, G',
+						title: 'לא צריך להבין כל מילה.',
+						body: 'רוב התלמידים קוראים את כל הטקסט לפני שהם עונים, ומבזבזים זמן יקר. אצלנו מתחילים מהשאלה.',
+						soon: false
 					},
 					{
-						answer: 'The school closed, and her father lost his job at the mine.',
-						score: '8/8',
-						note: 'מצוין: שתי סיבות, שתיהן מהטקסט, ובמילים שלכם.'
+						kind: 'vocab',
+						tag: 'אוצר מילים · Module E',
+						title: 'שכחתם מילה? מצוין.',
+						body: 'במקום לשנן כמו תוכי, פוגשים את המילה שוב ושוב, ומבינים אותה קצת יותר בכל פעם.',
+						soon: false
+					},
+					{
+						kind: 'speaking',
+						tag: 'בעל פה · COBE',
+						title: 'הסוד הוא לא באנגלית שלכם.',
+						body: 'גם עם רעיון פשוט ומבטא לא מושלם אפשר לקבל ציון גבוה בבעל פה. השאלה היא איך.',
+						soon: true
 					}
-				]
-			},
-			pressureKicker: 'הגישה שלנו',
-			pressureTitle: 'קשה באימון.\nקל בבגרות.',
-			pressureBody:
-				'כל חלק באפליקציה נבנה בהדרכת מורה לבגרות באנגלית. טכניקות מוכחות, בשביל הציון הכי גבוה שאפשר.',
-			pressureStats: [
-				{ value: '20', label: 'שנות ניסיון באנגלית' },
-				{ value: 'מבחני אמת', label: 'מבחנים נבחרים בתנאי בגרות אמיתיים' }
-			],
-			methodKicker: 'השיטה',
-			methodTitle: 'ככה עוברים את הבגרות.',
-			methodBody: 'השיטות לפיצוח הבגרות שמורים לבגרות מכירים, ורוב התלמידים לא שומעים עליהן.',
-			methods: [
-				{
-					tag: 'קריאה · Module C, E, G',
-					title: 'לא צריך להבין כל מילה.',
-					body: 'רוב התלמידים קוראים את כל הטקסט לפני שהם בכלל מתחילים לענות, ומבזבזים זמן יקר. אצלנו זה הפוך.'
-				},
-				{
-					tag: 'בעל פה · COBE',
-					title: 'הסוד הוא לא באנגלית שלכם.',
-					body: 'גם עם רעיון פשוט ומבטא לא מושלם אפשר לקבל ציון גבוה בבעל פה. השאלה היא איך. (בקרוב)'
-				},
-				{
-					tag: 'אוצר מילים · Module E',
-					title: 'שכחתם מילה? מצוין.',
-					body: 'במקום לשנן כמו תוכי, לומדים ומבינים את המילה יותר ויותר, כל פעם קצת.'
-				},
-				{
-					tag: 'כתיבה · Module C, G',
-					title: 'אף אחד לא נולד יודע לכתוב חיבור.',
-					body: 'גם תלמידים חזקים קופאים מול דף ריק. כאן תלמדו מה לכתוב עוד לפני שהתחלתם את החיבור.'
-				}
-			],
-			methodDemo: {
-				question: ['Why did the', 'last family', 'leave?'],
-				passage: ['In 1998, the', 'last family', 'moved out,', 'because the school closed.'],
-				stuck: 'In my project I found that... um...',
-				pivot: "I don't remember the exact number, but what matters is...",
-				vocab: {
-					word: 'improve',
-					gloss: 'לשפר',
-					// [day, before, the word's form, after]
-					contexts: [
-						['Day 1', 'I want to ', 'improve', ' my grade.'],
-						['Day 3', 'The weather ', 'improved', ' by noon.'],
-						['Day 8', 'a big ', 'improvement', ' in her English']
+				],
+				literature: 'ספרות: בקרוב',
+				art: {
+					essay: ['I believe that...', 'because...', 'For example, ...', 'In conclusion, ...'],
+					question: 'Why did the family leave?',
+					passage: [
+						'The village was quiet.',
+						'In 1998 the last family left,',
+						'because the school closed.'
 					]
-				},
-				essay: ['I believe that...', 'because...', 'For example, ...', 'In conclusion, ...']
+				}
 			},
-			perksKicker: 'מה מקבלים',
-			perksTitle: 'כל ההכנה לבגרות, במקום אחד.',
-			perksBody: 'בוחרים מסלול ומתחילים לתרגל עוד היום, מהטלפון או מהמחשב.',
-			perks: [
-				{
-					title: 'כל החומר כלול',
-					body: 'שיעורים, אוצר מילים ומבחנים במבנה של הבגרות.'
-				},
-				{
-					title: 'הקול שלכם משנה',
-					body: 'אנחנו בונים את זה בשבילכם. ספרו לנו מה חסר, ונבנה את זה.'
-				},
-				{ title: 'ההתקדמות נשמרת', body: 'הכול שמור בחשבון ועובר איתכם בין הטלפון למחשב.' }
-			],
-			finalTitle: 'הבגרות שלכם מתחילה כאן.',
-			finalBody: 'שיעור אחד, כמה מילים, ואתם כבר יודעים יותר מאתמול.'
+			feedback: {
+				kicker: 'משוב מדויק',
+				title: 'לא רק נכון או לא נכון',
+				body: 'על כל תשובה מקבלים הסבר: מה עבד, מה חסר ואיך לתקן. נסו בעצמכם:',
+				prompt: 'בחרו את המילה שמשלימה את המשפט',
+				question: 'The village school closed, so the last family ______ in 1998.',
+				options: [
+					{
+						text: 'moved out',
+						correct: true,
+						note: 'בית הספר נסגר, ולכן (so) המשפחה עזבה. moved out = עברו לגור במקום אחר.'
+					},
+					{
+						text: 'moved in',
+						correct: false,
+						note: 'moved in זה לעבור לגור במקום. אבל המילה so מראה תוצאה: בית הספר נסגר, אז מה הגיוני שקרה?'
+					},
+					{
+						text: 'stayed',
+						correct: false,
+						note: 'stayed = נשארו. בית ספר שנסגר הוא סיבה לעזוב, לא להישאר. חפשו את ההפך.'
+					},
+					{
+						text: 'built',
+						correct: false,
+						note: 'built = בנו. חסר כאן מה בנו, וגם המשמעות לא מתאימה לבית ספר שנסגר.'
+					}
+				],
+				right: 'מעולה!',
+				almost: 'כמעט',
+				retry: 'נסו שוב'
+			},
+			exam: {
+				kicker: 'תנאי אמת',
+				title: 'קשה באימון. קל בבגרות.',
+				body: 'מבחנים במבנה של הבגרות, עם שעון ובלי עזרים. מתרגלים את הלחץ מראש, וביום עצמו כבר אין הפתעות.',
+				clockLabel: 'מבחן מודול E',
+				question: 'שאלה 4 מתוך 9',
+				familiar: 'הבחינה כבר מרגישה מוכרת'
+			},
+			words: {
+				kicker: 'אוצר מילים',
+				title: 'מילים שנשארות',
+				body: 'מנוע חזרות חכם מחזיר כל מילה בדיוק כשהיא מתחילה להישכח. כך זוכרים יותר מילים, לאורך זמן, ומבינים אותן באמת.',
+				word: 'to get rid of',
+				meaning: 'להיפטר מ-',
+				example: 'It is hard to get rid of old habits.',
+				flip: 'הקישו כדי להפוך את הכרטיס',
+				flipBack: 'הקישו כדי לחזור למילה',
+				memory: 'זיכרון',
+				reviews: ['יום 1', 'יום 3', 'יום 7', 'יום 14']
+			},
+			progress: {
+				kicker: 'התקדמות',
+				title: 'רואים את השיפור, שבוע אחרי שבוע',
+				body: 'לוח התקדמות מראה איפה אתם עומדים ומה הצעד הבא. עקביות ושיפור שאפשר למדוד הם המפתח להצלחה.',
+				scoreLabel: 'ממוצע במבחנים',
+				score: 86,
+				weeks: ['שבוע 1', 'שבוע 2', 'שבוע 3', 'שבוע 4', 'שבוע 5', 'שבוע 6'],
+				bars: [58, 64, 61, 72, 79, 86],
+				streak: '4 ימי תרגול השבוע',
+				next: 'הצעד הבא: חיבור אחד במודול G'
+			},
+			cobe: {
+				kicker: 'בעל פה · COBE',
+				title: 'מדברים אנגלית בביטחון',
+				body: 'מודול מיוחד לבחינה בעל פה: מתרגלים דיבור אמיתי מול AI שמכוון למטרה של הבחינה, ועושים מבחני COBE מלאים. המטרה היא ביטחון ושטף.',
+				soon: 'בקרוב'
+			},
+			founder: {
+				kicker: 'פגישה שבועית',
+				title: 'כל שבוע, פנים אל פנים',
+				body: 'פגישת וידאו שבועית בקבוצה קטנה. שואלים כל מה שלא ברור, ועובדים בדיוק על מה שכל אחד צריך. אצלנו כל תלמיד נראה.',
+				name: 'ד״ר אמיל הלון',
+				initials: 'א״ה',
+				role: 'דוקטור לספרות אנגלית · 20 שנה של הוראת אנגלית',
+				facts: ['קבוצה קטנה', '4 פגישות בחודש', 'פחות משליש ממחיר מורה פרטי']
+			},
+			final: {
+				title: 'מוכנים לגשת לבגרות אחרי שכבר עברתם אותה?',
+				body: 'בוחרים מסלול ומתחילים עוד היום.',
+				cta: 'לבחירת מסלול'
+			}
 		},
 		/** /schools: the organizations' front door (schools, learning centers, municipalities). */
 		schools: {
@@ -765,7 +743,8 @@ export const he = {
 		join: 'כניסה לשיעור',
 		joining: 'נכנסים...',
 		frameTitle: 'שיעור הווידאו',
-		waitingHint: 'בכניסה תחכו רגע עד שהמורה יכניס אתכם. המיקרופון והמצלמה כבויים, ומדליקים כשרוצים.',
+		waitingHint:
+			'בכניסה תחכו רגע עד שהמורה יכניס אתכם. המיקרופון והמצלמה כבויים, ומדליקים כשרוצים.',
 		end: 'סיום השיעור לכולם',
 		endConfirm: 'לסיים את השיעור לכולם? כל המשתתפים יוצאו, ואי אפשר יהיה להיכנס שוב.',
 		endYes: 'כן, לסיים',

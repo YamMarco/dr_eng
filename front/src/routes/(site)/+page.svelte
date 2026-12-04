@@ -1,58 +1,28 @@
 <script lang="ts">
+	import './landing.css';
 	import {
 		ArrowLeft,
-		BookOpen,
-		Bus,
-		Coffee,
-		Flame,
-		Heart,
-		Layers,
-		Mic,
-		PenLine,
-		RefreshCw,
-		Sparkles,
-		Timer,
-		Trophy
+		Laptop,
+		MessageCircleQuestion,
+		Smartphone,
+		Users,
+		Video
 	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import Button from '$lib/components/Button.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
-	import LadderArt from '$lib/site/LadderArt.svelte';
-	import MediaFrame from '$lib/site/MediaFrame.svelte';
-	import MethodDemo, { type DemoKind } from '$lib/site/MethodDemo.svelte';
-	import PhoneMock from '$lib/site/PhoneMock.svelte';
-	import PulseLine from '$lib/site/PulseLine.svelte';
-	import StepVignette from '$lib/site/StepVignette.svelte';
-	import { homeMedia } from '$lib/site/media';
 	import { reveal } from '$lib/site/reveal';
+	import ExamClock from '$lib/site/home/ExamClock.svelte';
+	import FeedbackQuiz from '$lib/site/home/FeedbackQuiz.svelte';
+	import HeroPhone from '$lib/site/home/HeroPhone.svelte';
+	import ProgressCard from '$lib/site/home/ProgressCard.svelte';
+	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
+	import WordFlip from '$lib/site/home/WordFlip.svelte';
 
-	// Public front door: what this is, why it works, one way in (a plan).
-	// Everything else lives in /app.
-
+	// Public front door: what EngUp is and why it works, one way in (a plan).
 	let t = $derived(i18n.dict.site.home);
-
-	const momentArt = {
-		break: { icon: Coffee, tone: 'gold' },
-		bus: { icon: Bus, tone: 'teal' },
-		evening: { icon: PenLine, tone: 'navy' },
-		exam: { icon: Timer, tone: 'sunset' },
-		oral: { icon: Mic, tone: 'teal' }
-	} as const;
-	const momentChipIcons = {
-		break: Layers,
-		bus: BookOpen,
-		evening: Sparkles,
-		exam: Timer,
-		oral: Mic
-	};
-	const perkIcons = [BookOpen, Heart, RefreshCw];
-
-	// Per method card, in the order of `t.methods`.
-	const methodDemos: DemoKind[] = ['anchor', 'rescue', 'vocab', 'essay'];
-
-	let moments = $derived(t.moments);
-	let methods = $derived(t.methods.map((method, i) => ({ ...method, demo: methodDemos[i] })));
+	const plans = resolve('/plans');
 </script>
 
 <svelte:head>
@@ -61,293 +31,280 @@
 	<meta property="og:title" content={t.metaTitle} />
 	<meta property="og:description" content={t.metaDescription} />
 	<meta property="og:type" content="website" />
+	<link rel="preload" as="image" href="/home/cafe.webp" />
 </svelte:head>
 
-{#snippet kicker(text: string, dark = false)}
-	<span class="text-sm font-bold tracking-wide {dark ? 'text-brand' : 'text-brand-dark'} uppercase"
-		>{text}</span
-	>
+{#snippet kicker(text: string)}
+	<span class="text-sm font-bold tracking-wide text-brand-dark">{text}</span>
 {/snippet}
 
-<main class="flex flex-1 flex-col overflow-x-clip">
-	<!-- Hero -->
-	<section
-		class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-16 lg:pb-24"
-	>
-		<div class="flex flex-col items-start gap-6">
+{#snippet heading(k: string, title: string, body: string)}
+	<div class="flex flex-col gap-3">
+		{@render kicker(k)}
+		<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-5xl">
+			{title}
+		</h2>
+		<p class="max-w-[36em] text-lg text-pretty text-muted">{body}</p>
+	</div>
+{/snippet}
+
+<main class="landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
+	<!-- 1. Hero -->
+	<section class="relative">
+		<div class="hero-stage">
+			<div class="hero-frame">
+				<img src="/home/cafe.webp" alt={t.heroAlt} width="1376" height="768" fetchpriority="high" />
+				<div class="hero-screen"><HeroPhone t={t.phone} /></div>
+			</div>
+			<div class="hero-veil" aria-hidden="true"></div>
+		</div>
+		<div class="hero-copy">
+			<span
+				class="self-start rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-semibold text-brand-dark motion-safe:animate-rise"
+				>{t.heroKicker}</span
+			>
 			<h1
-				class="text-[2.6rem] leading-[1.08] font-black tracking-tight text-balance motion-safe:animate-rise sm:text-6xl lg:text-7xl"
+				class="text-[2.5rem] leading-[1.05] font-black tracking-tight text-balance motion-safe:animate-rise sm:text-6xl xl:text-7xl"
 				style="animation-delay: {staggerDelay(1)}ms"
 			>
-				{t.titleLead}
-				<span class="mark-stroke">{t.titleMark}</span>
-				{t.titleTail}
+				{t.titleLead} <span class="text-brand">{t.titleMark}</span>
 			</h1>
 			<p
-				class="max-w-xl text-lg leading-relaxed text-muted motion-safe:animate-rise sm:text-xl"
+				class="max-w-[34em] text-lg text-pretty text-muted motion-safe:animate-rise sm:text-xl"
 				style="animation-delay: {staggerDelay(2)}ms"
 			>
 				{t.intro}
 			</p>
 			<div
-				class="w-full max-w-xs motion-safe:animate-rise"
+				class="flex flex-wrap items-center gap-x-6 gap-y-3 motion-safe:animate-rise"
 				style="animation-delay: {staggerDelay(3)}ms"
 			>
-				<Button href={resolve('/plans')}>{t.ctaHero}</Button>
+				<Button href={plans} class="sm:w-auto sm:px-8">{t.ctaPlans}</Button>
+				<a
+					href="#pace"
+					class="min-h-11 content-center border-b-2 border-ink/25 font-semibold transition hover:border-brand"
+					>{t.ctaHow}</a
+				>
 			</div>
 		</div>
+	</section>
 
-		<!-- On a phone: photo on top, the mock rising over its lower part. Desktop: photo at
-		     the start (right), the mock overlapping its inner edge. Either way the face stays clear. -->
-		<div class="relative mx-auto w-full max-w-md lg:max-w-none">
-			<MediaFrame
-				media={homeMedia.hero}
-				alt={t.heroAlt}
-				tone="teal"
-				eager
-				shade={false}
-				class="relative aspect-square w-full rounded-[2.5rem] shadow-xl motion-safe:animate-rise lg:absolute lg:inset-y-0 lg:inset-s-0 lg:aspect-auto lg:w-[60%]"
-			/>
+	<!-- 2. Your pace, anywhere -->
+	<section id="pace" class="scroll-mt-20 bg-surface py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal} class="flex flex-col gap-6">
+				{@render heading(t.pace.kicker, t.pace.title, t.pace.body)}
+				<ul class="flex flex-wrap gap-2">
+					{#each t.pace.chips as chip (chip)}
+						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
+							{chip}
+						</li>
+					{/each}
+				</ul>
+			</div>
 			<div
-				class="float-slow relative z-10 -mt-[38%] flex justify-center motion-safe:animate-rise lg:mt-0 lg:justify-end lg:py-12"
-				style="animation-delay: 150ms"
+				{@attach reveal}
+				class="relative flex items-end justify-center gap-4 sm:gap-6"
+				aria-hidden="true"
 			>
-				<PhoneMock />
-			</div>
-			<span
-				class="float-chip absolute inset-e-0 top-[29%] z-20 flex items-center gap-2 rounded-2xl bg-surface px-3 py-2 text-sm font-bold shadow-xl ring-1 ring-line sm:-inset-e-2 lg:-inset-e-4 lg:top-20"
-				style="--chip-delay: 700ms"
-			>
-				<span class="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft">
-					<Trophy size={16} class="text-accent" aria-hidden="true" />
-				</span>
-				<span class="flex flex-col leading-tight">
-					<span class="text-base tabular" dir="ltr">86</span>
-					<span class="text-xs font-semibold text-muted">{t.mock.chipScore}</span>
-				</span>
-			</span>
-			<span
-				class="float-chip absolute inset-s-0 bottom-28 z-20 flex items-center gap-2 rounded-2xl bg-surface px-3 py-2 text-sm font-bold shadow-xl ring-1 ring-line sm:-inset-s-2 lg:inset-s-auto lg:-inset-e-4 lg:bottom-24"
-				style="--chip-delay: 900ms"
-			>
-				<span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft">
-					<Layers size={16} class="text-brand-dark" aria-hidden="true" />
-				</span>
-				<span class="flex flex-col leading-tight">
-					<span class="text-base tabular" dir="ltr">{t.mock.chipWordsCount}</span>
-					<span class="text-xs font-semibold text-muted">{t.mock.chipWords}</span>
-				</span>
-			</span>
-			<span
-				class="float-chip absolute inset-s-4 bottom-6 z-20 flex items-center gap-1.5 rounded-full bg-overlay px-3 py-1.5 text-xs font-bold text-white shadow-xl"
-				style="--chip-delay: 1100ms"
-			>
-				<Flame size={14} class="text-accent" aria-hidden="true" />
-				<span dir="ltr" class="tabular">3/4</span>
-				{t.mock.chipStreak}
-			</span>
-		</div>
-	</section>
-
-	<!-- Moments -->
-	<!-- Phone: a swipeable row that peeks the next card. Desktop: a bento, the first moment
-	     tall at the start, the other four in a 2x2 beside it. -->
-	<section class="mx-auto flex w-full max-w-6xl flex-col gap-8 pb-20 lg:pb-28">
-		<header {@attach reveal} class="flex flex-col gap-2 px-4 sm:px-6">
-			{@render kicker(t.momentsKicker)}
-			<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.momentsTitle}</h2>
-			<p class="text-lg text-muted">{t.momentsBody}</p>
-		</header>
-		<!-- Focusable so keyboard users can scroll the cards sideways on phones. -->
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<ul
-			tabindex="0"
-			aria-label={t.momentsTitle}
-			class="scrollbar-none flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overflow-y-hidden px-4 pb-2 focus-visible:-outline-offset-2 sm:scroll-px-6 sm:px-6 lg:grid lg:h-[40rem] lg:grid-cols-3 lg:grid-rows-2 lg:gap-4 lg:overflow-visible lg:pb-0"
-		>
-			{#each moments as moment, i (moment.id)}
-				{@const art = momentArt[moment.id as keyof typeof momentArt]}
-				{@const ChipIcon = momentChipIcons[moment.id as keyof typeof momentChipIcons]}
-				<li
-					{@attach reveal}
-					style="--reveal-delay: {i * 80}ms"
-					class="group relative aspect-[3/4] w-[78%] shrink-0 snap-start sm:w-80 lg:aspect-auto lg:w-auto {i ===
-					0
-						? 'lg:row-span-2'
-						: ''}"
-				>
-					<MediaFrame
-						media={homeMedia[moment.id]}
-						alt={moment.alt}
-						tone={art.tone}
-						icon={art.icon}
-						zoom
-						class="relative h-full w-full rounded-4xl shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-xl"
-					/>
-					<span
-						class="absolute inset-x-5 top-5 text-2xl font-black tracking-tight text-white drop-shadow-md {i ===
-						0
-							? 'lg:text-4xl'
-							: ''}">{moment.when}</span
-					>
-					<span
-						class="absolute inset-s-4 bottom-4 flex items-center gap-2.5 rounded-2xl bg-surface/95 py-2 ps-2 pe-3.5 text-sm font-bold shadow-lg backdrop-blur transition-transform duration-300 group-hover:-translate-y-1"
-					>
-						<span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft">
-							<ChipIcon size={16} class="text-brand-dark" aria-hidden="true" />
-						</span>
-						{moment.chip}
-					</span>
-				</li>
-			{/each}
-		</ul>
-	</section>
-
-	<!-- How it works -->
-	<section class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-20 sm:px-6 lg:pb-28">
-		<div {@attach reveal} class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-			<header class="flex max-w-2xl flex-col gap-2">
-				{@render kicker(t.loopKicker)}
-				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.loopTitle}</h2>
-			</header>
-			<LadderArt />
-		</div>
-		<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-			{#each t.steps as step, i (step.title)}
-				<li
-					{@attach reveal}
-					style="--reveal-delay: {i * 90}ms"
-					class="group flex flex-col gap-4 rounded-4xl bg-surface p-4 shadow-sm ring-1 ring-line/70 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
-				>
-					<StepVignette step={i} />
-					<div class="flex flex-col gap-1 px-1 pb-1">
-						<span class="flex items-center gap-2 text-lg font-extrabold">
-							<span
-								class="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-sm text-white tabular"
-								>{i + 1}</span
+				<!-- laptop -->
+				<div class="flex w-[64%] flex-col items-center">
+					<div class="w-full rounded-t-2xl border-[6px] border-b-0 border-ink/85 bg-canvas p-3">
+						<div class="flex flex-col gap-2 rounded-lg bg-surface p-3">
+							<span class="flex items-center gap-2 text-sm font-bold"
+								><Laptop size={16} class="text-brand" />{t.pace.lesson}</span
 							>
-							{step.title}
-						</span>
-						<p class="leading-relaxed text-muted">{step.body}</p>
+							<span class="h-2 overflow-hidden rounded-full bg-line"
+								><span class="sync-fill block h-full rounded-full bg-brand"></span></span
+							>
+							<span class="h-2 w-4/5 rounded-full bg-line"></span>
+							<span class="h-2 w-3/5 rounded-full bg-line"></span>
+						</div>
 					</div>
-				</li>
-			{/each}
-		</ol>
-	</section>
-
-	<!-- Built by a teacher: the trust claim -->
-	<section class="px-3 pb-20 sm:px-6 lg:pb-28">
-		<div
-			{@attach reveal}
-			class="relative mx-auto flex max-w-6xl flex-col gap-10 overflow-hidden rounded-[2.5rem] bg-overlay px-6 py-14 text-white ring-1 ring-white/10 sm:px-12 lg:py-20"
-		>
-			<div
-				class="pointer-events-none absolute -inset-e-24 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl"
-				aria-hidden="true"
-			></div>
-			<div
-				class="pointer-events-none absolute -inset-s-20 -bottom-32 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
-				aria-hidden="true"
-			></div>
-			<div class="relative flex max-w-3xl flex-col gap-5">
-				{@render kicker(t.pressureKicker, true)}
-				<h2 class="text-5xl font-black tracking-tight whitespace-pre-line sm:text-7xl lg:text-8xl">
-					{t.pressureTitle}
-				</h2>
-				<p class="max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">{t.pressureBody}</p>
+					<div class="h-3 w-[112%] rounded-b-xl bg-ink/85"></div>
+				</div>
+				<!-- phone -->
+				<div class="w-[26%] rounded-[1.4rem] bg-ink/90 p-1.5">
+					<div class="flex aspect-[9/17] flex-col gap-2 rounded-[1.05rem] bg-surface p-2.5">
+						<span class="mx-auto h-1.5 w-8 rounded-full bg-ink/80"></span>
+						<span class="flex items-center gap-1 text-[11px] font-bold"
+							><Smartphone size={12} class="text-brand" />{t.pace.lesson}</span
+						>
+						<span class="h-1.5 overflow-hidden rounded-full bg-line"
+							><span class="sync-fill block h-full rounded-full bg-brand"></span></span
+						>
+						<span class="h-1.5 w-4/5 rounded-full bg-line"></span>
+						<span class="mt-auto h-6 rounded-lg bg-brand"></span>
+					</div>
+				</div>
+				<span
+					class="sync-dot absolute top-[38%] size-3 rounded-full bg-brand shadow-[0_0_0_6px_var(--color-brand-soft)]"
+				></span>
+				<span
+					class="sync-toast absolute inset-x-0 -top-4 mx-auto w-fit rounded-full bg-ink px-3 py-1.5 text-sm font-semibold text-canvas"
+					>{t.pace.saved}</span
+				>
 			</div>
-			<ul class="relative grid max-w-3xl grid-cols-2 gap-4 sm:gap-8">
-				{#each t.pressureStats as stat, i (stat.label)}
-					<li
-						{@attach reveal}
-						style="--reveal-delay: {i * 90}ms"
-						class="flex flex-col gap-1 border-s-2 border-brand ps-3 sm:ps-5"
-					>
-						<span class="text-3xl leading-tight font-black text-brand tabular sm:text-6xl">
-							{stat.value}
-						</span>
-						<span class="text-sm leading-snug font-semibold text-white/75 sm:text-base">
-							{stat.label}
-						</span>
-					</li>
-				{/each}
-			</ul>
-			<div class="relative text-brand"><PulseLine /></div>
 		</div>
 	</section>
 
-	<!-- Method -->
-	<section class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-20 sm:px-6 lg:pb-28">
-		<header {@attach reveal} class="flex max-w-2xl flex-col gap-2">
-			{@render kicker(t.methodKicker)}
-			<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.methodTitle}</h2>
-			<p class="text-lg text-muted">{t.methodBody}</p>
-		</header>
-		<ul class="grid gap-4 sm:grid-cols-2">
-			{#each methods as method, i (method.title)}
-				<li
-					{@attach reveal}
-					style="--reveal-delay: {i * 90}ms"
-					class="flex flex-col gap-4 rounded-4xl bg-surface p-4 shadow-sm ring-1 ring-line/70 transition duration-200 hover:-translate-y-1 hover:shadow-lg {i ===
-						methods.length - 1 && methods.length % 2
-						? 'sm:col-span-2'
-						: ''}"
-				>
-					<MethodDemo kind={method.demo} />
-					<div class="flex flex-col gap-1 px-1 pb-1">
-						<span class="text-sm font-bold text-brand-dark">{method.tag}</span>
-						<span class="text-xl font-extrabold">{method.title}</span>
-						<p class="leading-relaxed text-muted">{method.body}</p>
-					</div>
-				</li>
-			{/each}
-		</ul>
+	<!-- 3. Techniques -->
+	<section class="py-20 lg:py-28">
+		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
+			<div {@attach reveal}>
+				{@render heading(t.methods.kicker, t.methods.title, t.methods.body)}
+			</div>
+			<div class="grid gap-5 sm:grid-cols-2">
+				{#each t.methods.items as item, i (item.kind)}
+					<article
+						{@attach reveal}
+						style="--reveal-delay: {(i % 2) * 90}ms"
+						class="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6"
+					>
+						<TechniqueArt kind={item.kind} art={t.methods.art} />
+						<div class="flex flex-wrap items-center gap-2">
+							<span class="text-sm font-bold text-brand-dark">{item.tag}</span>
+							{#if item.soon}
+								<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
+									>{t.methods.soon}</span
+								>
+							{/if}
+						</div>
+						<h3 class="text-2xl font-black text-balance">{item.title}</h3>
+						<p class="text-pretty text-muted">{item.body}</p>
+					</article>
+				{/each}
+			</div>
+			<p class="text-center font-semibold text-muted">{t.methods.literature}</p>
+		</div>
 	</section>
 
-	<!-- What you get -->
+	<!-- 4. Precise feedback (try it) -->
+	<section class="bg-surface py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>
+				{@render heading(t.feedback.kicker, t.feedback.title, t.feedback.body)}
+			</div>
+			<div {@attach reveal}><FeedbackQuiz t={t.feedback} /></div>
+		</div>
+	</section>
+
+	<!-- 5. Real exam conditions -->
+	<section class="py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>{@render heading(t.exam.kicker, t.exam.title, t.exam.body)}</div>
+			<div {@attach reveal} class="flex flex-col items-start gap-4">
+				<ExamClock label={t.exam.clockLabel} question={t.exam.question} />
+				<span
+					class="familiar inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-bold text-white"
+				>
+					{t.exam.familiar}
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- 6. Words that stay -->
+	<section class="bg-surface py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>{@render heading(t.words.kicker, t.words.title, t.words.body)}</div>
+			<div {@attach reveal}><WordFlip t={t.words} /></div>
+		</div>
+	</section>
+
+	<!-- 7. Progress -->
+	<section class="py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>
+				{@render heading(t.progress.kicker, t.progress.title, t.progress.body)}
+			</div>
+			<div {@attach reveal}><ProgressCard t={t.progress} /></div>
+		</div>
+	</section>
+
+	<!-- 8. Speaking (COBE), coming soon -->
 	<section class="px-3 pb-20 sm:px-6 lg:pb-28">
 		<div
 			{@attach reveal}
-			class="mx-auto grid max-w-6xl gap-10 rounded-[2.5rem] bg-brand-soft px-6 py-12 sm:px-12 lg:grid-cols-[1fr_1.2fr] lg:py-16"
+			class="mx-auto grid w-full max-w-6xl items-center gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:py-14"
 		>
-			<div class="flex flex-col items-start gap-4">
-				{@render kicker(t.perksKicker)}
-				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">
-					{t.perksTitle}
-				</h2>
-				<p class="text-lg leading-relaxed text-muted">{t.perksBody}</p>
-				<Button href={resolve('/plans')} class="mt-2 sm:w-auto sm:self-start sm:px-8">
-					{t.ctaPerks}
+			<div class="flex flex-col gap-3">
+				<div class="flex items-center gap-2">
+					{@render kicker(t.cobe.kicker)}
+					<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
+						>{t.cobe.soon}</span
+					>
+				</div>
+				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.cobe.title}</h2>
+				<p class="max-w-[36em] text-lg text-pretty text-muted">{t.cobe.body}</p>
+			</div>
+			<TechniqueArt kind="speaking" art={t.methods.art} />
+		</div>
+	</section>
+
+	<!-- 9. Weekly meeting with the founder -->
+	<section class="bg-surface py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal} class="flex flex-col gap-6">
+				{@render heading(t.founder.kicker, t.founder.title, t.founder.body)}
+				<div class="flex items-center gap-4">
+					<!-- Until a photo: swap for <img src=… alt={t.founder.name} class="size-16 rounded-full object-cover" /> -->
+					<span
+						class="grid size-16 shrink-0 place-items-center rounded-full bg-brand text-xl font-black text-white"
+						aria-hidden="true">{t.founder.initials}</span
+					>
+					<div class="flex flex-col">
+						<strong class="text-lg">{t.founder.name}</strong>
+						<span class="text-muted">{t.founder.role}</span>
+					</div>
+				</div>
+				<ul class="flex flex-wrap gap-2">
+					{#each t.founder.facts as fact (fact)}
+						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
+							{fact}
+						</li>
+					{/each}
+				</ul>
+			</div>
+			<div {@attach reveal} class="rounded-3xl bg-ink p-3 shadow-lg" aria-hidden="true">
+				<div class="grid grid-cols-2 gap-2">
+					<div
+						class="call-talk col-span-2 grid aspect-[16/7] place-items-center rounded-2xl bg-brand text-3xl font-black text-white"
+						style="--i: 0"
+					>
+						{t.founder.initials}
+					</div>
+					{#each [Users, MessageCircleQuestion, Users, Video] as Icon, i (i)}
+						<div
+							class="call-talk grid aspect-video place-items-center rounded-xl bg-white/10 text-white/70"
+							style="--i: {i + 1}"
+						>
+							<Icon size={26} />
+						</div>
+					{/each}
+				</div>
+				<div class="flex items-center gap-2 px-1 pt-3 text-sm font-semibold text-white/80">
+					<span class="call-live size-2.5 rounded-full bg-[#7fd1a8]"></span>
+					{t.founder.facts[1]}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 10. Final call to action -->
+	<section class="px-3 py-20 sm:px-6 lg:py-28">
+		<div
+			{@attach reveal}
+			class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center"
+		>
+			<h2 class="text-4xl font-black tracking-tight text-balance sm:text-6xl">{t.final.title}</h2>
+			<p class="text-lg text-muted">{t.final.body}</p>
+			<div class="mt-2 w-full max-w-xs">
+				<Button href={plans}>
+					{t.final.cta}
 					<ArrowLeft size={20} aria-hidden="true" />
 				</Button>
 			</div>
-			<ul class="flex flex-col gap-3">
-				{#each t.perks as perk, i (perk.title)}
-					{@const Icon = perkIcons[i]}
-					<li class="flex items-start gap-4 rounded-3xl bg-surface p-5 shadow-sm">
-						<span
-							class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand text-white"
-						>
-							<Icon size={20} aria-hidden="true" />
-						</span>
-						<span class="flex flex-col gap-0.5">
-							<span class="text-lg font-bold">{perk.title}</span>
-							<span class="leading-relaxed text-muted">{perk.body}</span>
-						</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</section>
-
-	<!-- Final call -->
-	<section
-		class="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 pb-16 text-center sm:px-6"
-	>
-		<div {@attach reveal} class="flex flex-col items-center gap-4">
-			<h2 class="text-4xl font-black tracking-tight text-balance sm:text-6xl">{t.finalTitle}</h2>
-			<p class="max-w-xl text-lg text-muted">{t.finalBody}</p>
-			<div class="mt-2 w-full max-w-xs"><Button href={resolve('/plans')}>{t.ctaFinal}</Button></div>
 		</div>
 	</section>
 </main>

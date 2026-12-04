@@ -30,6 +30,7 @@
 - auth, /api, payments, deps, security audits: read `docs/security.md`
 - privacy/terms/accessibility pages, data facts, refunds, billing policy: read `docs/policies.md`
 - brand, motto, tone, emails/marketing copy: read `docs/brand.md`
+- colors, type, motion, imagery (visual system): read `docs/design-guide.md`
 - writing/editing Svelte code: use the Svelte MCP (list-sections / get-documentation for unfamiliar APIs, svelte-autofixer on the changed component until clean); never for content, docs or plain .ts
 - codebase questions: run `graphify query "<question>"` first when graphify-out/graph.json exists (also `graphify path`, `graphify explain`); after modifying code run `graphify update .`; `/graphify` uses .claude/skills/graphify/SKILL.md
 - docs/ are concise present-state guidelines, no history
