@@ -7,13 +7,15 @@ description: Review or build student-facing UI (Svelte pages/components under fr
 
 Two layers, in this order of authority:
 
-1. **docs/ux-principles.md** - product decisions (goals, tone, exams, gamification, ads,
-   device split, copy). It overrides any generic rule.
-2. **references/web-interface-guidelines.md** - Vercel's code-level checklist (pinned copy).
+1. **frontend-design and ui-ux-pro-max skills** - visual direction and UI/UX rules. They
+   override everything below on any conflict.
+2. **docs/ux-principles.md** - product decisions (goals, tone, exams, gamification, ads,
+   device split, copy). Applies where the skills above are silent.
+3. **references/web-interface-guidelines.md** - Vercel's code-level checklist (pinned copy).
 
 ## Procedure
 
-1. Read docs/ux-principles.md. Name the screen's job: who arrives, from where, the one
+1. Load the frontend-design and ui-ux-pro-max skills, then read docs/ux-principles.md. Name the screen's job: who arrives, from where, the one
    primary action, what "done" looks like, and what comes next (no dead ends).
 2. Check the screen against the principles (section by section).
 3. Check the files against the guidelines, with the overrides below.

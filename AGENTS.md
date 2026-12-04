@@ -24,7 +24,7 @@
 
 # read on demand (plain paths, don't preload)
 - editing content (lessons, exams, modules, COBE): read `docs/content.md`
-- designing/changing student-facing UI: read `docs/ux-principles.md` and use the ui-review skill
+- designing/changing student-facing UI: use the frontend-design and ui-ux-pro-max skills first (they win any conflict), then `docs/ux-principles.md` and the ui-review skill
 - routes (site / app / admin), web vs mobile builds, accounts: read `docs/platform.md`; app-only code must work in the mobile build (no server, call /api via apiFetch)
 - free-text feedback / grading / LLM prompts / rules cascade: read `docs/feedback-framework.md`; prompts live in `front/src/lib/server/prompts/<role>.md` (imported with ?raw)
 - auth, /api, payments, deps, security audits: read `docs/security.md`
