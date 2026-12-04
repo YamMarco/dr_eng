@@ -70,7 +70,7 @@ export const he = {
 			pace: {
 				title: 'לומדים מכל מקום',
 				body: 'בהפסקה, באוטובוס או בערב מול המחשב. ממשיכים בדיוק מאיפה שעצרתם.',
-				chips: ['טלפון ומחשב', 'ממשיכים מאיפה שעצרתם', 'ההתקדמות נשמרת'],
+				chips: ['מותאם לכל מכשיר', 'ממשיכים מאיפה שעצרתם וההתקדמות נשמרת'],
 				lesson: 'שיעור 4 · קריאה'
 			},
 			small: {
@@ -105,11 +105,11 @@ export const he = {
 						soon: false
 					},
 					{
-						kind: 'speaking',
-						tag: 'בעל פה · COBE',
-						title: 'הסוד הוא לא באנגלית שלכם.',
-						body: 'גם עם רעיון פשוט ומבטא לא מושלם אפשר לקבל ציון גבוה בבעל פה. השאלה היא איך.',
-						soon: true
+						kind: 'words',
+						tag: 'אוצר מילים · כל המודולים',
+						title: 'מילים שנשארות.',
+						body: 'מנוע חזרות חכם מחזיר כל מילה בדיוק כשהיא מתחילה להישכח. כך זוכרים יותר מילים, לאורך זמן.',
+						soon: false
 					},
 					{
 						kind: 'feedback',
@@ -120,8 +120,8 @@ export const he = {
 					}
 				],
 				art: {
-					essay: ['I believe that...', 'because...', 'For example, ...'],
-					outline: ['דעה', 'נימוק', 'דוגמה'],
+					essay: ['I believe that...', 'because...', 'For example, ...', 'In conclusion, ...'],
+					outline: ['דעה', 'נימוק', 'דוגמה', 'סיכום'],
 					question: 'Why did the family leave?',
 					questionKey: 'leave',
 					answerKey: 'left',
@@ -140,7 +140,7 @@ export const he = {
 				body: 'מבחנים במבנה של הבגרות, עם שעון ובלי עזרים. מתרגלים את הלחץ מראש, וביום עצמו כבר אין הפתעות.',
 				familiar: 'הבחינה כבר מרגישה מוכרת',
 				trend: {
-					exam: 'מבחן מודול E',
+					exam: 'מודול E',
 					score: 'ציון',
 					time: 'זמן',
 					now: 'עכשיו',
@@ -155,8 +155,6 @@ export const he = {
 				}
 			},
 			words: {
-				title: 'מילים שנשארות',
-				body: 'מנוע חזרות חכם מחזיר כל מילה בדיוק כשהיא מתחילה להישכח. כך זוכרים יותר מילים, לאורך זמן, ומבינים אותן באמת.',
 				word: 'to get rid of',
 				meaning: 'להיפטר מ-',
 				example: 'It is hard to get rid of old habits.',
@@ -170,14 +168,22 @@ export const he = {
 				scoreLabel: 'ממוצע במבחנים',
 				score: 86,
 				weeks: ['שבוע 1', 'שבוע 2', 'שבוע 3', 'שבוע 4', 'שבוע 5', 'שבוע 6'],
-				bars: [58, 64, 61, 72, 79, 86],
-				streak: '4 ימי תרגול השבוע',
-				next: 'הצעד הבא: חיבור אחד במודול G'
+				bars: [58, 64, 68, 72, 79, 86],
+				streak: 'ימים ברצף'
 			},
 			cobe: {
 				title: 'מדברים אנגלית בביטחון',
 				body: 'מודול מיוחד לבחינה בעל פה: מתרגלים דיבור אמיתי מול AI שמכוון למטרה של הבחינה, ועושים מבחני COBE מלאים. המטרה היא ביטחון ושטף.',
-				soon: 'בקרוב'
+				soon: 'בקרוב',
+				voiceLabel: 'ניתוח הדיבור שלכם - לדעת מה ואיך השתפרתם',
+				chat: {
+					label: 'תרגול COBE או שיחה על נושא שלכם',
+					turns: [
+						{ me: false, text: 'What do you usually do after school?' },
+						{ me: true, text: '0:06' },
+						{ me: false, text: 'Nice! Why do you like it?' }
+					]
+				}
 			},
 			founder: {
 				title: 'כל שבוע, פנים אל פנים',
@@ -185,12 +191,13 @@ export const he = {
 				name: 'ד״ר אמיל הלון',
 				initials: 'א״ה',
 				role: 'דוקטור לספרות אנגלית · 20 שנה של הוראת אנגלית',
+				call: { teacher: 'אמיל', students: ['נועה', 'איתי', 'מאיה', 'דניאל'] },
 				facts: ['קבוצה קטנה', '4 פגישות בחודש', 'פחות משליש ממחיר מורה פרטי']
 			},
 			final: {
-				title: 'מוכנים לגשת לבגרות אחרי שכבר עברתם אותה?',
-				body: 'בוחרים מסלול ומתחילים עוד היום.',
-				cta: 'לבחירת מסלול'
+				title: 'עדיין לא מוכנים?',
+				body: 'בחרו את המסלול שלכם שיעשה לכם את הבגרות.',
+				cta: 'התחילו עכשיו'
 			}
 		},
 		/** /schools: the organizations' front door (schools, learning centers, municipalities). */

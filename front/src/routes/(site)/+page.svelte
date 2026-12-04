@@ -3,10 +3,7 @@
 	import {
 		ArrowLeft,
 		Check,
-		Clock,
-		MessageCircleQuestion,
-		Users,
-		Video
+		Clock
 	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import Button from '$lib/components/Button.svelte';
@@ -14,7 +11,9 @@
 	import { staggerDelay } from '$lib/motion';
 	import { reveal } from '$lib/site/reveal';
 	import AnywhereMap from '$lib/site/home/AnywhereMap.svelte';
+	import CobeChat from '$lib/site/home/CobeChat.svelte';
 	import ExamTrend from '$lib/site/home/ExamTrend.svelte';
+	import MeetingCall from '$lib/site/home/MeetingCall.svelte';
 	import HeroPhone from '$lib/site/home/HeroPhone.svelte';
 	import ProgressCard from '$lib/site/home/ProgressCard.svelte';
 	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
@@ -154,7 +153,13 @@
 						style="--reveal-delay: {(i % 2) * 90}ms"
 						class="flex flex-col gap-1"
 					>
-						<TechniqueArt kind={item.kind} art={t.methods.art} />
+						{#if item.kind === 'words'}
+							<div class="grid h-36 place-items-center overflow-hidden px-4 py-2">
+								<div class="w-[17rem] max-w-full"><WordMemory t={t.words} compact /></div>
+							</div>
+						{:else}
+							<TechniqueArt kind={item.kind} art={t.methods.art} />
+						{/if}
 						<div class="flex flex-col gap-1.5">
 							<div class="flex flex-wrap items-center gap-2">
 								<span class="text-sm font-bold text-brand-dark">{item.tag}</span>
@@ -193,14 +198,6 @@
 		</div>
 	</section>
 
-	<!-- 5. Words that stay -->
-	<section class="bg-surface py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal}>{@render heading(t.words.title, t.words.body)}</div>
-			<div {@attach reveal}><WordMemory t={t.words} /></div>
-		</div>
-	</section>
-
 	<!-- 6. Progress -->
 	<section class="py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
@@ -215,16 +212,22 @@
 	<section class="px-3 pb-20 sm:px-6 lg:pb-28">
 		<div
 			{@attach reveal}
-			class="mx-auto grid w-full max-w-6xl items-center gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:py-14"
+			class="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:py-14"
 		>
 			<div class="flex flex-col gap-3">
 				<span class="w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
 					>{t.cobe.soon}</span
 				>
 				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.cobe.title}</h2>
-				<p class="max-w-[36em] text-lg text-pretty text-muted">{t.cobe.body}</p>
+				<p class="max-w-[44em] text-lg text-pretty text-muted">{t.cobe.body}</p>
 			</div>
-			<TechniqueArt kind="speaking" art={t.methods.art} />
+			<div class="grid gap-4 sm:grid-cols-2">
+				<div class="flex h-48 flex-col gap-1.5 overflow-hidden rounded-3xl bg-surface px-4 pt-3">
+					<span class="text-xs font-bold text-muted">{t.cobe.voiceLabel}</span>
+					<TechniqueArt kind="speaking" art={t.methods.art} />
+				</div>
+				<CobeChat t={t.cobe.chat} />
+			</div>
 		</div>
 	</section>
 
@@ -252,28 +255,7 @@
 					{/each}
 				</ul>
 			</div>
-			<div {@attach reveal} class="rounded-3xl bg-ink p-3 shadow-lg" aria-hidden="true">
-				<div class="grid grid-cols-2 gap-2">
-					<div
-						class="call-talk col-span-2 grid aspect-[16/7] place-items-center rounded-2xl bg-brand text-3xl font-black text-white"
-						style="--i: 0"
-					>
-						{t.founder.initials}
-					</div>
-					{#each [Users, MessageCircleQuestion, Users, Video] as Icon, i (i)}
-						<div
-							class="call-talk grid aspect-video place-items-center rounded-xl bg-white/10 text-white/70"
-							style="--i: {i + 1}"
-						>
-							<Icon size={26} />
-						</div>
-					{/each}
-				</div>
-				<div class="flex items-center gap-2 px-1 pt-3 text-sm font-semibold text-white/80">
-					<span class="call-live size-2.5 rounded-full bg-[#7fd1a8]"></span>
-					{t.founder.facts[1]}
-				</div>
-			</div>
+			<div {@attach reveal}><MeetingCall t={{ ...t.founder.call, footer: t.founder.facts[1] }} /></div>
 		</div>
 	</section>
 

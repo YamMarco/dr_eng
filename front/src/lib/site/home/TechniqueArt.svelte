@@ -178,6 +178,11 @@
 	.ta-step {
 		font-size: 0.7rem;
 	}
+	.b3 {
+		--c: color-mix(in oklab, var(--color-brand), black 35%);
+		z-index: 3;
+	}
+	/* loose pile: each brick starts tossed to a different spot, then snaps in */
 	@media (prefers-reduced-motion: no-preference) {
 		.b0 {
 			animation: ta-b0 6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
@@ -188,47 +193,64 @@
 		.b2 {
 			animation: ta-b2 6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
 		}
+		.b3 {
+			animation: ta-b3 6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+		}
 	}
 	@keyframes ta-b0 {
 		0%,
-		12% {
-			transform: translate(-30%, 70%) rotate(-9deg);
+		10% {
+			transform: translate(-25%, 230%) rotate(-14deg);
 		}
-		22%,
+		20%,
 		86% {
 			transform: none;
 		}
 		96%,
 		100% {
-			transform: translate(-30%, 70%) rotate(-9deg);
+			transform: translate(-25%, 230%) rotate(-14deg);
 		}
 	}
 	@keyframes ta-b1 {
 		0%,
-		30% {
-			transform: translate(30%, -90%) rotate(8deg);
+		24% {
+			transform: translate(28%, 120%) rotate(11deg);
 		}
-		40%,
+		34%,
 		86% {
 			transform: none;
 		}
 		96%,
 		100% {
-			transform: translate(30%, -90%) rotate(8deg);
+			transform: translate(28%, 120%) rotate(11deg);
 		}
 	}
 	@keyframes ta-b2 {
 		0%,
-		48% {
-			transform: translate(-18%, 30%) rotate(-5deg);
+		38% {
+			transform: translate(-12%, 40%) rotate(-7deg);
 		}
-		58%,
+		48%,
 		86% {
 			transform: none;
 		}
 		96%,
 		100% {
-			transform: translate(-18%, 30%) rotate(-5deg);
+			transform: translate(-12%, 40%) rotate(-7deg);
+		}
+	}
+	@keyframes ta-b3 {
+		0%,
+		52% {
+			transform: translate(18%, -30%) rotate(16deg);
+		}
+		62%,
+		86% {
+			transform: none;
+		}
+		96%,
+		100% {
+			transform: translate(18%, -30%) rotate(16deg);
 		}
 	}
 

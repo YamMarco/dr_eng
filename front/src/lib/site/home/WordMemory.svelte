@@ -11,7 +11,7 @@
 		forget: string;
 		reviews: string[];
 	};
-	let { t }: { t: Words } = $props();
+	let { t, compact = false }: { t: Words; compact?: boolean } = $props();
 
 	// chart box 300x130 (the stage keeps that ratio, so % = chart units)
 	const FORGET = 88;
@@ -86,12 +86,12 @@
 		</svg>
 
 		<div
-			class="card absolute flex flex-col items-center justify-center gap-2 rounded-3xl bg-brand p-4 text-center text-white"
+			class="card absolute flex flex-col items-center justify-center rounded-3xl bg-brand text-center text-white {compact ? 'gap-0.5 p-2' : 'gap-2 p-4'}"
 		>
-			<span class="text-2xl font-black sm:text-3xl" lang="en" dir="ltr">{t.word}</span>
+			<span class="font-black {compact ? 'text-lg' : 'text-2xl sm:text-3xl'}" lang="en" dir="ltr">{t.word}</span>
 			<span class="meaning flex flex-col items-center gap-1">
-				<span class="text-xl font-black sm:text-2xl">{t.meaning}</span>
-				<span class="text-xs opacity-90 sm:text-sm" lang="en" dir="ltr">{t.example}</span>
+				<span class="font-black {compact ? 'text-base' : 'text-xl sm:text-2xl'}">{t.meaning}</span>
+				<span class="opacity-90 {compact ? 'text-[10px]' : 'text-xs sm:text-sm'}" lang="en" dir="ltr">{t.example}</span>
 			</span>
 		</div>
 	</div>
