@@ -31,7 +31,7 @@
 		: 'sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur-lg supports-backdrop-filter:bg-canvas/70'}
 >
 	<div
-		class="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 sm:px-6 {home
+		class="mx-auto flex w-full items-center gap-2 px-4 sm:px-6 {home ? 'max-w-7xl' : 'max-w-6xl'} {home
 			? 'py-4 lg:py-6'
 			: 'py-2.5'}"
 	>
@@ -64,7 +64,7 @@
 				<span class="signed-in">{t.navApp}</span>
 				<span class="signed-out">{t.navEnter}</span>
 			</a>
-			<span class="hidden md:block {home ? 'text-[0.55em] md:ms-2' : 'text-[0.8em] md:ms-4'}">
+			<span class="hidden md:block {home ? 'text-[0.55em] md:ms-2 md:me-2' : 'text-[0.8em] md:ms-4'}">
 				<ThemeSwitch
 					vertical
 					label={t.themeToggle}

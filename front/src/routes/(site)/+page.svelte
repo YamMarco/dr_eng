@@ -2,9 +2,9 @@
 	import './landing.css';
 	import {
 		ArrowLeft,
-		Laptop,
+		Check,
+		Clock,
 		MessageCircleQuestion,
-		Smartphone,
 		Users,
 		Video
 	} from '@lucide/svelte';
@@ -13,12 +13,12 @@
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
 	import { reveal } from '$lib/site/reveal';
-	import ExamClock from '$lib/site/home/ExamClock.svelte';
-	import FeedbackQuiz from '$lib/site/home/FeedbackQuiz.svelte';
+	import AnywhereMap from '$lib/site/home/AnywhereMap.svelte';
+	import ExamTrend from '$lib/site/home/ExamTrend.svelte';
 	import HeroPhone from '$lib/site/home/HeroPhone.svelte';
 	import ProgressCard from '$lib/site/home/ProgressCard.svelte';
 	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
-	import WordFlip from '$lib/site/home/WordFlip.svelte';
+	import WordMemory from '$lib/site/home/WordMemory.svelte';
 
 	// Public front door: what EngUp is and why it works, one way in (a plan).
 	let t = $derived(i18n.dict.site.home);
@@ -34,13 +34,8 @@
 	<link rel="preload" as="image" href="/home/cafe.webp" />
 </svelte:head>
 
-{#snippet kicker(text: string)}
-	<span class="text-sm font-bold tracking-wide text-brand-dark">{text}</span>
-{/snippet}
-
-{#snippet heading(k: string, title: string, body: string)}
+{#snippet heading(title: string, body: string)}
 	<div class="flex flex-col gap-3">
-		{@render kicker(k)}
 		<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-5xl">
 			{title}
 		</h2>
@@ -66,7 +61,7 @@
 				{t.titleLead} <span class="text-brand">{t.titleMark}</span>
 			</h1>
 			<p
-				class="max-w-[34em] text-lg text-pretty text-muted motion-safe:animate-rise sm:text-xl"
+				class="max-w-[27em] text-lg text-pretty text-muted motion-safe:animate-rise sm:text-xl"
 				style="animation-delay: {staggerDelay(2)}ms"
 			>
 				{t.intro}
@@ -85,11 +80,11 @@
 		</div>
 	</section>
 
-	<!-- 2. Your pace, anywhere -->
+	<!-- 2. Anywhere -->
 	<section id="pace" class="scroll-mt-20 bg-surface py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal} class="flex flex-col gap-6">
-				{@render heading(t.pace.kicker, t.pace.title, t.pace.body)}
+				{@render heading(t.pace.title, t.pace.body)}
 				<ul class="flex flex-wrap gap-2">
 					{#each t.pace.chips as chip (chip)}
 						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
@@ -98,139 +93,134 @@
 					{/each}
 				</ul>
 			</div>
-			<div
-				{@attach reveal}
-				class="relative flex items-end justify-center gap-4 sm:gap-6"
-				aria-hidden="true"
-			>
-				<!-- laptop -->
-				<div class="flex w-[64%] flex-col items-center">
-					<div class="w-full rounded-t-2xl border-[6px] border-b-0 border-ink/85 bg-canvas p-3">
-						<div class="flex flex-col gap-2 rounded-lg bg-surface p-3">
-							<span class="flex items-center gap-2 text-sm font-bold"
-								><Laptop size={16} class="text-brand" />{t.pace.lesson}</span
-							>
-							<span class="h-2 overflow-hidden rounded-full bg-line"
-								><span class="sync-fill block h-full rounded-full bg-brand"></span></span
-							>
-							<span class="h-2 w-4/5 rounded-full bg-line"></span>
-							<span class="h-2 w-3/5 rounded-full bg-line"></span>
-						</div>
-					</div>
-					<div class="h-3 w-[112%] rounded-b-xl bg-ink/85"></div>
-				</div>
-				<!-- phone -->
-				<div class="w-[26%] rounded-[1.4rem] bg-ink/90 p-1.5">
-					<div class="flex aspect-[9/17] flex-col gap-2 rounded-[1.05rem] bg-surface p-2.5">
-						<span class="mx-auto h-1.5 w-8 rounded-full bg-ink/80"></span>
-						<span class="flex items-center gap-1 text-[11px] font-bold"
-							><Smartphone size={12} class="text-brand" />{t.pace.lesson}</span
+			<div {@attach reveal}><AnywhereMap t={t.pace} /></div>
+		</div>
+	</section>
+
+	<!-- 2b. Small lessons, your pace -->
+	<section class="py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal} class="flex flex-col gap-3" aria-hidden="true">
+				{#each t.small.lessons as lesson, i (lesson.title)}
+					<div
+						class="flex items-center gap-3 rounded-2xl bg-canvas p-4 ring-1 ring-line/70 {i === 1
+							? 'ring-2 ring-brand'
+							: i === 0
+								? 'opacity-70'
+								: ''}"
+					>
+						<span
+							class="grid size-9 shrink-0 place-items-center rounded-full {i === 0
+								? 'bg-brand text-white'
+								: 'bg-brand-soft text-brand-dark'}"
 						>
-						<span class="h-1.5 overflow-hidden rounded-full bg-line"
-							><span class="sync-fill block h-full rounded-full bg-brand"></span></span
-						>
-						<span class="h-1.5 w-4/5 rounded-full bg-line"></span>
-						<span class="mt-auto h-6 rounded-lg bg-brand"></span>
+							{#if i === 0}<Check size={18} />{:else}<Clock size={18} />{/if}
+						</span>
+						<span class="flex min-w-0 flex-1 flex-col">
+							<span class="truncate font-bold">{lesson.title}</span>
+							<span class="text-sm text-muted">{lesson.time}</span>
+						</span>
+						{#if i < 2}
+							<span class="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-dark"
+								>{i === 0 ? t.small.done : t.small.now}</span
+							>
+						{/if}
 					</div>
-				</div>
-				<span
-					class="sync-dot absolute top-[38%] size-3 rounded-full bg-brand shadow-[0_0_0_6px_var(--color-brand-soft)]"
-				></span>
-				<span
-					class="sync-toast absolute inset-x-0 -top-4 mx-auto w-fit rounded-full bg-ink px-3 py-1.5 text-sm font-semibold text-canvas"
-					>{t.pace.saved}</span
-				>
+				{/each}
+			</div>
+			<div {@attach reveal} class="flex flex-col gap-6">
+				{@render heading(t.small.title, t.small.body)}
+				<ul class="flex flex-wrap gap-2">
+					{#each t.small.chips as chip (chip)}
+						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
+							{chip}
+						</li>
+					{/each}
+				</ul>
 			</div>
 		</div>
 	</section>
 
 	<!-- 3. Techniques -->
-	<section class="py-20 lg:py-28">
+	<section class="bg-surface py-20 lg:py-28">
 		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
 			<div {@attach reveal}>
-				{@render heading(t.methods.kicker, t.methods.title, t.methods.body)}
+				{@render heading(t.methods.title, t.methods.body)}
 			</div>
-			<div class="grid gap-5 sm:grid-cols-2">
+			<div class="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:gap-x-20">
 				{#each t.methods.items as item, i (item.kind)}
 					<article
 						{@attach reveal}
 						style="--reveal-delay: {(i % 2) * 90}ms"
-						class="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6"
+						class="flex flex-col gap-1"
 					>
 						<TechniqueArt kind={item.kind} art={t.methods.art} />
-						<div class="flex flex-wrap items-center gap-2">
-							<span class="text-sm font-bold text-brand-dark">{item.tag}</span>
-							{#if item.soon}
-								<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
-									>{t.methods.soon}</span
-								>
-							{/if}
+						<div class="flex flex-col gap-1.5">
+							<div class="flex flex-wrap items-center gap-2">
+								<span class="text-sm font-bold text-brand-dark">{item.tag}</span>
+								{#if item.soon}
+									<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
+										>{t.methods.soon}</span
+									>
+								{/if}
+							</div>
+							<h3 class="text-2xl font-black text-balance">{item.title}</h3>
+							<p class="text-pretty text-muted">{item.body}</p>
 						</div>
-						<h3 class="text-2xl font-black text-balance">{item.title}</h3>
-						<p class="text-pretty text-muted">{item.body}</p>
 					</article>
 				{/each}
 			</div>
-			<p class="text-center font-semibold text-muted">{t.methods.literature}</p>
 		</div>
 	</section>
 
-	<!-- 4. Precise feedback (try it) -->
-	<section class="bg-surface py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal}>
-				{@render heading(t.feedback.kicker, t.feedback.title, t.feedback.body)}
-			</div>
-			<div {@attach reveal}><FeedbackQuiz t={t.feedback} /></div>
-		</div>
-	</section>
-
-	<!-- 5. Real exam conditions -->
+	<!-- 4. Real exam conditions -->
 	<section class="py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal}>{@render heading(t.exam.kicker, t.exam.title, t.exam.body)}</div>
-			<div {@attach reveal} class="flex flex-col items-start gap-4">
-				<ExamClock label={t.exam.clockLabel} question={t.exam.question} />
+			<div {@attach reveal} class="flex flex-col items-start gap-6">
+				{@render heading(t.exam.title, t.exam.body)}
 				<span
 					class="familiar inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-bold text-white"
 				>
 					{t.exam.familiar}
 				</span>
 			</div>
+			<div
+				{@attach reveal}
+				class="rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6"
+			>
+				<ExamTrend t={t.exam.trend} />
+			</div>
 		</div>
 	</section>
 
-	<!-- 6. Words that stay -->
+	<!-- 5. Words that stay -->
 	<section class="bg-surface py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal}>{@render heading(t.words.kicker, t.words.title, t.words.body)}</div>
-			<div {@attach reveal}><WordFlip t={t.words} /></div>
+			<div {@attach reveal}>{@render heading(t.words.title, t.words.body)}</div>
+			<div {@attach reveal}><WordMemory t={t.words} /></div>
 		</div>
 	</section>
 
-	<!-- 7. Progress -->
+	<!-- 6. Progress -->
 	<section class="py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal}>
-				{@render heading(t.progress.kicker, t.progress.title, t.progress.body)}
+				{@render heading(t.progress.title, t.progress.body)}
 			</div>
 			<div {@attach reveal}><ProgressCard t={t.progress} /></div>
 		</div>
 	</section>
 
-	<!-- 8. Speaking (COBE), coming soon -->
+	<!-- 7. Speaking (COBE), coming soon -->
 	<section class="px-3 pb-20 sm:px-6 lg:pb-28">
 		<div
 			{@attach reveal}
 			class="mx-auto grid w-full max-w-6xl items-center gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:py-14"
 		>
 			<div class="flex flex-col gap-3">
-				<div class="flex items-center gap-2">
-					{@render kicker(t.cobe.kicker)}
-					<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
-						>{t.cobe.soon}</span
-					>
-				</div>
+				<span class="w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
+					>{t.cobe.soon}</span
+				>
 				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.cobe.title}</h2>
 				<p class="max-w-[36em] text-lg text-pretty text-muted">{t.cobe.body}</p>
 			</div>
@@ -238,11 +228,11 @@
 		</div>
 	</section>
 
-	<!-- 9. Weekly meeting with the founder -->
+	<!-- 8. Weekly meeting with the founder -->
 	<section class="bg-surface py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal} class="flex flex-col gap-6">
-				{@render heading(t.founder.kicker, t.founder.title, t.founder.body)}
+				{@render heading(t.founder.title, t.founder.body)}
 				<div class="flex items-center gap-4">
 					<!-- Until a photo: swap for <img src=… alt={t.founder.name} class="size-16 rounded-full object-cover" /> -->
 					<span
@@ -287,7 +277,7 @@
 		</div>
 	</section>
 
-	<!-- 10. Final call to action -->
+	<!-- 9. Final call to action -->
 	<section class="px-3 py-20 sm:px-6 lg:py-28">
 		<div
 			{@attach reveal}
