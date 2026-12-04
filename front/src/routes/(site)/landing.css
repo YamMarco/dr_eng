@@ -18,6 +18,7 @@
 	position: relative;
 	overflow: hidden;
 	container-type: size;
+	width: 100%;
 	height: min(100svh, 60vw);
 	min-height: 36rem;
 }
@@ -87,11 +88,10 @@
 	filter: brightness(0.7) saturate(0.95);
 }
 @media (max-width: 1023px) {
+	/* Explicit heights (no aspect-ratio + max-height: that combo shrinks the width). */
 	.hero-stage {
-		height: auto;
-		aspect-ratio: 4 / 5;
-		max-height: 68svh;
-		min-height: 0;
+		height: min(125vw, 68svh);
+		min-height: 20rem;
 	}
 	.hero-frame {
 		--fx: 0.1;
@@ -108,7 +108,7 @@
 }
 @media (min-width: 640px) and (max-width: 1023px) {
 	.hero-stage {
-		aspect-ratio: 16 / 10;
+		height: min(62.5vw, 70svh);
 	}
 	.hero-frame {
 		--fx: 0.3;

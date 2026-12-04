@@ -41,16 +41,16 @@
 		<nav
 			aria-label={t.siteNav}
 			class="flex items-center gap-1 {home
-				? 'rounded-full bg-canvas/75 px-2 py-1 shadow-sm ring-1 ring-line/60 backdrop-blur-md'
+				? 'gap-0 rounded-full bg-canvas/75 px-1.5 shadow-sm ring-1 ring-line/60 backdrop-blur-md'
 				: ''}"
 		>
 			{#each links as link (link.href)}
 				<a
 					href={link.href}
 					aria-current={page.url.pathname === link.href ? 'page' : undefined}
-					class="min-h-11 content-center rounded-xl px-1 text-sm font-semibold whitespace-nowrap transition duration-100 hover:bg-line/60 hover:text-ink active:scale-[0.98] aria-[current=page]:text-ink min-[380px]:px-1.5 sm:px-3 {home
-						? 'rounded-full text-ink sm:text-base'
-						: 'text-muted'}"
+					class="content-center rounded-xl px-1 text-sm font-semibold whitespace-nowrap transition duration-100 hover:bg-line/60 hover:text-ink active:scale-[0.98] aria-[current=page]:text-ink min-[380px]:px-1.5 sm:px-3 {home
+						? 'min-h-10 rounded-full text-ink'
+						: 'min-h-11 text-muted'}"
 				>
 					{link.label}
 				</a>
@@ -58,13 +58,13 @@
 			<a
 				href={resolve('/app')}
 				class={home
-					? 'min-h-11 content-center rounded-full px-2 text-sm font-bold whitespace-nowrap text-brand-dark transition duration-100 hover:bg-brand-soft active:scale-[0.98] sm:px-3 sm:text-base'
+					? 'min-h-10 content-center rounded-full px-2 text-sm font-bold whitespace-nowrap text-brand-dark transition duration-100 hover:bg-brand-soft active:scale-[0.98] sm:px-3'
 					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98] min-[380px]:px-4'}
 			>
 				<span class="signed-in">{t.navApp}</span>
 				<span class="signed-out">{t.navEnter}</span>
 			</a>
-			<span class="hidden text-[0.8em] md:ms-4 md:block">
+			<span class="hidden md:block {home ? 'text-[0.55em] md:ms-2' : 'text-[0.8em] md:ms-4'}">
 				<ThemeSwitch
 					vertical
 					label={t.themeToggle}

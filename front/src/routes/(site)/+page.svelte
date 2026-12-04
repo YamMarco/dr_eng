@@ -59,12 +59,8 @@
 			<div class="hero-veil" aria-hidden="true"></div>
 		</div>
 		<div class="hero-copy">
-			<span
-				class="self-start rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-semibold text-brand-dark motion-safe:animate-rise"
-				>{t.heroKicker}</span
-			>
 			<h1
-				class="text-[2.5rem] leading-[1.05] font-black tracking-tight text-balance motion-safe:animate-rise sm:text-6xl xl:text-7xl"
+				class="text-[2.5rem] leading-[1.05] font-black tracking-tight text-balance motion-safe:animate-rise sm:text-5xl lg:text-6xl xl:text-7xl"
 				style="animation-delay: {staggerDelay(1)}ms"
 			>
 				{t.titleLead} <span class="text-brand">{t.titleMark}</span>
