@@ -18,13 +18,26 @@
 	position: relative;
 	overflow: hidden;
 	container-type: size;
-	height: min(86svh, 56vw);
-	min-height: 34rem;
+	height: min(100svh, 60vw);
+	min-height: 36rem;
+}
+/* Soft top fade so the floating header (logo, link pill) reads over the photo. */
+.hero-stage::after {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 9rem;
+	pointer-events: none;
+	background: linear-gradient(
+		to bottom,
+		color-mix(in oklab, var(--color-canvas), transparent 35%),
+		transparent
+	);
 }
 /* The photo frame covers the stage like object-fit: cover, so the phone screen can be
    placed in the photo's own coordinates (percent of the frame). */
 .hero-frame {
-	--fx: 0.5;
+	--fx: 0.05; /* crop the empty bokeh side, keep the people and the phone in frame */
 	position: absolute;
 	top: 50%;
 	aspect-ratio: 1376 / 768;
@@ -68,6 +81,7 @@
 	flex-direction: column;
 	justify-content: center;
 	gap: 1.5rem;
+	padding-top: 5rem; /* clears the floating header */
 }
 :root[data-theme='dark'] .hero-frame > img {
 	filter: brightness(0.7) saturate(0.95);
