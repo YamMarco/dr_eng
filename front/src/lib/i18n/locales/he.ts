@@ -48,185 +48,238 @@ export const he = {
 		home: {
 			metaTitle: 'EngUp - מורה פרטי לאנגלית משלכם',
 			metaDescription:
-				'הכנה לבגרות באנגלית ב־4 או 5 יחידות: טכניקה למינימום סטרס ומקסימום ציון, מבחנים בתנאי אמת ופידבק מיידי ואישי.',
-			titleLead: 'מגיעים לבגרות אחרי שכבר',
-			titleMark: 'עברתם',
-			titleTail: 'אותה.',
+				'הכנה לבגרות באנגלית ב-4 או 5 יחידות: שיעורים של כמה דקות, הטכניקות של מורים לבגרות, מבחנים בתנאי אמת ומשוב מדויק על כל תשובה.',
+			titleLead: 'לגשת לבגרות',
+			titleMark: 'אחרי שכבר עברתם אותה',
 			intro:
-				'לא סתם פותרים: מקבלים טכניקה למינימום סטרס ומקסימום ציון במבחן, כל זאת עם פידבק מיידי ואישי.',
-			ctaHero: 'התחילו עכשיו',
-			ctaPerks: 'לבחירת מסלול',
-			ctaFinal: 'בואו נתחיל',
-			heroAlt: 'תלמידה לומדת אנגלית בטלפון',
-			mock: {
-				label: 'תצוגה של מסך הבית באפליקציה',
-				greeting: 'בוקר טוב!',
-				week: 'השבוע: 3 מתוך 4 ימים',
-				continueTitle: 'The Lost Village',
-				continueSub: 'מודול C · קריאה',
-				modules: [
-					{ name: 'מודול C', hook: 'מבחן שכדאי לעשות עכשיו', score: '86', bar: 82 },
-					{ name: 'מודול E', hook: '12 מילים לחזרה היום', score: '72', bar: 56 },
-					{ name: 'בעל פה', hook: 'עוד 3 שיעורים עד המבחן', score: '', bar: 24, cobe: true },
-					// Fills the third row while COBE is closed.
-					{ name: 'מודול G', hook: 'חיבור אחד עד היעד השבועי', score: '', bar: 30 }
-				],
-				untested: 'טרם',
-				chipScore: 'שיא חדש במבחן',
-				chipWords: 'מילים לחזרה',
-				chipWordsCount: '12',
-				chipStreak: 'ימים השבוע'
+				'שיעורים של כמה דקות, טכניקות שמורים לבגרות 4 ו-5 יחידות מלמדים, ומשוב מיידי על כל תשובה. איפה ומתי שנוח לכם.',
+			ctaPlans: 'לבחירת מסלול',
+			ctaHow: 'איך זה עובד',
+			// The terms' 7-day full refund (plans.ts GUARANTEE); the condition stays next to it.
+			guarantee: 'לא מתאים? 7 ימים ראשונים זיכוי מלא בלי שאלות*',
+			guaranteeFine: '* ברכישה הראשונה',
+			heroAlt: 'שני תלמידים מחייכים בבית קפה בתל אביב. היא מראה בטלפון תרגיל שפתרה נכון.',
+			// The live screen on the phone in the hero photo (a real lesson question).
+			phone: {
+				title: 'מילות תוכן: התפתחות ולמידה',
+				explain: 'הסבר',
+				round: 'סבב 3 מתוך 5',
+				chip: 'תרגיל: שאלה אמריקאית',
+				question: 'Schools and universities are part of the ______ system.',
+				options: ['education', 'skills', 'educate', 'improve'],
+				verdict: 'מעולה!',
+				next: 'הבא'
 			},
-			momentsKicker: 'רגעים קטנים, התקדמות גדולה',
-			momentsTitle: 'חמש דקות פה, עשר דקות שם.',
-			momentsBody: 'הלמידה מתאימה את עצמה ליום שלכם, לא להפך.',
-			moments: [
-				{ id: 'break', when: 'בהפסקה', chip: '8 מילים לחזרה', alt: 'תלמידים צוחקים בהפסקה בחוץ' },
-				{
-					id: 'bus',
-					when: 'באוטובוס',
-					chip: 'שיעור של 4 דקות',
-					alt: 'תלמיד עם אוזניות ברכבת, טלפון ביד'
-				},
-				{
-					id: 'evening',
-					when: 'בערב, ליד המחשב',
-					chip: 'משוב על החיבור',
-					alt: 'תלמידה עם אוזניות כותבת לאור מנורה'
-				},
-				{
-					id: 'exam',
-					when: 'שבוע לפני הבגרות',
-					chip: 'מבחן מלא · 75 דקות',
-					alt: 'תלמידות מתרגלות מבחן בכיתה'
-				},
-				{
-					id: 'oral',
-					when: 'לפני הבגרות בעל פה',
-					chip: 'הקלטה ומשוב (בקרוב)',
-					alt: 'תלמידה מדברת בטלפון ומחייכת'
+			pace: {
+				lesson: 'שיעור 4 · קריאה'
+			},
+			// Handwriting scan (writing tasks): photo of the page -> text in the app -> feedback.
+			scan: {
+				title: 'כותבים על דף, כמו בבחינה',
+				body: 'בבגרות כותבים ביד, גם אצלנו. מצלמים את הדף, הטקסט עולה לאפליקציה ומקבלים עליו משוב כמו בבגרות.',
+				demo: {
+					title: 'סריקת כתב יד',
+					page: 'עמוד 1',
+					aim: 'כל הדף בתוך המסגרת',
+					reading: 'קוראים את כתב היד',
+					ready: 'שליחה למשוב',
+					// The handwritten page, one entry per written line.
+					heading: 'Summer Jobs',
+					lines: [
+						'I believe that teens',
+						'should work in the',
+						'summer, because it',
+						'teaches them about',
+						'money. For example,',
+						'my brother saved',
+						'enough to buy a bike.'
+					]
 				}
-			],
-			loopKicker: 'המסלול',
-			loopTitle: 'שלוש שנים של אנגלית. מיומנות קטנה אחת בכל פעם.',
-			steps: [
-				{
-					title: 'שיעורים קצרים, בקצב שלכם',
-					body: 'הסבר קצר ותרגול מיד אחריו, עד שזה יושב. בלי לחכות לכיתה.'
-				},
-				{
-					title: 'מילים שלא נשכחות',
-					body: 'כל 856 המילים של מודול E מחכות לכם, וכל מילה חוזרת בדיוק לפני שאתם שוכחים אותה.'
-				},
-				{
-					title: 'מבחנים בתנאי אמת',
-					body: 'טיימר, ציון ושאלות במבנה של הבגרות. ביום עצמו אין הפתעות.'
-				},
-				{
-					title: 'משוב, לא רק ציון',
-					body: 'כל תשובה, גם פתוחה, מקבלת הסבר מה חסר ואיך לתקן. מיד.'
+			},
+			// "Anywhere" and "small lessons" as one section.
+			fits: {
+				title: 'לומדים מכל מקום, בקצב שלכם',
+				body: 'שיעורים של כמה דקות, נושא אחד בכל פעם. בהפסקה, באוטובוס או בערב מול המחשב, וממשיכים בדיוק מאיפה שעצרתם.'
+			},
+			methods: {
+				title: 'לא רק מה לענות, אלא איך לחשוב',
+				body: 'השיטות לפיצוח הבגרות, עכשיו בשיעורים קצרצרים, בקצב שלכם',
+				soon: 'בקרוב',
+				items: [
+					{
+						kind: 'writing',
+						tag: 'כתיבה · Module C, G',
+						title: 'אף אחד לא נולד יודע לכתוב חיבור.',
+						body: 'גם תלמידים חזקים קופאים מול דף ריק. כאן לומדים מה לכתוב עוד לפני שמתחילים את החיבור.',
+						soon: false
+					},
+					{
+						kind: 'reading',
+						tag: 'קריאה · Module C, E, G',
+						title: 'לא צריך להבין כל מילה.',
+						body: 'רוב התלמידים קוראים את כל הטקסט לפני שהם עונים, ומבזבזים זמן יקר. אצלנו מתחילים מהשאלה.',
+						soon: false
+					},
+					{
+						kind: 'words',
+						tag: 'אוצר מילים · כל המודולים',
+						title: 'מילים שנשארות.',
+						body: 'מנוע חזרות חכם מחזיר כל מילה בדיוק כשהיא מתחילה להישכח. כך זוכרים יותר מילים, לאורך זמן.',
+						soon: false
+					},
+					{
+						kind: 'feedback',
+						tag: 'משוב · כל המודולים',
+						title: 'לא רק נכון או לא נכון.',
+						body: 'על כל תשובה מקבלים הסבר: מה עבד, מה חסר ואיך לתקן.',
+						soon: false
+					}
+				],
+				art: {
+					essay: ['I believe that...', 'because...', 'For example, ...', 'In conclusion, ...'],
+					outline: ['דעה', 'נימוק', 'דוגמה', 'סיכום'],
+					metrics: ['ביטחון', 'שטף', 'אוצר מילים', 'מבנה'],
+					fbQuestion: 'The school closed, so the family ___.',
+					fbWrong: 'moved in',
+					fbRight: 'moved out',
+					fbAlmost: 'כמעט. so מראה תוצאה: מה קורה כשבית הספר נסגר?',
+					fbGood: 'נכון! בית הספר נסגר, אז המשפחה עזבה.'
 				}
-			],
-			vignette: {
-				tipWord: 'eventually',
-				tipMeaning: 'בסוף',
-				tipLabel: 'הסבר',
-				question: 'The plan _____ worked.',
-				options: ['eventually', 'weird', 'attach'],
-				lessonProgress: 'התקדמות בשיעור',
-				cardWord: 'to get rid of',
-				cardMeaning: 'להיפטר מ־',
+			},
+			exam: {
+				title: 'קשה באימון. קל בבגרות.',
+				body: 'מבחנים ברמה ותנאי בגרות, עם שעון והכל, איפה אתם רוצים. מתרגלים את הלחץ מראש, וביום עצמו כבר אין הפתעות.',
+				familiar: 'הבחינה כבר מרגישה מוכרת',
+				trend: {
+					exam: 'מודול E',
+					score: 'ציון',
+					time: 'זמן',
+					now: 'עכשיו',
+					daysAgo: 'לפני {n} ימים',
+					attempts: [
+						{ days: 30, score: 62, time: '74:30' },
+						{ days: 23, score: 70, time: '71:10' },
+						{ days: 15, score: 67, time: '72:40' },
+						{ days: 9, score: 78, time: '66:15' },
+						{ days: 3, score: 83, time: '61:50' }
+					]
+				}
+			},
+			words: {
+				word: 'to get rid of',
+				meaning: 'להיפטר מ-',
+				example: 'It is hard to get rid of old habits.',
 				memory: 'זיכרון',
 				forget: 'כאן שוכחים',
-				reviewDays: ['יום 1', 'יום 3', 'יום 7', 'יום 14'],
-				timerLabel: 'מבחן מודול E',
-				timerQuestion: (n: number) => `שאלה ${n} מתוך 9`,
-				feedbackQuestion:
-					"Why did Maya's family leave the village? Give TWO reasons. (lines 10-14)",
-				feedbackAnswers: [
+				reviews: ['יום 1', 'יום 3', 'יום 7', 'יום 14']
+			},
+			progress: {
+				title: 'רואים את השיפור, שבוע אחרי שבוע',
+				body: 'לוח התקדמות מראה איפה אתם עומדים ומה הצעד הבא. עקביות ושיפור שאפשר למדוד הם המפתח להצלחה.',
+				scoreLabel: 'ממוצע במבחנים',
+				score: 86,
+				weeks: ['שבוע 1', 'שבוע 2', 'שבוע 3', 'שבוע 4', 'שבוע 5', 'שבוע 6'],
+				bars: [58, 64, 68, 72, 79, 86],
+				// Volume of work: practice rounds done in each week (the bar height, on the y axis).
+				rounds: [6, 9, 13, 18, 24, 31],
+				roundsNote: 'סבבי תרגול שהושלמו',
+				streak: 'ימים ברצף'
+			},
+			cobe: {
+				title: 'מדברים אנגלית בביטחון',
+				body: 'מודול מיוחד לבחינה בעל פה: מתרגלים דיבור אמיתי מול AI שמכוון למטרה של הבחינה, ועושים מבחני COBE מלאים. המטרה היא ביטחון ושטף.',
+				soon: 'בקרוב',
+				voiceLabel: 'ניתוח הדיבור שלכם - לדעת מה ואיך השתפרתם',
+				chat: {
+					label: 'תרגול COBE או שיחה על נושא שלכם',
+					turns: [
+						{ me: false, text: 'What do you usually do after school?' },
+						{ me: true, text: '0:06' },
+						{ me: false, text: 'Nice! Why do you like it?' }
+					]
+				}
+			},
+			founder: {
+				title: 'כל שבוע, פנים אל פנים',
+				body: 'פגישת וידאו שבועית בקבוצה קטנה. שואלים כל מה שלא ברור, ועובדים בדיוק על מה שכל אחד צריך. אצלנו כל תלמיד נראה.',
+				name: 'ד״ר אמיל הלון',
+				initials: 'א״ה',
+				role: 'דוקטור לספרות אנגלית · 20 שנה של הוראת אנגלית',
+				call: {
+					teacher: 'אמיל',
+					students: ['נועה', 'איתי', 'מאיה', 'דניאל'],
+					// The photo version: a student at home in the weekly lesson, the call on her laptop.
+					alt: 'תלמידה בבית מרימה יד בשיעור הווידאו השבועי. על המסך המורה משתף לוח עם מילות קישור.',
+					sharing: 'אמיל משתף מסך',
+					// The teacher's whiteboard, in marker; `key` gets circled.
+					board: {
+						title: 'Linking words',
+						rows: [
+							{ en: 'because', gloss: 'reason' },
+							{ en: 'so', gloss: 'result' },
+							{ en: 'although', gloss: 'contrast' }
+						],
+						key: 'so'
+					}
+				},
+				facts: ['קבוצה קטנה', '4 פגישות בחודש', 'פחות משליש ממחיר מורה פרטי'],
+				writtenBy: 'כל שיעור וכל תרגיל באפליקציה נכתבו על ידי מורים אמיתיים, בהובלת ד״ר הלון.',
+				aboutLink: 'להכיר אותנו'
+			},
+			// Private-tutor price anchor; the numbers come from plans.ts.
+			price: {
+				title: 'איכות של מורה פרטי, בשבריר מהמחיר',
+				body: 'מורה אמיתי כל שבוע ותרגול יומי באפליקציה, בפחות משליש ממחיר של שיעור פרטי.',
+				tutor: 'מורה פרטי, שיעור בשבוע',
+				us: 'EngUp קבוצתי, 4 פגישות ואפליקציה',
+				perMonth: '₪ לחודש',
+				cta: 'למסלולים ולמחירים'
+			},
+			parents: {
+				title: 'להורים: בלי הפתעות',
+				body: 'שקיפות מלאה: מה משלמים, מתי יוצא החיוב, ואיך עוצרים אותו בהגדרות, בכל רגע.',
+				soon: 'בקרוב',
+				// What the parent sees, as a feed of notifications.
+				feed: [
 					{
-						answer: 'Because life in the village was boring.',
-						score: '0/8',
-						note: 'זה לא כתוב בטקסט. חפשו בשורות 10-14 מה קרה לבית הספר.'
+						kind: 'billing',
+						title: 'המנוי מתחדש בעוד 7 ימים',
+						body: 'נזכיר במייל לפני כל חיוב.',
+						action: 'ביטול בהגדרות',
+						done: 'בוטל. הגישה נשארת עד סוף התקופה',
+						soon: false
 					},
 					{
-						answer: 'The school closed.',
-						score: '4/8',
-						note: 'נכון, אבל ביקשו שתי סיבות. מה עוד כתוב שם על העבודה של האבא?'
+						kind: 'privacy',
+						title: 'סביבה סגורה, בלי פרסומות',
+						body: 'הפרטיות של התלמידים נשמרת.',
+						action: '',
+						done: '',
+						soon: false
 					},
 					{
-						answer: 'The school closed, and her father lost his job at the mine.',
-						score: '8/8',
-						note: 'מצוין: שתי סיבות, שתיהן מהטקסט, ובמילים שלכם.'
+						kind: 'report',
+						title: 'דוח התקדמות חודשי, ישר למייל',
+						body: 'בכל חודש מגיע סיכום: מה תרגלו, איפה השתפרו ומה הצעד הבא.',
+						// The email that arrives: sender, time, subject, preview.
+						sender: 'EngUp',
+						time: '08:00',
+						subject: 'אלוף! הציון הממוצע של דניאל עלה ב-12 נקודות החודש',
+						preview: 'הדוח החודשי שלכם מוכן: מה תרגלו, איפה השתפרו ומה הצעד הבא...',
+						action: '',
+						done: '',
+						soon: true
 					}
 				]
 			},
-			pressureKicker: 'הגישה שלנו',
-			pressureTitle: 'קשה באימון.\nקל בבגרות.',
-			pressureBody:
-				'כל חלק באפליקציה נבנה בהדרכת מורה לבגרות באנגלית. טכניקות מוכחות, בשביל הציון הכי גבוה שאפשר.',
-			pressureStats: [
-				{ value: '20', label: 'שנות ניסיון באנגלית' },
-				{ value: 'מבחני אמת', label: 'מבחנים נבחרים בתנאי בגרות אמיתיים' }
-			],
-			methodKicker: 'השיטה',
-			methodTitle: 'ככה עוברים את הבגרות.',
-			methodBody: 'השיטות לפיצוח הבגרות שמורים לבגרות מכירים, ורוב התלמידים לא שומעים עליהן.',
-			methods: [
-				{
-					tag: 'קריאה · Module C, E, G',
-					title: 'לא צריך להבין כל מילה.',
-					body: 'רוב התלמידים קוראים את כל הטקסט לפני שהם בכלל מתחילים לענות, ומבזבזים זמן יקר. אצלנו זה הפוך.'
-				},
-				{
-					tag: 'בעל פה · COBE',
-					title: 'הסוד הוא לא באנגלית שלכם.',
-					body: 'גם עם רעיון פשוט ומבטא לא מושלם אפשר לקבל ציון גבוה בבעל פה. השאלה היא איך. (בקרוב)'
-				},
-				{
-					tag: 'אוצר מילים · Module E',
-					title: 'שכחתם מילה? מצוין.',
-					body: 'במקום לשנן כמו תוכי, לומדים ומבינים את המילה יותר ויותר, כל פעם קצת.'
-				},
-				{
-					tag: 'כתיבה · Module C, G',
-					title: 'אף אחד לא נולד יודע לכתוב חיבור.',
-					body: 'גם תלמידים חזקים קופאים מול דף ריק. כאן תלמדו מה לכתוב עוד לפני שהתחלתם את החיבור.'
-				}
-			],
-			methodDemo: {
-				question: ['Why did the', 'last family', 'leave?'],
-				passage: ['In 1998, the', 'last family', 'moved out,', 'because the school closed.'],
-				stuck: 'In my project I found that... um...',
-				pivot: "I don't remember the exact number, but what matters is...",
-				vocab: {
-					word: 'improve',
-					gloss: 'לשפר',
-					// [day, before, the word's form, after]
-					contexts: [
-						['Day 1', 'I want to ', 'improve', ' my grade.'],
-						['Day 3', 'The weather ', 'improved', ' by noon.'],
-						['Day 8', 'a big ', 'improvement', ' in her English']
-					]
-				},
-				essay: ['I believe that...', 'because...', 'For example, ...', 'In conclusion, ...']
-			},
-			perksKicker: 'מה מקבלים',
-			perksTitle: 'כל ההכנה לבגרות, במקום אחד.',
-			perksBody: 'בוחרים מסלול ומתחילים לתרגל עוד היום, מהטלפון או מהמחשב.',
-			perks: [
-				{
-					title: 'כל החומר כלול',
-					body: 'שיעורים, אוצר מילים ומבחנים במבנה של הבגרות.'
-				},
-				{
-					title: 'הקול שלכם משנה',
-					body: 'אנחנו בונים את זה בשבילכם. ספרו לנו מה חסר, ונבנה את זה.'
-				},
-				{ title: 'ההתקדמות נשמרת', body: 'הכול שמור בחשבון ועובר איתכם בין הטלפון למחשב.' }
-			],
-			finalTitle: 'הבגרות שלכם מתחילה כאן.',
-			finalBody: 'שיעור אחד, כמה מילים, ואתם כבר יודעים יותר מאתמול.'
+			final: {
+				title: 'עדיין לא מוכנים?',
+				body: 'בחרו את המסלול שלכם שיעשה לכם את הבגרות.',
+				cta: 'התחילו עכשיו',
+				// While the 7-day refund is on (plans.ts GUARANTEE); `guaranteeFine` under the button.
+				guaranteeTitle: 'עדיין לא אהבתם?',
+				guaranteeBody: 'נסו אותנו ל-7 ימים, ואם לא, קבלו את כספכם חזרה.'
+			}
 		},
 		/** /schools: the organizations' front door (schools, learning centers, municipalities). */
 		schools: {
@@ -394,16 +447,6 @@ export const he = {
 					'מאחורי האפליקציה יש מורים אמיתיים. הם כתבו כל שיעור וכל תרגיל, ובנו משוב איכותי ומדויק לכל תשובה. הם יודעים איפה נתקעים ומה עוזר להתקדם.',
 					'ובחלק מהמסלולים הם גם מלמדים אתכם בשיעור וידאו חי כל שבוע, בקבוצה קטנה: שואלים כל מה שלא ברור, מתרגלים ומתכוננים יחד.'
 				]
-			},
-			{
-				title: 'להורים: מורה אמיתי, בשליש מהמחיר',
-				body: [
-					'כל התכנים נכתבו על ידי ד״ר אמיל הלון, מרצה ומכשיר מורים עם 20 שנות הוראה לבגרות ב־4 ו־5 יחידות.',
-					'בנוסף ד״ר הלון מעביר שיעורי וידאו חיים בקבוצות פרטניות, בהן כל תלמיד מקבל את החיזוק וההשלמות שהוא צריך.',
-					'מנוי תקופתי ותמיד בשליטתכם: תזכורת לפני כל חיוב, דוח התקדמות חודשי.',
-					'כל זאת במעטפת מאובטחת וסגורה השומרת על פרטיות המשתמשים שלנו.'
-				],
-				plansLink: 'למסלולים ולמחירים'
 			}
 		],
 		finalTitle: 'הבגרות היא היעד הקרוב. האנגלית נשארת לכל החיים.',
@@ -1579,7 +1622,7 @@ export const he = {
 	},
 	/** /privacy, /terms and /accessibility. Plain Hebrew a student can read; facts and open items in docs/policies.md. */
 	legal: {
-		updated: 'עודכן לאחרונה: 28.11.2026',
+		updated: 'עודכן לאחרונה: 5.12.2026',
 		contact: 'support@engup.co.il',
 		privacy: {
 			intro:
@@ -1862,7 +1905,8 @@ export const he = {
 					title: 'ביטול והחזר כספי',
 					items: [
 						'דמי ביטול: 5% מהמחיר ששילמתם או 100 ש״ח, הנמוך מביניהם, כפי שקובע חוק הגנת הצרכן.',
-						'רכישה ראשונה בחשבון, תוך 7 ימים: מקבלים את כל הסכום בחזרה, בלי דמי ביטול ובלי ניכוי. הגישה נסגרת עם הביטול.',
+						'רכישה ראשונה, תוך 7 ימים: מקבלים את כל הסכום בחזרה, בלי דמי ביטול ובלי ניכוי. הגישה נסגרת עם הביטול.',
+						'רכישה ראשונה נקבעת לפי כתובת המייל וכרטיס האשראי: מי שכבר רכש אצלנו עם אותו מייל או אותו כרטיס, גם מחשבון אחר, לא זכאי להחזר המלא של 7 הימים, וחל עליו הסעיף הבא.',
 						'תוך 14 יום מהרכישה (ברכישה הראשונה: מהיום השמיני): מקבלים את כל הסכום בחזרה, בניכוי דמי הביטול ושיעורים עם מורה שכבר התקיימו (לפי מחירם במסלול). הגישה נסגרת עם הביטול.',
 						'אחרי 14 יום, במסלולים של 3 חודשים ו-6 חודשים: אפשר לבטל בכל עת, ומקבלים בחזרה את החודשים שעוד לא התחילו, לפי המחיר ששילמתם לחודש, בניכוי דמי הביטול. חודש שכבר התחיל לא מוחזר, והגישה נשארת פתוחה עד סופו.',
 						'דוגמה: שילמתם 894 ש״ח על 6 חודשים וביטלתם אחרי 20 יום. החודש הראשון כבר התחיל, אז מקבלים בחזרה 5 חודשים (745 ש״ח) פחות דמי ביטול (44.70 ש״ח): 700.30 ש״ח.',

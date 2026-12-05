@@ -1,5 +1,5 @@
 // Refund on cancellation (terms "ביטול והחזר כספי"; Consumer Protection Law 14ה, 13ד).
-// The account's first-ever purchase, within 7 days: everything back, no fee.
+// The first-ever purchase (by email or card, any account), within 7 days: everything back, no fee.
 // Within 14 days of payment: everything back, minus the fee and `held` (teacher lessons already
 // given, priced by the caller). After that: the paid months not
 // started yet, at the price actually paid per month; a month that started is not refunded.
@@ -22,7 +22,7 @@ export type RefundOrder = {
 	months: number;
 	paidAt: Date;
 	accessUntil: Date;
-	/** The account's first-ever paid order. */
+	/** The first-ever paid order by this email or this card, on any account (terms). */
 	firstPurchase?: boolean;
 	/** An automatic renewal charge. */
 	renewal?: boolean;

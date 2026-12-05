@@ -20,33 +20,51 @@
 		{ href: resolve('/about'), label: t.navAbout },
 		{ href: resolve('/plans'), label: t.navPlans }
 	]);
+
+	// Home: the header floats transparent over the hero photo, links in a frosted pill.
+	let home = $derived(page.url.pathname === resolve('/'));
 </script>
 
 <header
-	class="sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur-lg supports-backdrop-filter:bg-canvas/70"
+	class={home
+		? 'landing absolute inset-x-0 top-0 z-30'
+		: 'sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur-lg supports-backdrop-filter:bg-canvas/70'}
 >
-	<div class="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-2.5 sm:px-6">
+	<div
+		class="mx-auto flex w-full items-center gap-2 px-4 sm:px-6 {home ? 'max-w-7xl' : 'max-w-6xl'} {home
+			? 'py-4 lg:py-6'
+			: 'py-2.5'}"
+	>
 		<a href={resolve('/')} class="me-auto active:scale-[0.98]">
-			<Logo class="text-xl" />
+			<Logo class={home ? 'text-2xl' : 'text-xl'} />
 		</a>
-		<nav aria-label={t.siteNav} class="flex items-center gap-1">
+		<nav
+			aria-label={t.siteNav}
+			class="flex items-center gap-1 {home
+				? 'gap-0 rounded-full bg-canvas/75 px-1.5 shadow-sm ring-1 ring-line/60 backdrop-blur-md'
+				: ''}"
+		>
 			{#each links as link (link.href)}
 				<a
 					href={link.href}
 					aria-current={page.url.pathname === link.href ? 'page' : undefined}
-					class="min-h-11 content-center rounded-xl px-1 text-sm font-semibold whitespace-nowrap text-muted transition duration-100 hover:bg-line/60 hover:text-ink active:scale-[0.98] aria-[current=page]:text-ink min-[380px]:px-1.5 sm:px-3"
+					class="content-center rounded-xl px-1 text-sm font-semibold whitespace-nowrap transition duration-100 hover:bg-line/60 hover:text-ink active:scale-[0.98] aria-[current=page]:text-ink min-[380px]:px-1.5 sm:px-3 {home
+						? 'min-h-10 rounded-full text-ink'
+						: 'min-h-11 text-muted'}"
 				>
 					{link.label}
 				</a>
 			{/each}
 			<a
 				href={resolve('/app')}
-				class="ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98] min-[380px]:px-4"
+				class={home
+					? 'min-h-10 content-center rounded-full px-2 text-sm font-bold whitespace-nowrap text-brand-dark transition duration-100 hover:bg-brand-soft active:scale-[0.98] sm:px-3'
+					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98] min-[380px]:px-4'}
 			>
 				<span class="signed-in">{t.navApp}</span>
 				<span class="signed-out">{t.navEnter}</span>
 			</a>
-			<span class="hidden text-[0.8em] md:ms-4 md:block">
+			<span class="hidden md:block {home ? 'text-[0.55em] md:ms-2 md:me-2' : 'text-[0.8em] md:ms-4'}">
 				<ThemeSwitch
 					vertical
 					label={t.themeToggle}
