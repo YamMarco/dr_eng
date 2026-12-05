@@ -70,7 +70,7 @@ export const cobeQuizzes: QuizNode[] = [
 						points: 25,
 						targetSeconds: 60,
 						prompt:
-							'Set 1:\n1. Where does the conversation take place, and who is in it?\n2. What problem do the people in the clip have?'
+							'Set 1:\n1. Describe what happens in the clip, from the moment the main character walks into the classroom.\n2. Why do you think the main character decides to take a picture of the answers at the end?'
 					},
 					{
 						type: 'speak',
@@ -78,7 +78,7 @@ export const cobeQuizzes: QuizNode[] = [
 						points: 25,
 						targetSeconds: 60,
 						prompt:
-							'Set 2:\n1. Do you think the solution they chose is a good one? Why or why not?\n2. What would you suggest instead, and why?'
+							'Set 2:\n1. If you were in that classroom, what would you do? Explain why.\n2. Some students say cheating is not a big deal if everyone does it. Do you agree? Why or why not?'
 					}
 				]
 			}
