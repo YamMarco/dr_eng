@@ -28,8 +28,7 @@
 	import { createScreenMode } from '$lib/lesson-screens/mode.svelte';
 	import CobeSet from './CobeSet.svelte';
 	import CobeChoose from './CobeChoose.svelte';
-	import CobeDebug from './CobeDebug.svelte';
-	import { auth } from '$lib/auth.svelte';
+	import { debugStore } from '$lib/debug.svelte';
 	import { CobeRun } from './run.svelte';
 	import type { CobeSessionView } from './types';
 
@@ -78,7 +77,7 @@
 	openPart();
 
 	// The clock: from the server's start, on this device's time.
-	/** Admin debug: moves the clock (CobeDebug). */
+	/** Debug panel: moves the clock. */
 	let skewMs = 0;
 	const left = () => Math.max(0, Math.round((run.endsAt + skewMs - Date.now()) / 1000));
 	let remaining = $state(left());
@@ -237,27 +236,55 @@
 		);
 	}
 
-	// Admin debug shortcuts (CobeDebug).
-	const debug = {
-		part(i: number) {
-			stage = 'exam';
-			run.part = i;
-			openPart();
-		},
-		fake(seconds: number) {
-			if (!currentSet) return;
-			const blob = new Blob([new Uint8Array(2048)], { type: 'audio/webm' });
-			void run.addTake(currentSet.id, blob, seconds);
-		},
-		clock(secondsLeft: number) {
-			skewMs = Date.now() + secondsLeft * 1000 - run.endsAt;
-			remaining = left();
-		},
-		report() {
-			toChoose();
-			void submit();
-		}
-	};
+	// The debug panel's view of this exam (DebugTooltip): jump to a part or the submit screen
+	// (local only: the server's session follows the normal "next part"), fake takes, the clock.
+	$effect(() =>
+		debugStore.attach({
+			get steps() {
+				return [
+					...quiz.parts.map((p) => ({ label: i18n.title(`${quiz.id}.${p.id}`) })),
+					{ label: 'בחירת הקלטות' }
+				];
+			},
+			get current() {
+				return stage === 'exam' ? run.part : quiz.parts.length;
+			},
+			go(i) {
+				if (stage === 'report') return;
+				if (i >= quiz.parts.length) return toChoose();
+				stage = 'exam';
+				run.part = i;
+				openPart();
+			},
+			finish: {
+				label: 'הגשה ודוח',
+				run: () => {
+					if (stage === 'report' || busy) return;
+					toChoose();
+					void submit();
+				}
+			},
+			get extras() {
+				const noSet = stage !== 'exam' || !currentSet;
+				return [
+					{ label: 'הקלטה מדומה 15ש׳', run: () => fakeTake(15), disabled: noSet },
+					{ label: 'הקלטה מדומה 65ש׳', run: () => fakeTake(65), disabled: noSet },
+					{ label: '5 דק׳ לסוף', run: () => setClock(5 * 60) },
+					{ label: '10ש׳ לסוף', run: () => setClock(10) }
+				];
+			}
+		})
+	);
+	/** A silent take: tests the flow; grading it fails (or scores 0 under 20 s). */
+	function fakeTake(seconds: number) {
+		if (!currentSet) return;
+		const blob = new Blob([new Uint8Array(2048)], { type: 'audio/webm' });
+		void run.addTake(currentSet.id, blob, seconds);
+	}
+	function setClock(secondsLeft: number) {
+		skewMs = Date.now() + secondsLeft * 1000 - run.endsAt;
+		remaining = left();
+	}
 
 	beforeNavigate((navigation) => {
 		if (stage === 'report') return;
@@ -388,18 +415,6 @@
 
 		<div class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur">
 			<div class="app-col flex flex-col gap-2">
-				{#if auth.isAdmin}
-					<CobeDebug
-						parts={quiz.parts.length}
-						part={run.part}
-						canFake={stage === 'exam' && !!currentSet}
-						onPart={debug.part}
-						onFake={debug.fake}
-						onClock={debug.clock}
-						onChoose={toChoose}
-						onReport={debug.report}
-					/>
-				{/if}
 				{#if stage === 'choose'}
 					<Button onclick={() => (sheet = 'submit')} disabled={busy}>
 						{busy ? t.submitting : t.submit}

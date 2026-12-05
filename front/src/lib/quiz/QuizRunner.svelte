@@ -17,6 +17,7 @@
 	import { createLessonSession } from '$lib/lesson-screens/session.svelte';
 	import { provideQuizAnswerSlot, type QuizAnswerSlot } from './answers.svelte';
 	import { screensWithIds } from './screenIds';
+	import { debugStore } from '$lib/debug.svelte';
 	import { applyGrades, countedIds, isScored, scoreQuiz, type QuizScore } from './scoring';
 	import { isAnswered } from './choice';
 	import { gradeExam } from '$lib/feedback/gradeExam';
@@ -284,6 +285,29 @@
 		direction = index > entryIndex ? 1 : -1;
 		entryIndex = index;
 	}
+
+	// The debug panel's view of this exam (DebugTooltip): jump to any question, ignoring the
+	// exam's navigation rules, or submit now.
+	$effect(() => {
+		if (preview) return;
+		return debugStore.attach({
+			get steps() {
+				return allEntries.map((e, i) => ({
+					label: `${i + 1} · ${e.screen.type}`,
+					group: i18n.title(`${quiz.id}.${quiz.parts[e.partIndex].id}`)
+				}));
+			},
+			get current() {
+				return entryIndex;
+			},
+			go(i) {
+				if (submitted) return;
+				direction = i < entryIndex ? -1 : 1;
+				entryIndex = Math.max(0, Math.min(i, allEntries.length - 1));
+			},
+			finish: { label: 'הגשה ודוח', run: () => !submitted && submit() }
+		});
+	});
 
 	// Runs once, since durationMinutes is a fixed prop.
 	// The interval checks `submitted` itself each tick rather than the effect

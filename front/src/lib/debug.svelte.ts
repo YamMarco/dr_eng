@@ -4,6 +4,22 @@
 
 import { auth } from './auth.svelte';
 
+/** One step a runner can jump to (a lesson screen, an exam question, a COBE part). */
+export type DebugStep = { label: string; group?: string };
+
+/**
+ * What an open runner (lesson, exam, COBE) gives the one debug panel (DebugTooltip): its steps,
+ * the current one, a jump with no checks or locks, an optional finish and runner-specific actions.
+ * Getters, so the panel stays in step with the runner's state.
+ */
+export type DebugRunner = {
+	readonly steps: DebugStep[];
+	readonly current: number;
+	go: (index: number) => void;
+	finish?: { label: string; run: () => void };
+	readonly extras?: { label: string; run: () => void; disabled?: boolean }[];
+};
+
 const ENABLED_KEY = 'debug-tools-enabled';
 const UNLOCK_ALL_KEY = 'debug-unlock-all';
 
@@ -26,6 +42,17 @@ class DebugStore {
 	/** Bypasses the sequential lock on lesson sub-lessons, for QA. */
 	get unlockAll() {
 		return this.unlockAllFlag && auth.isAdmin;
+	}
+
+	/** The runner on screen, if any (one at a time: the newest wins). */
+	runner = $state.raw<DebugRunner | null>(null);
+
+	/** Registers a runner for the panel; returns the cleanup. Call it in a component's $effect. */
+	attach(runner: DebugRunner): () => void {
+		this.runner = runner;
+		return () => {
+			if (this.runner === runner) this.runner = null;
+		};
 	}
 
 	setEnabled(value: boolean) {

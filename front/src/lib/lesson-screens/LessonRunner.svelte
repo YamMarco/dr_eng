@@ -167,7 +167,7 @@
 	let screenInstance = $state<any>(null);
 	let justFinished = $state(untrack(() => screens.length === 0));
 	// 1 = advancing (next screen slides in from the leading edge), -1 = the
-	// dev-only back shortcut (slides in from the trailing edge instead).
+	// debug panel's jump back (slides in from the trailing edge instead).
 	let direction = $state(1);
 
 	// Counts up from 0 to the final score once the finish screen appears,
@@ -200,7 +200,6 @@
 	// bags — is untouched while it's open). Scored screens are left out: the
 	// sheet is read-only.
 	let prefaceOpen = $state(false);
-	let debugOpen = $state(false);
 	let prefaceScreens = $derived(
 		(lesson?.content.preface ?? []).filter(
 			(s) => s.type !== 'opener' && !isScreenEmpty(s) && countQuestions(s) === 0
@@ -278,6 +277,35 @@
 	$effect(() => {
 		if (justFinished && passed) untrack(() => onPass?.());
 	});
+
+	// The debug panel's view of this lesson (DebugTooltip): jump to any screen, see the result
+	// screen, or mark the round done.
+	$effect(() =>
+		debugStore.attach({
+			get steps() {
+				return screens.map((s, i) => ({
+					label: `${i + 1} · ${s.type}`,
+					group: i >= baseScreens.length ? 'חזרה על טעויות' : undefined
+				}));
+			},
+			get current() {
+				return justFinished ? screens.length - 1 : screenIndex;
+			},
+			go(i) {
+				direction = i < screenIndex ? -1 : 1;
+				score.verdict = null;
+				justFinished = false;
+				screenIndex = Math.max(0, Math.min(i, screens.length - 1));
+			},
+			finish: {
+				label: 'סמן סבב כהושלם',
+				run: () => (hasNextLesson ? onFinishAndContinue() : onFinish())
+			},
+			get extras() {
+				return [{ label: 'למסך התוצאה', run: () => (justFinished = true), disabled: justFinished }];
+			}
+		})
+	);
 
 	function retry() {
 		prefaceSkipped = true;
@@ -447,14 +475,6 @@
 				{:else}
 					<Button onclick={retry}>{i18n.dict.lesson.retryButton}</Button>
 					<Button variant="secondary" onclick={onExit}>{i18n.dict.lesson.backToPath}</Button>
-					{#if debugStore.enabled}
-						{#if hasNextLesson}
-							<Button variant="ghost" onclick={onFinishAndContinue}>
-								השלם והמשך לשיעור הבא (דיבוג)
-							</Button>
-						{/if}
-						<Button variant="ghost" onclick={onFinish}>סמן סבב כהושלם (דיבוג)</Button>
-					{/if}
 				{/if}
 			{:else}
 				{#if score.verdict !== null}
@@ -518,48 +538,5 @@
 			✏️ ערוך מסך זה
 		</a>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
-	{/if}
-
-	{#if debugStore.enabled && !justFinished}
-		<!-- Floating, absolutely positioned so it never affects the footer's
-		     layout — a dev-only shortcut, not part of the real lesson UI. -->
-		<div class="absolute inset-e-4 bottom-40 z-10 flex flex-col items-end gap-1.5">
-			<button
-				type="button"
-				aria-label="כלי דיבוג"
-				aria-expanded={debugOpen}
-				onclick={() => (debugOpen = !debugOpen)}
-				class="flex h-9 w-9 items-center justify-center rounded-full bg-overlay text-base text-white shadow-lg transition active:scale-95"
-			>
-				🐞
-			</button>
-			{#if debugOpen}
-				<button
-					type="button"
-					onclick={() => {
-						direction = -1;
-						screenIndex = Math.max(0, screenIndex - 1);
-					}}
-					disabled={screenIndex === 0}
-					class="rounded-full bg-overlay px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition active:scale-95 disabled:opacity-40"
-				>
-					חזור מסך (דיבוג)
-				</button>
-				<button
-					type="button"
-					onclick={advance}
-					class="rounded-full bg-overlay px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition active:scale-95"
-				>
-					דלג על מסך (דיבוג)
-				</button>
-				<button
-					type="button"
-					onclick={hasNextLesson ? onFinishAndContinue : onFinish}
-					class="rounded-full bg-overlay px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition active:scale-95"
-				>
-					דלג על סבב (דיבוג)
-				</button>
-			{/if}
-		</div>
 	{/if}
 </div>
