@@ -350,6 +350,16 @@
 				oninput={(e) => set('captions', e.currentTarget.value || undefined)}
 				class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
 			/>
+			<p class="text-xs font-bold text-muted">
+				מה נאמר ומה רואים בקליפ (באנגלית; לא מוצג, הבודק משווה אליו את תשובות חלק ג׳)
+			</p>
+			<MarkdownInput
+				bare
+				minRows={3}
+				dir="ltr"
+				value={screen.transcript ?? ''}
+				onInput={(v) => set('transcript', v || undefined)}
+			/>
 			<p class="text-xs font-bold text-muted">שורה מתחת לקליפ (לא חובה)</p>
 			<MarkdownInput
 				bare

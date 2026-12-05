@@ -6,7 +6,7 @@ import type { QuizNode } from '$lib/quiz/types';
 import type { SpeakingVerdict } from '$lib/feedback/types';
 import { cobeSets, examMs } from './exam';
 import { deleteTakes, listTakes, saveTake } from './takes';
-import type { CobeSessionView, CobeSet } from './types';
+import type { CobeExpired, CobeSessionView, CobeSet } from './types';
 
 /** One recording of a set: on this device (`local`) or only the cloud copy (another device). */
 export type RunTake = { id: number; seconds: number; url: string; local: boolean };
@@ -23,7 +23,7 @@ const jsonInit = (method: string, body: unknown): RequestInit => ({
 	body: JSON.stringify(body)
 });
 
-export async function fetchSession(quizId: string): Promise<CobeSessionView | null> {
+export async function fetchSession(quizId: string): Promise<CobeSessionView | CobeExpired | null> {
 	return (await call(`/api/cobe/session?quizId=${encodeURIComponent(quizId)}`)).json();
 }
 

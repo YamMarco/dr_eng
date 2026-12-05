@@ -22,6 +22,8 @@ export type ExamRow = {
 	last: number | undefined;
 	/** Started and left mid-way - the runner offers to resume it. */
 	inProgress: boolean;
+	/** The latest attempt ran out of time before a submit (no score). */
+	unfinished: boolean;
 };
 
 export type ExamStats = {
@@ -36,7 +38,8 @@ export type ExamStats = {
 };
 
 export function examRow(quiz: Quiz): ExamRow {
-	let percents = getResults(quiz.id).map((r) => r.percent);
+	const results = getResults(quiz.id);
+	let percents = results.filter((r) => !r.unfinished).map((r) => r.percent);
 	// Attempts saved before results were tracked still count once.
 	if (!percents.length) {
 		const last = getLastAttempt(quiz.id);
@@ -48,7 +51,8 @@ export function examRow(quiz: Quiz): ExamRow {
 		percents,
 		best: percents.length ? Math.max(...percents) : undefined,
 		last: percents.at(-1),
-		inProgress: !!getInProgress(quiz.id)
+		inProgress: !!getInProgress(quiz.id),
+		unfinished: !!results.at(-1)?.unfinished
 	};
 }
 

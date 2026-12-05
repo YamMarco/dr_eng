@@ -16,6 +16,8 @@ export type SpeakingRequest = {
 	level: '4' | '5';
 	part?: 'A' | 'B' | 'C';
 	question: string;
+	/** Part C: what is said and shown in the clip the student watched. */
+	clip?: string;
 	seconds: number;
 	audio: Recording;
 };
@@ -54,6 +56,7 @@ export function speakingPrompt(req: Omit<SpeakingRequest, 'audio'>, transcript: 
 		part ? `PART: ${part.id} - ${part.name}. ${part.description}` : 'PART: practice question',
 		`RECORDING LENGTH: ${Math.round(req.seconds)} seconds`,
 		block('QUESTION SET', req.question),
+		...(req.clip ? [block('CLIP (what the student watched)', req.clip)] : []),
 		block('RUBRIC', rubricText(req.level)),
 		block('TRANSCRIPT', transcript)
 	].join('\n\n');

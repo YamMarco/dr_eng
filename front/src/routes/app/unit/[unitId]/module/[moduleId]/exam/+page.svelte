@@ -67,6 +67,8 @@
 							<span class="min-w-0 flex-1 text-sm font-bold">{i18n.title(row.quiz.id)}</span>
 							{#if row.inProgress}
 								<span class="{chip} bg-amber-100 text-amber-800">{t.statusInProgress}</span>
+							{:else if row.unfinished}
+								<span class="{chip} bg-miss-soft text-miss">{t.statusUnfinished}</span>
 							{:else if row.best !== undefined}
 								<span class="{chip} bg-brand-soft text-brand-dark">{t.statusBest(row.best)}</span>
 							{:else}

@@ -212,7 +212,13 @@ export const videoSchema = z
 			.describe(
 				'Site path or URL of the English captions (.vtt). Required with `src` (accessibility).'
 			),
-		caption: z.string().optional().describe('Hebrew line under the clip (what to watch for).')
+		caption: z.string().optional().describe('Hebrew line under the clip (what to watch for).'),
+		transcript: z
+			.string()
+			.optional()
+			.describe(
+				'What is said and shown in the clip, in English. Never shown: the COBE grader gets it to check Part C answers against the clip.'
+			)
 	})
 	.refine((v) => !v.src || v.captions, { message: 'a clip needs captions', path: ['captions'] })
 	.describe('A clip to watch before answering (COBE Part C). Not scored.');

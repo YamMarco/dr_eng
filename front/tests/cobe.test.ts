@@ -97,6 +97,8 @@ test('exam: sets in order, Part A topics worth the part, 100 points counted', as
 			.filter((s) => s.part !== 'A')
 			.reduce((n, s) => n + s.points, a.points ?? 0);
 		assert.equal(counted, 100, `${quiz.id}: 100 points`);
+		// The grader checks Part C against the clip: only Part C's sets carry it.
+		for (const s of sets) assert.equal(!!s.clip, s.part === 'C', `${quiz.id} ${s.id}: clip text`);
 	}
 });
 

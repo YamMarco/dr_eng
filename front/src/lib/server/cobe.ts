@@ -10,7 +10,7 @@ import { getQuizNode } from '$lib/quiz';
 import type { QuizNode } from '$lib/quiz/types';
 import { examLocked } from '$lib/quiz/retake';
 import { SESSION_GRACE_MS, cobeSets, examMs, isCobe } from '$lib/cobe/exam';
-import type { CobeSessionView, CobeState } from '$lib/cobe/types';
+import type { CobeExpired, CobeSessionView, CobeState } from '$lib/cobe/types';
 import type { SpeakingVerdict } from '$lib/feedback/types';
 import { db } from './db';
 import { cobeSessions as t, examAttempts } from './db/schema';
@@ -59,8 +59,40 @@ async function getRow(userId: string, quizId: string): Promise<Row | undefined> 
 	return row;
 }
 
-const isOver = (row: Row, quiz: QuizNode) =>
-	Date.now() - row.startedAt.getTime() > examMs(quiz) + SESSION_GRACE_MS;
+const endOf = (row: Row, quiz: QuizNode) => row.startedAt.getTime() + examMs(quiz);
+const isTimeUp = (row: Row, quiz: QuizNode) => Date.now() >= endOf(row, quiz);
+/** Past the time and the grace a submit in flight gets. */
+const isOver = (row: Row, quiz: QuizNode) => Date.now() > endOf(row, quiz) + SESSION_GRACE_MS;
+
+/** Whether this session's attempt was submitted (it has a row in exam_attempts). */
+async function wasSubmitted(row: Row): Promise<boolean> {
+	const [done] = await db!
+		.select({ attempt: examAttempts.attempt })
+		.from(examAttempts)
+		.where(and(eq(examAttempts.userId, row.userId), eq(examAttempts.quizId, row.quizId)));
+	return done?.attempt === row.attempt;
+}
+
+/**
+ * The time ran out with the exam open and not submitted (the student left): the attempt is
+ * recorded unfinished, with no grades, and locks the exam like a submit (24h from the end of its
+ * time). The recordings and the session are deleted. Returns when the time ended.
+ */
+async function expire(row: Row, quiz: QuizNode): Promise<number> {
+	const end = endOf(row, quiz);
+	const values = {
+		attempt: row.attempt,
+		grades: {},
+		startedAt: row.startedAt,
+		doneAt: new Date(end)
+	};
+	await db!
+		.insert(examAttempts)
+		.values({ userId: row.userId, quizId: row.quizId, ...values })
+		.onConflictDoUpdate({ target: [examAttempts.userId, examAttempts.quizId], set: values });
+	await dropSession(row.userId, row.quizId);
+	return end;
+}
 
 async function view(row: Row): Promise<CobeSessionView> {
 	const urls: Record<string, string> = {};
@@ -93,15 +125,21 @@ export async function dropAllSessions(userId: string): Promise<void> {
 	for (const { quizId } of rows) await dropSession(userId, quizId);
 }
 
-/** The exam in progress, or null (none, or its time ran out long ago: then it's dropped). */
+/**
+ * The exam in progress, or null (none, or graded long ago: then it's dropped). Its time ran out
+ * before a submit: expired (locked, recorded unfinished). A submitted attempt whose grading failed
+ * stays open for a retry.
+ */
 export async function getSession(
 	locals: App.Locals,
 	quizId: string
-): Promise<CobeSessionView | null> {
+): Promise<CobeSessionView | CobeExpired | null> {
 	const userId = need(locals);
 	const quiz = cobeExam(quizId);
 	const row = await getRow(userId, quizId);
 	if (!row) return null;
+	if (isTimeUp(row, quiz) && !(await wasSubmitted(row)))
+		return { expired: await expire(row, quiz) };
 	if (isOver(row, quiz) && !Object.keys(row.state.sets).length) {
 		await dropSession(userId, quizId);
 		return null;
@@ -117,8 +155,13 @@ export async function startSession(
 ): Promise<CobeSessionView> {
 	const userId = need(locals);
 	const quiz = cobeExam(quizId);
-	const row = await getRow(userId, quizId);
-	if (row && !isOver(row, quiz)) return view(row);
+	let row = await getRow(userId, quizId);
+	if (row && !isTimeUp(row, quiz)) return view(row);
+	// Its time ran out unsubmitted: it counts (and locks) before a new one may start.
+	if (row && !(await wasSubmitted(row))) {
+		await expire(row, quiz);
+		row = undefined;
+	}
 	if (!locals.isAdmin) {
 		const [done] = await db!
 			.select()
@@ -175,6 +218,7 @@ export async function saveRecording(
 	const row = await getRow(userId, req.quizId);
 	if (!row || row.attempt !== req.attempt) throw error(409, 'no such session');
 	if (set.partIndex < row.state.part) throw error(409, 'part is locked');
+	if (isOver(row, quiz)) throw error(409, 'time is over');
 	const { error: uploadError } = await storage().upload(
 		`${folder(userId, req.quizId)}/${req.setId}`,
 		audio.bytes,
@@ -229,6 +273,7 @@ export async function gradeSets(
 					level,
 					part: set.part,
 					question: set.prompt,
+					clip: set.clip,
 					seconds: row.state.sets[id].seconds,
 					audio: {
 						bytes: new Uint8Array(await data.arrayBuffer()),

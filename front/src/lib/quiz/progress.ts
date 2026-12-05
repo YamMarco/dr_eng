@@ -29,8 +29,11 @@ const attemptKey = (quizId: string) => `quiz:attempt:${quizId}`;
 const progressKey = (quizId: string) => `quiz:progress:${quizId}`;
 const resultsKey = (quizId: string) => `quiz:results:${quizId}`;
 
-/** One finished attempt's final percent - every attempt is kept, unlike the full attempt. */
-export type ExamResult = { at: number; percent: number };
+/**
+ * One finished attempt's final percent - every attempt is kept, unlike the full attempt.
+ * `unfinished`: its time ran out before a submit (COBE); it locks the exam but has no score.
+ */
+export type ExamResult = { at: number; percent: number; unfinished?: true };
 
 function safeParse<T>(raw: string | null): T | null {
 	if (!raw) return null;
@@ -58,6 +61,15 @@ export function saveAttempt(attempt: QuizAttempt) {
 	}
 	// The streak counts, but its popup would cover the result the student just waited for.
 	activity.recordToday({ celebrate: false });
+}
+
+/** Records an attempt whose time ran out before a submit (`at`: when the time ended). */
+export function saveUnfinished(quizId: string, at: number) {
+	if (!hasStorage()) return;
+	const results = getResults(quizId).filter((r) => r.at !== at);
+	results.push({ at, percent: 0, unfinished: true });
+	saveSynced(resultsKey(quizId), results);
+	clearInProgress(quizId);
 }
 
 export function getLastAttempt(quizId: string): QuizAttempt | null {

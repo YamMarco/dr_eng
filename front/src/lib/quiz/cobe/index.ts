@@ -62,7 +62,9 @@ export const cobeQuizzes: QuizNode[] = [
 					{
 						type: 'video',
 						youtube: 'qcqcctjy9HU',
-						caption: 'צפו בקליפ. אחריו יש שני סטים של שאלות.'
+						caption: 'צפו בקליפ. אחריו יש שני סטים של שאלות.',
+						transcript:
+							'A student (the main character) walks into a classroom, and other students come in too. Next, one of the students comes in with the answers to an upcoming exam and puts them on the table. The students around the table take pictures of the answers with their phones, so they are cheating. In the last scene, the main character chooses to do the same and takes a picture of the answers too.'
 					},
 					{
 						type: 'speak',

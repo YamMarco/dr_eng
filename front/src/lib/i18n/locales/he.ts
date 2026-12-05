@@ -905,6 +905,8 @@ export const he = {
 		triesLabel: 'ניסיונות',
 		statusNew: 'עוד לא ניסיתם',
 		statusInProgress: 'באמצע',
+		statusUnfinished: 'לא הוגש',
+		unfinishedNote: 'הניסיון האחרון לא הוגש: הזמן נגמר לפני ההגשה.',
 		statusBest: (best: number) => `שיא: ${best}`,
 		prepTitle: 'לפני שמתחילים',
 		feedbackRule: 'משוב אחרי ההגשה',

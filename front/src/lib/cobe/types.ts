@@ -20,6 +20,12 @@ export type CobeSessionView = {
 	urls: Record<string, string>;
 };
 
+/** GET /api/cobe/session when the time ran out before a submit: the attempt is locked, unfinished. */
+export type CobeExpired = {
+	/** When the exam's time ended (ms). */
+	expired: number;
+};
+
 /** One set in a COBE exam: a recording answering its two questions. */
 export type CobeSet = {
 	/** The speak screen's id (quiz/screenIds). */
@@ -28,4 +34,6 @@ export type CobeSet = {
 	partIndex: number;
 	prompt: string;
 	points: number;
+	/** Part C: what is said and shown in the part's clip, for the grader. */
+	clip?: string;
 };

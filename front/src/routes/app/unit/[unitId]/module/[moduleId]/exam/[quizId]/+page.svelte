@@ -8,7 +8,7 @@
 	import { staggerDelay } from '$lib/motion';
 	import { getQuizNode } from '$lib/quiz';
 	import { localizeContent } from '$lib/content/localize.svelte';
-	import { getLastAttempt, retakeLockedUntil } from '$lib/quiz/progress';
+	import { getLastAttempt, retakeLockedUntil, saveUnfinished } from '$lib/quiz/progress';
 	import { examRow } from '$lib/quiz/stats';
 	import { isScored } from '$lib/quiz/scoring';
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
@@ -36,7 +36,9 @@
 	// Re-read on return from the runner (running flips back to false), so a
 	// just-finished attempt shows up without a full page reload.
 	let lastAttempt = $derived(quizNode && !running ? getLastAttempt(quizNode.id) : null);
-	let row = $derived(running ? undefined : examRow(quiz));
+	// Bumped when a record is written here (an expired COBE attempt), so the stats re-read.
+	let recorded = $state(0);
+	let row = $derived(recorded >= 0 && !running ? examRow(quiz) : undefined);
 	let taken = $derived(!!row?.percents.length);
 	// A submitted exam waits 24h before it can be solved again; an unfinished one can be resumed.
 	let lockedUntil = $derived(
@@ -115,7 +117,14 @@
 	$effect(() => {
 		if (!cobe || running) return;
 		fetchSession(quiz.id).then(
-			(s) => (cobeSession = s),
+			(s) => {
+				// Its time ran out before a submit: locked, recorded unfinished.
+				if (s && 'expired' in s) {
+					saveUnfinished(quiz.id, s.expired);
+					recorded++;
+					cobeSession = null;
+				} else cobeSession = s;
+			},
 			() => (cobeSession = null)
 		);
 	});
@@ -275,6 +284,7 @@
 			</div>
 			{#if lockedUntil}
 				<p class="-mt-1 shrink-0 text-center text-sm leading-relaxed font-semibold text-muted">
+					{#if row?.unfinished}{t.unfinishedNote}{/if}
 					{t.lockedNote(lockedWhen)}
 				</p>
 			{/if}
