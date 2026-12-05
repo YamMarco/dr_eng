@@ -27,8 +27,8 @@ test('one key is enough; none means not configured', () => {
 	assert.equal(llmTargets('ocr', {}).length, 0);
 });
 
-test('a role without a model has no target (COBE today)', () => {
-	assert.equal(llmTargets('grade-speaking', { gateway: 'g', openai: 'k' }).length, 0);
+test('a role without a model has no target (the COBE chat today)', () => {
+	assert.equal(llmTargets('chat-speaking', { gateway: 'g', openai: 'k' }).length, 0);
 });
 
 test('OpenAI models only (the privacy policy names no other AI provider)', () => {

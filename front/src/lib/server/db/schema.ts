@@ -8,6 +8,7 @@
 // database owner, which bypasses RLS.
 import { sql } from 'drizzle-orm';
 import type { PartVerdict } from '$lib/feedback/types';
+import type { CobeState } from '$lib/cobe/types';
 import {
 	bigint,
 	boolean,
@@ -107,6 +108,22 @@ export const examAttempts = pgTable(
 		startedAt: timestamp({ withTimezone: true }),
 		/** When every part it sent came back graded (the exam is done); the lock runs from here. */
 		doneAt: timestamp({ withTimezone: true })
+	},
+	(table) => [primaryKey({ columns: [table.userId, table.quizId] })]
+).enableRLS();
+
+/** A COBE exam being taken (server/cobe.ts): where the student is, so any device continues it.
+ *  The latest recording per set lives in the private `cobe-audio` bucket until grading. */
+export const cobeSessions = pgTable(
+	'cobe_sessions',
+	{
+		userId: uuid().notNull(),
+		quizId: text().notNull(),
+		/** The client's start time (ms): the attempt's id, as in exam_attempts. */
+		attempt: bigint({ mode: 'number' }).notNull(),
+		/** The server's clock for the 30 minutes. */
+		startedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+		state: jsonb().$type<CobeState>().notNull()
 	},
 	(table) => [primaryKey({ columns: [table.userId, table.quizId] })]
 ).enableRLS();

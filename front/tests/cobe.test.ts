@@ -82,3 +82,28 @@ test('lessons: the 5-point version has the same rounds', () => {
 		if (lesson.content5)
 			assert.equal(lesson.content5.rounds.length, lesson.content.rounds.length, lesson.id);
 });
+
+test('exam: sets in order, Part A topics worth the part, 100 points counted', async () => {
+	const { cobeSets } = await import('../src/lib/cobe/exam.ts');
+	const { cobeQuizzes } = await import('../src/lib/quiz/cobe/index.ts');
+	for (const quiz of cobeQuizzes) {
+		const sets = cobeSets(quiz);
+		assert.deepEqual([...new Set(sets.map((s) => s.part))], ['A', 'B', 'C'], quiz.id);
+		// Part A is "choose one topic": every topic is worth the part.
+		const a = quiz.parts[0];
+		assert.equal(a.choose, 1, `${quiz.id}: Part A is a topic choice`);
+		for (const s of sets.filter((s) => s.part === 'A')) assert.equal(s.points, a.points);
+		const counted = sets
+			.filter((s) => s.part !== 'A')
+			.reduce((n, s) => n + s.points, a.points ?? 0);
+		assert.equal(counted, 100, `${quiz.id}: 100 points`);
+	}
+});
+
+test('exam: only browser audio types are accepted, without codec parameters', async () => {
+	const { audioType } = await import('../src/lib/cobe/exam.ts');
+	assert.equal(audioType('audio/webm;codecs=opus'), 'audio/webm');
+	assert.equal(audioType('audio/mp4'), 'audio/mp4');
+	assert.equal(audioType('video/webm'), undefined);
+	assert.equal(audioType(null), undefined);
+});

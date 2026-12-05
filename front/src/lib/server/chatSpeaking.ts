@@ -15,6 +15,9 @@ import {
 } from '$lib/feedback/chat';
 import { chatJson } from './llm';
 
+/** ~2 minutes of 12 kHz mono 16-bit WAV, base64 (the client trims longer takes). */
+export const MAX_AUDIO_CHARS = 4_000_000;
+
 export type ChatTurnRequest = {
 	mode: ChatMode;
 	level: '4' | '5';
@@ -69,7 +72,7 @@ export async function chatTurn(req: ChatTurnRequest): Promise<ChatTurnReply> {
 			role: 'chat-speaking',
 			system: PROMPT,
 			user: chatPrompt(req),
-			audio: req.audio,
+			audio: { data: req.audio, mediaType: 'audio/wav' },
 			maxTokens: 1200
 		},
 		replySchema,

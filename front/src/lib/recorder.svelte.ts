@@ -1,11 +1,16 @@
-// One spoken take through the browser's MediaRecorder. The audio stays in
-// memory as a blob URL and is never uploaded. Without a microphone (no API,
-// permission denied) the same start / stop runs as a plain stopwatch.
+// One spoken take through the browser's MediaRecorder, as compressed speech
+// (~32 kbps Opus, AAC on Safari). The audio stays in memory as a blob URL; a
+// COBE exam uploads it (cobe/). Without a microphone (no API, permission
+// denied) the same start / stop runs as a plain stopwatch.
 
 export type RecorderState = 'idle' | 'starting' | 'recording' | 'done';
 
 /** A finished take, as an exam keeps it between screens. */
 export type Take = { seconds: number; audioUrl?: string };
+
+/** Speech needs little: small files, same clarity. */
+const BITS_PER_SECOND = 32_000;
+const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'];
 
 export class Recorder {
 	state = $state<RecorderState>('idle');
@@ -14,6 +19,8 @@ export class Recorder {
 	audioUrl = $state<string | undefined>();
 	/** Turns false once the microphone proves unavailable; takes are then timed only. */
 	micAvailable = $state(true);
+	/** The last take's audio. */
+	blob: Blob | undefined;
 
 	#media?: MediaRecorder;
 	#stream?: MediaStream;
@@ -23,9 +30,19 @@ export class Recorder {
 	#onStopped?: () => void;
 	/** Exams keep the audio after the screen unmounts (it's played back in the report). */
 	#keepAudio: boolean;
+	/** Auto-stop after this long; `onLimit` runs once the take is stopped. */
+	#maxMs: number;
+	#onLimit?: () => void;
 
-	constructor({ keepAudio = false, take }: { keepAudio?: boolean; take?: Take } = {}) {
+	constructor({
+		keepAudio = false,
+		take,
+		maxSeconds,
+		onLimit
+	}: { keepAudio?: boolean; take?: Take; maxSeconds?: number; onLimit?: () => void } = {}) {
 		this.#keepAudio = keepAudio;
+		this.#maxMs = (maxSeconds ?? Infinity) * 1000;
+		this.#onLimit = onLimit;
 		if (take) {
 			this.state = 'done';
 			this.elapsedMs = take.seconds * 1000;
@@ -48,7 +65,10 @@ export class Recorder {
 		this.#media?.start();
 		this.#startedAt = performance.now();
 		this.elapsedMs = 0;
-		this.#tick = setInterval(() => (this.elapsedMs = performance.now() - this.#startedAt), 100);
+		this.#tick = setInterval(() => {
+			this.elapsedMs = performance.now() - this.#startedAt;
+			if (this.elapsedMs >= this.#maxMs) void this.stop().then(() => this.#onLimit?.());
+		}, 100);
 		this.state = 'recording';
 	}
 
@@ -56,7 +76,7 @@ export class Recorder {
 	async stop() {
 		if (this.state !== 'recording') return;
 		clearInterval(this.#tick);
-		this.elapsedMs = performance.now() - this.#startedAt;
+		this.elapsedMs = Math.min(performance.now() - this.#startedAt, this.#maxMs);
 		this.state = 'done';
 		const media = this.#media;
 		if (media?.state === 'recording')
@@ -83,13 +103,18 @@ export class Recorder {
 		}
 		try {
 			this.#stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-			const media = new MediaRecorder(this.#stream);
+			const mimeType = MIME_TYPES.find((type) => MediaRecorder.isTypeSupported?.(type));
+			const media = new MediaRecorder(this.#stream, {
+				audioBitsPerSecond: BITS_PER_SECOND,
+				...(mimeType && { mimeType })
+			});
 			this.#chunks = [];
 			media.ondataavailable = (e) => {
 				if (e.data.size) this.#chunks.push(e.data);
 			};
 			media.onstop = () => {
-				this.audioUrl = URL.createObjectURL(new Blob(this.#chunks, { type: media.mimeType }));
+				this.blob = new Blob(this.#chunks, { type: media.mimeType });
+				this.audioUrl = URL.createObjectURL(this.blob);
 				this.#releaseMic();
 				this.#onStopped?.();
 			};
@@ -108,6 +133,7 @@ export class Recorder {
 	#clearTake() {
 		if (this.audioUrl) URL.revokeObjectURL(this.audioUrl);
 		this.audioUrl = undefined;
+		this.blob = undefined;
 		this.#media = undefined;
 		this.elapsedMs = 0;
 	}

@@ -14,6 +14,12 @@
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
 	import QuizRunner from '$lib/quiz/QuizRunner.svelte';
 	import QuizSolution from '$lib/quiz/QuizSolution.svelte';
+	import CobeRunner from '$lib/cobe/CobeRunner.svelte';
+	import MicCheck from '$lib/cobe/MicCheck.svelte';
+	import { examMs, isCobe } from '$lib/cobe/exam';
+	import { fetchSession, startSession } from '$lib/cobe/run.svelte';
+	import type { CobeSessionView } from '$lib/cobe/types';
+	import { isLimit } from '$lib/api';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -52,6 +58,19 @@
 		const withPoints = (text: string, points: number | undefined) =>
 			points ? `${text} · ${i18n.dict.quiz.pointsShort(points)}` : text;
 		const questionPoints = questionParts.reduce((sum, part) => sum + (part.points ?? 0), 0);
+		// COBE: parts and recordings (a set of two questions each), time includes the clip.
+		if (data.mod.id === 'cobe')
+			return [
+				withPoints(t.partsRule(parts.length), questionPoints),
+				t.recordingsRule(
+					parts.reduce(
+						(sum, part) => sum + (part.choose ?? part.screens.filter(isScored).length),
+						0
+					)
+				),
+				t.timeRuleCobe(quizNode?.options.durationMinutes ?? 30),
+				t.feedbackRule
+			];
 		const list = [
 			withPoints(
 				// A "choose N" part counts as the N questions the student answers.
@@ -72,23 +91,65 @@
 	});
 	// "Title – body" tips show the title bold.
 	let tips = $derived(
-		((<Record<string, string[]>>{ c: t.tipsC, e: t.tipsE, g: t.tipsG })[data.mod.id] ?? t.tips).map(
-			(tip) => {
-				const [title, ...body] = tip.split(' – ');
-				return body.length ? { title, body: body.join(' – ') } : { title: '', body: tip };
-			}
-		)
+		(
+			(<Record<string, string[]>>{ c: t.tipsC, e: t.tipsE, g: t.tipsG, cobe: t.tipsCobe })[
+				data.mod.id
+			] ?? t.tips
+		).map((tip) => {
+			const [title, ...body] = tip.split(' – ');
+			return body.length ? { title, body: body.join(' – ') } : { title: '', body: tip };
+		})
 	);
 
-	function start() {
+	// COBE: the exam runs on the server's session, so it continues from any device.
+	let cobe = $derived(!!quizNode && isCobe(quizNode));
+	let cobeSession = $state<CobeSessionView | null>(null);
+	let micOk = $state(false);
+	let starting = $state(false);
+	let startFailed = $state('');
+	let cobeLeft = $derived(
+		cobeSession && quizNode
+			? Math.max(0, Math.ceil((examMs(quizNode) - cobeSession.elapsedMs) / 60_000))
+			: 0
+	);
+	$effect(() => {
+		if (!cobe || running) return;
+		fetchSession(quiz.id).then(
+			(s) => (cobeSession = s),
+			() => (cobeSession = null)
+		);
+	});
+
+	async function start() {
+		if (cobe) {
+			starting = true;
+			startFailed = '';
+			try {
+				cobeSession ??= await startSession(quiz.id);
+			} catch (e) {
+				startFailed = isLimit(e)
+					? i18n.dict.cobeExam.lockedFailed
+					: i18n.dict.cobeExam.submitFailed;
+				return;
+			} finally {
+				starting = false;
+			}
+		}
 		running = true;
 		lastEngagement.record({ kind: 'exam', moduleId: data.mod.id, id: quiz.id });
+	}
+
+	function exitCobe() {
+		running = false;
+		cobeSession = null; // read again: it may be over (graded) or still running
 	}
 
 	const card = 'rounded-3xl bg-surface p-5 lg:p-4 shadow-md ring-1 shadow-overlay/5 ring-line/70';
 </script>
 
-{#if running && quizNode}
+{#if running && quizNode && cobe && cobeSession}
+	<CobeRunner quiz={quizNode} session={cobeSession} onExit={exitCobe} />
+{:else if running && quizNode}
 	<QuizRunner quiz={quizNode} onExit={() => (running = false)} />
 {:else if viewingSolution && quizNode}
 	<QuizSolution quiz={quizNode} onBack={() => (viewingSolution = false)} />
@@ -131,9 +192,11 @@
 					<p class="mt-1 shrink-0 text-sm leading-relaxed text-muted">
 						{taken
 							? t.prepAgainDesc
-							: data.mod.id === 'e' || data.mod.id === 'g'
-								? t.prepDescExam
-								: t.prepDesc}
+							: data.mod.id === 'cobe'
+								? t.prepDescCobe
+								: data.mod.id === 'e' || data.mod.id === 'g'
+									? t.prepDescExam
+									: t.prepDesc}
 					</p>
 				{/if}
 				<h3 class="mt-4 shrink-0 text-sm font-bold lg:mt-3">{t.tipsTitle}</h3>
@@ -166,7 +229,29 @@
 				in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
 				class="flex shrink-0 flex-col gap-3 lg:flex-row lg:*:flex-1"
 			>
-				{#if quizNode}
+				{#if quizNode && cobe && !lockedUntil}
+					<div class="flex flex-col gap-3">
+						{#if cobeSession}
+							<p class="text-sm font-semibold text-brand-dark">
+								{cobeLeft > 0
+									? i18n.dict.cobeExam.continueNote(cobeLeft)
+									: i18n.dict.cobeExam.timeUpNote}
+							</p>
+						{:else}
+							<MicCheck bind:ok={micOk} />
+						{/if}
+						{#if startFailed}<p role="alert" class="text-sm font-semibold text-miss">
+								{startFailed}
+							</p>{/if}
+						<Button onclick={start} disabled={starting || (!cobeSession && !micOk)}>
+							{cobeSession
+								? i18n.dict.cobeExam.continueButton
+								: taken
+									? t.retakeButton
+									: i18n.dict.quiz.startButton}
+						</Button>
+					</div>
+				{:else if quizNode}
 					{#if !lockedUntil}
 						<Button onclick={start}>
 							{row?.inProgress
@@ -176,7 +261,7 @@
 									: i18n.dict.quiz.startButton}
 						</Button>
 					{/if}
-					{#if lastAttempt}
+					{#if lastAttempt && !cobe}
 						<Button
 							variant={lockedUntil ? 'primary' : 'secondary'}
 							onclick={() => (viewingSolution = true)}

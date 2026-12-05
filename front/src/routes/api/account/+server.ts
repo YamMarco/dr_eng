@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { examAttempts, llmUsage, progress, pushSubscriptions } from '$lib/server/db/schema';
 import { adminClient } from '$lib/server/supabase';
+import { dropAllSessions } from '$lib/server/cobe';
 import type { RequestHandler } from './$types';
 
 export const DELETE: RequestHandler = async ({ locals }) => {
@@ -17,6 +18,7 @@ export const DELETE: RequestHandler = async ({ locals }) => {
 		await db.delete(llmUsage).where(eq(llmUsage.userId, locals.userId));
 		await db.delete(examAttempts).where(eq(examAttempts.userId, locals.userId));
 		await db.delete(pushSubscriptions).where(eq(pushSubscriptions.userId, locals.userId));
+		await dropAllSessions(locals.userId);
 	}
 	const { error: failed } = await admin.auth.admin.deleteUser(locals.userId);
 	if (failed) error(500, 'delete failed');

@@ -143,6 +143,8 @@ class AuthStore {
 	 *  screen where "log out" does nothing. */
 	async signOut() {
 		if (!supabase) return;
+		// COBE recordings of an exam in progress are the student's voice: never left on a shared device.
+		void import('$lib/cobe/takes').then((m) => m.clearAllTakes());
 		const ended = await Promise.race([
 			supabase.auth.signOut().then(
 				({ error }) => !error,

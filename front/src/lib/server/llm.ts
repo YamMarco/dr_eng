@@ -30,15 +30,30 @@ type ChatOptions = {
 	system: string;
 	user: string;
 	image?: string;
-	audio?: string;
+	/** A recording for listening roles: base64 data and its media type (e.g. audio/webm). */
+	audio?: { data: string; mediaType: string };
 	json?: boolean;
 	maxTokens?: number;
 };
 
+const AUDIO_FORMATS: Record<string, string> = { 'audio/wav': 'wav', 'audio/mpeg': 'mp3' };
+
+function audioPart(audio: { data: string; mediaType: string }, gateway: boolean) {
+	return gateway
+		? {
+				type: 'file',
+				file: { filename: 'answer', file_data: `data:${audio.mediaType};base64,${audio.data}` }
+			}
+		: {
+				type: 'input_audio',
+				input_audio: { data: audio.data, format: AUDIO_FORMATS[audio.mediaType] ?? 'wav' }
+			};
+}
+
 /**
  * One system + user turn. `json` asks for a JSON object back (the caller parses and validates it).
- * `image` (a data: URL) is sent alongside `user` for vision roles, `audio` (base64 WAV) for
- * listening roles.
+ * `image` (a data: URL) is sent alongside `user` for vision roles, `audio` for listening roles
+ * (the gateway takes it as a file part; OpenAI direct only as WAV or MP3).
  */
 export async function chat(opts: ChatOptions): Promise<LlmResult> {
 	const targets = llmTargets(opts.role, keys());
@@ -58,10 +73,7 @@ export async function chat(opts: ChatOptions): Promise<LlmResult> {
 								{ type: 'image_url', image_url: { url: opts.image } }
 							]
 						: opts.audio
-							? [
-									{ type: 'text', text: opts.user },
-									{ type: 'input_audio', input_audio: { data: opts.audio, format: 'wav' } }
-								]
+							? [{ type: 'text', text: opts.user }, audioPart(opts.audio, gateway)]
 							: opts.user
 				}
 			],
@@ -130,4 +142,64 @@ export async function chatJson<S extends z.ZodType>(
 			if (attempt > 0) throw e;
 		}
 	}
+}
+
+/** Speech to text for a transcription role: the gateway's transcription endpoint, then OpenAI's
+ *  own (`openai/` models) as the safety net. Returns the words as spoken. */
+export async function transcribe(
+	role: LlmRole,
+	audio: { bytes: Uint8Array; mediaType: string }
+): Promise<{ text: string; model: string }> {
+	const targets = llmTargets(role, keys());
+	if (!targets.length) error(503, 'LLM is not configured');
+	let failure = '';
+	for (const target of targets)
+		for (const model of target.models) {
+			try {
+				const res = target.gateway
+					? await fetch(`${new URL(target.url).origin}/v4/ai/transcription-model`, {
+							method: 'POST',
+							headers: {
+								Authorization: `Bearer ${target.key}`,
+								'ai-gateway-protocol-version': '0.0.1',
+								'ai-transcription-model-specification-version': '4',
+								'ai-model-id': model,
+								'Content-Type': 'application/json'
+							},
+							body: JSON.stringify({
+								audio: Buffer.from(audio.bytes).toString('base64'),
+								mediaType: audio.mediaType
+							}),
+							signal: AbortSignal.timeout(60_000)
+						})
+					: await fetch(`${target.url}/audio/transcriptions`, {
+							method: 'POST',
+							headers: { Authorization: `Bearer ${target.key}` },
+							body: transcriptionForm(model, audio),
+							signal: AbortSignal.timeout(60_000)
+						});
+				if (res.ok) {
+					const data = await res.json();
+					if (typeof data.text === 'string') return { text: data.text, model };
+					failure = `${model}: no text`;
+				} else failure = `${model} ${res.status}: ${(await res.text()).slice(0, 300)}`;
+			} catch (e) {
+				failure = `${model}: ${e instanceof Error ? e.message : e}`;
+			}
+			console.warn(`${role}: ${failure}`);
+		}
+	throw new Error(`transcription error ${failure}`);
+}
+
+function transcriptionForm(model: string, audio: { bytes: Uint8Array; mediaType: string }) {
+	const form = new FormData();
+	form.append('model', model);
+	form.append('language', 'en');
+	const ext = audio.mediaType.split('/')[1] ?? 'webm';
+	form.append(
+		'file',
+		new Blob([new Uint8Array(audio.bytes)], { type: audio.mediaType }),
+		`answer.${ext}`
+	);
+	return form;
 }

@@ -3,8 +3,7 @@
 // reaches the LLM. Every turn counts toward the daily LLM quota.
 import { z } from 'zod';
 import { jsonBody, llmRoute } from '$lib/server/llmRoute';
-import { MAX_AUDIO_CHARS } from '$lib/server/speaking';
-import { chatTurn } from '$lib/server/chatSpeaking';
+import { MAX_AUDIO_CHARS, chatTurn } from '$lib/server/chatSpeaking';
 import { validChatTopics } from '$lib/content/cobe/chatTopics';
 import { MAX_TURNS, turnNumber } from '$lib/feedback/chat';
 

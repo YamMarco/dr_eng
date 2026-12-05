@@ -105,7 +105,7 @@ export type ExamPart = { id: string } & (ReadingRequest | (SingleRequest & { kin
 /** Every open answer of an exam attempt in one request: each part graded with its own prompt. */
 export type ExamRequest = ExamRef & { kind: 'exam'; parts: ExamPart[] };
 
-export type PartVerdict = ReadingVerdict | EssayVerdict;
+export type PartVerdict = ReadingVerdict | EssayVerdict | SpeakingVerdict;
 /** Per part id: its verdict, or null when it failed (a retry grades only those). */
 export type ExamVerdicts = { results: Record<string, PartVerdict | null> };
 
@@ -150,4 +150,6 @@ export type SpeakingVerdict = {
 	strengths: string[];
 	/** Hebrew, 2-3 items, most important first. */
 	tips: string[];
+	/** Delivery was judged by listening (else from the transcript only). */
+	deliveryHeard?: boolean;
 };

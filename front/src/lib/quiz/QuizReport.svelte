@@ -3,7 +3,6 @@
 	import { i18n } from '$lib/i18n/index.svelte';
 	import ExamAnswerReview from './ExamAnswerReview.svelte';
 	import SpeakingReview from './SpeakingReview.svelte';
-	import type { Take } from '$lib/recorder.svelte';
 	import { profile } from '$lib/profile.svelte';
 	import { screensWithIds } from './screenIds';
 	import type { QuizNode } from './types';
@@ -19,7 +18,7 @@
 		grades = {},
 		grading = false,
 		answers = {},
-		onGrade,
+		noGrade = false,
 		onRetry,
 		onBack
 	}: {
@@ -29,10 +28,10 @@
 		grades?: Record<string, ExamGrade>;
 		/** Open answers are being graded right now. */
 		grading?: boolean;
-		/** The submitted answers (COBE recordings are played back from here). */
+		/** The submitted answers. */
 		answers?: Record<string, unknown>;
-		/** A recording judged in the report (COBE self-assessment). */
-		onGrade?: (screenId: string, grade: ExamGrade) => void;
+		/** COBE without a Part C recording: the exam gets no grade (the Ministry's rule). */
+		noGrade?: boolean;
 		/** Re-grade the answers whose grading failed. */
 		onRetry?: () => void;
 		onBack: () => void;
@@ -51,8 +50,23 @@
 	const hasSpeaking = $derived(
 		score.manual.items.some((i) => screens.get(i.screenId)?.type === 'speak')
 	);
-	// COBE before every recording is judged: no pass / fail yet.
-	const pending = $derived(hasSpeaking && !score.total);
+	// COBE before every recording is graded: no pass / fail yet.
+	const pending = $derived(hasSpeaking && !score.total && !noGrade);
+	// COBE: a set is named by its part, and by its number when the part has two (Part C).
+	const setLabels = $derived(
+		new Map(
+			quiz.parts.flatMap((part) => {
+				const sets = screensWithIds(part).filter((e) => e.screen.type === 'speak');
+				const title = i18n.title(`${quiz.id}.${part.id}`);
+				return sets.map((e, i) => [
+					e.id,
+					sets.length > 1 && part.choose === undefined
+						? `${title} · ${i18n.dict.cobeExam.setTab(i + 1)}`
+						: title
+				]);
+			})
+		)
+	);
 	const anyFailed = $derived(Object.values(grades).some((g) => g.status === 'failed'));
 	// "Choose N" parts: each question that didn't count, and why (answered past N / not picked).
 	const uncounted = $derived(
@@ -101,7 +115,7 @@
 					? 'bg-brand-soft text-brand'
 					: 'bg-miss-soft text-miss'}"
 		>
-			{#if score.passed && !pending}
+			{#if score.passed && !pending && !noGrade}
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -132,15 +146,19 @@
 			{/if}
 		</span>
 		<h1 class="mt-4 text-2xl font-extrabold">
-			{pending
-				? i18n.dict.cobeReview.pendingTitle
-				: score.passed
-					? i18n.dict.quiz.passedTitle
-					: i18n.dict.quiz.failedTitle}
+			{noGrade
+				? i18n.dict.cobeReview.noGradeTitle
+				: pending
+					? i18n.dict.cobeReview.pendingTitle
+					: score.passed
+						? i18n.dict.quiz.passedTitle
+						: i18n.dict.quiz.failedTitle}
 		</h1>
 		<!-- Grading finishes after the report opens: screen readers hear the final score. -->
 		<div aria-live="polite">
-			{#if headline.max > 0}
+			{#if noGrade}
+				<p class="mt-3 text-sm leading-relaxed text-muted">{i18n.dict.cobeReview.noGradeNote}</p>
+			{:else if headline.max > 0}
 				<p class="mt-4 text-lg font-bold text-brand-dark tabular" dir="ltr">
 					{headline.earned}/{headline.max}
 				</p>
@@ -214,16 +232,13 @@
 				{#each score.manual.items as item (item.screenId)}
 					{@const screen = screens.get(item.screenId)}
 					{@const grade = grades[item.screenId]}
-					{#if screen?.type === 'speak' && onGrade}
+					{#if screen?.type === 'speak'}
 						<SpeakingReview
-							label={i18n.dict.quiz.questionProgress(numbers.get(item.screenId) ?? 0, numbers.size)}
+							label={setLabels.get(item.screenId) ?? ''}
 							prompt={screen.prompt}
-							part={screen.part ?? 'A'}
 							points={item.points}
 							{level}
-							take={answers[item.screenId] as Take | undefined}
 							{grade}
-							onGrade={(g) => onGrade(item.screenId, g)}
 						/>
 					{:else}
 						<ExamAnswerReview

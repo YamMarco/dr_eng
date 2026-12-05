@@ -1,24 +1,20 @@
-# Handoff: COBE audio model (none today)
+# Handoff: COBE grading models (not verified yet)
 
-Gemini was removed from the app. COBE's two LLM roles, `grade-speaking` (`/api/speak`, grades a recording) and `chat-speaking` (`/api/chat-speak`, the AI conversation partner), have no model in `server/llmModels.ts`. Their calls answer 503 "not configured", so admins see "unavailable" in COBE and students see nothing (COBE is behind `COBE_OPEN = false`). The quota is charged before the 503, which is harmless for admins.
+COBE recordings are graded in three steps (`server/speaking.ts`, roles in `server/llmModels.ts`):
 
-The rest of the pipeline is unchanged: the client records a 12 kHz WAV (max 2 min), `chat()` in `llm.ts` still sends `audio` as `input_audio`, and the prompts are `prompts/grade-speaking.md` and `chat-speaking.md`.
+1. `transcribe-speaking` (`openai/gpt-transcribe`): speech to text, via the gateway's `/v4/ai/transcription-model` endpoint (OpenAI's `/audio/transcriptions` as the fallback).
+2. `grade-speaking` (`openai/gpt-6.1-terra`): grades the transcript on all four criteria.
+3. `hear-speaking` (`openai/gpt-realtime-mini`): listens for delivery only (pronunciation, fluency); its band replaces the transcript's delivery band. When it fails, the transcript's band stands and the report says so.
 
-## The problem
+## Not verified
 
-GPT-6.x and Claude take no audio input. The COBE rubric grades pronunciation and fluency, and those don't exist in a transcript.
+None of the three calls has run against the live gateway yet (the dev key had expired). Before `COBE_OPEN`:
 
-## Options (gateway prices, Nov 2026)
-
-1. **Transcribe, then grade the text on GPT.** STT: OpenAI GPT Transcribe $0.0045/min, MAI-Transcribe 2 $0.0017/min, AssemblyAI Universal-2 $0.0025/min. Grading and chat on gpt-6-luna ($0.10 / $0.50 per 1M) or gpt-6.1-terra ($1 / $5). Cheapest, one AI provider stays (if OpenAI STT). Loses pronunciation; fluency only from what the transcript shows (fillers, restarts, timing if the STT returns word timestamps).
-2. **An audio-in model.** Keeps the voice. Check the gateway catalog (`type: realtime` / audio-capable language models) for one from OpenAI first, so the privacy policy keeps one AI vendor. Gemini is out: Google's gen-AI terms bar services likely used by under-18s.
-3. **Hybrid:** transcript for content and language + an audio model only for pronunciation/fluency.
-
-Decide with a test: 10-20 real recordings with teacher marks, scored per option; compare against the marks and cost per attempt.
+- One real exam end to end on a preview: a webm (Chrome) and an mp4 (Safari) recording.
+- Step 3 is the risk: whether the gateway's chat completions accept an audio `file` part in webm/mp4 for `gpt-realtime-mini`, and whether that model takes `response_format` and `reasoning_effort`. If not: another audio model, or drop the step (delivery from the transcript only).
+- Compare 10-20 recordings with teacher marks; tune `prompts/grade-speaking.md` and `hear-speaking.md`.
+- Re-check `COBE_MONTHLY_CAP` and the `speak` daily cap against the real cost per set.
 
 ## On the day COBE opens
 
-- Set the two roles' models in `llmModels.ts`; for option 1, add an STT step before `chatJson` in `server/speaking.ts` and `server/chatSpeaking.ts` (the transcript is already saved with COBE attempts).
-- Privacy (`he.ts` "בדיקה בעזרת AI" + providers list + links) and `docs/policies.md` "Sent to AI": add COBE recordings and chat turns, and the STT vendor if it isn't OpenAI.
-- Re-check COBE caps in `server/llmLimits.ts` against the new cost per minute.
-- Then flip `COBE_OPEN` and delete this handoff.
+Run the migration (`0022_cobe_sessions`: table + private `cobe-audio` bucket), flip `COBE_OPEN`, delete this handoff.
