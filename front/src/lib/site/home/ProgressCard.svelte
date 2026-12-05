@@ -9,10 +9,16 @@
 		score: number;
 		weeks: string[];
 		bars: number[];
+		/** Practice rounds done in each week: the volume of work. */
+		rounds: number[];
+		roundsNote: string;
 		streak: string;
 	};
 	let { t }: { t: Progress } = $props();
 
+	// y axis: rounds, 0 to AXIS_MAX
+	const AXIS_MAX = 35;
+	const TICKS = [0, 10, 20, 30];
 	const last = $derived(t.bars.length - 1);
 	let step = $state(0);
 	const grade = $derived(t.bars[step]);
@@ -65,19 +71,38 @@
 			<span class="sr-only">{t.bars.length} {t.streak}</span>
 		</span>
 	</div>
-	<div class="flex h-36 items-end gap-2 sm:gap-3" aria-hidden="true">
-		{#each t.bars as value, i (i)}
-			<div class="flex h-full flex-1 flex-col justify-end gap-1.5">
-				<span
-					class="bar block rounded-t-lg rounded-b-sm"
-					class:on={i === step}
-					style="height: {i <= step ? value : 4}%; --m: {(i / (t.bars.length - 1)) * 100}%"
-				></span>
-				<span class="text-center text-[11px] font-semibold whitespace-nowrap text-muted"
-					>{t.weeks[i]}</span
-				>
+	<div class="flex flex-col gap-1.5" aria-hidden="true">
+		<span class="text-xs font-semibold text-muted">{t.roundsNote}</span>
+		<div class="flex h-40 gap-2">
+			<!-- y axis: rounds -->
+			<div class="relative w-6 shrink-0 text-[10px] font-semibold text-muted tabular-nums">
+				{#each TICKS as tick (tick)}
+					<span class="absolute inset-x-0 leading-none" style="bottom: calc(1.4rem + (100% - 1.4rem) * {tick / AXIS_MAX}); transform: translateY(50%)">{tick}</span>
+				{/each}
 			</div>
-		{/each}
+			<div class="relative flex flex-1 gap-2 sm:gap-3">
+				{#each TICKS as tick (tick)}
+					<span
+						class="absolute inset-x-0 h-px bg-line/70"
+						style="bottom: calc(1.4rem + (100% - 1.4rem) * {tick / AXIS_MAX})"
+					></span>
+				{/each}
+				{#each t.rounds as value, i (i)}
+					<div class="relative flex h-full flex-1 flex-col">
+						<div class="flex flex-1 items-end">
+							<span
+								class="bar block w-full rounded-t-lg rounded-b-sm"
+								class:on={i === step}
+								style="height: {i <= step ? (value / AXIS_MAX) * 100 : 2}%; --m: {(i / (t.rounds.length - 1)) * 100}%"
+							></span>
+						</div>
+						<span class="h-[1.4rem] pt-1 text-center text-[11px] font-semibold whitespace-nowrap text-muted"
+							>{t.weeks[i]}</span
+						>
+					</div>
+				{/each}
+			</div>
+		</div>
 	</div>
 </div>
 

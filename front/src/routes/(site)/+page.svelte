@@ -1,27 +1,32 @@
 <script lang="ts">
 	import './landing.css';
-	import {
-		ArrowLeft,
-		Check,
-		Clock
-	} from '@lucide/svelte';
+	import { ArrowLeft, Check } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import Button from '$lib/components/Button.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
+	import { GUARANTEE, TUTOR_HOUR, planById } from '$lib/plans';
 	import { reveal } from '$lib/site/reveal';
 	import AnywhereMap from '$lib/site/home/AnywhereMap.svelte';
 	import CobeChat from '$lib/site/home/CobeChat.svelte';
 	import ExamTrend from '$lib/site/home/ExamTrend.svelte';
-	import MeetingCall from '$lib/site/home/MeetingCall.svelte';
+	import MeetingPhoto from '$lib/site/home/MeetingPhoto.svelte';
 	import HeroPhone from '$lib/site/home/HeroPhone.svelte';
+	import ParentsFeed from '$lib/site/home/ParentsFeed.svelte';
 	import ProgressCard from '$lib/site/home/ProgressCard.svelte';
+	import ReadingArt from '$lib/site/home/ReadingArt.svelte';
+	import ScanDemo from '$lib/site/home/ScanDemo.svelte';
 	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
 	import WordMemory from '$lib/site/home/WordMemory.svelte';
 
 	// Public front door: what EngUp is and why it works, one way in (a plan).
 	let t = $derived(i18n.dict.site.home);
 	const plans = resolve('/plans');
+	const about = resolve('/about');
+
+	// Price anchor: a month of weekly private lessons against the group plan's month.
+	const tutorMonth = (TUTOR_HOUR * 4) / 100;
+	const groupMonth = planById('group-month')!.price / 100;
 </script>
 
 <svelte:head>
@@ -42,8 +47,19 @@
 	</div>
 {/snippet}
 
-<main class="landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
-	<!-- 1. Hero -->
+<!-- The 7-day refund, its condition right under it. -->
+{#snippet guarantee()}
+	{#if GUARANTEE}
+		<p class="flex flex-col gap-0.5">
+			<span class="flex items-center gap-1.5 font-bold">
+				<Check size={18} class="shrink-0 text-brand" aria-hidden="true" />{t.guarantee}
+			</span>
+			<span class="text-[0.6875rem] text-muted">{t.guaranteeFine}</span>
+		</p>
+	{/if}
+{/snippet}
+
+{#snippet hero()}
 	<section class="relative">
 		<div class="hero-stage">
 			<div class="hero-frame">
@@ -66,82 +82,37 @@
 				{t.intro}
 			</p>
 			<div
-				class="flex flex-wrap items-center gap-x-6 gap-y-3 motion-safe:animate-rise"
+				class="flex flex-col items-start gap-4 motion-safe:animate-rise"
 				style="animation-delay: {staggerDelay(3)}ms"
 			>
-				<Button href={plans} class="sm:w-auto sm:px-8">{t.ctaPlans}</Button>
-				<a
-					href="#pace"
-					class="min-h-11 content-center border-b-2 border-ink/25 font-semibold transition hover:border-brand"
-					>{t.ctaHow}</a
-				>
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+					<Button href={plans} class="sm:w-auto sm:px-8">{t.ctaPlans}</Button>
+					<a
+						href="#pace"
+						class="min-h-11 content-center border-b-2 border-ink/25 font-semibold transition hover:border-brand"
+						>{t.ctaHow}</a
+					>
+				</div>
+				{@render guarantee()}
 			</div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 2. Anywhere -->
-	<section id="pace" class="scroll-mt-20 bg-surface py-20 lg:py-28">
+<!-- Anywhere, at your pace. -->
+{#snippet fits(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal} class="flex flex-col gap-6">
-				{@render heading(t.pace.title, t.pace.body)}
-				<ul class="flex flex-wrap gap-2">
-					{#each t.pace.chips as chip (chip)}
-						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
-							{chip}
-						</li>
-					{/each}
-				</ul>
+			<div {@attach reveal}>
+				{@render heading(t.fits.title, t.fits.body)}
 			</div>
 			<div {@attach reveal}><AnywhereMap t={t.pace} /></div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 2b. Small lessons, your pace -->
-	<section class="py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-			<div {@attach reveal} class="flex flex-col gap-3" aria-hidden="true">
-				{#each t.small.lessons as lesson, i (lesson.title)}
-					<div
-						class="flex items-center gap-3 rounded-2xl bg-canvas p-4 ring-1 ring-line/70 {i === 1
-							? 'ring-2 ring-brand'
-							: i === 0
-								? 'opacity-70'
-								: ''}"
-					>
-						<span
-							class="grid size-9 shrink-0 place-items-center rounded-full {i === 0
-								? 'bg-brand text-white'
-								: 'bg-brand-soft text-brand-dark'}"
-						>
-							{#if i === 0}<Check size={18} />{:else}<Clock size={18} />{/if}
-						</span>
-						<span class="flex min-w-0 flex-1 flex-col">
-							<span class="truncate font-bold">{lesson.title}</span>
-							<span class="text-sm text-muted">{lesson.time}</span>
-						</span>
-						{#if i < 2}
-							<span class="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-dark"
-								>{i === 0 ? t.small.done : t.small.now}</span
-							>
-						{/if}
-					</div>
-				{/each}
-			</div>
-			<div {@attach reveal} class="flex flex-col gap-6">
-				{@render heading(t.small.title, t.small.body)}
-				<ul class="flex flex-wrap gap-2">
-					{#each t.small.chips as chip (chip)}
-						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
-							{chip}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-	</section>
-
-	<!-- 3. Techniques -->
-	<section class="bg-surface py-20 lg:py-28">
+{#snippet methods(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
 		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
 			<div {@attach reveal}>
 				{@render heading(t.methods.title, t.methods.body)}
@@ -157,6 +128,8 @@
 							<div class="grid h-36 place-items-center overflow-hidden px-4 py-2">
 								<div class="w-[17rem] max-w-full"><WordMemory t={t.words} compact /></div>
 							</div>
+						{:else if item.kind === 'reading'}
+							<div class="grid h-36 place-items-center overflow-hidden px-4 py-2"><ReadingArt /></div>
 						{:else}
 							<TechniqueArt kind={item.kind} art={t.methods.art} />
 						{/if}
@@ -177,9 +150,11 @@
 			</div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 4. Real exam conditions -->
-	<section class="py-20 lg:py-28">
+<!-- First section below the hero: "how it works" lands here. -->
+{#snippet exam(bg: string)}
+	<section id="pace" class="{bg} scroll-mt-20 py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.exam.title, t.exam.body)}
@@ -189,17 +164,27 @@
 					{t.exam.familiar}
 				</span>
 			</div>
-			<div
-				{@attach reveal}
-				class="rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6"
-			>
+			<div {@attach reveal} class="rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6">
 				<ExamTrend t={t.exam.trend} />
 			</div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 6. Progress -->
-	<section class="py-20 lg:py-28">
+<!-- New: handwriting scan, write on paper like in the exam. -->
+{#snippet scan(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>
+				{@render heading(t.scan.title, t.scan.body)}
+			</div>
+			<div {@attach reveal}><ScanDemo t={t.scan.demo} /></div>
+		</div>
+	</section>
+{/snippet}
+
+{#snippet progress(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal}>
 				{@render heading(t.progress.title, t.progress.body)}
@@ -207,9 +192,11 @@
 			<div {@attach reveal}><ProgressCard t={t.progress} /></div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 7. Speaking (COBE), coming soon -->
-	<section class="px-3 pb-20 sm:px-6 lg:pb-28">
+<!-- Speaking (COBE), coming soon. -->
+{#snippet cobe(pad: string)}
+	<section class="px-3 pb-20 sm:px-6 lg:pb-28 {pad}">
 		<div
 			{@attach reveal}
 			class="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:py-14"
@@ -230,9 +217,11 @@
 			</div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 8. Weekly meeting with the founder -->
-	<section class="bg-surface py-20 lg:py-28">
+<!-- Weekly meeting with the founder. After: who wrote the content; the price moves out. -->
+{#snippet founder(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
 		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
 			<div {@attach reveal} class="flex flex-col gap-6">
 				{@render heading(t.founder.title, t.founder.body)}
@@ -247,32 +236,105 @@
 						<span class="text-muted">{t.founder.role}</span>
 					</div>
 				</div>
-				<ul class="flex flex-wrap gap-2">
-					{#each t.founder.facts as fact (fact)}
-						<li class="rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-dark">
-							{fact}
-						</li>
-					{/each}
-				</ul>
+				<p class="max-w-[36em] text-pretty">
+					{t.founder.writtenBy}
+					<a
+						href={about}
+						class="font-semibold whitespace-nowrap text-brand-dark underline decoration-2 underline-offset-4 hover:decoration-brand"
+						>{t.founder.aboutLink}</a
+					>
+				</p>
 			</div>
-			<div {@attach reveal}><MeetingCall t={{ ...t.founder.call, footer: t.founder.facts[1] }} /></div>
+			<div {@attach reveal}>
+				<MeetingPhoto t={t.founder.call} />
+			</div>
 		</div>
 	</section>
+{/snippet}
 
-	<!-- 9. Final call to action -->
-	<section class="px-3 py-20 sm:px-6 lg:py-28">
+<!-- New: a private tutor's month against the group plan's month. -->
+{#snippet price(bg: string)}
+	<section class="{bg} py-16 lg:py-20">
 		<div
-			{@attach reveal}
-			class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center"
+			class="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
 		>
-			<h2 class="text-4xl font-black tracking-tight text-balance sm:text-6xl">{t.final.title}</h2>
-			<p class="text-lg text-muted">{t.final.body}</p>
-			<div class="mt-2 w-full max-w-xs">
+			<div {@attach reveal} class="flex flex-col items-start gap-4">
+				<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-4xl">
+					{t.price.title}
+				</h2>
+				<p class="max-w-[32em] text-lg text-pretty text-muted">{t.price.body}</p>
+				<a
+					href={plans}
+					class="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-dark underline decoration-2 underline-offset-4 hover:decoration-brand"
+				>
+					{t.price.cta}<ArrowLeft size={18} aria-hidden="true" />
+				</a>
+			</div>
+			<dl {@attach reveal} class="price-bars flex flex-col gap-5">
+				{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
+					<div class="flex flex-col gap-2">
+						<div class="flex items-baseline justify-between gap-3">
+							<dt class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</dt>
+							<dd class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
+								<span class="text-3xl font-black">{row.value}</span>
+								<span class="text-sm font-semibold">{t.price.perMonth}</span>
+							</dd>
+						</div>
+						<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
+							<div
+								class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
+								style="width: {(row.value / tutorMonth) * 100}%"
+							></div>
+						</div>
+					</div>
+				{/each}
+			</dl>
+		</div>
+	</section>
+{/snippet}
+
+<!-- New: what parents (who usually pay) want to know. -->
+{#snippet parents(bg: string)}
+	<section class="{bg} py-20 lg:py-28">
+		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+			<div {@attach reveal}>
+				{@render heading(t.parents.title, t.parents.body)}
+			</div>
+			<div {@attach reveal}><ParentsFeed items={t.parents.feed} soon={t.parents.soon} /></div>
+		</div>
+	</section>
+{/snippet}
+
+<!-- While the refund is on, the closing line is the 7-day refund itself. -->
+{#snippet final()}
+	{@const refund = GUARANTEE}
+	<section class="px-3 py-20 sm:px-6 lg:py-28">
+		<div {@attach reveal} class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center">
+			<h2 class="text-4xl font-black tracking-tight text-balance sm:text-6xl">
+				{refund ? t.final.guaranteeTitle : t.final.title}
+			</h2>
+			<p class="text-lg text-pretty text-muted">{refund ? t.final.guaranteeBody : t.final.body}</p>
+			<div class="mt-2 flex w-full max-w-xs flex-col items-center gap-2">
 				<Button href={plans}>
 					{t.final.cta}
 					<ArrowLeft size={20} aria-hidden="true" />
 				</Button>
+				{#if refund}<span class="text-[0.6875rem] text-muted">{t.guaranteeFine}</span>{/if}
 			</div>
 		</div>
 	</section>
+{/snippet}
+
+<main class="landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
+	{@render hero()}
+	{@render exam('bg-surface')}
+	{@render methods('')}
+	{@render scan('bg-surface')}
+	{@render founder('')}
+	{@render price('bg-surface')}
+	{@render progress('')}
+	{@render fits('bg-surface')}
+	{@render cobe('pt-20 lg:pt-28')}
+	{@render parents('bg-surface')}
+	{@render final()}
 </main>

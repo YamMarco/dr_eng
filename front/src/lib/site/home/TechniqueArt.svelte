@@ -4,11 +4,6 @@
 	type Art = {
 		essay: string[];
 		outline: string[];
-		question: string;
-		questionKey: string;
-		answerKey: string;
-		answerLine: string;
-		answerWhy: string;
 		metrics: string[];
 		fbQuestion: string;
 		fbWrong: string;
@@ -18,12 +13,6 @@
 	};
 	let { kind, art }: { kind: string; art: Art } = $props();
 
-	// Split a line around a word so the word can be marked.
-	const around = (line: string, word: string) => line.split(new RegExp(`(${word})`));
-
-	// reading: a zoomed-out page; the answer sits on line TARGET
-	const lineWidths = [92, 100, 86, 97, 74, 100, 90, 95, 88, 100, 82, 60];
-	const TARGET = 8;
 	// speaking: each metric's score and its colour (green good, yellow ok, red work on it)
 	const meters = [
 		{ v: 0.85, c: 'var(--color-brand)' },
@@ -47,31 +36,6 @@
 					<span lang="en" dir="ltr">{line}</span>
 				</span>
 			{/each}
-		</div>
-	{:else if kind === 'reading'}
-		<!-- question -> zoom out to the whole text -> fast skim -> zoom into the answer line -->
-		<div class="ta-read">
-			<span class="ta-q" lang="en" dir="ltr">
-				{#each around(art.question, art.questionKey) as part, i (i)}
-					{#if part === art.questionKey}<mark class="ta-key">{part}</mark>{:else}{part}{/if}
-				{/each}
-			</span>
-			<span class="ta-stage">
-				<span class="ta-page" dir="ltr" style="--target: {TARGET}">
-					{#each lineWidths as w, i (i)}
-						<span class="ta-bar" class:ta-target={i === TARGET} style="width: {w}%"></span>
-					{/each}
-					<span class="ta-scan"></span>
-				</span>
-				<span class="ta-zoom" lang="en" dir="ltr">
-					<span>
-						{#each around(art.answerLine, `${art.answerKey}|${art.answerWhy}`) as part, i (i)}
-							{#if part === art.answerKey}<mark class="ta-key">{part}</mark
-								>{:else if part === art.answerWhy}<mark class="ta-why">{part}</mark>{:else}{part}{/if}
-						{/each}
-					</span>
-				</span>
-			</span>
 		</div>
 	{:else if kind === 'feedback'}
 		<!-- a wrong pick gets a calm hint, the retry gets a "why it's right" -->
@@ -251,174 +215,6 @@
 		96%,
 		100% {
 			transform: translate(18%, -30%) rotate(16deg);
-		}
-	}
-
-	/* ---------- reading: zoom out, skim, zoom in (6s) ---------- */
-	.ta-read {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		width: 100%;
-		height: 100%;
-	}
-	.ta-q {
-		font-size: 0.85rem;
-		font-weight: 800;
-		color: var(--color-ink);
-	}
-	mark.ta-key {
-		background: var(--color-mark-yellow);
-		color: var(--color-mark-ink);
-		border-radius: 0.2rem;
-		padding-inline: 0.1rem;
-	}
-	.ta-stage {
-		position: relative;
-		flex: 1;
-	}
-	.ta-page {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-		padding: 0.4rem 0.6rem;
-		border-radius: 0.6rem;
-		background: var(--color-surface);
-		overflow: hidden;
-		transform-origin: 50% calc(0.4rem + var(--target) * 7px + 2px);
-		opacity: 0;
-	}
-	.ta-bar {
-		height: 4px;
-		flex-shrink: 0;
-		border-radius: 2px;
-		background: var(--color-line);
-	}
-	.ta-scan {
-		position: absolute;
-		inset-inline: 0.3rem;
-		top: calc(0.4rem - 1.5px);
-		height: 7px;
-		border-radius: 3px;
-		background: color-mix(in oklab, var(--color-brand), transparent 70%);
-		opacity: 0;
-	}
-	mark.ta-why {
-		background: none;
-		color: var(--color-brand-dark);
-		text-decoration: underline 2px var(--color-brand);
-		text-underline-offset: 3px;
-	}
-	.ta-zoom {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		padding: 0.4rem 0.6rem;
-		text-align: center;
-		line-height: 1.4;
-		border-radius: 0.6rem;
-		background: var(--color-surface);
-		font-size: 0.95rem;
-		font-weight: 700;
-		color: var(--color-ink);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.ta-q mark {
-			animation: ta-key 6s ease-in-out infinite;
-		}
-		.ta-page {
-			animation: ta-page 6s ease-in-out infinite;
-		}
-		.ta-scan {
-			animation: ta-scan 6s cubic-bezier(0.5, 0, 0.6, 1) infinite;
-		}
-		.ta-target {
-			animation: ta-target 6s ease-in-out infinite;
-		}
-		.ta-zoom {
-			animation: ta-zoom 6s ease-in-out infinite;
-		}
-	}
-	@keyframes ta-key {
-		0%,
-		5% {
-			background: transparent;
-		}
-		10%,
-		92% {
-			background: var(--color-mark-yellow);
-		}
-		100% {
-			background: transparent;
-		}
-	}
-	@keyframes ta-page {
-		0%,
-		12% {
-			opacity: 0;
-			transform: scale(1.5);
-		}
-		20%,
-		54% {
-			opacity: 1;
-			transform: none;
-		}
-		64%,
-		100% {
-			opacity: 0;
-			transform: scale(3);
-		}
-	}
-	@keyframes ta-scan {
-		0%,
-		22% {
-			opacity: 0;
-			transform: translateY(0);
-		}
-		24% {
-			opacity: 1;
-			transform: translateY(0);
-		}
-		46%,
-		56% {
-			opacity: 1;
-			transform: translateY(calc(var(--target) * 7px));
-		}
-		60%,
-		100% {
-			opacity: 0;
-			transform: translateY(calc(var(--target) * 7px));
-		}
-	}
-	@keyframes ta-target {
-		0%,
-		46% {
-			background: var(--color-line);
-		}
-		50%,
-		64% {
-			background: var(--color-mark-yellow);
-		}
-		100% {
-			background: var(--color-line);
-		}
-	}
-	@keyframes ta-zoom {
-		0%,
-		56% {
-			opacity: 0;
-			transform: scale(0.4);
-		}
-		66%,
-		92% {
-			opacity: 1;
-			transform: none;
-		}
-		100% {
-			opacity: 0;
 		}
 	}
 
