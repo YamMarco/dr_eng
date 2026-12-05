@@ -28,6 +28,8 @@
 	import { createScreenMode } from '$lib/lesson-screens/mode.svelte';
 	import CobeSet from './CobeSet.svelte';
 	import CobeChoose from './CobeChoose.svelte';
+	import CobeDebug from './CobeDebug.svelte';
+	import { auth } from '$lib/auth.svelte';
 	import { CobeRun } from './run.svelte';
 	import type { CobeSessionView } from './types';
 
@@ -76,10 +78,13 @@
 	openPart();
 
 	// The clock: from the server's start, on this device's time.
-	let remaining = $state(Math.max(0, Math.round((run.endsAt - Date.now()) / 1000)));
+	/** Admin debug: moves the clock (CobeDebug). */
+	let skewMs = 0;
+	const left = () => Math.max(0, Math.round((run.endsAt + skewMs - Date.now()) / 1000));
+	let remaining = $state(left());
 	const warning = $derived(remaining <= (quiz.options.warnAtMinutes ?? 5) * 60);
 	const tick = setInterval(() => {
-		remaining = Math.max(0, Math.round((run.endsAt - Date.now()) / 1000));
+		remaining = left();
 		if (remaining === 0) void timeUp();
 	}, 250);
 	onDestroy(() => clearInterval(tick));
@@ -232,6 +237,28 @@
 		);
 	}
 
+	// Admin debug shortcuts (CobeDebug).
+	const debug = {
+		part(i: number) {
+			stage = 'exam';
+			run.part = i;
+			openPart();
+		},
+		fake(seconds: number) {
+			if (!currentSet) return;
+			const blob = new Blob([new Uint8Array(2048)], { type: 'audio/webm' });
+			void run.addTake(currentSet.id, blob, seconds);
+		},
+		clock(secondsLeft: number) {
+			skewMs = Date.now() + secondsLeft * 1000 - run.endsAt;
+			remaining = left();
+		},
+		report() {
+			toChoose();
+			void submit();
+		}
+	};
+
 	beforeNavigate((navigation) => {
 		if (stage === 'report') return;
 		navigation.cancel();
@@ -361,6 +388,18 @@
 
 		<div class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur">
 			<div class="app-col flex flex-col gap-2">
+				{#if auth.isAdmin}
+					<CobeDebug
+						parts={quiz.parts.length}
+						part={run.part}
+						canFake={stage === 'exam' && !!currentSet}
+						onPart={debug.part}
+						onFake={debug.fake}
+						onClock={debug.clock}
+						onChoose={toChoose}
+						onReport={debug.report}
+					/>
+				{/if}
 				{#if stage === 'choose'}
 					<Button onclick={() => (sheet = 'submit')} disabled={busy}>
 						{busy ? t.submitting : t.submit}
