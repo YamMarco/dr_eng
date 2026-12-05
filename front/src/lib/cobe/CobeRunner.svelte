@@ -93,9 +93,16 @@
 		if (remaining === 0) void timeUp();
 	});
 
+	/** Back on the page this long after the end: the student was away, the attempt is unfinished. */
+	const LATE_MS = 30_000;
+
 	async function timeUp() {
-		clearInterval(tick);
 		if (stage === 'report' || busy) return;
+		// Away (another app or tab) when the time ran out: decided once they're back.
+		if (document.hidden) return;
+		clearInterval(tick);
+		// Back too late: not submitted. The exam page reads the session again: expired, locked.
+		if (Date.now() > run.endsAt + skewMs + LATE_MS) return onExit();
 		await setPanel?.flush();
 		sheet = '';
 		chosen = Object.fromEntries(

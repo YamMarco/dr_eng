@@ -18,6 +18,7 @@
 	import MicCheck from '$lib/cobe/MicCheck.svelte';
 	import { examMs, isCobe } from '$lib/cobe/exam';
 	import { fetchSession, startSession } from '$lib/cobe/run.svelte';
+	import { deleteTakes } from '$lib/cobe/takes';
 	import type { CobeSessionView } from '$lib/cobe/types';
 	import { isLimit } from '$lib/api';
 	import type { PageProps } from './$types';
@@ -121,6 +122,7 @@
 				// Its time ran out before a submit: locked, recorded unfinished.
 				if (s && 'expired' in s) {
 					saveUnfinished(quiz.id, s.expired);
+					void deleteTakes(quiz.id);
 					recorded++;
 					cobeSession = null;
 				} else cobeSession = s;
