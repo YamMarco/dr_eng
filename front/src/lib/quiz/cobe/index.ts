@@ -59,7 +59,11 @@ export const cobeQuizzes: QuizNode[] = [
 					'צפו בקליפ וענו על שני סטים של שאלות, הקלטה לכל סט. התשובות צריכות להתבסס על מה שראיתם ושמעתם.',
 				points: 50,
 				screens: [
-					{ type: 'video', caption: 'צפו בקליפ. אחריו יש שני סטים של שאלות.' },
+					{
+						type: 'video',
+						youtube: 'qcqcctjy9HU',
+						caption: 'צפו בקליפ. אחריו יש שני סטים של שאלות.'
+					},
 					{
 						type: 'speak',
 						part: 'C',

@@ -30,7 +30,18 @@
 <ExerciseKindBadge label={i18n.dict.exerciseKind.video} />
 
 <div in:fly={{ y: 10, duration: 250 }}>
-	{#if screen.src}
+	{#if screen.youtube}
+		<!-- Privacy-enhanced embed (no cookies until played); YouTube's own player and captions. -->
+		<iframe
+			src="https://www.youtube-nocookie.com/embed/{screen.youtube}?rel=0&cc_load_policy=1&hl=en"
+			title={i18n.dict.video.playerTitle}
+			allow="encrypted-media; picture-in-picture; fullscreen"
+			referrerpolicy="strict-origin-when-cross-origin"
+			allowfullscreen
+			loading="lazy"
+			class="aspect-video w-full rounded-2xl bg-ink"
+		></iframe>
+	{:else if screen.src}
 		<video controls playsinline src={screen.src} class="aspect-video w-full rounded-2xl bg-ink">
 			<track kind="captions" src={screen.captions} srclang="en" label="English" default />
 		</video>

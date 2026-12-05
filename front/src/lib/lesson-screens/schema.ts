@@ -199,6 +199,13 @@ export const videoSchema = z
 			.describe(
 				'Site path or URL of the clip. Omit while the clip is not ready: a placeholder marks its place.'
 			),
+		youtube: z
+			.string()
+			.regex(/^[\w-]{11}$/)
+			.optional()
+			.describe(
+				'A YouTube video id (the 11 characters after watch?v=), embedded instead of `src`. YouTube shows its own captions.'
+			),
 		captions: z
 			.string()
 			.optional()

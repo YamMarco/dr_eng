@@ -116,6 +116,11 @@
 		screen.paragraphs = screen.paragraphs.filter((_: unknown, j: number) => j !== i);
 		touch();
 	}
+	/** A pasted YouTube link (watch?v=, youtu.be/, embed/) or a bare id -> the 11-character id. */
+	function youtubeId(text: string): string | undefined {
+		const id = text.trim().match(/(?:v=|youtu\.be\/|embed\/)?([\w-]{11})(?:[?&#].*)?$/)?.[1];
+		return id || undefined;
+	}
 </script>
 
 {#if screen}
@@ -324,6 +329,13 @@
 				/>
 			</div>
 		{:else if screen.type === 'video'}
+			<p class="text-xs font-bold text-muted">קליפ מיוטיוב (קישור או מזהה; גובר על הקישור שמתחת)</p>
+			<input
+				dir="ltr"
+				value={screen.youtube ?? ''}
+				oninput={(e) => set('youtube', youtubeId(e.currentTarget.value))}
+				class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
+			/>
 			<p class="text-xs font-bold text-muted">קישור לקליפ (ריק = מקום שמור לקליפ)</p>
 			<input
 				dir="ltr"

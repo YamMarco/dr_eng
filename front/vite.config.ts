@@ -46,12 +46,14 @@ function csp(mode: string): KitConfig['csp'] {
 		: [];
 	// Daily (group lessons): the video call screen, embedded on /app/lesson.
 	const daily: Host[] = ['https://*.daily.co'];
+	// YouTube clips (COBE Part C), privacy-enhanced embed: no cookies until played.
+	const youtube: Host[] = ['https://www.youtube-nocookie.com'];
 	return {
 		mode: 'auto',
 		directives: {
 			'default-src': ['self'],
 			'script-src': ['self', ...turnstile],
-			'frame-src': ['self', ...turnstile, ...daily],
+			'frame-src': ['self', ...turnstile, ...daily, ...youtube],
 			'style-src': ['self', 'unsafe-inline'],
 			'img-src': ['self', 'data:', 'blob:', ...supabase],
 			'media-src': ['self', 'blob:', ...supabase],
