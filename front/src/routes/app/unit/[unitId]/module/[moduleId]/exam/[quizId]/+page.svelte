@@ -115,8 +115,10 @@
 			? Math.max(0, Math.ceil((examMs(quizNode) - cobeSession.elapsedMs) / 60_000))
 			: 0
 	);
+	/** Bumped to read the session again. */
+	let recheck = $state(0);
 	$effect(() => {
-		if (!cobe || running) return;
+		if (!cobe || running || recheck < 0) return;
 		fetchSession(quiz.id).then(
 			(s) => {
 				// Its time ran out before a submit: locked, recorded unfinished.
@@ -129,6 +131,16 @@
 			},
 			() => (cobeSession = null)
 		);
+	});
+
+	// Started, then left the exam screens: when its time ends, read the session again (the server
+	// expires it: locked, recorded unfinished) instead of offering to continue.
+	$effect(() => {
+		if (!cobeSession || running || !quizNode) return;
+		const ms = examMs(quizNode) - cobeSession.elapsedMs;
+		if (ms <= 0) return; // already over and submitted: its grading is open for a retry
+		const timer = setTimeout(() => recheck++, ms + 1000);
+		return () => clearTimeout(timer);
 	});
 
 	async function start() {
