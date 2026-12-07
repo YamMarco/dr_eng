@@ -1034,7 +1034,7 @@ export const he = {
 		]
 	},
 	lessons: {
-		titlePrefix: 'שיעורים — מודול',
+		titlePrefix: 'שיעורים - מודול',
 		emptyTitle: (letter: string) => `השיעורים של מודול ${letter} יתווספו בקרוב`,
 		startHere: 'התחילו כאן',
 		/** A path node's name for screen readers (the eye gets the icon and the caption). */

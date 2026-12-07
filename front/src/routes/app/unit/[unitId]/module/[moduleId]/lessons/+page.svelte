@@ -63,9 +63,9 @@
 	const SECTION_GAP = 72;
 	// A module's path starts here whatever y its sections were authored at (a
 	// section shared with another module may sit lower on that module's path).
-	const TOP_Y = 130;
+	const TOP_Y = 80;
 	// Room above the lessons for the word-deck gateway, when the module has one.
-	const GATEWAY_SPACE = 70;
+	const GATEWAY_SPACE = 120;
 
 	/** Nudge (px) that keeps a node's label popup inside the canvas. */
 	function labelShift(nodeX: number): number {
@@ -691,13 +691,13 @@
 								>
 									{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
 										<span
-											class="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white"
+											class="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white"
 										>
 											{i18n.dict.lessons.startHere}
 										</span>
 									{/if}
 									<span
-										class="line-clamp-2 rounded bg-canvas/90 px-1 text-[11px] leading-tight font-semibold {done
+										class="line-clamp-2 rounded-md bg-canvas/90 px-1.5 text-xs leading-tight font-bold {done
 											? 'text-muted'
 											: 'text-ink'}"
 									>
