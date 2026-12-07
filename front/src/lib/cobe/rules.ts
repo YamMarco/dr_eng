@@ -53,7 +53,7 @@ export function cobeProblems(quiz: QuizNode): CobeProblem[] {
 				out.push({ message: `${at}: הקליפ בלי קישור או קובץ`, part: part.id, index: clip.index });
 			if (clip && !clip.s.transcript?.trim())
 				out.push({
-					message: `${at}: חסר תיאור הקליפ לבודק (מה נאמר ומה רואים)`,
+					message: `${at}: חסר תיאור של מה קורה בסרטון (נשלח ל-AI)`,
 					part: part.id,
 					index: clip.index
 				});

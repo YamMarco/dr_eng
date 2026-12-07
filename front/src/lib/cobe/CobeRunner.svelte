@@ -343,7 +343,7 @@
 	{:else}
 		<AppBar
 			title={stage === 'choose' ? '' : t.partOf(run.part + 1, quiz.parts.length)}
-			onback={() => (sheet = 'exit')}
+			onback={() => (preview ? onExit() : (sheet = 'exit'))}
 			backLabel={i18n.dict.quiz.exitLabel}
 			overlay={timer}
 		/>

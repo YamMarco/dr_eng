@@ -360,10 +360,11 @@
 				{/each}
 			</div>
 			{#if clipSource === 'youtube'}
-				<p class="text-xs font-bold text-muted">קישור או מזהה של הסרטון ביוטיוב</p>
+				<p class="text-xs font-bold text-muted">קישור לסרטון ביוטיוב</p>
 				<input
 					dir="ltr"
-					value={screen.youtube ?? ''}
+					placeholder="https://www.youtube.com/watch?v=…"
+					value={screen.youtube ? `https://www.youtube.com/watch?v=${screen.youtube}` : ''}
 					oninput={(e) => set('youtube', youtubeId(e.currentTarget.value))}
 					class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
 				/>
@@ -391,7 +392,7 @@
 				/>
 			{/if}
 			<p class="text-xs font-bold text-muted">
-				מה נאמר ומה רואים בקליפ (באנגלית; לא מוצג, הבודק משווה אליו את תשובות חלק ג׳)
+				תתארו מה קורה בסרטון (מומלץ להוסיף תסריט מלל אם יש) - נשלח ל-AI
 			</p>
 			<MarkdownInput
 				bare

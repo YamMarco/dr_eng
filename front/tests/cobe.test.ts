@@ -133,7 +133,7 @@ test('rules: a missing transcript, wrong points or a second clip are caught', ()
 	if (set.type === 'speak') set.points = 10;
 	quiz.parts[1].screens.push({ type: 'video', youtube: 'qcqcctjy9HU' });
 	const messages = cobeProblems(quiz).map((p) => p.message).join(' | ');
-	assert.match(messages, /תיאור הקליפ/);
+	assert.match(messages, /מה קורה בסרטון/);
 	assert.match(messages, /צריך 50/);
 	assert.match(messages, /קליפ רק בחלק C/);
 });
