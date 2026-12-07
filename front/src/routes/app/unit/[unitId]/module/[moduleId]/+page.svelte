@@ -89,8 +89,7 @@
 		return undefined;
 	});
 
-	const card =
-		'flex flex-col rounded-3xl bg-surface p-1.5 shadow-sm ring-1 shadow-overlay/5 ring-line/70';
+	const card = 'flex flex-col rounded-3xl bg-surface p-1.5 shadow-card ring-1 ring-line/70';
 	const heading = 'px-2.5 pt-2 pb-0.5 text-sm font-bold text-muted';
 
 	const skillIcon: Record<Skill, Component> = {

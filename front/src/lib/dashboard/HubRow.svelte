@@ -23,7 +23,7 @@
 {#snippet body()}
 	<span
 		class="flex size-11 shrink-0 items-center justify-center rounded-2xl {href
-			? 'bg-brand-soft text-brand-dark'
+			? 'bg-linear-to-br from-brand-soft to-brand/30 text-brand-dark shadow-sm'
 			: 'bg-line/60 text-muted'}"
 	>
 		<Icon size={20} aria-hidden="true" />

@@ -55,9 +55,7 @@
 	<section in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}>
 		<h2 class="mb-3 text-lg font-black">{t.assortedTitle}</h2>
 		{#if rows.length}
-			<ul
-				class="flex flex-col rounded-3xl bg-surface p-1.5 shadow-sm ring-1 shadow-overlay/5 ring-line/70"
-			>
+			<ul class="flex flex-col rounded-3xl bg-surface p-1.5 ring-1 shadow-card ring-line/70">
 				{#each rows as row (row.quiz.id)}
 					<li>
 						<HubRow

@@ -125,7 +125,7 @@
 					<button
 						type="button"
 						onclick={() => start(deck)}
-						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start shadow-sm ring-1 shadow-overlay/5 transition duration-100 hover:ring-brand/40 active:scale-[0.97] {deck ===
+						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card transition duration-100 hover:ring-brand/40 active:scale-[0.97] {deck ===
 						next?.deck
 							? 'ring-brand/50'
 							: 'ring-line/70'}"

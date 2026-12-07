@@ -43,7 +43,7 @@
 		{ value: activity.totalDays, label: t.totalDays }
 	]);
 
-	const card = 'rounded-3xl bg-surface p-3.5 shadow-sm ring-1 shadow-overlay/5 ring-line/70';
+	const card = 'rounded-3xl bg-surface p-3.5 shadow-card ring-1 ring-line/70';
 </script>
 
 <AppBar title={t.title} back={resolve('/app')} />
