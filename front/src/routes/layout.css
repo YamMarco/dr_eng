@@ -129,6 +129,12 @@ select:not([multiple], [size]):dir(rtl) {
 	background-position: left 0.5rem center;
 }
 
+/* The title bar sticks below the desktop nav (--nav-top, set by the app layout); a
+   full-screen dialog (lesson, exam) covers the nav, so its bars stick at the very top. */
+[role='dialog'] {
+	--nav-top: 0px;
+}
+
 @utility tabular {
 	font-variant-numeric: tabular-nums;
 }

@@ -11,8 +11,8 @@
 	import { screenContext } from '$lib/screenContext.svelte';
 	import { SUPPORT_EMAIL, emailHref } from '$lib/support';
 
-	// Testers' feedback, reachable from every app screen: a pill in the bottom corner,
-	// above the phone's nav bar and the lesson / exam action bar. Signed in,
+	// Feedback, reachable from every app screen. Phone: a slim tab docked to the screen's
+	// end edge, so it never covers answers or the action bar; desktop: a round corner button. Signed in,
 	// it's a report form (text + a screenshot of the screen behind it, the URL and
 	// the lesson screen) that /api/feedback emails to support@; signed out, a mail link.
 	let t = $derived(i18n.dict.testerFeedback);
@@ -69,9 +69,9 @@
 	onclick={start}
 	aria-label={t.button}
 	title={t.button}
-	class="fixed inset-e-4 bottom-24 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-lg ring-2 ring-surface transition hover:bg-brand-dark active:scale-95 lg:inset-e-6 lg:bottom-6"
+	class="fixed inset-e-0 top-[42%] z-[60] flex h-14 w-9 items-center justify-center rounded-s-2xl bg-brand text-white shadow-md transition hover:bg-brand-dark active:scale-95 lg:inset-e-6 lg:top-auto lg:bottom-6 lg:h-12 lg:w-12 lg:rounded-full lg:shadow-lg lg:ring-2 lg:ring-surface"
 >
-	<MessageSquareText size={22} aria-hidden="true" />
+	<MessageSquareText size={20} aria-hidden="true" />
 </button>
 
 <div data-no-screenshot class="contents">

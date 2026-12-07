@@ -60,7 +60,7 @@
 	<Onboarding />
 {:else}
 	<main
-		class="app-wide flex flex-1 flex-col gap-3 px-4 pt-3 pb-24 sm:pt-10 lg:gap-5 lg:pt-12 lg:pb-6"
+		class="app-wide flex flex-1 flex-col gap-3 px-4 pt-3 pb-6 sm:pt-10 lg:gap-5 lg:pt-12"
 	>
 		<header class="flex flex-wrap items-center gap-2">
 			<h1

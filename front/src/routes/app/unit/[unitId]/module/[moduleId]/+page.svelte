@@ -122,7 +122,7 @@
 <main
 	class="{mod.id === 'cobe'
 		? 'app-wide'
-		: 'app-col lg:max-w-5xl'} flex flex-1 flex-col gap-3 px-4 pt-3 pb-24 sm:pt-4 lg:gap-4 lg:pb-8"
+		: 'app-col lg:max-w-5xl'} flex flex-1 flex-col gap-3 px-4 pt-3 pb-6 sm:pt-4 lg:gap-4 lg:pb-8"
 >
 	{#if hero}
 		<NextStepHero {...hero} />

@@ -15,7 +15,7 @@ time. Product and UX rules: `docs/ux-principles.md`.
 | `canvas` / `surface` | `#f9f7f4` / `#fff` | `#14181b` / `#1c2226` | page / cards |
 | `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |
 | `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |
-| `accent-soft` | as in layout.css | as in layout.css | "בקרוב" badges only |
+| `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
 
 - One accent (sage). White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
 - Right / wrong never by color alone: an icon or a word too.
