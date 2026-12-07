@@ -87,7 +87,7 @@
 {#if subs.length}
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(index), easing: cubicOut }}
-		class="mt-6 overflow-hidden rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+		class="mt-6 overflow-hidden rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 	>
 		<h2 class="px-5 pt-5 text-sm font-bold text-muted">{t.subscriptionSection}</h2>
 		<ul class="mt-2 flex flex-col divide-y divide-line/70">

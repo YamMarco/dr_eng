@@ -154,8 +154,8 @@
 		</div>
 	</div>
 
-	<section class="mt-8 rounded-3xl bg-surface p-5 shadow-md ring-1 shadow-overlay/5 ring-line/70">
-		<h2 class="mb-3 text-base font-bold">{i18n.dict.quiz.byPartTitle}</h2>
+	<section class="mt-8 rounded-3xl bg-surface p-5 shadow-sm ring-1 shadow-overlay/5 ring-line/70">
+		<h2 class="mb-3 text-lg font-black">{i18n.dict.quiz.byPartTitle}</h2>
 		<ul class="flex flex-col divide-y divide-line/70">
 			{#each quiz.parts as part (part.id)}
 				{@const partScore = score.byPart[part.id]}
@@ -174,8 +174,8 @@
 	</section>
 
 	{#if closed.length > 0}
-		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-md ring-1 shadow-overlay/5 ring-line/70">
-			<h2 class="mb-3 text-base font-bold">{i18n.dict.quiz.closedAnswersTitle}</h2>
+		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-sm ring-1 shadow-overlay/5 ring-line/70">
+			<h2 class="mb-3 text-lg font-black">{i18n.dict.quiz.closedAnswersTitle}</h2>
 			<ul class="flex flex-col divide-y divide-line/70">
 				{#each closed as c (c.id)}
 					<li class="py-4 first:pt-0 last:pb-0">
@@ -194,9 +194,9 @@
 	{/if}
 
 	{#if score.manual.items.length > 0}
-		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-md ring-1 shadow-overlay/5 ring-line/70">
+		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-sm ring-1 shadow-overlay/5 ring-line/70">
 			<div class="mb-3 flex items-center justify-between gap-3">
-				<h2 class="text-base font-bold">
+				<h2 class="text-lg font-black">
 					{hasSpeaking ? i18n.dict.cobeReview.title : i18n.dict.quiz.openAnswersTitle}
 				</h2>
 				{#if anyFailed && !grading && onRetry}
@@ -243,8 +243,8 @@
 	{/if}
 
 	{#if uncountedOpen.length > 0}
-		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-md ring-1 shadow-overlay/5 ring-line/70">
-			<h2 class="mb-3 text-base font-bold">{i18n.dict.quiz.uncountedTitle}</h2>
+		<section class="mt-6 rounded-3xl bg-surface p-5 shadow-sm ring-1 shadow-overlay/5 ring-line/70">
+			<h2 class="mb-3 text-lg font-black">{i18n.dict.quiz.uncountedTitle}</h2>
 			<ul class="flex flex-col divide-y divide-line/70">
 				{#each uncountedOpen as u (u.id)}
 					{@const text = answers[u.id]}

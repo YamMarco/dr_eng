@@ -51,7 +51,7 @@
 		<h1 class="text-3xl font-extrabold tracking-tight">{title}</h1>
 		<p class="mt-2 leading-relaxed text-muted">{body}</p>
 
-		<div class="mt-8 flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-md ring-1 ring-line/70">
+		<div class="mt-8 flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line/70">
 			<CodeField
 				bind:value={code}
 				label={i18n.dict.checkout.couponLabel}
