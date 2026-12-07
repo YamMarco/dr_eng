@@ -18,6 +18,8 @@ export type CobeSessionView = {
 	state: CobeState;
 	/** Short-lived links to the cloud recordings, by set id. */
 	urls: Record<string, string>;
+	/** Short-lived links to the exam's stored clip files (cobe/clips), by content path. */
+	clips?: Record<string, string>;
 };
 
 /** GET /api/cobe/session when the time ran out before a submit: the attempt is locked, unfinished. */

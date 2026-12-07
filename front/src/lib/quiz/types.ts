@@ -52,6 +52,8 @@ export interface QuizNode {
 	/** Required when kind is 'ministry'. */
 	year?: number;
 	titleEn?: string;
+	/** Hidden from students (lists, exam page, every /api): only the editor shows it. */
+	draft?: boolean;
 	options: QuizOptions;
 	parts: QuizPart[];
 }

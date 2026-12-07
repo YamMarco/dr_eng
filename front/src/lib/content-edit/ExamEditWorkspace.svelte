@@ -12,6 +12,10 @@
 	import { validateExam, issuesByNode } from './validate';
 	import ExamEditorView from './ExamEditorView.svelte';
 	import QuizRunner from '$lib/quiz/QuizRunner.svelte';
+	import CobeRunner from '$lib/cobe/CobeRunner.svelte';
+	import { storedClipPaths } from '$lib/cobe/clips';
+	import type { CobeSessionView } from '$lib/cobe/types';
+	import { clipLinks } from './clipUpload';
 
 	let { moduleId, exam = '' }: { moduleId: string; exam?: string } = $props();
 
@@ -29,11 +33,14 @@
 	let issuesFor = $derived(issuesByNode(issues));
 	let showIssues = $state(false);
 	let errorCount = $derived(issues.filter((i) => i.severity === 'error').length);
+	// COBE: an exam that isn't a draft must keep the official structure (the server checks too).
+	let blocked = $derived(moduleId === 'cobe' && errorCount > 0);
 
 	let saveState = $state<'idle' | 'saving' | 'saved' | 'error'>('idle');
 	let saveMsg = $state('');
 	async function save() {
-		if (!examEditModel.hasChanges) return;
+		if (!examEditModel.hasChanges || blocked) return;
+		examEditModel.prepareCobe();
 		saveState = 'saving';
 		saveMsg = '';
 		try {
@@ -66,7 +73,7 @@
 	}
 
 	function addExam() {
-		const node = examEditModel.addExam();
+		const node = moduleId === 'cobe' ? examEditModel.addCobeExam() : examEditModel.addExam();
 		openExam(node.id);
 	}
 
@@ -78,6 +85,35 @@
 
 	let play = $state<{ quizId: string; partIndex: number; screenIndex: number } | null>(null);
 	let playQuiz = $derived(play ? examEditModel.node(play.quizId) : undefined);
+
+	// COBE's try: its own runner, in memory, from the selected part; stored clips need links.
+	let cobePlay = $state<CobeSessionView | null>(null);
+	async function startPlay(quizId: string, partIndex: number, screenIndex: number) {
+		const quiz = examEditModel.node(quizId);
+		if (moduleId !== 'cobe' || !quiz) return (play = { quizId, partIndex, screenIndex });
+		examEditModel.prepareCobe();
+		const paths = storedClipPaths(quiz.parts.flatMap((p) => p.screens));
+		let clips: Record<string, string> = {};
+		if (paths.length)
+			try {
+				clips = await clipLinks(paths);
+			} catch (e) {
+				saveState = 'error';
+				saveMsg = e instanceof Error ? e.message : String(e);
+			}
+		cobePlay = {
+			attempt: Date.now(),
+			elapsedMs: 0,
+			state: { part: partIndex, sets: {} },
+			urls: {},
+			clips
+		};
+		play = { quizId, partIndex, screenIndex };
+	}
+	function stopPlay() {
+		play = null;
+		cobePlay = null;
+	}
 </script>
 
 <svelte:window
@@ -141,7 +177,8 @@
 			class="rounded-lg px-4 py-1.5 text-sm font-bold text-white shadow-sm disabled:cursor-not-allowed {examEditModel.dirty
 				? 'bg-emerald-600 hover:bg-emerald-700'
 				: 'bg-line/70 text-muted'}"
-			disabled={!examEditModel.dirty || saveState === 'saving'}
+			disabled={!examEditModel.dirty || blocked || saveState === 'saving'}
+			title={blocked ? 'יש שגיאות במבחן שאינו טיוטה: תקנו או החזירו לטיוטה' : undefined}
 			onclick={save}
 		>
 			{saveState === 'saving' ? 'שומר…' : examEditModel.dirty ? '💾 שמירת שינויים' : 'הכול שמור'}
@@ -177,7 +214,7 @@
 					class="mb-4 flex w-full items-center justify-center gap-1 rounded-lg border-2 border-dashed border-brand/60 py-2 text-sm font-bold text-brand hover:bg-brand-soft/50"
 					onclick={addExam}
 				>
-					➕ מבחן חדש
+					➕ {moduleId === 'cobe' ? 'מבחן COBE חדש (טיוטה)' : 'מבחן חדש'}
 				</button>
 				<ul class="flex flex-col gap-2">
 					{#each examEditModel.quizzes as quiz (quiz.id)}
@@ -189,7 +226,13 @@
 								onclick={() => openExam(quiz.id)}
 							>
 								<span class="flex-1">
-									<span class="block text-sm font-bold">{examEditModel.titles.get(quiz.id)}</span>
+									<span class="block text-sm font-bold"
+										>{examEditModel.titles.get(quiz.id)}
+										{#if quiz.draft}<span
+												class="ms-1 rounded bg-amber-100 px-1.5 text-xs font-bold text-amber-800"
+												>טיוטה</span
+											>{/if}</span
+									>
 									<span class="block text-xs text-muted" dir="ltr">{quiz.id}</span>
 								</span>
 								{#if iss.length}
@@ -207,7 +250,7 @@
 		{:else}
 			<ExamEditorView
 				onBack={() => (mode = 'list')}
-				onPlay={(quizId, partIndex, screenIndex) => (play = { quizId, partIndex, screenIndex })}
+				onPlay={startPlay}
 				issues={examEditModel.selectedQuizId
 					? (issuesFor.get(examEditModel.selectedQuizId) ?? [])
 					: []}
@@ -216,12 +259,14 @@
 	</div>
 </div>
 
-{#if play && playQuiz}
+{#if play && playQuiz && cobePlay}
+	<CobeRunner quiz={playQuiz} session={cobePlay} preview onExit={stopPlay} />
+{:else if play && playQuiz}
 	<QuizRunner
 		quiz={playQuiz}
 		preview
 		startPartIndex={play.partIndex}
 		startScreenIndex={play.screenIndex}
-		onExit={() => (play = null)}
+		onExit={stopPlay}
 	/>
 {/if}

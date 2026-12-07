@@ -7,6 +7,7 @@
 	import SlideFilmstrip from './SlideFilmstrip.svelte';
 	import SlideStage from './SlideStage.svelte';
 	import type { Issue } from './validate';
+	import { cobeProblems } from '$lib/cobe/rules';
 
 	let {
 		onBack,
@@ -21,6 +22,7 @@
 	let quiz = $derived(examEditModel.selectedQuiz);
 	let path = $derived(examEditModel.selectedPath);
 	let metaOpen = $state(false);
+	let cobeCount = $derived(quiz?.module === 'cobe' ? cobeProblems(quiz).length : 0);
 
 	function playFromHere() {
 		if (!quiz || !path) return;
@@ -73,6 +75,32 @@
 			>
 				⚙️ {metaOpen ? 'סגירת פרטים' : 'פרטי המבחן'}
 			</button>
+			{#if quiz.module === 'cobe'}
+				{#if quiz.draft}
+					<span class="rounded bg-amber-100 px-1.5 text-xs font-bold text-amber-800"
+						>טיוטה - מוסתר מתלמידים</span
+					>
+					<button
+						type="button"
+						class="rounded-lg border border-line px-2 py-1 text-xs font-bold hover:bg-line/60 disabled:opacity-40"
+						disabled={cobeCount > 0}
+						title={cobeCount
+							? `קודם מתקנים ${cobeCount} בעיות במבנה (ברשימת האזהרות)`
+							: 'התלמידים יראו את המבחן אחרי השמירה'}
+						onclick={() => examEditModel.setDraft(quiz.id, false)}
+					>
+						🚀 פרסום
+					</button>
+				{:else}
+					<button
+						type="button"
+						class="rounded-lg border border-line px-2 py-1 text-xs font-bold hover:bg-line/60"
+						onclick={() => examEditModel.setDraft(quiz.id, true)}
+					>
+						החזרה לטיוטה
+					</button>
+				{/if}
+			{/if}
 			<span class="flex-1"></span>
 			<button
 				type="button"

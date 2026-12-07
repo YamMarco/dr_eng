@@ -40,6 +40,8 @@ import {
 	type WordPatch
 } from '$lib/content-edit/wordsFile';
 import { lessonContentSchema, lessonNodeSchema, quizNodeSchema } from '$lib/lesson-screens/schema';
+import { cobeProblems } from '$lib/cobe/rules';
+import type { QuizNode } from '$lib/quiz/types';
 import type { RequestHandler } from './$types';
 
 // One request either replaces a single lesson's `content` ({ lessonId,
@@ -198,6 +200,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			throw error(400, 'missing upserts[]/deletes[]');
 		assertValid(z.array(quizNodeSchema), upserts, 'exam');
 		assertValid(z.array(z.string()), deletes, 'deletes');
+		// A published COBE exam keeps the official structure (drafts may not, yet).
+		if (examModuleId === 'cobe')
+			for (const quiz of upserts as QuizNode[]) {
+				const problem = quiz.draft ? undefined : cobeProblems(quiz)[0];
+				if (problem) throw error(400, `${quiz.id}: ${problem.message}`);
+			}
 		relPath = `src/lib/quiz/${examModuleId}/index.ts`;
 		label = `exams (${examModuleId})`;
 		transform = (raw) => {

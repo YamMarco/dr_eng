@@ -109,3 +109,64 @@ test('exam: only browser audio types are accepted, without codec parameters', as
 	assert.equal(audioType('video/webm'), undefined);
 	assert.equal(audioType(null), undefined);
 });
+
+// The exam editor: the official structure, fixed set ids, stored clip paths.
+import { cobeQuizzes } from '../src/lib/quiz/cobe/index.ts';
+import { cobeProblems } from '../src/lib/cobe/rules.ts';
+import { cobeSets } from '../src/lib/cobe/exam.ts';
+import { isStoredClip, storedClipPaths } from '../src/lib/cobe/clips.ts';
+import type { QuizNode } from '../src/lib/quiz/types.ts';
+
+const copy = (q: QuizNode): QuizNode => JSON.parse(JSON.stringify(q));
+
+test('rules: every published COBE exam keeps the official structure', () => {
+	for (const quiz of cobeQuizzes.filter((q) => !q.draft))
+		assert.deepEqual(cobeProblems(quiz), [], quiz.id);
+});
+
+test('rules: a missing transcript, wrong points or a second clip are caught', () => {
+	const quiz = copy(cobeQuizzes[0]);
+	const c = quiz.parts[2];
+	const video = c.screens.find((s) => s.type === 'video')!;
+	if (video.type === 'video') video.transcript = '';
+	const set = c.screens.find((s) => s.type === 'speak')!;
+	if (set.type === 'speak') set.points = 10;
+	quiz.parts[1].screens.push({ type: 'video', youtube: 'qcqcctjy9HU' });
+	const messages = cobeProblems(quiz).map((p) => p.message).join(' | ');
+	assert.match(messages, /תיאור הקליפ/);
+	assert.match(messages, /צריך 50/);
+	assert.match(messages, /קליפ רק בחלק C/);
+});
+
+test('set ids: a set keeps its fixed id when sets move', () => {
+	const quiz = copy(cobeQuizzes[0]);
+	const before = cobeSets(quiz).map((s) => s.id);
+	// What the editor does on load: freeze today's ids.
+	for (const set of cobeSets(quiz)) {
+		const screen = quiz.parts[set.partIndex].screens.find(
+			(s) => s.type === 'speak' && s.prompt === set.prompt
+		);
+		if (screen?.type === 'speak') screen.setId = set.id;
+	}
+	assert.deepEqual(
+		cobeSets(quiz).map((s) => s.id),
+		before
+	);
+	quiz.parts[0].screens.reverse();
+	const moved = cobeSets(quiz);
+	assert.deepEqual(moved.filter((s) => s.partIndex === 0).map((s) => s.id), ['a-1', 'a-0']);
+	assert.match(moved.find((s) => s.id === 'a-0')!.prompt, /Friendship/);
+});
+
+test('clips: only bucket paths the editor makes count as stored files', () => {
+	assert.ok(isStoredClip('/cobe-clips/clip-0f8e2c1a-1b2c-4d5e-8f90-123456789abc.mp4'));
+	assert.ok(!isStoredClip('/cobe-clips/../secret.mp4'));
+	assert.ok(!isStoredClip('https://example.com/clip.mp4'));
+	assert.deepEqual(
+		storedClipPaths([
+			{ type: 'video', src: '/cobe-clips/clip-12345678.mp4', captions: '/media/a.vtt' },
+			{ type: 'speak' }
+		]),
+		['/cobe-clips/clip-12345678.mp4']
+	);
+});

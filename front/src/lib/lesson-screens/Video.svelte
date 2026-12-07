@@ -42,8 +42,12 @@
 			class="aspect-video w-full rounded-2xl bg-ink"
 		></iframe>
 	{:else if screen.src}
+		<!-- Captions are optional for now (a known gap in the accessibility statement). -->
+		<!-- svelte-ignore a11y_media_has_caption -->
 		<video controls playsinline src={screen.src} class="aspect-video w-full rounded-2xl bg-ink">
-			<track kind="captions" src={screen.captions} srclang="en" label="English" default />
+			{#if screen.captions}
+				<track kind="captions" src={screen.captions} srclang="en" label="English" default />
+			{/if}
 		</video>
 	{:else}
 		<div

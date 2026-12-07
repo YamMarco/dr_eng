@@ -32,8 +32,18 @@
 	import { CobeRun } from './run.svelte';
 	import type { CobeSessionView } from './types';
 
-	let { quiz, session, onExit }: { quiz: QuizNode; session: CobeSessionView; onExit: () => void } =
-		$props();
+	let {
+		quiz,
+		session,
+		onExit,
+		preview = false
+	}: {
+		quiz: QuizNode;
+		session: CobeSessionView;
+		onExit: () => void;
+		/** The editor's try: runs in memory only and ends at the submit. */
+		preview?: boolean;
+	} = $props();
 
 	// The clip screen reads the mode (quiz: no lesson badge or score).
 	createScreenMode('quiz');
@@ -41,7 +51,7 @@
 	const t = $derived(i18n.dict.cobeExam);
 	const level = profile.value?.units === '5' ? '5' : '4';
 	const minSeconds = cobeRubric.deductions.minSeconds;
-	const run = untrack(() => new CobeRun(quiz, session));
+	const run = untrack(() => new CobeRun(quiz, session, preview));
 	onDestroy(() => run.destroy());
 
 	let stage = $state<'exam' | 'choose' | 'report'>('exam');
@@ -63,7 +73,13 @@
 
 	const part = $derived(quiz.parts[run.part]);
 	const partSets = $derived(run.setsOf(run.part));
-	const clip = $derived(part.screens.find((s) => s.type === 'video'));
+	// A stored clip file plays through the session's short-lived link.
+	const clip = $derived.by(() => {
+		const video = part.screens.find((s) => s.type === 'video');
+		if (video?.type !== 'video') return undefined;
+		const link = (path?: string) => (path && session.clips?.[path]) || path;
+		return { ...video, src: link(video.src), captions: link(video.captions) };
+	});
 	const isLast = $derived(run.part === quiz.parts.length - 1);
 	const currentSet = $derived(partSets.find((s) => s.id === view));
 	// Sets of this part the student can record (Part A: the chosen topic only).
@@ -200,6 +216,7 @@
 
 	async function submit() {
 		sheet = '';
+		if (preview) return onExit();
 		busy = true;
 		failed = false;
 		let ids: string[];
@@ -392,7 +409,7 @@
 										</div>
 									{/each}
 								</div>
-							{:else if view === 'clip' && clip?.type === 'video'}
+							{:else if view === 'clip' && clip}
 								<Video screen={clip} onAdvance={() => (view = partSets[0]?.id ?? 'clip')} />
 							{:else if currentSet}
 								{#key currentSet.id}
