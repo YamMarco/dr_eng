@@ -1,9 +1,8 @@
 # Design guide
 
-The visual system for EngUp: calm, premium, warm. Live on the home page (`/`, scoped by the
-`.landing` class in `front/src/routes/(site)/landing.css`). The app and the rest of the site still
-use the teal tokens in `front/src/routes/layout.css`; moving them to this guide means changing the
-token values there, not the components. Product and UX rules: `docs/ux-principles.md`.
+The visual system for EngUp: calm, premium, warm. The tokens live in `front/src/routes/layout.css`
+and apply app-wide; screens move to the rest of this guide (type, shape, motion) one page at a
+time. Product and UX rules: `docs/ux-principles.md`.
 
 ## Color (tokens, never raw hex in components)
 
@@ -12,6 +11,7 @@ token values there, not the components. Product and UX rules: `docs/ux-principle
 | `brand` | `#3f6b57` | `#4a8f70` | primary buttons, selected/correct state, key marks |
 | `brand-dark` | `#2f5444` | `#a8d6bf` | brand-colored text, icons on soft fills |
 | `brand-soft` | `#e7f0eb` | `#1d2b25` | chips, soft panels, correct-answer panel |
+| `brand-deep` | `#2f5444` | same | a filled card with white text (app home's continue card) |
 | `canvas` / `surface` | `#f9f7f4` / `#fff` | `#14181b` / `#1c2226` | page / cards |
 | `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |
 | `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |

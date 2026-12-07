@@ -20,9 +20,12 @@
 	--color-canvas: #f9f7f4;
 	--color-surface: #ffffff;
 
-	--color-brand: #2a9d8f;
-	--color-brand-dark: #23867b;
-	--color-brand-soft: #e6f2f0;
+	--color-brand: #3f6b57;
+	--color-brand-dark: #2f5444;
+	--color-brand-soft: #e7f0eb;
+	/* Fixed deep sage (not redefined in dark): a filled card with white text that reads
+	   the same in both themes - home's "way back in" card. */
+	--color-brand-deep: #2f5444;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #fbf1da;
@@ -67,9 +70,9 @@
 	--color-canvas: #14181b;
 	--color-surface: #1c2226;
 
-	--color-brand: #35b3a3;
-	--color-brand-dark: #7fd8c8;
-	--color-brand-soft: #1c332f;
+	--color-brand: #4a8f70;
+	--color-brand-dark: #a8d6bf;
+	--color-brand-soft: #1d2b25;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;

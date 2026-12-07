@@ -7,7 +7,7 @@
 	import { staggerDelay } from '$lib/motion';
 	import { profile } from '$lib/profile.svelte';
 	import { greeting } from '$lib/greeting';
-	import { homeMeters, moduleHook, moduleRoute, resumeItem } from '$lib/dashboard/data';
+	import { homeMeters, moduleHook, moduleRoute, resumeItem, startItem } from '$lib/dashboard/data';
 	import { examStats } from '$lib/quiz/stats';
 	import { getDecks } from '$lib/deck';
 	import Onboarding from '$lib/dashboard/Onboarding.svelte';
@@ -49,8 +49,11 @@
 	];
 	let gridCols = $derived(GRID_COLS[Math.min(rows.length, 4)]);
 
-	// Back into the latest thing done, in any module of this unit level.
-	let resume = $derived(resumeItem(group.moduleIds.filter((id) => !locked(id))));
+	// Back into the latest thing done, in any module of this unit level; a new student
+	// gets the first lesson instead, so home always has one obvious next step.
+	let open = $derived(group.moduleIds.filter((id) => !locked(id)));
+	let resume = $derived(resumeItem(open));
+	let start = $derived(resume ? undefined : startItem(open));
 </script>
 
 {#if !profile.value}
@@ -60,15 +63,21 @@
 		class="app-wide flex flex-1 flex-col gap-3 px-4 pt-3 pb-3 sm:pt-10 sm:pb-6 lg:gap-5 lg:pt-12"
 	>
 		<header class="flex flex-wrap items-center gap-2">
-			<h1 class="me-auto text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
+			<h1
+				class="me-auto text-[1.75rem] leading-tight font-black tracking-tight text-balance sm:text-3xl lg:text-5xl"
+			>
 				{greeting()}
 			</h1>
 			<StatusChips class="lg:hidden" />
 		</header>
 
-		<!-- Hidden when it has neither: a new student without lessons. -->
+		<!-- Hidden when it has neither: no lesson to start and no group lesson open. -->
 		<div class="mb-4 flex flex-col gap-3 empty:hidden lg:gap-5">
-			{#if resume}<ContinueBar item={resume} groupId={group.id} />{/if}<LiveLessonCard />
+			{#if resume}<ContinueBar item={resume} groupId={group.id} />{:else if start}<ContinueBar
+					item={start}
+					groupId={group.id}
+					start
+				/>{/if}<LiveLessonCard />
 		</div>
 
 		<div class="flex flex-col gap-3 lg:grid lg:gap-5 {gridCols}">

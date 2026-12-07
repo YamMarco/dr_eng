@@ -1,17 +1,6 @@
-/* Home page (/) look: sage palette scoped to the page (header, footer and the app keep
-   theirs), the photo hero, and the page's small looping scenes. Tokens per
-   docs/design-guide.md. Reduced motion stops every loop and shows its end state. */
-
-.landing {
-	--color-brand: #3f6b57;
-	--color-brand-dark: #2f5444;
-	--color-brand-soft: #e7f0eb;
-}
-:root[data-theme='dark'] .landing {
-	--color-brand: #4a8f70;
-	--color-brand-dark: #a8d6bf;
-	--color-brand-soft: #1d2b25;
-}
+/* Home page (/) look: the photo hero and the page's small looping scenes (colors are the
+   app-wide tokens, docs/design-guide.md). Reduced motion stops every loop and shows its
+   end state. */
 
 /* ---------- hero: photo stage, people left, copy right (RTL start) ---------- */
 .hero-stage {

@@ -47,9 +47,9 @@
 			<Video size={20} aria-hidden="true" />
 			<span class="absolute -end-0.5 -top-0.5 flex h-3 w-3" aria-hidden="true">
 				<span
-					class="absolute inline-flex h-full w-full rounded-full bg-danger opacity-75 motion-safe:animate-ping"
+					class="absolute inline-flex h-full w-full rounded-full bg-brand opacity-75 motion-safe:animate-ping"
 				></span>
-				<span class="relative inline-flex h-3 w-3 rounded-full bg-danger"></span>
+				<span class="relative inline-flex h-3 w-3 rounded-full bg-brand ring-2 ring-surface"></span>
 			</span>
 		</span>
 
@@ -64,7 +64,7 @@
 
 		<a
 			href={resolve('/app/lesson')}
-			class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.97]"
+			class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-brand px-5 text-sm font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.97]"
 			>{t.join}</a
 		>
 	</section>
