@@ -5,6 +5,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import StatTile from '$lib/components/StatTile.svelte';
 	import LessonRunner from '$lib/lesson-screens/LessonRunner.svelte';
+	import GrowBar from '$lib/dashboard/GrowBar.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
 	import { deckProgress } from '$lib/deck/deckProgress.svelte';
@@ -83,7 +84,7 @@
 	}
 </script>
 
-<AppBar title="{t.title} — {mod.letter}" back="/app/unit/{data.group.id}/module/{mod.id}" />
+<AppBar title="{t.title} - {mod.letter}" back="/app/unit/{data.group.id}/module/{mod.id}" />
 
 <main class="app-col flex-1 px-4 pt-6 pb-12">
 	<p
@@ -113,7 +114,7 @@
 	{/if}
 
 	<section class="mb-6">
-		<h2 class="mb-1 text-base font-bold">{t.listsTitle}</h2>
+		<h2 class="mb-1 text-lg font-black">{t.listsTitle}</h2>
 		<p class="mb-3 text-sm text-muted">{t.listsNote}</p>
 		<ul class="flex flex-col gap-3">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
@@ -124,7 +125,7 @@
 					<button
 						type="button"
 						onclick={() => start(deck)}
-						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start shadow-md ring-1 shadow-overlay/5 transition duration-100 hover:ring-brand/40 active:scale-[0.98] {deck ===
+						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start shadow-sm ring-1 shadow-overlay/5 transition duration-100 hover:ring-brand/40 active:scale-[0.97] {deck ===
 						next?.deck
 							? 'ring-brand/50'
 							: 'ring-line/70'}"
@@ -135,15 +136,7 @@
 								>{stats.won ? t.wordsWon(stats.won) : t.wordsWonNone}</span
 							>
 						</span>
-						<span
-							class="my-2.5 block h-1.5 overflow-hidden rounded-full bg-line"
-							aria-hidden="true"
-						>
-							<span
-								class="block h-full rounded-full bg-brand transition-[width] duration-500"
-								style="width: {(stats.won / nextMilestone(stats.won)) * 100}%"
-							></span>
-						</span>
+						<GrowBar value={stats.won / nextMilestone(stats.won)} class="my-2.5 h-2" />
 						<span class="block text-sm text-muted">
 							{work.reviews + work.fresh ? t.sessionSize(work.reviews, work.fresh) : t.allDoneTitle}
 						</span>
@@ -166,7 +159,7 @@
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(lists.length + 3), easing: cubicOut }}
 	>
-		<h2 class="mb-2 text-base font-bold">{t.howTitle}</h2>
+		<h2 class="mb-2 text-lg font-black">{t.howTitle}</h2>
 		<ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-muted">
 			{#each t.how as line (line)}
 				<li>{line}</li>

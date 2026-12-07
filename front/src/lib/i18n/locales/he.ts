@@ -1111,7 +1111,7 @@ export const he = {
 		noColor: 'ללא צבע',
 		submitButton: 'בדיקה',
 		passedFeedback: 'יפה מאוד!',
-		notPassedFeedback: 'כמעט — הצבע מראה מה פספסתם'
+		notPassedFeedback: 'כמעט - הצבע מראה מה פספסתם'
 	},
 	poem: {
 		tapHint: 'לחצו על שורה כדי לראות אותה בעברית'
@@ -1127,7 +1127,7 @@ export const he = {
 		placeholder: 'כתבו כאן...',
 		revealButton: 'הצגת התשובה',
 		modelAnswerLabel: 'תשובה לדוגמה',
-		compareNote: 'אין ציון על המסך הזה — השוו את מה שכתבתם לתשובה שלמעלה.',
+		compareNote: 'אין ציון על המסך הזה - השוו את מה שכתבתם לתשובה שלמעלה.',
 		wordCount: (n: number) => `${n} מילים`,
 		wordTarget: (min: number, max: number) => `היעד: ${min}-${max} מילים`
 	},

@@ -6,10 +6,10 @@
 </script>
 
 <div
-	class="rounded-2xl p-3 text-center {plain
+	class="rounded-3xl p-3 text-center {plain
 		? 'bg-canvas'
-		: 'bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70'}"
+		: 'bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70'}"
 >
-	<p class="text-xl font-extrabold tabular" dir="ltr">{value}</p>
-	<p class="mt-0.5 text-xs text-muted">{label}</p>
+	<p class="text-2xl font-black tabular" dir="ltr">{value}</p>
+	<p class="mt-0.5 text-sm text-muted">{label}</p>
 </div>
