@@ -167,7 +167,7 @@
 		cobeSession = null; // read again: it may be over (graded) or still running
 	}
 
-	const card = 'rounded-3xl bg-surface p-5 lg:p-4 shadow-md ring-1 shadow-overlay/5 ring-line/70';
+	const card = 'rounded-3xl bg-surface p-5 lg:p-4 shadow-sm ring-1 shadow-overlay/5 ring-line/70';
 </script>
 
 {#if running && quizNode && cobe && cobeSession}
@@ -188,7 +188,7 @@
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(0), easing: cubicOut }}
 					class="shrink-0"
 				>
-					<h2 class="mb-3 text-base font-bold lg:sr-only">{t.scoreboardTitle}</h2>
+					<h2 class="mb-3 text-lg font-black lg:sr-only">{t.scoreboardTitle}</h2>
 					<div class="grid grid-cols-3 gap-3">
 						<StatTile value={String(row.best)} label={t.bestScoreLabel} />
 						<StatTile value={String(row.last)} label={t.lastScoreLabel} />
@@ -210,7 +210,7 @@
 						</li>
 					{/each}
 				</ul>
-				<h2 class="mt-3 shrink-0 text-base font-bold">{taken ? t.prepAgainTitle : t.prepTitle}</h2>
+				<h2 class="mt-3 shrink-0 text-lg font-black">{taken ? t.prepAgainTitle : t.prepTitle}</h2>
 				{#if !lockedUntil}
 					<p class="mt-1 shrink-0 text-sm leading-relaxed text-muted">
 						{taken

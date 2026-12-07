@@ -1021,7 +1021,7 @@ export const he = {
 		statKnown: 'ידועות',
 		wordsWon: (n: number) => (n === 1 ? 'שלטתם במילה אחת' : `שלטתם ב-${n} מילים`),
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
-		wordsWonNone: 'מתחילים!',
+		wordsWonNone: '0 מילים',
 		start: 'מתחילים תרגול',
 		newOnly: (n: number) => `${n} מילים חדשות`,
 		sessionSize: (reviews: number, fresh: number) =>
@@ -1048,7 +1048,7 @@ export const he = {
 		]
 	},
 	lessons: {
-		titlePrefix: 'שיעורים — מודול',
+		titlePrefix: 'שיעורים - מודול',
 		emptyTitle: (letter: string) => `השיעורים של מודול ${letter} יתווספו בקרוב`,
 		startHere: 'התחילו כאן',
 		/** A path node's name for screen readers (the eye gets the icon and the caption). */
@@ -1125,7 +1125,7 @@ export const he = {
 		noColor: 'ללא צבע',
 		submitButton: 'בדיקה',
 		passedFeedback: 'יפה מאוד!',
-		notPassedFeedback: 'כמעט — הצבע מראה מה פספסתם'
+		notPassedFeedback: 'כמעט - הצבע מראה מה פספסתם'
 	},
 	poem: {
 		tapHint: 'לחצו על שורה כדי לראות אותה בעברית'
@@ -1141,7 +1141,7 @@ export const he = {
 		placeholder: 'כתבו כאן...',
 		revealButton: 'הצגת התשובה',
 		modelAnswerLabel: 'תשובה לדוגמה',
-		compareNote: 'אין ציון על המסך הזה — השוו את מה שכתבתם לתשובה שלמעלה.',
+		compareNote: 'אין ציון על המסך הזה - השוו את מה שכתבתם לתשובה שלמעלה.',
 		wordCount: (n: number) => `${n} מילים`,
 		wordTarget: (min: number, max: number) => `היעד: ${min}-${max} מילים`
 	},

@@ -230,6 +230,15 @@ export function resumeItem(moduleIds: string[]): ContinueItem | undefined {
 	return undefined;
 }
 
+/** A new student's first step: the first lesson of the first module that has one. */
+export function startItem(moduleIds: string[]): ContinueItem | undefined {
+	for (const moduleId of moduleIds) {
+		const lesson = todayLesson(moduleId);
+		if (lesson) return { kind: 'lesson', moduleId, lesson };
+	}
+	return undefined;
+}
+
 /** The lesson last opened if it isn't done yet, otherwise the first open,
  *  undone lesson along the route. Undefined once everything is done. */
 export function todayLesson(moduleId: string): LessonMeta | undefined {

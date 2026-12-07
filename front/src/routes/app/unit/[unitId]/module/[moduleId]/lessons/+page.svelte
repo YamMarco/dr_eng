@@ -3,7 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { FlaskConical } from '@lucide/svelte';
-	import { draw, fade, scale } from 'svelte/transition';
+	import { draw, fade, fly, scale } from 'svelte/transition';
 	import { backOut } from 'svelte/easing';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -63,15 +63,18 @@
 	const SECTION_GAP = 72;
 	// A module's path starts here whatever y its sections were authored at (a
 	// section shared with another module may sit lower on that module's path).
-	const TOP_Y = 130;
+	const TOP_Y = 80;
 	// Room above the lessons for the word-deck gateway, when the module has one.
-	const GATEWAY_SPACE = 70;
+	const GATEWAY_SPACE = 120;
 
 	/** Nudge (px) that keeps a node's label popup inside the canvas. */
 	function labelShift(nodeX: number): number {
 		const center = canvasCenter + nodeX;
+		// On a screen wider than the canvas the label may hang past it (up to the screen edge).
+		const spare = Math.max(0, (viewWidth / fitScale - canvasWidth) / 2);
 		return (
-			Math.max(0, LABEL_HALF_WIDTH - center) + Math.min(0, canvasWidth - center - LABEL_HALF_WIDTH)
+			Math.max(0, LABEL_HALF_WIDTH - spare - center) +
+			Math.min(0, canvasWidth + spare - center - LABEL_HALF_WIDTH)
 		);
 	}
 
@@ -295,6 +298,19 @@
 	function isUnlocked(node: PathNode): boolean {
 		return isLessonUnlocked(node.lesson);
 	}
+
+	// The node to play next (topmost open one): gets a gentle pulse ring.
+	let currentId = $derived.by(() => {
+		let best: PathNode | undefined;
+		for (const node of nodes) {
+			if (isDone(node.lesson.id) || !isUnlocked(node)) continue;
+			if (!best || node.y < best.y) best = node;
+		}
+		return best?.lesson.id;
+	});
+
+	// Nodes this close to the canvas top open their label below, so the title bar never cuts it.
+	const LABEL_FLIP_Y = 250;
 
 	// Which node's title+start label is showing (click to toggle, not hover).
 	let openLabelId = $state<string | null>(null);
@@ -637,7 +653,7 @@
 								class="flex shrink-0 items-center justify-center rounded-full font-extrabold transition-colors {size} {node
 									.lesson.id === justCompletedId
 									? 'motion-safe:animate-pop-correct'
-									: ''} {unlocked
+									: ''} {node.lesson.id === currentId ? 'node-current' : ''} {unlocked
 									? done
 										? allRounds
 											? 'node-gold text-ink'
@@ -690,14 +706,12 @@
 									class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
 								>
 									{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
-										<span
-											class="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white"
-										>
+										<span class="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white">
 											{i18n.dict.lessons.startHere}
 										</span>
 									{/if}
 									<span
-										class="line-clamp-2 rounded bg-canvas/90 px-1 text-[11px] leading-tight font-semibold {done
+										class="line-clamp-2 rounded-md bg-canvas/90 px-1.5 text-xs leading-tight font-bold {done
 											? 'text-muted'
 											: 'text-ink'}"
 									>
@@ -710,15 +724,18 @@
 								{@const completed = roundsCompleted(node.lesson.id)}
 								{@const started = completed > 0}
 								{@const required = node.lesson.requiredRounds ?? 1}
+								{@const below = node.y < LABEL_FLIP_Y}
 								<!-- Click-triggered label instead of a full-screen modal: title + start
 						     (or, once round 1 is done, the next round to play). A node that
 						     needs more than one passed round shows that up front — before
 						     the first attempt, not just once one's already underway — so
 						     it reads as "3 rounds to open the next step", not a surprise. -->
 								<div
-									in:scale={{ start: 0.55, duration: 160, easing: backOut }}
-									out:scale={{ start: 0.55, duration: 90 }}
-									class="absolute bottom-full left-1/2 z-10 mb-3 flex w-44 origin-bottom flex-col gap-3 rounded-2xl bg-surface p-4 pb-6 text-center shadow-xl ring-1 ring-line/70"
+									in:fly={{ y: below ? -10 : 10, duration: 200, easing: backOut }}
+									out:fade={{ duration: 90 }}
+									class="absolute left-1/2 z-10 flex w-44 flex-col {below
+										? 'top-full mt-20'
+										: 'bottom-full mb-3'} gap-3 rounded-2xl bg-surface p-4 pb-6 text-center shadow-xl ring-1 ring-line/70"
 									style="translate: calc(-50% + {labelShift(node.x)}px)"
 								>
 									<div class="flex flex-col gap-2">
@@ -779,7 +796,7 @@
 	</div>
 {:else if activeNode && (!activeLesson || !contentReady(i18n.language))}
 	<!-- The lesson's screens (and its translation table) are still on their way. -->
-	<div class="fixed inset-0 z-50 flex bg-canvas"><Loader screen /></div>
+	<div class="fixed inset-0 z-50 flex bg-canvas"><Loader screen size="lg" showLabel /></div>
 {:else if activeNode && activeLesson}
 	<!-- Keyed so "continue to next lesson"/"continue to next round" force a
 	     full remount instead of just handing the same runner instance new

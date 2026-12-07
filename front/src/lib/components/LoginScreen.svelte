@@ -258,7 +258,7 @@
 			{note}
 		</p>{/if}
 
-	<div class="mt-4 rounded-3xl bg-surface p-4 shadow-md ring-1 ring-line/70 sm:mt-8 sm:p-6">
+	<div class="mt-4 rounded-3xl bg-surface p-4 shadow-sm ring-1 ring-line/70 sm:mt-8 sm:p-6">
 		{#key mode}
 			<div in:fly={{ y: 12, duration: 250, easing: cubicOut }}>
 				{#if mode === 'sent'}

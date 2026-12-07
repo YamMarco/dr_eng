@@ -151,7 +151,7 @@
 		<h1 class="text-3xl font-extrabold tracking-tight motion-safe:animate-rise">{t.title}</h1>
 
 		<section
-			class="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-md ring-1 ring-line/70 motion-safe:animate-rise"
+			class="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line/70 motion-safe:animate-rise"
 		>
 			<div class={row}>
 				<div>

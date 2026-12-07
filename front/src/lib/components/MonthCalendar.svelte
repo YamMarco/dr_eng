@@ -64,7 +64,7 @@
 	};
 </script>
 
-<div class="rounded-3xl bg-surface p-3 shadow-md ring-1 shadow-overlay/5 ring-line/70 lg:p-5">
+<div class="rounded-3xl bg-surface p-3 shadow-sm ring-1 shadow-overlay/5 ring-line/70 lg:p-5">
 	<div class="mb-2 flex items-center justify-between gap-2">
 		<button
 			type="button"

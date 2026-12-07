@@ -31,7 +31,7 @@
 	);
 </script>
 
-<div class="flex flex-1 flex-col {showNav ? 'pb-16 lg:pt-14 lg:pb-0' : ''}">
+<div class="flex flex-1 flex-col {showNav ? 'pb-16 lg:pt-14 lg:pb-0 lg:[--nav-top:3.5rem]' : ''}">
 	{#if !auth.ready}
 		<!-- Reading the stored session: the loader waits a beat, so a fast read shows nothing. -->
 		<Loader screen />

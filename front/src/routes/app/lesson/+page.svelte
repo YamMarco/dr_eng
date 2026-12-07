@@ -203,7 +203,7 @@
 		<p class="mt-2 text-muted">{t.endedSub}</p>
 		<a
 			href={resolve('/app/lessons')}
-			class="mt-6 flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98]"
+			class="mt-6 flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-white transition duration-100 hover:bg-brand-hover active:scale-[0.98]"
 		>
 			{t.back}
 		</a>
@@ -237,7 +237,7 @@
 				type="submit"
 				disabled={busy}
 				aria-busy={busy}
-				class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98]"
+				class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-bold text-white transition duration-100 hover:bg-brand-hover active:scale-[0.98]"
 			>
 				{#if busy}<Loader size="sm" inherit />{t.joining}{:else}{t.join}{/if}
 			</button>

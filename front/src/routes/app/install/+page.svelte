@@ -23,7 +23,7 @@
 	const startedInstalled = install.installed;
 
 	const perkIcons = [Maximize, Bell, RefreshCw];
-	const card = 'rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70';
+	const card = 'rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70';
 </script>
 
 <AppBar title={t.title} back={resolve('/app/settings')} />
@@ -33,7 +33,7 @@
 		{#if !startedInstalled}<Confetti />{/if}
 		<section in:fly={{ y: 12, duration: 300, easing: cubicOut }} class="{card} p-6 text-center">
 			<Logo wordmark={false} class="justify-center [&_svg]:h-16 [&_svg]:w-16" />
-			<h2 class="mt-4 text-xl font-bold">{t.installedTitle}</h2>
+			<h2 class="mt-4 text-xl font-black">{t.installedTitle}</h2>
 			<p class="mt-1 text-muted">{t.installedBody}</p>
 		</section>
 		{#if reminders.available}
@@ -50,7 +50,7 @@
 	{:else}
 		<section in:fly={{ y: 12, duration: 300, easing: cubicOut }} class="{card} p-6">
 			<Logo wordmark={false} class="[&_svg]:h-14 [&_svg]:w-14" />
-			<h2 class="mt-4 text-xl font-bold">{t.heading}</h2>
+			<h2 class="mt-4 text-xl font-black">{t.heading}</h2>
 			<ul class="mt-3 flex flex-col gap-2">
 				{#each t.perks as perk, i (perk)}
 					{@const Icon = perkIcons[i]}

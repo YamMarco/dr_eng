@@ -9,6 +9,8 @@
 	import { examRows, examStats, formatExamStats } from '$lib/quiz/stats';
 	import { MOBILE_BUILD } from '$lib/platform';
 	import { auth } from '$lib/auth.svelte';
+	import HubRow from '$lib/dashboard/HubRow.svelte';
+	import { ClipboardCheck } from '@lucide/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -26,7 +28,7 @@
      ever unlock it there (see the equivalent bootstrap link on the lessons
      page). Gating this link too would mean nothing on the deployed site
      could ever reach the password screen. -->
-<AppBar title="{i18n.dict.module.examTitle} — {mod.letter}" back={base}>
+<AppBar title="{i18n.dict.module.examTitle} - {mod.letter}" back={base}>
 	{#snippet trailing()}
 		{#if !MOBILE_BUILD && auth.isAdmin}
 			<a
@@ -51,30 +53,32 @@
 	</section>
 
 	<section in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}>
-		<h2 class="mb-3 text-base font-bold">{t.assortedTitle}</h2>
+		<h2 class="mb-3 text-lg font-black">{t.assortedTitle}</h2>
 		{#if rows.length}
-			<ul class="flex flex-col gap-3">
+			<ul class="flex flex-col rounded-3xl bg-surface p-1.5 ring-1 shadow-card ring-line/70">
 				{#each rows as row (row.quiz.id)}
 					<li>
-						<a
+						<HubRow
+							icon={ClipboardCheck}
+							title={i18n.title(row.quiz.id)}
 							href={resolve('/app/unit/[unitId]/module/[moduleId]/exam/[quizId]', {
 								unitId: group.id,
 								moduleId: mod.id,
 								quizId: row.quiz.id
 							})}
-							class="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-md ring-1 shadow-overlay/5 ring-line/70 transition duration-150 hover:shadow-lg active:scale-[0.99]"
 						>
-							<span class="min-w-0 flex-1 text-sm font-bold">{i18n.title(row.quiz.id)}</span>
-							{#if row.inProgress}
-								<span class="{chip} bg-amber-100 text-amber-800">{t.statusInProgress}</span>
-							{:else if row.unfinished}
-								<span class="{chip} bg-miss-soft text-miss">{t.statusUnfinished}</span>
-							{:else if row.best !== undefined}
-								<span class="{chip} bg-brand-soft text-brand-dark">{t.statusBest(row.best)}</span>
-							{:else}
-								<span class="{chip} bg-line/60 font-semibold text-muted">{t.statusNew}</span>
-							{/if}
-						</a>
+							{#snippet trailing()}
+								{#if row.inProgress}
+									<span class="{chip} bg-brand text-white">{t.statusInProgress}</span>
+								{:else if row.unfinished}
+									<span class="{chip} bg-miss-soft text-miss">{t.statusUnfinished}</span>
+								{:else if row.best !== undefined}
+									<span class="{chip} bg-brand-soft text-brand-dark">{t.statusBest(row.best)}</span>
+								{:else}
+									<span class="{chip} bg-line/60 font-semibold text-muted">{t.statusNew}</span>
+								{/if}
+							{/snippet}
+						</HubRow>
 					</li>
 				{/each}
 			</ul>

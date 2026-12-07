@@ -40,7 +40,7 @@
 		<div class="flex items-center gap-4">
 			<!-- Until a photo: swap for <img src=… alt={t.teacher.name} class="size-20 rounded-full object-cover" /> -->
 			<span
-				class="grid size-20 shrink-0 place-items-center rounded-full bg-brand-dark text-2xl font-extrabold text-white"
+				class="grid size-20 shrink-0 place-items-center rounded-full bg-brand-deep text-2xl font-extrabold text-white"
 				aria-hidden="true"
 			>
 				{t.teacher.initials}
@@ -58,7 +58,9 @@
 				</li>
 			{/each}
 		</ul>
-		<blockquote class="border-s-4 border-brand ps-4 leading-relaxed">״{t.teacher.quote}״</blockquote>
+		<blockquote class="border-s-4 border-brand ps-4 leading-relaxed">
+			״{t.teacher.quote}״
+		</blockquote>
 	</figure>
 
 	{#each t.sections as section, i (section.title)}

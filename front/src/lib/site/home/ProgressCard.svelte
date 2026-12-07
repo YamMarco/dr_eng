@@ -53,17 +53,19 @@
 	}
 </script>
 
-<div {@attach play} class="flex flex-col gap-5 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-7">
+<div
+	{@attach play}
+	class="flex flex-col gap-5 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-7"
+>
 	<div class="flex items-end justify-between gap-4">
 		<div class="flex flex-col">
 			<span class="text-sm font-bold text-muted">{t.scoreLabel}</span>
-			<span class="text-5xl font-black text-brand-dark tabular-nums" aria-hidden="true">{grade}</span
+			<span class="text-5xl font-black text-brand-dark tabular-nums" aria-hidden="true"
+				>{grade}</span
 			>
 			<span class="sr-only">{t.score}</span>
 		</div>
-		<span
-			class="inline-flex items-center gap-2 text-sm font-bold text-brand-dark"
-		>
+		<span class="inline-flex items-center gap-2 text-sm font-bold text-brand-dark">
 			<span class="flame" style="--s: {0.7 + step * 0.12}">
 				<StreakFlame {days} goal={t.bars.length} size={40} ignite={false} />
 			</span>
@@ -77,10 +79,14 @@
 			<!-- y axis: rounds -->
 			<div class="relative w-6 shrink-0 text-[10px] font-semibold text-muted tabular-nums">
 				{#each TICKS as tick (tick)}
-					<span class="absolute inset-x-0 leading-none" style="bottom: calc(1.4rem + (100% - 1.4rem) * {tick / AXIS_MAX}); transform: translateY(50%)">{tick}</span>
+					<span
+						class="absolute inset-x-0 leading-none"
+						style="bottom: calc(1.4rem + (100% - 1.4rem) * {tick /
+							AXIS_MAX}); transform: translateY(50%)">{tick}</span
+					>
 				{/each}
 			</div>
-			<div class="relative flex flex-1 gap-2 sm:gap-3">
+			<div class="relative flex min-w-0 flex-1 gap-1.5 sm:gap-3">
 				{#each TICKS as tick (tick)}
 					<span
 						class="absolute inset-x-0 h-px bg-line/70"
@@ -88,15 +94,18 @@
 					></span>
 				{/each}
 				{#each t.rounds as value, i (i)}
-					<div class="relative flex h-full flex-1 flex-col">
+					<div class="relative flex h-full min-w-0 flex-1 flex-col">
 						<div class="flex flex-1 items-end">
 							<span
 								class="bar block w-full rounded-t-lg rounded-b-sm"
 								class:on={i === step}
-								style="height: {i <= step ? (value / AXIS_MAX) * 100 : 2}%; --m: {(i / (t.rounds.length - 1)) * 100}%"
+								style="height: {i <= step ? (value / AXIS_MAX) * 100 : 2}%; --m: {(i /
+									(t.rounds.length - 1)) *
+									100}%"
 							></span>
 						</div>
-						<span class="h-[1.4rem] pt-1 text-center text-[11px] font-semibold whitespace-nowrap text-muted"
+						<span
+							class="h-[1.4rem] pt-1 text-center text-[10px] font-semibold whitespace-nowrap text-muted min-[360px]:text-[11px]"
 							>{t.weeks[i]}</span
 						>
 					</div>

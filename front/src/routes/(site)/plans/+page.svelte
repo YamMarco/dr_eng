@@ -405,7 +405,7 @@
 							<a
 								href="{resolve('/checkout')}{checkoutQuery(offer)}"
 								class="flex min-h-11 items-center justify-center rounded-xl px-1 text-sm font-bold transition duration-100 active:scale-[0.97] {featured
-									? 'bg-brand text-white hover:bg-brand-dark'
+									? 'bg-brand text-white hover:bg-brand-hover'
 									: 'border-2 border-brand text-brand hover:bg-brand-soft'}"
 							>
 								{t.choose}

@@ -99,7 +99,7 @@
 	let viewed = $derived(pages.find((p) => p.id === viewing));
 
 	const sourceBtn =
-		'flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-line bg-surface px-3 py-4 text-sm font-semibold text-ink/80 transition hover:border-brand active:scale-[0.98]';
+		'flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-line bg-surface px-3 py-4 text-sm font-semibold text-ink/80 transition hover:border-brand active:scale-[0.98] lg:py-8 lg:text-base';
 	const tileBtn =
 		'flex size-7 items-center justify-center rounded-full bg-surface text-ink/80 shadow-sm transition active:scale-90';
 	const viewBtn =
@@ -127,7 +127,11 @@
 />
 
 <!-- Bottom sheet over a dimmed page, like Android's "open with" chooser. -->
-<div class="fixed inset-0 z-50 flex items-end bg-black/50" role="presentation" onclick={onCancel}>
+<div
+	class="fixed inset-0 z-50 flex items-end bg-black/50 lg:items-center lg:justify-center lg:p-6"
+	role="presentation"
+	onclick={onCancel}
+>
 	<div
 		role="dialog"
 		aria-modal="true"
@@ -136,7 +140,7 @@
 		{@attach trapFocus}
 		onclick={(e) => e.stopPropagation()}
 		onkeydown={() => {}}
-		class="flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl outline-none"
+		class="flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl outline-none lg:max-w-2xl lg:rounded-3xl lg:p-6"
 	>
 		<div class="flex items-center justify-between gap-2">
 			<h2 class="text-lg font-bold">{i18n.dict.ocr.albumTitle}</h2>
@@ -232,12 +236,12 @@
 
 		<div class="mt-4 grid shrink-0 grid-cols-2 gap-3 border-t-2 border-line pt-4">
 			<button type="button" onclick={() => open('camera')} class={sourceBtn}>
-				<Camera class="size-7 text-brand" />{pages.length
+				<Camera class="size-7 text-brand lg:size-9" />{pages.length
 					? i18n.dict.ocr.addPhoto
 					: i18n.dict.ocr.takePhoto}
 			</button>
 			<button type="button" onclick={() => open('gallery')} class={sourceBtn}>
-				<ImageUp class="size-7 text-brand" />{pages.length
+				<ImageUp class="size-7 text-brand lg:size-9" />{pages.length
 					? i18n.dict.ocr.addFromGallery
 					: i18n.dict.ocr.pickPhotos}
 			</button>

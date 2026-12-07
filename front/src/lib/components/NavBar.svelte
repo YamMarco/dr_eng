@@ -31,6 +31,7 @@
 	] as const);
 
 	let path = $derived(page.url.pathname);
+	let scrollY = $state(0);
 	let activeIndex = $derived(
 		Math.max(
 			0,
@@ -91,57 +92,81 @@
 	</svg>
 {/snippet}
 
+<svelte:window bind:scrollY />
+
 <nav
 	aria-label={i18n.dict.nav.mainNav}
-	class="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-surface/95 backdrop-blur supports-backdrop-filter:bg-surface/85 lg:inset-x-0 lg:top-0 lg:bottom-auto lg:border-t-0 lg:border-b"
+	class="fixed inset-x-0 bottom-0 z-30 bg-surface shadow-[0_-8px_24px_-16px_var(--color-overlay)] backdrop-blur-md transition-shadow supports-backdrop-filter:bg-surface/95 lg:top-0 lg:bottom-auto {scrollY >
+	4
+		? 'lg:shadow-[0_8px_24px_-18px_var(--color-overlay)]'
+		: 'lg:shadow-none'}"
 	style="padding-bottom: env(safe-area-inset-bottom)"
 >
-	<div
-		class="relative mx-auto flex max-w-lg items-stretch justify-around px-2 lg:max-w-5xl lg:justify-start lg:gap-2 lg:py-2"
-	>
-		<!-- Slides to whichever tab is active — inset-inline-start (not left)
-		     so it lands under the right tab regardless of the RTL flex order. -->
-		<span
-			class="absolute top-0 h-0.5 rounded-full bg-brand-dark transition-[inset-inline-start] duration-200 ease-out lg:hidden"
-			style="width: {100 / items.length}%; inset-inline-start: {(activeIndex / items.length) *
-				100}%"
-		></span>
-
+	<div class="app-wide flex items-stretch px-2 lg:gap-2 lg:px-4 lg:py-2">
 		{#if !MOBILE_BUILD}
 			<a
 				href={resolve('/')}
 				aria-label={i18n.dict.site.brand}
-				class="hidden min-h-10 items-center rounded-full px-3 text-lg text-ink transition hover:bg-line/60 active:scale-95 lg:flex"
+				class="-ms-3 hidden min-h-10 items-center rounded-full px-3 text-lg text-ink transition hover:bg-line/60 active:scale-95 lg:flex"
 			>
 				<Logo />
 			</a>
 		{/if}
 
-		{#each items as item (item.href)}
-			{@const active = item.match(path)}
-			<!-- eslint-disable svelte/no-navigation-without-resolve -- fixed app paths from `items`, no base path -->
-			<a
-				href={item.href}
-				data-sveltekit-reload={item.external ? '' : undefined}
-				aria-current={active ? 'page' : undefined}
-				class="flex min-h-16 flex-1 flex-col items-center justify-center gap-1 py-2 text-xs font-semibold transition active:scale-95 lg:min-h-10 lg:flex-none lg:flex-row lg:gap-2 lg:rounded-full lg:px-4 lg:py-1.5 lg:text-sm {active
-					? 'text-brand-dark lg:bg-brand-soft'
-					: 'text-muted hover:text-ink'}"
+		<div class="relative flex flex-1 lg:flex-none lg:gap-1">
+			<!-- Phone: a sage pill behind the active tab's icon, sliding between tabs. -->
+			<span
+				class="pill-slot pointer-events-none absolute top-2 h-8 lg:hidden"
+				style="width: {100 / items.length}%; --i: {activeIndex}"
+				aria-hidden="true"
 			>
-				<span class="inline-flex transition-transform duration-150 {active ? 'scale-110' : ''}">
-					{#if item.icon === 'home'}
-						{@render homeIcon(active)}
-					{:else if item.icon === 'lessons'}
-						{@render lessonsIcon(active)}
-					{:else}
-						{@render settingsIcon(active)}
-					{/if}
-				</span>
-				{item.label}
-			</a>
-			<!-- eslint-enable svelte/no-navigation-without-resolve -->
-		{/each}
+				<span class="mx-auto block h-8 w-16 rounded-full bg-brand-soft"></span>
+			</span>
+
+			{#each items as item (item.href)}
+				{@const active = item.match(path)}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- fixed app paths from `items`, no base path -->
+				<a
+					href={item.href}
+					data-sveltekit-reload={item.external ? '' : undefined}
+					aria-current={active ? 'page' : undefined}
+					class="relative flex min-h-16 flex-1 flex-col items-center gap-0.5 pt-2 pb-1.5 text-xs font-bold transition active:scale-[0.97] lg:min-h-10 lg:flex-none lg:flex-row lg:gap-2 lg:rounded-full lg:px-4 lg:py-1.5 lg:text-sm {active
+						? 'text-brand-dark lg:bg-brand-soft'
+						: 'text-muted hover:text-ink lg:hover:bg-line/50'}"
+				>
+					<span class="flex h-8 w-16 items-center justify-center lg:h-auto lg:w-auto">
+						{#if item.icon === 'home'}
+							{@render homeIcon(active)}
+						{:else if item.icon === 'lessons'}
+							{@render lessonsIcon(active)}
+						{:else}
+							{@render settingsIcon(active)}
+						{/if}
+					</span>
+					{item.label}
+				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+			{/each}
+		</div>
 
 		<StatusChips class="ms-auto max-lg:hidden" />
 	</div>
 </nav>
+
+<style>
+	/* The pill's slot is one tab wide; it moves by whole tabs (transform only). */
+	.pill-slot {
+		inset-inline-start: 0;
+		--dir: 1;
+		transform: translateX(calc(var(--i) * 100% * var(--dir)));
+		transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	:global([dir='rtl']) .pill-slot {
+		--dir: -1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pill-slot {
+			transition: none;
+		}
+	}
+</style>

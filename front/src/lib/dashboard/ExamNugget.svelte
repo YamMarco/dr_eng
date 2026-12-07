@@ -15,7 +15,7 @@
 	let tier = $derived(exams.best === undefined ? undefined : examTier(exams.best));
 	let look = $derived(
 		tier === 'great'
-			? { icon: Trophy, box: 'bg-accent-soft text-ink', iconClass: 'text-accent' }
+			? { icon: Trophy, box: 'bg-brand-soft text-ink', iconClass: 'text-brand-dark' }
 			: tier === 'pass'
 				? { icon: CircleCheck, box: 'bg-brand-soft text-ink', iconClass: 'text-brand' }
 				: tier === 'low'

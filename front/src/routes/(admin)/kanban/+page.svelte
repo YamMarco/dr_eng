@@ -166,7 +166,7 @@
 		<button
 			type="submit"
 			disabled={loading || !newTitle.trim()}
-			class="min-h-11 rounded-xl bg-brand px-5 font-bold text-white transition hover:bg-brand-dark disabled:opacity-50"
+			class="min-h-11 rounded-xl bg-brand px-5 font-bold text-white transition hover:bg-brand-hover disabled:opacity-50"
 		>
 			הוספה
 		</button>

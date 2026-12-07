@@ -1,9 +1,8 @@
 # Design guide
 
-The visual system for EngUp: calm, premium, warm. Live on the home page (`/`, scoped by the
-`.landing` class in `front/src/routes/(site)/landing.css`). The app and the rest of the site still
-use the teal tokens in `front/src/routes/layout.css`; moving them to this guide means changing the
-token values there, not the components. Product and UX rules: `docs/ux-principles.md`.
+The visual system for EngUp: calm, premium, warm. The tokens live in `front/src/routes/layout.css`
+and apply app-wide; screens move to the rest of this guide (type, shape, motion) one page at a
+time. Product and UX rules: `docs/ux-principles.md`.
 
 ## Color (tokens, never raw hex in components)
 
@@ -11,13 +10,16 @@ token values there, not the components. Product and UX rules: `docs/ux-principle
 |---|---|---|---|
 | `brand` | `#3f6b57` | `#4a8f70` | primary buttons, selected/correct state, key marks |
 | `brand-dark` | `#2f5444` | `#a8d6bf` | brand-colored text, icons on soft fills |
-| `brand-soft` | `#e7f0eb` | `#1d2b25` | chips, soft panels, correct-answer panel |
-| `canvas` / `surface` | `#f9f7f4` / `#fff` | `#14181b` / `#1c2226` | page / cards |
+| `brand-hover` | `#2f5444` | `#3b7a5f` | hover/press fill of a brand button (never `brand-dark`, which is light text in dark) |
+| `brand-soft` | `#e7f0eb` | `#23382d` | chips, soft panels, correct-answer panel |
+| `brand-deep` | `#2f5444` | same | a filled card with white text (app home's continue card) |
+| `canvas` / `surface` | `#f9f7f4` / `#fff` | `#121815` / `#1a221e` | page / cards |
 | `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |
 | `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |
-| `accent-soft` | as in layout.css | as in layout.css | "בקרוב" badges only |
+| `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
 
-- One accent (sage). White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
+- Dark neutrals are sage-tinted (never blue-grey), like the light scheme. Progress bars fill with the gold `accent` for contrast against sage. Cards use `shadow-card` (sage-tinted; black in dark).
+- One accent (sage). Lesson-path chapters are the exception: each gets its own calm hue (sage, sky, plum, clay, iris; tokens in layout.css), repeating after five. White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
 - Right / wrong never by color alone: an icon or a word too.
 - Dark mode redefines the same tokens; photos dim (`brightness(.7)`), a phone screen inside a photo stays lit.
 

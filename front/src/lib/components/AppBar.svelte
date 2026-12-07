@@ -12,10 +12,22 @@
 		center?: Snippet;
 		/** Centered on the screen itself, whatever sits beside it (the back button). */
 		overlay?: Snippet;
+		/** Extra classes for the inner column, to match a wider page (e.g. lg:max-w-5xl). */
+		width?: string;
 	};
 
-	let { title = '', back, onback, backLabel, trailing, center, overlay }: Props = $props();
+	let {
+		title = '',
+		back,
+		onback,
+		backLabel,
+		trailing,
+		center,
+		overlay,
+		width = ''
+	}: Props = $props();
 	let resolvedBackLabel = $derived(backLabel ?? i18n.dict.common.back);
+	let scrollY = $state(0);
 
 	const backClasses =
 		'-ms-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-line/70 active:scale-95';
@@ -26,10 +38,16 @@
 	{#if title}<title>{title} | {i18n.dict.appTitle}</title>{/if}
 </svelte:head>
 
+<svelte:window bind:scrollY />
+
+<!-- The bottom line shows only once the page scrolls under the bar. -->
 <header
-	class="sticky top-0 z-20 border-b border-line/70 bg-canvas/85 backdrop-blur supports-backdrop-filter:bg-canvas/70"
+	class="sticky top-[var(--nav-top,0px)] z-20 border-b bg-canvas/85 backdrop-blur-md transition-colors supports-backdrop-filter:bg-canvas/70 {scrollY >
+	4
+		? 'border-line/70'
+		: 'border-transparent'}"
 >
-	<div class="relative app-col flex h-16 items-center gap-2 px-4">
+	<div class="relative app-col flex h-16 items-center gap-2 px-4 {width}">
 		{#if overlay}
 			<div class="pointer-events-none absolute inset-0 flex items-center justify-center">
 				{@render overlay()}
@@ -68,7 +86,10 @@
 			<!-- dir=auto: an English exam title truncates at its own end, not its start;
 			     match-parent keeps it aligned with the page, beside the back button. -->
 			{#if title}
-				<h1 dir="auto" class="min-w-0 flex-1 truncate [text-align:match-parent] text-lg font-bold">
+				<h1
+					dir="auto"
+					class="min-w-0 flex-1 truncate [text-align:match-parent] text-xl font-black tracking-tight"
+				>
 					{title}
 				</h1>
 			{:else}

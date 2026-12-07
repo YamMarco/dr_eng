@@ -3,6 +3,7 @@
 	import AppBar from '$lib/components/AppBar.svelte';
 	import StreakFlame from '$lib/dashboard/StreakFlame.svelte';
 	import ReminderRow from '$lib/components/ReminderRow.svelte';
+	import StatTile from '$lib/components/StatTile.svelte';
 	import { reminders } from '$lib/reminders.svelte';
 	import { activity, WEEKLY_GOAL } from '$lib/activity.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
@@ -42,7 +43,7 @@
 		{ value: activity.totalDays, label: t.totalDays }
 	]);
 
-	const card = 'rounded-3xl bg-surface p-3.5 shadow-md ring-1 shadow-overlay/5 ring-line/70';
+	const card = 'rounded-3xl bg-surface p-3.5 shadow-card ring-1 ring-line/70';
 </script>
 
 <AppBar title={t.title} back={resolve('/app')} />
@@ -51,7 +52,7 @@
 	<section class="{card} flex flex-col items-center gap-2 text-center">
 		<StreakFlame {days} goal={WEEKLY_GOAL} size={48} />
 		<div class="flex flex-col gap-0.5">
-			<h2 class="text-lg font-extrabold">{t.thisWeek(days, WEEKLY_GOAL)}</h2>
+			<h2 class="text-lg font-black">{t.thisWeek(days, WEEKLY_GOAL)}</h2>
 			<p class="text-sm {left ? 'text-muted' : 'font-bold text-brand-dark'}">
 				{left ? t.toGoal(left) : t.goalMet}
 			</p>
@@ -79,10 +80,7 @@
 
 	<section class="grid grid-cols-3 gap-3">
 		{#each stats as s (s.label)}
-			<div class="{card} flex flex-col items-center gap-0.5 p-2.5!">
-				<span class="text-2xl font-extrabold tabular" dir="ltr">{s.value}</span>
-				<span class="text-xs text-muted">{s.label}</span>
-			</div>
+			<StatTile value={String(s.value)} label={s.label} />
 		{/each}
 	</section>
 

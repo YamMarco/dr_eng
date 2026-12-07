@@ -101,8 +101,10 @@
 
 <!-- Anywhere, at your pace. -->
 {#snippet fits(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal}>
 				{@render heading(t.fits.title, t.fits.body)}
 			</div>
@@ -112,24 +114,26 @@
 {/snippet}
 
 {#snippet methods(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
 		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
 			<div {@attach reveal}>
 				{@render heading(t.methods.title, t.methods.body)}
 			</div>
-			<div class="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:gap-x-20">
+			<div class="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-20">
 				{#each t.methods.items as item, i (item.kind)}
 					<article
 						{@attach reveal}
 						style="--reveal-delay: {(i % 2) * 90}ms"
-						class="flex flex-col gap-1"
+						class="flex flex-col gap-3"
 					>
 						{#if item.kind === 'words'}
-							<div class="grid h-36 place-items-center overflow-hidden px-4 py-2">
+							<div class="grid h-40 grid-cols-1 place-items-center overflow-hidden px-4 py-2">
 								<div class="w-[17rem] max-w-full"><WordMemory t={t.words} compact /></div>
 							</div>
 						{:else if item.kind === 'reading'}
-							<div class="grid h-36 place-items-center overflow-hidden px-4 py-2"><ReadingArt /></div>
+							<div class="grid h-40 grid-cols-1 place-items-center overflow-hidden px-4 py-2">
+								<ReadingArt />
+							</div>
 						{:else}
 							<TechniqueArt kind={item.kind} art={t.methods.art} />
 						{/if}
@@ -154,8 +158,10 @@
 
 <!-- First section below the hero: "how it works" lands here. -->
 {#snippet exam(bg: string)}
-	<section id="pace" class="{bg} scroll-mt-20 py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+	<section id="pace" class="{bg} scroll-mt-20 py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.exam.title, t.exam.body)}
 				<span
@@ -173,8 +179,10 @@
 
 <!-- New: handwriting scan, write on paper like in the exam. -->
 {#snippet scan(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal}>
 				{@render heading(t.scan.title, t.scan.body)}
 			</div>
@@ -184,8 +192,10 @@
 {/snippet}
 
 {#snippet progress(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal}>
 				{@render heading(t.progress.title, t.progress.body)}
 			</div>
@@ -196,7 +206,7 @@
 
 <!-- Speaking (COBE), coming soon. -->
 {#snippet cobe(pad: string)}
-	<section class="px-3 pb-20 sm:px-6 lg:pb-28 {pad}">
+	<section class="px-3 pb-14 sm:px-6 sm:pb-20 lg:pb-28 {pad}">
 		<div
 			{@attach reveal}
 			class="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:py-14"
@@ -221,8 +231,10 @@
 
 <!-- Weekly meeting with the founder. After: who wrote the content; the price moves out. -->
 {#snippet founder(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal} class="flex flex-col gap-6">
 				{@render heading(t.founder.title, t.founder.body)}
 				<div class="flex items-center gap-4">
@@ -254,9 +266,9 @@
 
 <!-- New: a private tutor's month against the group plan's month. -->
 {#snippet price(bg: string)}
-	<section class="{bg} py-16 lg:py-20">
+	<section class="{bg} py-12 sm:py-16 lg:py-20">
 		<div
-			class="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
 		>
 			<div {@attach reveal} class="flex flex-col items-start gap-4">
 				<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-4xl">
@@ -295,8 +307,10 @@
 
 <!-- New: what parents (who usually pay) want to know. -->
 {#snippet parents(bg: string)}
-	<section class="{bg} py-20 lg:py-28">
-		<div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
+		>
 			<div {@attach reveal}>
 				{@render heading(t.parents.title, t.parents.body)}
 			</div>
@@ -308,8 +322,11 @@
 <!-- While the refund is on, the closing line is the 7-day refund itself. -->
 {#snippet final()}
 	{@const refund = GUARANTEE}
-	<section class="px-3 py-20 sm:px-6 lg:py-28">
-		<div {@attach reveal} class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center">
+	<section class="px-3 py-14 sm:px-6 sm:py-20 lg:py-28">
+		<div
+			{@attach reveal}
+			class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center"
+		>
 			<h2 class="text-4xl font-black tracking-tight text-balance sm:text-6xl">
 				{refund ? t.final.guaranteeTitle : t.final.title}
 			</h2>
@@ -334,7 +351,7 @@
 	{@render price('bg-surface')}
 	{@render progress('')}
 	{@render fits('bg-surface')}
-	{@render cobe('pt-20 lg:pt-28')}
+	{@render cobe('pt-14 sm:pt-20 lg:pt-28')}
 	{@render parents('bg-surface')}
 	{@render final()}
 </main>

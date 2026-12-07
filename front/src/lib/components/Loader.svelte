@@ -29,7 +29,11 @@
 	// A route-level wait scales with the viewport; the chevron travel is in SVG units, so it follows.
 	const box = { md: 'h-8 w-8', lg: 'h-14 w-14' };
 	let boxClass = $derived(
-		screen && size !== 'sm' ? 'size-[clamp(8rem,28vmin,20rem)]' : box[size as 'md' | 'lg']
+		screen && size === 'lg'
+			? 'size-[clamp(12rem,45vmin,30rem)]'
+			: screen && size !== 'sm'
+				? 'size-[clamp(8rem,28vmin,20rem)]'
+				: box[size as 'md' | 'lg']
 	);
 </script>
 

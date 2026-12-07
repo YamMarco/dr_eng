@@ -1,17 +1,18 @@
 <script lang="ts">
-	import { fly } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { BookOpen, ChevronLeft, ClipboardCheck, Languages, Play } from '@lucide/svelte';
+	import { BookOpen, ClipboardCheck, Languages } from '@lucide/svelte';
 	import { modules, moduleName } from '$lib/curriculum';
 	import { moduleDeckToday } from '$lib/deck';
+	import { roundsCompleted } from '$lib/lessonPath';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { continueHref, lessonSubtitle, type ContinueItem } from './data';
+	import NextStepHero from './NextStepHero.svelte';
 
-	// Home's top bar: one tap back into whatever the student did last, in any module.
-	type Props = { item: ContinueItem; groupId: string };
+	// Home's way back into whatever the student did last, in any module - or, for a new
+	// student (`start`), into the first lesson.
+	type Props = { item: ContinueItem; groupId: string; start?: boolean };
 
-	let { item, groupId }: Props = $props();
+	let { item, groupId, start = false }: Props = $props();
 
 	let t = $derived(i18n.dict.home);
 	let moduleLabel = $derived(moduleName(modules[item.moduleId], i18n.dict.unit));
@@ -34,34 +35,20 @@
 			sub: lessonSubtitle(item.lesson, phone.current)
 		};
 	});
+
+	// Share of the lesson's rounds done (0 when not a lesson or not started).
+	let filled = $derived(
+		item.kind === 'lesson' && item.lesson.rounds > 1
+			? Math.min(roundsCompleted(item.lesson.id) / item.lesson.rounds, 1)
+			: 0
+	);
 </script>
 
-<!-- hrefs are runtime-built paths and query strings into module pages, not typed routes -->
-<!-- eslint-disable svelte/no-navigation-without-resolve -->
-<a
+<NextStepHero
+	title={view.title}
+	sub="{moduleLabel} · {start ? t.todayStart : view.sub}"
+	subIcon={view.icon}
+	cta={start ? t.todayStart : t.continueCta}
 	href={continueHref(item, groupId)}
-	in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-	class="group flex items-center gap-3 rounded-[26px] bg-overlay py-2 ps-2 pe-4 text-white shadow-lg ring-1 ring-brand/50 transition hover:shadow-xl active:scale-[0.99] lg:gap-5 lg:rounded-3xl lg:p-5"
->
-	<span
-		class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white lg:h-14 lg:w-14"
-	>
-		<Play size={20} fill="currentColor" aria-hidden="true" />
-	</span>
-	<span class="flex min-w-0 flex-1 flex-col">
-		<span dir="auto" class="truncate [text-align:match-parent] leading-snug font-bold lg:text-xl"
-			>{view.title}</span
-		>
-		<span class="flex items-center gap-1.5 text-xs text-white/70 lg:text-sm">
-			<view.icon size={12} class="shrink-0" aria-hidden="true" />
-			<span class="truncate">{moduleLabel} · {view.sub}</span>
-		</span>
-	</span>
-	<span
-		class="hidden min-h-11 shrink-0 items-center gap-1 rounded-full bg-brand ps-6 pe-4 font-bold text-white transition group-hover:bg-brand-dark lg:flex"
-	>
-		{t.continueCta}
-		<ChevronLeft size={18} aria-hidden="true" />
-	</span>
-</a>
-<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	{filled}
+/>

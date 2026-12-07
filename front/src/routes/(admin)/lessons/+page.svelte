@@ -190,7 +190,7 @@
 				דקות
 				{@render minutesInput(draft)}
 			</label>
-			<button type="submit" class="{small} bg-brand text-white hover:bg-brand-dark">שמירה</button>
+			<button type="submit" class="{small} bg-brand text-white hover:bg-brand-hover">שמירה</button>
 			<button type="button" class="{small} text-muted" onclick={() => (editing = null)}>
 				ביטול
 			</button>
@@ -301,7 +301,7 @@
 							type="submit"
 							disabled={adding}
 							aria-busy={adding}
-							class="flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.97]"
+							class="flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-bold text-white transition duration-100 hover:bg-brand-hover active:scale-[0.97]"
 						>
 							{#if adding}<LoaderCircle
 									size={16}
