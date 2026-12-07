@@ -15,14 +15,38 @@ export type SectionTheme = {
 	soft: string;
 };
 
-// One accent (docs/design-guide.md): every section's nodes are sage, from the theme
-// tokens, so dark mode follows on its own. Sections are told apart by their divider.
+// Chapters are told apart by hue: sage first (the brand), then calm sky, plum, clay and
+// iris from the theme tokens, so dark mode follows on its own. They repeat after five.
 const PALETTE: SectionTheme[] = [
 	{
 		node: 'bg-brand text-white',
 		nodeFace: 'var(--color-brand)',
 		nodeShadow: 'var(--color-brand-deep)',
 		soft: 'bg-brand-soft text-brand-dark'
+	},
+	{
+		node: 'bg-sky text-white',
+		nodeFace: 'var(--color-sky)',
+		nodeShadow: 'var(--color-sky-deep)',
+		soft: 'bg-sky-soft text-sky-ink'
+	},
+	{
+		node: 'bg-plum text-white',
+		nodeFace: 'var(--color-plum)',
+		nodeShadow: 'var(--color-plum-deep)',
+		soft: 'bg-plum-soft text-plum-ink'
+	},
+	{
+		node: 'bg-clay text-white',
+		nodeFace: 'var(--color-clay)',
+		nodeShadow: 'var(--color-clay-deep)',
+		soft: 'bg-clay-soft text-clay-ink'
+	},
+	{
+		node: 'bg-iris text-white',
+		nodeFace: 'var(--color-iris)',
+		nodeShadow: 'var(--color-iris-deep)',
+		soft: 'bg-iris-soft text-iris-ink'
 	}
 ];
 

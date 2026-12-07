@@ -19,7 +19,7 @@ time. Product and UX rules: `docs/ux-principles.md`.
 | `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
 
 - Dark neutrals are sage-tinted (never blue-grey), like the light scheme. Progress bars fill with the gold `accent` for contrast against sage. Cards use `shadow-card` (sage-tinted; black in dark).
-- One accent (sage). White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
+- One accent (sage). Lesson-path chapters are the exception: each gets its own calm hue (sage, sky, plum, clay, iris; tokens in layout.css), repeating after five. White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
 - Right / wrong never by color alone: an icon or a word too.
 - Dark mode redefines the same tokens; photos dim (`brightness(.7)`), a phone screen inside a photo stays lit.
 

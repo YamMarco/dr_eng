@@ -32,6 +32,25 @@
 	--color-accent: #e9c46a;
 	--color-accent-soft: #fbf1da;
 
+	/* Lesson-path chapters beyond the first: calm hues next to the sage. Face takes
+	   white text; deep is the rim; soft/ink are the finished-node chip. */
+	--color-sky: #3b7ea1;
+	--color-sky-deep: #2a5f7c;
+	--color-sky-soft: #e1eef5;
+	--color-sky-ink: #1f4d66;
+	--color-plum: #8a5a9e;
+	--color-plum-deep: #6b4280;
+	--color-plum-soft: #efe6f4;
+	--color-plum-ink: #5a3570;
+	--color-clay: #b5603b;
+	--color-clay-deep: #8f4627;
+	--color-clay-soft: #f7e7de;
+	--color-clay-ink: #7a3a1f;
+	--color-iris: #5b6bb5;
+	--color-iris-deep: #43518f;
+	--color-iris-soft: #e6e9f6;
+	--color-iris-ink: #36427a;
+
 	--color-ink: #1f2937;
 	--color-muted: #6b7280;
 	--color-line: #ece8e1;
@@ -80,6 +99,15 @@
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;
+
+	--color-sky-soft: #1d3340;
+	--color-sky-ink: #a9d3e8;
+	--color-plum-soft: #32243b;
+	--color-plum-ink: #d9bce8;
+	--color-clay-soft: #3d281d;
+	--color-clay-ink: #f0c3a8;
+	--color-iris-soft: #232842;
+	--color-iris-ink: #c3caf0;
 
 	--color-ink: #f3f1ec;
 	--color-muted: #9aa9a0;

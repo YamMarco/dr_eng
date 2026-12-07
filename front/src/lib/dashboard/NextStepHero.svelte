@@ -27,7 +27,7 @@
 <a
 	{href}
 	in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition active:scale-[0.97] lg:gap-5 lg:p-6"
+	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
 >
 	<span class="relative flex size-14 shrink-0 items-center justify-center lg:size-16">
 		<svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -51,7 +51,7 @@
 		<span class="ripple" aria-hidden="true"></span>
 		<span class="ripple" style="animation-delay: 1.2s" aria-hidden="true"></span>
 		<span
-			class="relative flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition group-hover:scale-105 lg:size-12"
+			class="relative flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition duration-200 group-hover:scale-110 group-hover:shadow-[0_0_0_6px_rgb(255_255_255/0.16)] lg:size-12"
 		>
 			<Play size={20} fill="currentColor" aria-hidden="true" />
 		</span>
@@ -70,10 +70,14 @@
 		{/if}
 	</span>
 	<span
-		class="hidden min-h-12 shrink-0 items-center gap-1 rounded-2xl bg-white ps-6 pe-4 font-bold text-brand-deep transition group-hover:bg-white/85 lg:flex"
+		class="hidden min-h-12 shrink-0 items-center gap-1 rounded-2xl bg-white ps-6 pe-4 font-bold text-brand-deep transition duration-200 group-hover:shadow-lg group-hover:shadow-black/25 lg:flex"
 	>
 		{cta}
-		<ChevronLeft size={18} aria-hidden="true" />
+		<ChevronLeft
+			size={18}
+			class="transition-transform duration-200 group-hover:-translate-x-1"
+			aria-hidden="true"
+		/>
 	</span>
 </a>
 
