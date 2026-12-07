@@ -270,15 +270,15 @@
 					{t.price.cta}<ArrowLeft size={18} aria-hidden="true" />
 				</a>
 			</div>
-			<dl {@attach reveal} class="price-bars flex flex-col gap-5">
+			<ul {@attach reveal} class="price-bars flex flex-col gap-5">
 				{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
-					<div class="flex flex-col gap-2">
+					<li class="flex flex-col gap-2">
 						<div class="flex items-baseline justify-between gap-3">
-							<dt class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</dt>
-							<dd class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
+							<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
+							<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
 								<span class="text-3xl font-black">{row.value}</span>
 								<span class="text-sm font-semibold">{t.price.perMonth}</span>
-							</dd>
+							</span>
 						</div>
 						<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
 							<div
@@ -286,9 +286,9 @@
 								style="width: {(row.value / tutorMonth) * 100}%"
 							></div>
 						</div>
-					</div>
+					</li>
 				{/each}
-			</dl>
+			</ul>
 		</div>
 	</section>
 {/snippet}

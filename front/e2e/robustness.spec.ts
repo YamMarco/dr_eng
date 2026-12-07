@@ -100,9 +100,10 @@ test.describe('two tabs', () => {
 
 	test("a lesson finished in one tab isn't undone by the other", async ({ page, context }) => {
 		const skipRound = async (p: typeof page) => {
-			const runner = p.getByRole('dialog').first();
-			await runner.getByRole('button', { name: 'כלי דיבוג' }).click();
-			await runner.getByRole('button', { name: 'דלג על סבב (דיבוג)' }).click();
+			// The debug panel is global (outside the runner) and may already be open.
+			const toggle = p.getByRole('button', { name: 'כלי דיבוג' });
+			if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+			await p.getByRole('button', { name: 'סמן סבב כהושלם' }).click();
 		};
 		await page.goto('/app/unit/4/module/c/lessons');
 		const other = await context.newPage();
