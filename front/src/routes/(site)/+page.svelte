@@ -127,11 +127,11 @@
 						class="flex flex-col gap-3"
 					>
 						{#if item.kind === 'words'}
-							<div class="grid h-40 place-items-center overflow-hidden px-4 py-2">
+							<div class="grid h-40 grid-cols-1 place-items-center overflow-hidden px-4 py-2">
 								<div class="w-[17rem] max-w-full"><WordMemory t={t.words} compact /></div>
 							</div>
 						{:else if item.kind === 'reading'}
-							<div class="grid h-40 place-items-center overflow-hidden px-4 py-2">
+							<div class="grid h-40 grid-cols-1 place-items-center overflow-hidden px-4 py-2">
 								<ReadingArt />
 							</div>
 						{:else}
