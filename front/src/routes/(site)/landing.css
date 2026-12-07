@@ -81,7 +81,7 @@
 @media (max-width: 1023px) {
 	/* Explicit heights (no aspect-ratio + max-height: that combo shrinks the width). */
 	.hero-stage {
-		height: min(125vw, 68svh);
+		height: min(110vw, 56svh);
 		min-height: 20rem;
 	}
 	.hero-frame {
