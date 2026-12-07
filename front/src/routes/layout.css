@@ -67,19 +67,20 @@
    `bg-canvas`/`text-ink`/etc. utility already resolves through these custom
    properties, so no component classes need a `dark:` variant. */
 :root[data-theme='dark'] {
-	--color-canvas: #14181b;
-	--color-surface: #1c2226;
+	--shadow-tint: #000;
+	--color-canvas: #121815;
+	--color-surface: #1a221e;
 
 	--color-brand: #4a8f70;
 	--color-brand-dark: #a8d6bf;
-	--color-brand-soft: #1d2b25;
+	--color-brand-soft: #1f3128;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;
 
 	--color-ink: #f3f1ec;
-	--color-muted: #98a1a8;
-	--color-line: #2b3236;
+	--color-muted: #9aa9a0;
+	--color-line: #29352e;
 
 	--color-danger: #ee8267;
 	--color-danger-soft: #55291d;
@@ -233,8 +234,9 @@ select:not([multiple], [size]):dir(rtl) {
 /* Card shadow: soft, sage-tinted, a touch deeper once pressed or hovered. */
 @utility shadow-card {
 	box-shadow:
-		0 1px 2px color-mix(in oklab, var(--color-brand-deep) 8%, transparent),
-		0 8px 22px -8px color-mix(in oklab, var(--color-brand-deep) 22%, transparent);
+		0 1px 2px color-mix(in oklab, var(--shadow-tint, var(--color-brand-deep)) 8%, transparent),
+		0 8px 22px -8px
+			color-mix(in oklab, var(--shadow-tint, var(--color-brand-deep)) 22%, transparent);
 }
 
 /* Round lesson-path nodes: a physical push-button cap instead of .puck-3d's

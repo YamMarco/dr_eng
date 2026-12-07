@@ -70,8 +70,11 @@
 	/** Nudge (px) that keeps a node's label popup inside the canvas. */
 	function labelShift(nodeX: number): number {
 		const center = canvasCenter + nodeX;
+		// On a screen wider than the canvas the label may hang past it (up to the screen edge).
+		const spare = Math.max(0, (viewWidth / fitScale - canvasWidth) / 2);
 		return (
-			Math.max(0, LABEL_HALF_WIDTH - center) + Math.min(0, canvasWidth - center - LABEL_HALF_WIDTH)
+			Math.max(0, LABEL_HALF_WIDTH - spare - center) +
+			Math.min(0, canvasWidth + spare - center - LABEL_HALF_WIDTH)
 		);
 	}
 

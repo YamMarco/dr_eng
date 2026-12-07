@@ -27,7 +27,7 @@
 <a
 	{href}
 	in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition hover:shadow-xl active:scale-[0.97] lg:gap-5 lg:p-6"
+	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition active:scale-[0.97] lg:gap-5 lg:p-6"
 >
 	<span class="relative flex size-14 shrink-0 items-center justify-center lg:size-16">
 		<svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -47,8 +47,11 @@
 				/>
 			{/if}
 		</svg>
+		<!-- Two soft rings spreading out from the play button, one after the other. -->
+		<span class="ripple" aria-hidden="true"></span>
+		<span class="ripple" style="animation-delay: 1.2s" aria-hidden="true"></span>
 		<span
-			class="flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition group-hover:scale-105 lg:size-12"
+			class="relative flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition group-hover:scale-105 lg:size-12"
 		>
 			<Play size={20} fill="currentColor" aria-hidden="true" />
 		</span>
@@ -77,6 +80,34 @@
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style>
+	/* A ring the size of the play button that spreads out and fades. */
+	.ripple {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 9999px;
+		border: 2px solid rgb(255 255 255 / 0.55);
+		pointer-events: none;
+		animation: ripple 2.4s ease-out infinite;
+	}
+	@media (min-width: 1024px) {
+		.ripple {
+			width: 3rem;
+			height: 3rem;
+		}
+	}
+	@keyframes ripple {
+		from {
+			opacity: 1;
+			transform: scale(1);
+		}
+		to {
+			opacity: 0;
+			transform: scale(1.7);
+		}
+	}
 	/* The ring fills once on entry, from empty to where the student is. */
 	.ring-fill {
 		animation: ring-fill 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
@@ -87,8 +118,12 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.ring-fill {
+		.ring-fill,
+		.ripple {
 			animation: none;
+		}
+		.ripple {
+			display: none;
 		}
 	}
 </style>

@@ -98,7 +98,7 @@
 {:else}
 	<a
 		{href}
-		class="relative flex items-center gap-3 rounded-3xl bg-surface p-3 ring-1 shadow-card ring-line/70 transition hover:shadow-md active:scale-[0.97] lg:flex-col lg:items-stretch lg:gap-4 lg:p-6 lg:hover:-translate-y-0.5"
+		class="relative flex items-center gap-3 rounded-3xl bg-surface p-3 ring-1 shadow-card ring-line/70 transition hover:bg-brand-soft/50 active:scale-[0.97] lg:flex-col lg:items-stretch lg:gap-4 lg:p-6"
 	>
 		{@render body()}
 	</a>

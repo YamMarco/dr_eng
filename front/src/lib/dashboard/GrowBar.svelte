@@ -16,8 +16,8 @@
 		border-radius: inherit;
 		background: linear-gradient(
 			to left,
-			var(--color-brand),
-			color-mix(in oklab, var(--color-brand), white 30%)
+			var(--color-accent),
+			color-mix(in oklab, var(--color-accent), black 14%)
 		);
 		transform-origin: right;
 		transform: scaleX(var(--r));
