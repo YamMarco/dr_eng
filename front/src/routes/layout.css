@@ -22,6 +22,8 @@
 
 	--color-brand: #3f6b57;
 	--color-brand-dark: #2f5444;
+	/* Hover/press fill of a brand button (brand-dark is light text in dark mode). */
+	--color-brand-hover: #2f5444;
 	--color-brand-soft: #e7f0eb;
 	/* Fixed deep sage (not redefined in dark): a filled card with white text that reads
 	   the same in both themes - home's "way back in" card. */
@@ -73,14 +75,15 @@
 
 	--color-brand: #4a8f70;
 	--color-brand-dark: #a8d6bf;
-	--color-brand-soft: #1f3128;
+	--color-brand-hover: #3b7a5f;
+	--color-brand-soft: #23382d;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;
 
 	--color-ink: #f3f1ec;
 	--color-muted: #9aa9a0;
-	--color-line: #29352e;
+	--color-line: #2d3a33;
 
 	--color-danger: #ee8267;
 	--color-danger-soft: #55291d;

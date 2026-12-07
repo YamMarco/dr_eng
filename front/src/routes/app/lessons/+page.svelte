@@ -100,7 +100,7 @@
 	const words = $derived({ today: card.today, tomorrow: card.tomorrow });
 	const pill =
 		'flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 text-sm font-bold transition duration-100 active:scale-[0.97]';
-	const primary = `${pill} bg-brand text-white hover:bg-brand-dark`;
+	const primary = `${pill} bg-brand text-white hover:bg-brand-hover`;
 	const secondary = `${pill} bg-brand-soft text-brand-dark hover:bg-brand-soft/70`;
 	const panel = 'rounded-3xl bg-surface p-4 shadow-sm ring-1 shadow-overlay/5 ring-line/70 lg:p-5';
 </script>

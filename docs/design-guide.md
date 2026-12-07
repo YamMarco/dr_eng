@@ -10,7 +10,8 @@ time. Product and UX rules: `docs/ux-principles.md`.
 |---|---|---|---|
 | `brand` | `#3f6b57` | `#4a8f70` | primary buttons, selected/correct state, key marks |
 | `brand-dark` | `#2f5444` | `#a8d6bf` | brand-colored text, icons on soft fills |
-| `brand-soft` | `#e7f0eb` | `#1f3128` | chips, soft panels, correct-answer panel |
+| `brand-hover` | `#2f5444` | `#3b7a5f` | hover/press fill of a brand button (never `brand-dark`, which is light text in dark) |
+| `brand-soft` | `#e7f0eb` | `#23382d` | chips, soft panels, correct-answer panel |
 | `brand-deep` | `#2f5444` | same | a filled card with white text (app home's continue card) |
 | `canvas` / `surface` | `#f9f7f4` / `#fff` | `#121815` / `#1a221e` | page / cards |
 | `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |

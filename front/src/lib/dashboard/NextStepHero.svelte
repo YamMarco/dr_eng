@@ -70,7 +70,7 @@
 		{/if}
 	</span>
 	<span
-		class="hidden min-h-12 shrink-0 items-center gap-1 rounded-2xl bg-white ps-6 pe-4 font-bold text-brand-deep transition group-hover:bg-brand-soft lg:flex"
+		class="hidden min-h-12 shrink-0 items-center gap-1 rounded-2xl bg-white ps-6 pe-4 font-bold text-brand-deep transition group-hover:bg-white/85 lg:flex"
 	>
 		{cta}
 		<ChevronLeft size={18} aria-hidden="true" />

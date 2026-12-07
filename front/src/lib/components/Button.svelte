@@ -41,12 +41,12 @@
 	const variants: Record<Variant, string> = {
 		primary: 'puck-3d bg-brand text-white',
 		secondary:
-			'border-2 border-brand bg-surface text-brand hover:bg-brand-soft active:scale-[0.98]',
+			'border-2 border-brand bg-surface text-brand-dark hover:bg-brand-soft active:scale-[0.98]',
 		ghost: 'text-muted hover:bg-line/60 hover:text-ink active:scale-[0.98]'
 	};
 
 	let classes = $derived(`${base} ${variants[variant]} ${extra}`);
-	const puckStyle = '--puck-border: var(--color-brand-dark); --puck-lip: var(--color-brand);';
+	const puckStyle = '--puck-border: var(--color-brand-deep); --puck-lip: var(--color-brand);';
 </script>
 
 {#if href}

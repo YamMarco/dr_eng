@@ -60,7 +60,7 @@
 				href={resolve('/app')}
 				class={home
 					? 'min-h-10 content-center rounded-full px-2 text-sm font-bold whitespace-nowrap text-brand-dark transition duration-100 hover:bg-brand-soft active:scale-[0.98] sm:px-3'
-					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-dark active:scale-[0.98] min-[380px]:px-4'}
+					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-hover active:scale-[0.98] min-[380px]:px-4'}
 			>
 				<span class="signed-in">{t.navApp}</span>
 				<span class="signed-out">{t.navEnter}</span>

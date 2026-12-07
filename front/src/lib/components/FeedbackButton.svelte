@@ -69,7 +69,7 @@
 	onclick={start}
 	aria-label={t.button}
 	title={t.button}
-	class="fixed inset-e-0 top-[42%] z-[60] flex h-14 w-9 items-center justify-center rounded-s-2xl bg-brand text-white shadow-md transition hover:bg-brand-dark active:scale-95 lg:inset-e-6 lg:top-auto lg:bottom-6 lg:h-12 lg:w-12 lg:rounded-full lg:shadow-lg lg:ring-2 lg:ring-surface"
+	class="fixed inset-e-0 top-[42%] z-[60] flex h-14 w-9 items-center justify-center rounded-s-2xl bg-brand text-white shadow-md transition hover:bg-brand-hover active:scale-95 lg:inset-e-6 lg:top-auto lg:bottom-6 lg:h-12 lg:w-12 lg:rounded-full lg:shadow-lg lg:ring-2 lg:ring-surface"
 >
 	<MessageSquareText size={20} aria-hidden="true" />
 </button>

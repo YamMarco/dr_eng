@@ -64,7 +64,7 @@
 
 		<a
 			href={resolve('/app/lesson')}
-			class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-brand px-5 text-sm font-bold text-white transition duration-100 hover:bg-brand-dark active:scale-[0.97]"
+			class="flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-brand px-5 text-sm font-bold text-white transition duration-100 hover:bg-brand-hover active:scale-[0.97]"
 			>{t.join}</a
 		>
 	</section>
