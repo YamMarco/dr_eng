@@ -7,6 +7,7 @@ import type { LessonNode, LessonScreen } from '$lib/content';
 import { countQuestions } from '$lib/lesson-screens/types';
 import { screenProblems } from '$lib/lesson-screens/screenChecks';
 import type { QuizNode } from '$lib/quiz';
+import { cobeProblems } from '$lib/cobe/rules';
 import type { ScreenPath } from './screenPath';
 
 export type Issue = {
@@ -118,6 +119,16 @@ export function validateExam(quizzes: QuizNode[]): Issue[] {
 					});
 			});
 		});
+
+		// COBE structure: blocks publishing; a draft only lists it.
+		if (quiz.module === 'cobe')
+			for (const p of cobeProblems(quiz))
+				out.push({
+					nodeId: quiz.id,
+					path: p.part && p.index !== undefined ? { bucket: p.part, index: p.index } : undefined,
+					severity: quiz.draft ? 'warn' : 'error',
+					message: p.message
+				});
 	}
 	return out;
 }

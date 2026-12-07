@@ -39,6 +39,8 @@ const CLOUD_ID = 0;
 
 export class CobeRun {
 	readonly quiz: QuizNode;
+	/** The editor's try: nothing leaves memory (no session, device storage, upload or grading). */
+	readonly preview: boolean;
 	readonly attempt: number;
 	readonly sets: CobeSet[];
 	/** Date.now() when the 30 minutes end, on this device's clock. */
@@ -54,8 +56,9 @@ export class CobeRun {
 	/** Each local take's audio, by take id (not reactive: never shown). */
 	#blobs: Record<number, Blob> = {};
 
-	constructor(quiz: QuizNode, session: CobeSessionView) {
+	constructor(quiz: QuizNode, session: CobeSessionView, preview = false) {
 		this.quiz = quiz;
+		this.preview = preview;
 		this.attempt = session.attempt;
 		this.sets = cobeSets(quiz);
 		this.endsAt = Date.now() + examMs(quiz) - session.elapsedMs;
@@ -71,6 +74,7 @@ export class CobeRun {
 
 	/** Loads this device's recordings: they replace the cloud-only entry of a set they cover. */
 	async load(): Promise<void> {
+		if (this.preview) return;
 		for (const take of await listTakes(this.quiz.id, this.attempt)) {
 			this.#blobs[take.id] = take.blob;
 			const list = (this.takes[take.setId] ?? []).filter((t) => t.local);
@@ -99,6 +103,7 @@ export class CobeRun {
 			...(this.takes[setId] ?? []).filter((t) => t.local),
 			{ id, seconds, url: URL.createObjectURL(blob), local: true }
 		];
+		if (this.preview) return;
 		await saveTake({ id, quizId: this.quiz.id, attempt: this.attempt, setId, seconds, blob }).catch(
 			() => {} // storage blocked: the take lives in memory until the page closes
 		);
@@ -129,6 +134,7 @@ export class CobeRun {
 	}
 
 	async #move(): Promise<void> {
+		if (this.preview) return;
 		await call(
 			'/api/cobe/session',
 			jsonInit('PATCH', {
@@ -149,7 +155,7 @@ export class CobeRun {
 			delete this.takes[id];
 			delete this.cloud[id];
 		}
-		await deleteTakes(this.quiz.id, others);
+		if (!this.preview) await deleteTakes(this.quiz.id, others);
 		this.topic = setId;
 		await this.#move();
 	}

@@ -16,7 +16,7 @@
 
 ## Accessibility
 
-Contact: role + support@ only. Listed as not accessible: COBE speaking (alternative on request). Keep true: focus ring everywhere (global `:focus-visible`; negative offset in clipped scroll containers), `mdInline` sets `lang` per run, clips require `captions`, the AI chat has a transcript. Contrast not listed by choice; risk: the statement claims AA, teal on white is below 4.5:1 for small text.
+Contact: role + support@ only. Listed as not accessible: COBE speaking (alternative on request). Keep true: focus ring everywhere (global `:focus-visible`; negative offset in clipped scroll containers), `mdInline` sets `lang` per run, lesson clips have captions (uploaded COBE clips: optional for now, covered by the COBE listing), the AI chat has a transcript. Contrast not listed by choice; risk: the statement claims AA, teal on white is below 4.5:1 for small text.
 
 ## Billing
 

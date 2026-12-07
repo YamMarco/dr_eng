@@ -5,6 +5,7 @@
 	// lists, numbers, modes) are left to SlideStage's own fields below it.
 	// Mutates the live model's node in place. Works against any EditModelLike
 	// (lessons' editModel or exams' examEditModel). Detachable — content-edit/.
+	import { untrack } from 'svelte';
 	import MarkdownInput from './MarkdownInput.svelte';
 	import StringListEditor from './fields/StringListEditor.svelte';
 	import NumberField from './fields/NumberField.svelte';
@@ -14,6 +15,7 @@
 	import type { ScreenPath } from './screenPath';
 	import type { EditModelLike } from './editModelTypes';
 	import WordImageField from './WordImageField.svelte';
+	import ClipField from './ClipField.svelte';
 	let {
 		model,
 		nodeId,
@@ -117,6 +119,21 @@
 		touch();
 	}
 	/** A pasted YouTube link (watch?v=, youtu.be/, embed/) or a bare id -> the 11-character id. */
+	// video: the clip is a YouTube embed or a file; picking one clears the other. Follows the
+	// opened screen, not its field (removing a file keeps "file" picked).
+	let clipSource = $derived.by<'youtube' | 'file'>(() => {
+		const opened = screen;
+		return untrack(() => (opened?.type === 'video' && opened.src ? 'file' : 'youtube'));
+	});
+	function setClipSource(next: 'youtube' | 'file') {
+		clipSource = next;
+		if (next === 'file') set('youtube', undefined);
+		else {
+			screen.src = undefined;
+			set('captions', undefined);
+		}
+	}
+
 	function youtubeId(text: string): string | undefined {
 		const id = text.trim().match(/(?:v=|youtu\.be\/|embed\/)?([\w-]{11})(?:[?&#].*)?$/)?.[1];
 		return id || undefined;
@@ -329,29 +346,53 @@
 				/>
 			</div>
 		{:else if screen.type === 'video'}
-			<p class="text-xs font-bold text-muted">קליפ מיוטיוב (קישור או מזהה; גובר על הקישור שמתחת)</p>
-			<input
-				dir="ltr"
-				value={screen.youtube ?? ''}
-				oninput={(e) => set('youtube', youtubeId(e.currentTarget.value))}
-				class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
-			/>
-			<p class="text-xs font-bold text-muted">קישור לקליפ (ריק = מקום שמור לקליפ)</p>
-			<input
-				dir="ltr"
-				value={screen.src ?? ''}
-				oninput={(e) => set('src', e.currentTarget.value || undefined)}
-				class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
-			/>
-			<p class="text-xs font-bold text-muted">קישור לכתוביות באנגלית (‎.vtt, חובה כשיש קליפ)</p>
-			<input
-				dir="ltr"
-				value={screen.captions ?? ''}
-				oninput={(e) => set('captions', e.currentTarget.value || undefined)}
-				class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
-			/>
+			<div role="radiogroup" aria-label="מקור הקליפ" class="flex gap-1.5">
+				{#each [['youtube', 'קישור מיוטיוב'], ['file', 'קובץ וידאו']] as const as [value, label] (value)}
+					<button
+						type="button"
+						role="radio"
+						aria-checked={clipSource === value}
+						class="rounded-full px-3 py-1 text-xs font-bold {clipSource === value
+							? 'bg-brand text-white'
+							: 'bg-line/60 text-ink/80'}"
+						onclick={() => setClipSource(value)}>{label}</button
+					>
+				{/each}
+			</div>
+			{#if clipSource === 'youtube'}
+				<p class="text-xs font-bold text-muted">קישור לסרטון ביוטיוב</p>
+				<input
+					dir="ltr"
+					placeholder="https://www.youtube.com/watch?v=…"
+					value={screen.youtube ? `https://www.youtube.com/watch?v=${screen.youtube}` : ''}
+					oninput={(e) => set('youtube', youtubeId(e.currentTarget.value))}
+					class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
+				/>
+			{:else if isExam}
+				<ClipField
+					src={screen.src}
+					captions={screen.captions}
+					onSrc={(v) => set('src', v)}
+					onCaptions={(v) => set('captions', v)}
+				/>
+			{:else}
+				<p class="text-xs font-bold text-muted">קישור לקליפ (ריק = מקום שמור לקליפ)</p>
+				<input
+					dir="ltr"
+					value={screen.src ?? ''}
+					oninput={(e) => set('src', e.currentTarget.value || undefined)}
+					class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
+				/>
+				<p class="text-xs font-bold text-muted">קישור לכתוביות באנגלית (‎.vtt)</p>
+				<input
+					dir="ltr"
+					value={screen.captions ?? ''}
+					oninput={(e) => set('captions', e.currentTarget.value || undefined)}
+					class="w-full rounded-lg border-2 border-line bg-surface p-2 text-sm"
+				/>
+			{/if}
 			<p class="text-xs font-bold text-muted">
-				מה נאמר ומה רואים בקליפ (באנגלית; לא מוצג, הבודק משווה אליו את תשובות חלק ג׳)
+				תתארו מה קורה בסרטון (מומלץ להוסיף תסריט מלל אם יש) - נשלח ל-AI
 			</p>
 			<MarkdownInput
 				bare

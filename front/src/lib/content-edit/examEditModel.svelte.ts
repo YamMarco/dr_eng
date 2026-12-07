@@ -10,6 +10,7 @@
 // Detachable — part of src/lib/content-edit/. See README.md.
 
 import { getQuizNodesByModule } from '$lib/quiz';
+import { screensWithIds } from '$lib/quiz/screenIds';
 import type { QuizNode, QuizOptions, QuizPart, QuizKind } from '$lib/quiz';
 import type { LessonScreen } from '$lib/lesson-screens/types';
 import { blankScreen } from './screenSkeletons';
@@ -20,6 +21,14 @@ import { TitleEdits } from './titleEdits.svelte';
 
 function clone<T>(v: T): T {
 	return JSON.parse(JSON.stringify(v)) as T;
+}
+
+/** A COBE set without a fixed id keeps the id its position gives it today, so recordings and
+ *  grades already stored under it stay with it once sets move. */
+function freezeSetIds(quiz: QuizNode) {
+	for (const part of quiz.parts)
+		for (const { id, screen } of screensWithIds(part))
+			if (screen.type === 'speak') screen.setId ??= id;
 }
 
 class ExamEditModel implements EditModelLike {
@@ -80,6 +89,7 @@ class ExamEditModel implements EditModelLike {
 	load(moduleId: string) {
 		this.moduleId = moduleId;
 		this.quizzes = clone(getQuizNodesByModule(moduleId));
+		if (moduleId === 'cobe') for (const q of this.quizzes) freezeSetIds(q);
 		this.titles.load();
 		this.#snapshotBaseline();
 		this.dirty = false;
@@ -146,7 +156,66 @@ class ExamEditModel implements EditModelLike {
 		return id;
 	}
 
+	/** COBE, before a save or a try: every set gets a fixed id (new ones random, a copied id
+	 *  renewed) and its part's letter. Mutates the working copy, so the ids survive the next save. */
+	prepareCobe() {
+		if (this.moduleId !== 'cobe') return;
+		for (const q of this.quizzes) {
+			const seen: string[] = [];
+			q.parts.forEach((part, i) => {
+				for (const s of part.screens) {
+					if (s.type !== 'speak') continue;
+					while (!s.setId || seen.includes(s.setId))
+						s.setId = `${part.id}-${crypto.randomUUID().slice(0, 6)}`.toLowerCase();
+					seen.push(s.setId);
+					s.part = (['A', 'B', 'C'] as const)[i] ?? 'C';
+				}
+			});
+		}
+	}
+
+	setDraft(id: string, draft: boolean) {
+		const q = this.node(id);
+		if (!q) return;
+		if (draft) q.draft = true;
+		else delete q.draft;
+		this.dirty = true;
+	}
+
 	// -------------------------------------------------------------- exams --
+	/** A COBE exam from the official structure, as a draft: A (pick 1 of 2 topics), B, C (clip). */
+	addCobeExam(): QuizNode {
+		const id = this.shortId();
+		const set = (part: 'A' | 'B' | 'C', setId: string, targetSeconds = 60) =>
+			({ type: 'speak', part, setId, points: 25, targetSeconds, prompt: '' }) as const;
+		const node: QuizNode = {
+			id,
+			module: 'cobe',
+			uuid: `cobe-t-${crypto.randomUUID().slice(0, 4)}`,
+			kind: 'assorted',
+			draft: true,
+			options: { passThreshold: 0.6, durationMinutes: 30, warnAtMinutes: 5 },
+			parts: [
+				{ id: 'a', points: 25, choose: 1, screens: [set('A', 'a-0'), set('A', 'a-1')] },
+				{ id: 'b', points: 25, screens: [set('B', 'b-0', 90)] },
+				{
+					id: 'c',
+					points: 50,
+					screens: [{ type: 'video' }, set('C', 'c-1'), set('C', 'c-2')]
+				}
+			]
+		};
+		this.quizzes.push(node);
+		this.titles.set(id, 'COBE Practice Test');
+		this.titles.set(`${id}.a`, 'חלק א׳ - תגובה אישית');
+		this.titles.set(`${id}.b`, 'חלק ב׳ - הפרויקט');
+		this.titles.set(`${id}.c`, 'חלק ג׳ - הקליפ');
+		this.dirty = true;
+		this.selectedQuizId = id;
+		this.selectedPath = null;
+		return node;
+	}
+
 	addExam(): QuizNode {
 		const id = this.shortId();
 		const node: QuizNode = {

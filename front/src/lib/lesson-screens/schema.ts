@@ -184,6 +184,13 @@ export const speakSchema = z
 			.enum(['A', 'B', 'C'])
 			.optional()
 			.describe('Exams: the COBE part, for the rubric length rules (Part B needs a full minute).'),
+		setId: z
+			.string()
+			.regex(/^[a-z0-9-]{1,20}$/)
+			.optional()
+			.describe(
+				'COBE exams: a fixed id for the set, so recordings and grades stay with it when sets move. Set by the editor.'
+			),
 		points: points.optional()
 	})
 	.describe(
@@ -197,7 +204,7 @@ export const videoSchema = z
 			.string()
 			.optional()
 			.describe(
-				'Site path or URL of the clip. Omit while the clip is not ready: a placeholder marks its place.'
+				'Site path or URL of the clip, or /cobe-clips/<file> (private bucket, played through a short-lived link). Omit while the clip is not ready: a placeholder marks its place.'
 			),
 		youtube: z
 			.string()
@@ -210,7 +217,7 @@ export const videoSchema = z
 			.string()
 			.optional()
 			.describe(
-				'Site path or URL of the English captions (.vtt). Required with `src` (accessibility).'
+				'Site path or URL of the English captions (.vtt), or /cobe-clips/<file>. Optional for now (accessibility gap when missing).'
 			),
 		caption: z.string().optional().describe('Hebrew line under the clip (what to watch for).'),
 		transcript: z
@@ -220,7 +227,6 @@ export const videoSchema = z
 				'What is said and shown in the clip, in English. Never shown: the COBE grader gets it to check Part C answers against the clip.'
 			)
 	})
-	.refine((v) => !v.src || v.captions, { message: 'a clip needs captions', path: ['captions'] })
 	.describe('A clip to watch before answering (COBE Part C). Not scored.');
 
 export const passageSchema = z
@@ -744,6 +750,7 @@ export const quizNodeSchema = z.strictObject({
 	kind: z.enum(['assorted', 'ministry']),
 	year: z.number().int().optional(),
 	titleEn: z.string().optional(),
+	draft: z.boolean().optional(),
 	options: z.looseObject({}),
 	parts: z
 		.array(

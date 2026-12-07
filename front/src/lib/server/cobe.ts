@@ -18,6 +18,8 @@ import { adminClient } from './supabase';
 import { access, billingEnabled } from './billing';
 import { cobeVisible } from '$lib/flags';
 import { gradeRecording } from './speaking';
+import { signedClipUrls } from './cobeClips';
+import { storedClipPaths } from '$lib/cobe/clips';
 
 const BUCKET = 'cobe-audio';
 const LINK_SECONDS = 15 * 60;
@@ -94,7 +96,7 @@ async function expire(row: Row, quiz: QuizNode): Promise<number> {
 	return end;
 }
 
-async function view(row: Row): Promise<CobeSessionView> {
+async function view(row: Row, quiz: QuizNode): Promise<CobeSessionView> {
 	const urls: Record<string, string> = {};
 	const ids = Object.keys(row.state.sets);
 	if (ids.length) {
@@ -108,7 +110,8 @@ async function view(row: Row): Promise<CobeSessionView> {
 		attempt: row.attempt,
 		elapsedMs: Date.now() - row.startedAt.getTime(),
 		state: row.state,
-		urls
+		urls,
+		clips: await signedClipUrls(storedClipPaths(quiz.parts.flatMap((p) => p.screens)))
 	};
 }
 
@@ -144,7 +147,7 @@ export async function getSession(
 		await dropSession(userId, quizId);
 		return null;
 	}
-	return view(row);
+	return view(row, quiz);
 }
 
 /** Starts the exam, or returns the one already running (another device started it). */
@@ -156,7 +159,7 @@ export async function startSession(
 	const userId = need(locals);
 	const quiz = cobeExam(quizId);
 	let row = await getRow(userId, quizId);
-	if (row && !isTimeUp(row, quiz)) return view(row);
+	if (row && !isTimeUp(row, quiz)) return view(row, quiz);
 	// Its time ran out unsubmitted: it counts (and locks) before a new one may start.
 	if (row && !(await wasSubmitted(row))) {
 		await expire(row, quiz);
@@ -174,7 +177,7 @@ export async function startSession(
 		.insert(t)
 		.values({ userId, quizId, attempt, state: { part: 0, sets: {} } })
 		.returning();
-	return view(fresh);
+	return view(fresh, quiz);
 }
 
 /** Moves the session on: the part (never back) and Part A's topic. */

@@ -25,17 +25,20 @@ export type MinistryQuiz = QuizBase & {
 
 export type Quiz = AssortedQuiz | MinistryQuiz;
 
-export const allQuizzes: Quiz[] = allQuizNodes.map((q) =>
-	q.kind === 'ministry'
-		? {
-				id: q.id,
-				uuid: q.uuid,
-				moduleId: q.module,
-				kind: 'ministry',
-				year: q.year ?? 0
-			}
-		: { id: q.id, uuid: q.uuid, moduleId: q.module, kind: 'assorted' }
-);
+// Drafts are hidden from students: never listed, their page is a 404.
+export const allQuizzes: Quiz[] = allQuizNodes
+	.filter((q) => !q.draft)
+	.map((q) =>
+		q.kind === 'ministry'
+			? {
+					id: q.id,
+					uuid: q.uuid,
+					moduleId: q.module,
+					kind: 'ministry',
+					year: q.year ?? 0
+				}
+			: { id: q.id, uuid: q.uuid, moduleId: q.module, kind: 'assorted' }
+	);
 
 export const assortedQuizzes: AssortedQuiz[] = allQuizzes.filter(
 	(q): q is AssortedQuiz => q.kind === 'assorted'
