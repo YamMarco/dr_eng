@@ -12,9 +12,20 @@
 		center?: Snippet;
 		/** Centered on the screen itself, whatever sits beside it (the back button). */
 		overlay?: Snippet;
+		/** Extra classes for the inner column, to match a wider page (e.g. lg:max-w-5xl). */
+		width?: string;
 	};
 
-	let { title = '', back, onback, backLabel, trailing, center, overlay }: Props = $props();
+	let {
+		title = '',
+		back,
+		onback,
+		backLabel,
+		trailing,
+		center,
+		overlay,
+		width = ''
+	}: Props = $props();
 	let resolvedBackLabel = $derived(backLabel ?? i18n.dict.common.back);
 	let scrollY = $state(0);
 
@@ -36,7 +47,7 @@
 		? 'border-line/70'
 		: 'border-transparent'}"
 >
-	<div class="relative app-col flex h-16 items-center gap-2 px-4">
+	<div class="relative app-col flex h-16 items-center gap-2 px-4 {width}">
 		{#if overlay}
 			<div class="pointer-events-none absolute inset-0 flex items-center justify-center">
 				{@render overlay()}

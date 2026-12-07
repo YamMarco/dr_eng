@@ -1007,7 +1007,7 @@ export const he = {
 		statKnown: 'ידועות',
 		wordsWon: (n: number) => (n === 1 ? 'שלטתם במילה אחת' : `שלטתם ב-${n} מילים`),
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
-		wordsWonNone: 'מתחילים!',
+		wordsWonNone: '0 מילים',
 		start: 'מתחילים תרגול',
 		newOnly: (n: number) => `${n} מילים חדשות`,
 		sessionSize: (reviews: number, fresh: number) =>

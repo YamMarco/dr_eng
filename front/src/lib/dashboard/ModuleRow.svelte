@@ -6,6 +6,7 @@
 	import type { HomeMeters, ModuleHook, Progress } from './data';
 	import ExamNugget from './ExamNugget.svelte';
 	import ProgressValue from './ProgressValue.svelte';
+	import GrowBar from './GrowBar.svelte';
 
 	// One Bagrut module on home, as concise as it gets: its exam nugget, a single
 	// hook line - the reason to open the module page - and the same two bars for
@@ -32,9 +33,7 @@
 			<span class="me-auto truncate text-muted">{label}</span>
 			<span class="shrink-0 font-bold tabular"><ProgressValue {p} /></span>
 		</span>
-		<span class="h-2 overflow-hidden rounded-full bg-line lg:h-2.5" aria-hidden="true">
-			<span class="bar block h-full bg-brand" style="--r: {ratio(p)}"></span>
-		</span>
+		<GrowBar value={ratio(p)} class="h-2 lg:h-2.5" />
 	</span>
 {/snippet}
 
@@ -106,27 +105,3 @@
 {/if}
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
-
-<style>
-	/* Bars grow once from the start (right) side, then stay. Transform only. */
-	.bar {
-		transform-origin: right;
-		transform: scaleX(var(--r));
-		transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-		animation: bar-grow 900ms 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-	}
-	:global([dir='ltr']) .bar {
-		transform-origin: left;
-	}
-	@keyframes bar-grow {
-		from {
-			transform: scaleX(0);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.bar {
-			animation: none;
-			transition: none;
-		}
-	}
-</style>

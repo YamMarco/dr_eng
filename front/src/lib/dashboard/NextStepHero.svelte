@@ -1,39 +1,94 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
+	import { ChevronLeft, Play } from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
-	// The module page's one big card: the single next step, and its button.
+	// The one next step, as the screen's bold element (home's continue card, the module
+	// page's next step): deep sage in both themes, a white play button ringed by how far
+	// into it the student is, and the whole card as the tap target. On desktop the action
+	// also shows as a button at its end.
 	type Props = {
-		icon: Component;
 		title: string;
 		sub?: string;
+		/** Small icon before the detail line. */
+		subIcon?: Component;
 		cta: string;
 		href: string;
+		/** 0-1: share done (a lesson's rounds); 0 draws no ring fill. */
+		filled?: number;
 	};
 
-	let { icon: Icon, title, sub, cta, href }: Props = $props();
+	let { title, sub, subIcon: SubIcon, cta, href, filled = 0 }: Props = $props();
 </script>
 
 <!-- href is a runtime-built path or query string into a module page, not a typed route -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<section
+<a
+	{href}
 	in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-	class="flex flex-col gap-2.5 rounded-3xl bg-brand p-3.5 text-white shadow-md"
+	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition hover:shadow-xl active:scale-[0.97] lg:gap-5 lg:p-6"
 >
-	<div class="flex items-start gap-3">
-		<Icon size={22} class="mt-0.5 shrink-0" aria-hidden="true" />
-		<div class="flex min-w-0 flex-col gap-0.5">
-			<h2 dir="auto" class="[text-align:match-parent] font-extrabold">{title}</h2>
-			{#if sub}<p class="text-sm leading-snug text-white/85">{sub}</p>{/if}
-		</div>
-	</div>
-	<!-- Always white, so always the light theme's brand-dark (the dark theme's is a light teal). -->
-	<a
-		{href}
-		class="flex min-h-11 items-center justify-center rounded-full bg-white px-6 font-bold text-[#23867b] shadow-sm transition active:scale-[0.98]"
+	<span class="relative flex size-14 shrink-0 items-center justify-center lg:size-16">
+		<svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
+			<circle cx="24" cy="24" r="22" fill="none" stroke-width="2.5" class="stroke-white/20" />
+			{#if filled}
+				<circle
+					cx="24"
+					cy="24"
+					r="22"
+					fill="none"
+					stroke-width="2.5"
+					stroke-linecap="round"
+					pathLength="100"
+					stroke-dasharray="100"
+					stroke-dashoffset={100 - filled * 100}
+					class="ring-fill stroke-white"
+				/>
+			{/if}
+		</svg>
+		<span
+			class="flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition group-hover:scale-105 lg:size-12"
+		>
+			<Play size={20} fill="currentColor" aria-hidden="true" />
+		</span>
+	</span>
+	<span class="flex min-w-0 flex-1 flex-col gap-0.5">
+		<span
+			dir="auto"
+			class="truncate [text-align:match-parent] text-lg leading-snug font-bold lg:text-2xl lg:font-extrabold"
+			>{title}</span
+		>
+		{#if sub}
+			<span class="flex min-w-0 items-center gap-1.5 text-sm text-white/80">
+				{#if SubIcon}<SubIcon size={14} class="shrink-0" aria-hidden="true" />{/if}
+				<span class="line-clamp-2">{sub}</span>
+			</span>
+		{/if}
+	</span>
+	<span
+		class="hidden min-h-12 shrink-0 items-center gap-1 rounded-2xl bg-white ps-6 pe-4 font-bold text-brand-deep transition group-hover:bg-brand-soft lg:flex"
 	>
 		{cta}
-	</a>
-</section>
+		<ChevronLeft size={18} aria-hidden="true" />
+	</span>
+</a>
+
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
+
+<style>
+	/* The ring fills once on entry, from empty to where the student is. */
+	.ring-fill {
+		animation: ring-fill 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+	@keyframes ring-fill {
+		from {
+			stroke-dashoffset: 100;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ring-fill {
+			animation: none;
+		}
+	}
+</style>

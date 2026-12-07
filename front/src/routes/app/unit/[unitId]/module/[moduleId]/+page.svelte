@@ -10,10 +10,10 @@
 		Film,
 		FolderOpen,
 		Languages,
+		Route,
 		MessagesSquare,
 		Mic,
 		PenLine,
-		Play,
 		User
 	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
@@ -22,6 +22,7 @@
 	import type { Skill } from '$lib/content/meta';
 	import { moduleName } from '$lib/curriculum';
 	import { moduleDeckToday } from '$lib/deck';
+	import { roundsCompleted } from '$lib/lessonPath';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { examStats } from '$lib/quiz/stats';
 	import {
@@ -63,7 +64,7 @@
 	let hero = $derived.by(() => {
 		if (advice && exams.next)
 			return {
-				icon: ClipboardCheck,
+				subIcon: ClipboardCheck,
 				title: i18n.title(exams.next.id),
 				sub: t.examReason[advice],
 				cta:
@@ -74,20 +75,23 @@
 							: t.examsFirst,
 				href: `${base}/exam/${exams.next.id}`
 			};
-		if (lesson)
+		if (lesson) {
+			const done = roundsCompleted(lesson.id);
 			return {
-				icon: Play,
+				subIcon: BookOpen,
 				title: i18n.title(lesson.id),
 				sub: lessonSubtitle(lesson, phone.current),
-				cta: t.todayStart,
-				href: `${base}/lessons?lesson=${lesson.id}`
+				cta: done ? t.continueCta : t.todayStart,
+				href: `${base}/lessons?lesson=${lesson.id}`,
+				filled: lesson.rounds > 1 ? Math.min(done / lesson.rounds, 1) : 0
 			};
+		}
 		return undefined;
 	});
 
 	const card =
-		'flex flex-col rounded-3xl bg-surface p-1.5 shadow-md ring-1 shadow-overlay/5 ring-line/70';
-	const heading = 'px-2 pt-1.5 pb-0.5 text-xs font-bold text-muted';
+		'flex flex-col rounded-3xl bg-surface p-1.5 shadow-sm ring-1 shadow-overlay/5 ring-line/70';
+	const heading = 'px-2.5 pt-2 pb-0.5 text-sm font-bold text-muted';
 
 	const skillIcon: Record<Skill, Component> = {
 		vocab: Languages,
@@ -108,13 +112,17 @@
 	}
 </script>
 
-<AppBar title={moduleName(mod, i18n.dict.unit)} back="/app" />
+<AppBar
+	title={moduleName(mod, i18n.dict.unit)}
+	back="/app"
+	width={mod.id === 'cobe' ? '' : 'lg:max-w-5xl'}
+/>
 
 <!-- COBE goes two columns from tablet width: lessons | exams and speaking. -->
 <main
 	class="{mod.id === 'cobe'
 		? 'app-wide'
-		: 'app-col'} flex flex-1 flex-col gap-2.5 px-4 pt-3 pb-3 sm:gap-3 sm:pt-4 sm:pb-6"
+		: 'app-col lg:max-w-5xl'} flex flex-1 flex-col gap-3 px-4 pt-3 pb-24 sm:pt-4 lg:gap-4 lg:pb-8"
 >
 	{#if hero}
 		<NextStepHero {...hero} />
@@ -167,14 +175,15 @@
 		</div>
 		{@render pathLink()}
 	{:else}
-		<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}>
-			{@render examsCard()}
-		</div>
-		<div
-			in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
-			class="mt-2 flex flex-col gap-2.5 sm:gap-3"
-		>
-			<section class={card}>
+		<!-- Desktop: exams | skills side by side. -->
+		<div class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
+			<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}>
+				{@render examsCard()}
+			</div>
+			<section
+				in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
+				class={card}
+			>
 				{#each skills as row (row.skill)}
 					{@const { done, total } = row.progress}
 					<HubRow
@@ -194,8 +203,8 @@
 					</HubRow>
 				{/each}
 			</section>
-			{@render pathLink()}
 		</div>
+		{@render pathLink()}
 	{/if}
 </main>
 
@@ -223,8 +232,9 @@
 				unitId: data.group.id,
 				moduleId: mod.id
 			})}
-			class="px-2 py-1.5 text-center text-sm font-semibold text-brand hover:underline"
+			class="flex min-h-12 items-center justify-center gap-2 rounded-2xl font-bold text-brand-dark ring-1 ring-line transition hover:bg-brand-soft/50 active:scale-[0.97] lg:w-fit lg:self-center lg:px-8"
 		>
+			<Route size={18} aria-hidden="true" />
 			{t.toPath}
 		</a>
 	{/if}
