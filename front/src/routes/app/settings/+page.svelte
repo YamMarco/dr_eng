@@ -50,7 +50,7 @@
 <main class="app-col flex-1 px-4 pt-6 pb-28">
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(0), easing: cubicOut }}
-		class="rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+		class="rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 	>
 		<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.appearanceSection}</h2>
 		<ul class="mt-2 flex flex-col divide-y divide-line/70">
@@ -86,7 +86,7 @@
 		{@const current = profile.value}
 		<section
 			in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}
-			class="mt-6 rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+			class="mt-6 rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 		>
 			<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.goalSection}</h2>
 			<ul class="mt-2 flex flex-col divide-y divide-line/70">
@@ -137,7 +137,7 @@
 
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
-		class="mt-6 rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+		class="mt-6 rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 	>
 		<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.practiceSection}</h2>
 		<ul class="mt-2 flex flex-col divide-y divide-line/70">
@@ -195,7 +195,7 @@
 
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(5), easing: cubicOut }}
-		class="mt-6 rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+		class="mt-6 rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 	>
 		<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.aboutSection}</h2>
 		<ul class="mt-2 flex flex-col divide-y divide-line/70">
@@ -230,7 +230,7 @@
 	{#if auth.isAdmin}
 		<section
 			in:fly={{ y: 12, duration: 300, delay: staggerDelay(6), easing: cubicOut }}
-			class="mt-6 rounded-3xl bg-surface shadow-md ring-1 shadow-overlay/5 ring-line/70"
+			class="mt-6 rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
 		>
 			<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.developerSection}</h2>
 			<ul class="mt-2 flex flex-col divide-y divide-line/70">
