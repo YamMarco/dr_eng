@@ -46,7 +46,7 @@
 	};
 
 	let classes = $derived(`${base} ${variants[variant]} ${extra}`);
-	const puckStyle = '--puck-border: var(--color-brand-deep); --puck-lip: var(--color-brand);';
+	const puckStyle = '--puck-border: var(--color-brand-deep); --puck-lip: var(--color-brand-lip);';
 </script>
 
 {#if href}

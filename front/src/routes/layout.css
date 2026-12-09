@@ -28,6 +28,9 @@
 	/* Fixed deep sage (not redefined in dark): a filled card with white text that reads
 	   the same in both themes - home's "way back in" card. */
 	--color-brand-deep: #2f5444;
+	/* Bottom lip of the primary puck button: in dark mode the lighter brand would
+	   read as a second base under the deep ring, so it matches the ring there. */
+	--color-brand-lip: #3f6b57;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #fbf1da;
@@ -96,6 +99,7 @@
 	--color-brand-dark: #a8d6bf;
 	--color-brand-hover: #3b7a5f;
 	--color-brand-soft: #23382d;
+	--color-brand-lip: #2f5444;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;
