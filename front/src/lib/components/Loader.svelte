@@ -26,15 +26,10 @@
 		class: extra = ''
 	}: Props = $props();
 
-	// A route-level wait scales with the viewport; the chevron travel is in SVG units, so it follows.
+	// A route-level wait fills most of the viewport's short side (the chevrons span ~40%
+	// of the box), capped on big screens; the chevron travel is in SVG units, so it follows.
 	const box = { md: 'h-8 w-8', lg: 'h-14 w-14' };
-	let boxClass = $derived(
-		screen && size === 'lg'
-			? 'size-[clamp(12rem,45vmin,30rem)]'
-			: screen && size !== 'sm'
-				? 'size-[clamp(8rem,28vmin,20rem)]'
-				: box[size as 'md' | 'lg']
-	);
+	let boxClass = $derived(screen ? 'size-[clamp(9rem,65vmin,28rem)]' : box[size as 'md' | 'lg']);
 </script>
 
 <span
