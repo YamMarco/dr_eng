@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/heebo';
+
+/* The app's palette (front/src/routes/layout.css), trimmed to what this dashboard uses. */
+@theme {
+	--font-sans: 'Heebo Variable', 'Heebo', system-ui, sans-serif;
+	--color-canvas: #f9f7f4;
+	--color-surface: #ffffff;
+	--color-brand: #3f6b57;
+	--color-brand-soft: #e7f0eb;
+	--color-accent-soft: #fbf1da;
+	--color-clay: #b5603b;
+	--color-clay-soft: #f7e7de;
+	--color-ink: #1f2937;
+	--color-muted: #6b7280;
+	--color-line: #ece8e1;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-canvas: #121815;
+		--color-surface: #1a221e;
+		--color-brand: #7fc3a3;
+		--color-brand-soft: #23382d;
+		--color-accent-soft: #3a3220;
+		--color-clay: #e39a77;
+		--color-clay-soft: #3b2820;
+		--color-ink: #e8ece9;
+		--color-muted: #9aa69f;
+		--color-line: #2a342f;
+	}
+}
+
+body {
+	@apply bg-canvas font-sans text-ink antialiased;
+}

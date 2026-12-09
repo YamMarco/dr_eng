@@ -16,6 +16,8 @@ import {
 	index,
 	integer,
 	jsonb,
+	numeric,
+	pgSchema,
 	pgTable,
 	primaryKey,
 	smallint,
@@ -186,3 +188,34 @@ export const lessons = pgTable('lessons', {
 	ended: boolean().notNull().default(false),
 	createdAt: timestamp({ withTimezone: true }).notNull().defaultNow()
 }).enableRLS();
+
+/** Staff costs dashboard (the separate ops/ app, ops.engup.co.il). Its own schema, not exposed by
+ *  the Supabase API, read and written only by the restricted ops_app user (drizzle/0024). */
+export const ops = pgSchema('ops');
+
+/** One row per month: the latest daily snapshot of that month's costs (the last one = the month's record). */
+export const opsSnapshots = ops
+	.table('snapshots', {
+		/** 'YYYY-MM'. */
+		month: text().primaryKey(),
+		takenAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+		report: jsonb().notNull(),
+		/** Running usage counters at the month's first snapshot (set once), the base for usage deltas. */
+		startCounters: jsonb().notNull()
+	})
+	.enableRLS();
+
+/** Who paid what (split 50/50): a shared cost one partner paid, or a transfer between them. */
+export const opsLedger = ops
+	.table('ledger', {
+		id: uuid().primaryKey().defaultRandom(),
+		paidOn: date().notNull(),
+		what: text().notNull(),
+		amount: numeric({ precision: 12, scale: 2 }).notNull(),
+		currency: text({ enum: ['ILS', 'USD', 'EUR'] }).notNull(),
+		paidBy: text({ enum: ['yam', 'emil'] }).notNull(),
+		transfer: boolean().notNull().default(false),
+		createdBy: text().notNull(),
+		createdAt: timestamp({ withTimezone: true }).notNull().defaultNow()
+	})
+	.enableRLS();

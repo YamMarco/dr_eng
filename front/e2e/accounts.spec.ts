@@ -128,7 +128,7 @@ test('forged, tampered and junk tokens answer 401', async ({ request }) => {
 test('a student is refused on staff APIs', async ({ request }) => {
 	for (const [method, path] of [
 		['GET', '/api/kanban'],
-		['GET', '/api/finance'],
+		['GET', '/api/dashboard'],
 		['GET', '/api/content-edit/rules'],
 		['POST', '/api/content-edit']
 	]) {
