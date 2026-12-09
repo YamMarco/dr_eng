@@ -326,7 +326,7 @@ for (const [label, state] of [
 				try {
 					if (r < 0.62) {
 						const targets = page.locator(
-							'button:visible:not([disabled]), a[href^="/"]:not([href*="kanban"]):not([href*="/edit"]):not([href*="finance"]):not([href*="vocab-images"]):visible, [role=radio]:visible, [role=checkbox]:visible'
+							'button:visible:not([disabled]), a[href^="/"]:not([href*="kanban"]):not([href*="/edit"]):not([href*="vocab-images"]):visible, [role=radio]:visible, [role=checkbox]:visible'
 						);
 						const n = await targets.count();
 						if (n) {

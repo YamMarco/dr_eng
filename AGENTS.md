@@ -29,6 +29,7 @@
 - free-text feedback / grading / LLM prompts / rules cascade: read `docs/feedback-framework.md`; prompts live in `front/src/lib/server/prompts/<role>.md` (imported with ?raw)
 - auth, /api, payments, deps, security audits: read `docs/security.md`
 - privacy/terms/accessibility pages, data facts, refunds, billing policy: read `docs/policies.md`
+- costs dashboard (ops/, ops.engup.co.il): read `docs/ops.md`
 - brand, motto, tone, emails/marketing copy: read `docs/brand.md`
 - colors, type, motion, imagery (visual system): read `docs/design-guide.md`
 - writing/editing Svelte code: use the Svelte MCP (list-sections / get-documentation for unfamiliar APIs, svelte-autofixer on the changed component until clean); never for content, docs or plain .ts

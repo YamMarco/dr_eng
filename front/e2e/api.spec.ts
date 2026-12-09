@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 const lesson = { kind: 'lesson', question: 'q', text: 'hello' };
 
 test('staff APIs refuse when accounts are off outside dev', async ({ request }) => {
-	for (const path of ['/api/finance', '/api/kanban', '/api/content-edit/rules'])
+	for (const path of ['/api/dashboard', '/api/kanban', '/api/content-edit/rules'])
 		expect((await request.get(path)).status(), path).toBe(403);
 });
 

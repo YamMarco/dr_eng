@@ -27,7 +27,6 @@ export const he = {
 		vocabImages: 'תמונות מילים',
 		kanban: 'לוח משימות',
 		lessons: 'לוח שיעורים',
-		finance: 'כספים',
 		dashboard: 'לוח בקרה',
 		toSite: 'לדף הראשי'
 	},

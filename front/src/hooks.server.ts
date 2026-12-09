@@ -19,7 +19,7 @@ const MOVED = /^\/(unit|settings|streak)(\/|$)/;
 // Student APIs are open to the mobile build's webview origins.
 const APP_ORIGINS = new Set(['https://localhost']);
 // Authoring and staff-board APIs: staff only, same-origin.
-const ADMIN_APIS = /^\/api\/(content-edit|kanban|finance|dashboard)(\/|$)/;
+const ADMIN_APIS = /^\/api\/(content-edit|kanban|dashboard)(\/|$)/;
 // The lesson schedule: staff or teachers (the lesson hosts), same-origin.
 const HOST_APIS = /^\/api\/lessons\/schedule(\/|$)/;
 // Open to anyone, by name: the hourly crons (no user; they check CRON_SECRET themselves).
