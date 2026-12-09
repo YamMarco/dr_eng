@@ -60,7 +60,7 @@
 {/snippet}
 
 {#snippet hero()}
-	<section class="relative">
+	<section class="sage-deep relative">
 		<div class="hero-stage">
 			<div class="hero-frame">
 				<img src="/home/cafe.webp" alt={t.heroAlt} width="1376" height="768" fetchpriority="high" />
@@ -209,10 +209,10 @@
 	<section class="px-3 pb-14 sm:px-6 sm:pb-20 lg:pb-28 {pad}">
 		<div
 			{@attach reveal}
-			class="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] bg-brand-soft px-5 py-10 sm:px-10 lg:py-14"
+			class="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] bg-accent-soft px-5 py-10 sm:px-10 lg:py-14"
 		>
 			<div class="flex flex-col gap-3">
-				<span class="w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-ink"
+				<span class="w-fit rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-overlay"
 					>{t.cobe.soon}</span
 				>
 				<h2 class="text-3xl font-black tracking-tight text-balance sm:text-5xl">{t.cobe.title}</h2>
@@ -322,7 +322,7 @@
 <!-- While the refund is on, the closing line is the 7-day refund itself. -->
 {#snippet final()}
 	{@const refund = GUARANTEE}
-	<section class="px-3 py-14 sm:px-6 sm:py-20 lg:py-28">
+	<section class="sage-deep px-3 py-14 sm:px-6 sm:py-20 lg:py-28">
 		<div
 			{@attach reveal}
 			class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center"
@@ -342,16 +342,16 @@
 	</section>
 {/snippet}
 
-<main class="landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
+<main class="sage-scheme landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
 	{@render hero()}
-	{@render exam('bg-surface')}
-	{@render methods('')}
-	{@render scan('bg-surface')}
+	{@render exam('')}
+	{@render methods('sage-pale')}
+	{@render scan('sage-deep')}
 	{@render founder('')}
-	{@render price('bg-surface')}
+	{@render price('sage-pale')}
 	{@render progress('')}
-	{@render fits('bg-surface')}
+	{@render fits('sage-deep')}
 	{@render cobe('pt-14 sm:pt-20 lg:pt-28')}
-	{@render parents('bg-surface')}
+	{@render parents('sage-pale')}
 	{@render final()}
 </main>

@@ -523,3 +523,58 @@ select:not([multiple], [size]):dir(rtl) {
 	background: color-mix(in srgb, var(--color-muted) 70%, transparent);
 	background-clip: content-box;
 }
+
+/* Sage scheme (landing + app home): sage is the 60% (mid page, pale and deep sections),
+   white cards the 30%, gold and the chapter hues the 10%. A page opts in with
+   `.sage-scheme` on its main; the whole screen (body, header, nav, footer) follows while
+   it is shown. `.sage-pale` / `.sage-deep` are section grounds; `.on-deep` is the
+   light-on-deep token set (a `.sage-deep` section, the floating header, the app nav). */
+:root:has(.sage-scheme) {
+	--sage-pale: #e6efe9;
+	--sage-deep: #2f5444;
+	--color-canvas: #d5e4da;
+	--color-muted: #4b5d54;
+	--color-line: #c3d6ca;
+}
+:root[data-theme='dark']:has(.sage-scheme) {
+	--sage-pale: #213429;
+	--sage-deep: #10201a;
+	--color-canvas: #1b2b22;
+	--color-surface: #24372d;
+	--color-brand-soft: #2e4c3c;
+	--color-muted: #a5b9ad;
+	--color-line: #33483c;
+}
+.sage-pale {
+	background-color: var(--sage-pale);
+}
+.sage-deep {
+	background-color: var(--sage-deep);
+}
+.sage-deep,
+.on-deep,
+:root:has(.sage-scheme) .app-nav {
+	--color-canvas: var(--sage-deep);
+	--color-surface: color-mix(in oklab, var(--sage-deep), white 9%);
+	--color-ink: #f3f1ec;
+	--color-muted: #c2d5c9;
+	--color-line: rgb(255 255 255 / 0.16);
+	/* Gold is the mark on deep sage: highlights, icons, the primary button. */
+	--color-brand: #e9c46a;
+	--color-brand-dark: #f0d58f;
+	--color-brand-hover: #f0d58f;
+	--color-brand-soft: rgb(255 255 255 / 0.12);
+	--color-brand-deep: #c9a54a;
+	--color-brand-lip: #a8862f;
+	--color-accent-soft: #4a4527;
+	color: var(--color-ink);
+}
+/* The app nav is the deep sage itself, not a card on it. */
+:root:has(.sage-scheme) .app-nav {
+	--color-surface: var(--sage-deep);
+}
+/* A gold primary button takes dark text; the logo's chevrons go deep sage. */
+:is(.sage-deep, .on-deep) .puck-3d,
+:is(.sage-deep, .on-deep) .logo-mark {
+	color: var(--sage-deep);
+}

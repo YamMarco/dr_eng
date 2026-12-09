@@ -96,7 +96,7 @@
 
 <nav
 	aria-label={i18n.dict.nav.mainNav}
-	class="fixed inset-x-0 bottom-0 z-30 bg-surface shadow-[0_-8px_24px_-16px_var(--color-overlay)] backdrop-blur-md transition-shadow supports-backdrop-filter:bg-surface/95 lg:top-0 lg:bottom-auto {scrollY >
+	class="app-nav fixed inset-x-0 bottom-0 z-30 bg-surface shadow-[0_-8px_24px_-16px_var(--color-overlay)] backdrop-blur-md transition-shadow supports-backdrop-filter:bg-surface/95 lg:top-0 lg:bottom-auto {scrollY >
 	4
 		? 'lg:shadow-[0_8px_24px_-18px_var(--color-overlay)]'
 		: 'lg:shadow-none'}"

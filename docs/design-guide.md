@@ -18,6 +18,7 @@ time. Product and UX rules: `docs/ux-principles.md`.
 | `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |
 | `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
 
+- **Sage scheme (landing `/` and app home `/app`):** sage is the 60%: a mid-sage page, `sage-pale` and `sage-deep` section grounds, a deep-sage nav, header and footer. White cards are the 30%, and gold plus the chapter hues are the 10%. A page opts in with `.sage-scheme`; on deep sage (`.sage-deep` / `.on-deep`), gold is the mark and the primary button (dark text). Tokens: the sage-scheme block at the end of layout.css. Other pages keep the canvas/surface scheme.
 - Dark neutrals are sage-tinted (never blue-grey), like the light scheme. Progress bars fill with the gold `accent` for contrast against sage. Cards use `shadow-card` (sage-tinted; black in dark).
 - One accent (sage). Lesson-path chapters are the exception: each gets its own calm hue (sage, sky, plum, clay, iris; tokens in layout.css), repeating after five. White text on `brand` (6:1 light; large-text 4:1 dark). Text contrast 4.5:1, large 3:1.
 - Right / wrong never by color alone: an icon or a word too.

@@ -49,6 +49,15 @@
 	];
 	let gridCols = $derived(GRID_COLS[Math.min(rows.length, 4)]);
 
+	// Each module's letter badge in its own calm hue (the lesson-path chapter hues).
+	const BADGES = [
+		'bg-brand-soft text-brand-dark',
+		'bg-sky-soft text-sky-ink',
+		'bg-plum-soft text-plum-ink',
+		'bg-clay-soft text-clay-ink',
+		'bg-iris-soft text-iris-ink'
+	];
+
 	// Back into the latest thing done, in any module of this unit level; a new student
 	// gets the first lesson instead, so home always has one obvious next step.
 	let open = $derived(group.moduleIds.filter((id) => !locked(id)));
@@ -60,7 +69,7 @@
 	<Onboarding />
 {:else}
 	<main
-		class="app-wide flex flex-1 flex-col gap-3 px-4 pt-3 pb-6 sm:pt-10 lg:gap-5 lg:pt-12"
+		class="sage-scheme app-wide flex flex-1 flex-col gap-3 px-4 pt-3 pb-6 sm:pt-10 lg:gap-5 lg:pt-12"
 	>
 		<header class="flex flex-wrap items-center gap-2">
 			<h1
@@ -86,7 +95,7 @@
 					class="lg:grid"
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(i + 1), easing: cubicOut }}
 				>
-					<ModuleRow {...row} />
+					<ModuleRow {...row} badge={BADGES[i % BADGES.length]} />
 				</div>
 			{/each}
 		</div>

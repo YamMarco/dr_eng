@@ -19,9 +19,19 @@
 		href: string;
 		/** Nothing to study yet - shown muted, not a link. */
 		comingSoon?: boolean;
+		/** Letter badge colors (bg + text classes). */
+		badge?: string;
 	};
 
-	let { mod, exams, meters, hook, href, comingSoon = false }: Props = $props();
+	let {
+		mod,
+		exams,
+		meters,
+		hook,
+		href,
+		comingSoon = false,
+		badge = 'bg-brand-soft text-brand-dark'
+	}: Props = $props();
 
 	let t = $derived(i18n.dict.home);
 	const ratio = (p: Progress) => (p.total ? p.done / p.total : 0);
@@ -41,7 +51,7 @@
 	<span
 		class="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 text-lg font-black lg:h-14 lg:min-w-14 lg:self-start lg:rounded-2xl lg:text-2xl {comingSoon
 			? 'bg-line/60 text-muted'
-			: 'bg-brand-soft text-brand-dark'}"
+			: badge}"
 		dir="ltr"
 	>
 		{mod.letter}

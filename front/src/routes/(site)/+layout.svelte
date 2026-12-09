@@ -28,7 +28,7 @@
 
 <header
 	class={home
-		? 'landing absolute inset-x-0 top-0 z-30'
+		? 'landing on-deep absolute inset-x-0 top-0 z-30'
 		: 'sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur-lg supports-backdrop-filter:bg-canvas/70'}
 >
 	<div
@@ -81,8 +81,11 @@
 
 {@render children()}
 
+<!-- Home: the footer continues the deep closing section, edge to edge. -->
 <footer
-	class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted sm:px-6"
+	class="{home
+		? 'sage-deep shadow-[0_0_0_100vmax_var(--sage-deep)] [clip-path:inset(0_-100vmax)]'
+		: ''} mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted sm:px-6"
 >
 	<span class="md:hidden">
 		<ThemeSwitch
