@@ -38,7 +38,7 @@ History: the daily job upserts the month's row in `ops.snapshots`; the last one 
 
 ## Setup
 1. Migrate (`cd front && npm run db:migrate`), then in the Supabase SQL editor: `ALTER ROLE ops_app WITH LOGIN PASSWORD '<long random>';`. `OPS_DATABASE_URL` = the transaction pooler URL with user `ops_app.<project-ref>` and that password.
-2. Vercel: new project from this repo, root directory `ops`, region Frankfurt; domain `ops.engup.co.il` (DNS CNAME `ops` → `cname.vercel-dns.com`).
+2. Vercel: project `engup-ops` from this repo, root directory `ops`, region Frankfurt; domain `ops.engup.co.il` (DNS at sitesdepot: CNAME `ops` → the target Vercel shows on the domain page).
 3. Env vars (Production only): see `ops/.env.example`. `PUBLIC_SUPABASE_*` and `PUBLIC_TURNSTILE_SITE_KEY` = the app's values.
 4. Turnstile widget: add `ops.engup.co.il` to its hostnames. Supabase Auth needs no change (no email links here).
 5. Staff: `scripts/create-admin.mjs` in `front/` (the same role as the app).
