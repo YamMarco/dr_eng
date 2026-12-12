@@ -24,27 +24,59 @@
 
 	// Home: the header floats transparent over the hero photo, links in a frosted pill.
 	let home = $derived(page.url.pathname === resolve('/'));
+	// Home: scrolling morphs the header continuously (no switch point, so nothing jumps):
+	// fade 0 at the top (untouched) to 1 after 96px = solid blurred bar, slimmer, no pill outline.
+	// progress = how far down the page you are, drawn as a thin line along the bar.
+	let fade = $state(0);
+	let progress = $state(0);
+	function onscroll() {
+		const y = window.scrollY;
+		fade = Math.min(1, y / 96);
+		const max = document.documentElement.scrollHeight - window.innerHeight;
+		progress = max > 0 ? Math.min(1, y / max) : 0;
+	}
 </script>
 
+<svelte:window {onscroll} />
+
 <header
+	style={home ? `--fade: ${fade}` : undefined}
 	class={home
-		? 'landing absolute inset-x-0 top-0 z-30'
+		? 'landing fixed inset-x-0 top-0 z-30'
 		: 'sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur-lg supports-backdrop-filter:bg-canvas/70'}
 >
+	{#if home}
+		<span
+			class="pointer-events-none absolute inset-0 -z-10 border-b border-line/60 bg-canvas/90 backdrop-blur-lg will-change-[opacity]"
+			style="opacity: {fade}"
+			aria-hidden="true"
+		>
+			<span class="absolute start-0 bottom-0 h-0.5 bg-brand" style="width: {progress * 100}%"
+			></span>
+		</span>
+	{/if}
 	<div
 		class="mx-auto flex w-full items-center gap-2 px-4 sm:px-6 {home
 			? 'max-w-7xl'
-			: 'max-w-6xl'} {home ? 'py-4 lg:py-6' : 'py-2.5'}"
+			: 'max-w-6xl'} {home
+			? 'py-[calc(var(--py)-(var(--py)-0.25rem)*var(--fade))] [--py:1rem] lg:[--py:1.5rem]'
+			: 'py-2.5'}"
 	>
 		<a href={resolve('/')} class="me-auto active:scale-[0.98]">
 			<Logo class={home ? 'text-xl min-[360px]:text-2xl' : 'text-xl'} />
 		</a>
 		<nav
 			aria-label={t.siteNav}
-			class="flex items-center gap-1 {home
-				? 'gap-0 rounded-full bg-canvas/75 px-1.5 shadow-sm ring-1 ring-line/60 backdrop-blur-md'
-				: ''}"
+			class="flex items-center gap-1 {home ? 'relative isolate gap-0 rounded-full px-1.5' : ''}"
 		>
+			{#if home}
+				<!-- the pill's frosted outline; it fades out as the bar takes over -->
+				<span
+					class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-canvas/75 shadow-sm ring-1 ring-line/60 backdrop-blur-md"
+					style="opacity: {1 - fade}"
+					aria-hidden="true"
+				></span>
+			{/if}
 			{#each links as link (link.href)}
 				<a
 					href={link.href}

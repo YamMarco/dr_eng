@@ -234,35 +234,24 @@ export const he = {
 				title: 'להורים: בלי הפתעות',
 				body: 'שקיפות מלאה: מה משלמים, מתי יוצא החיוב, ואיך עוצרים אותו בהגדרות, בכל רגע.',
 				soon: 'בקרוב',
-				// What the parent sees, as a feed of notifications.
+				// What the parent gets: three equal cards (animated icon, title, body).
 				feed: [
 					{
 						kind: 'billing',
-						title: 'המנוי מתחדש בעוד 7 ימים',
-						body: 'נזכיר במייל לפני כל חיוב.',
-						action: 'ביטול בהגדרות',
-						done: 'בוטל. הגישה נשארת עד סוף התקופה',
+						title: 'מזכירים לפני כל חיוב',
+						body: 'מייל 7 ימים לפני שהמנוי מתחדש, ואפשר לבטל בהגדרות בכל רגע.',
 						soon: false
 					},
 					{
 						kind: 'privacy',
 						title: 'סביבה סגורה, בלי פרסומות',
 						body: 'הפרטיות של התלמידים נשמרת.',
-						action: '',
-						done: '',
 						soon: false
 					},
 					{
 						kind: 'report',
 						title: 'דוח התקדמות חודשי, ישר למייל',
 						body: 'בכל חודש מגיע סיכום: מה תרגלו, איפה השתפרו ומה הצעד הבא.',
-						// The email that arrives: sender, time, subject, preview.
-						sender: 'EngUp',
-						time: '08:00',
-						subject: 'אלוף! הציון הממוצע של דניאל עלה ב-12 נקודות החודש',
-						preview: 'הדוח החודשי שלכם מוכן: מה תרגלו, איפה השתפרו ומה הצעד הבא...',
-						action: '',
-						done: '',
 						soon: true
 					}
 				]
