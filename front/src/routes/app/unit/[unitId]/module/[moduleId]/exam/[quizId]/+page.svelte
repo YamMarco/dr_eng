@@ -8,7 +8,7 @@
 	import { staggerDelay } from '$lib/motion';
 	import { getQuizNode } from '$lib/quiz';
 	import { localizeContent } from '$lib/content/localize.svelte';
-	import { getLastAttempt, retakeLockedUntil, saveUnfinished } from '$lib/quiz/progress';
+	import { retakeLockedUntil, saveUnfinished } from '$lib/quiz/progress';
 	import { examRow } from '$lib/quiz/stats';
 	import { isScored } from '$lib/quiz/scoring';
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
@@ -37,10 +37,9 @@
 	// The guided solution, for exams that have one; the button stays disabled for the rest.
 	let walkthrough = $derived(quizNode ? walkthroughs[quizNode.id] : undefined);
 	let t = $derived(i18n.dict.quizzes);
+	// Bumped when a record is written here (an expired COBE attempt), so the stats re-read.
 	// Re-read on return from the runner (running flips back to false), so a
 	// just-finished attempt shows up without a full page reload.
-	let lastAttempt = $derived(quizNode && !running ? getLastAttempt(quizNode.id) : null);
-	// Bumped when a record is written here (an expired COBE attempt), so the stats re-read.
 	let recorded = $state(0);
 	let row = $derived(recorded >= 0 && !running ? examRow(quiz) : undefined);
 	let taken = $derived(!!row?.percents.length);
@@ -287,10 +286,11 @@
 									: i18n.dict.quiz.startButton}
 						</Button>
 					{/if}
-					{#if lastAttempt && !cobe}
+					{#if !cobe}
+						<!-- Open after the first submitted attempt, for exams that have a guided solution. -->
 						<Button
-							variant={lockedUntil && walkthrough ? 'primary' : 'secondary'}
-							disabled={!walkthrough}
+							variant={lockedUntil && walkthrough && taken ? 'primary' : 'secondary'}
+							disabled={!walkthrough || !taken}
 							onclick={() => (viewingSolution = true)}
 						>
 							{i18n.dict.quiz.viewSolutionButton}
@@ -300,6 +300,9 @@
 								>
 							{/if}
 						</Button>
+						{#if walkthrough && !taken}
+							<p class="-mt-1 text-center text-sm font-semibold text-muted">{t.solutionAfterTry}</p>
+						{/if}
 					{/if}
 				{:else}
 					<Button disabled>{i18n.dict.common.comingSoon}</Button>

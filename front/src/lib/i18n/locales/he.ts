@@ -986,6 +986,7 @@ export const he = {
 		],
 		resumeButton: 'התחלה',
 		retakeButton: 'ניסיון נוסף',
+		solutionAfterTry: 'הפתרון נפתח אחרי שתגישו את המבחן פעם אחת.',
 		lockedNote: (when: string) =>
 			`אפשר לפתור את המבחן שוב ${when}. בינתיים אפשר לעבור על הפתרון ועל מה שטעיתם.`,
 		lockedWhen: (time: string, today: boolean) => `${today ? 'היום' : 'מחר'} ב-${time}`
