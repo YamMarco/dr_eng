@@ -1,47 +1,37 @@
 <script lang="ts">
-	// Reading technique, one 10s loop, card-sized like the others. It starts with only the
-	// text (lines as bars): a magnifying glass skims it and three sentences light up in
-	// different colours. The text slides aside, the exam question appears, and each marked
-	// sentence lifts off the text, flies to its question and lands in the answer box.
-	// Decorative, no words. Reduced motion: marked, and landed.
-	// Sizes are in the stage's own width (cqw); the flights are measured once shown and when
-	// the stage resizes (relative to the text, which is still centred at the start).
+	// Reading technique, one 10s loop, card-sized like the others. A magnifying glass skims
+	// the text (lines as bars) and three sentences get highlighted. The text fades out, the
+	// highlighted lines shrink to answer size and the questions fade in on the right; each
+	// line then lifts, glides across and lands on the answer line under its question.
+	// Decorative, no words. Reduced motion: the finished state, landed.
+	// Sizes are in the stage's own width (cqw). Question rows sit on the same pitch as the
+	// marked lines, so every flight stays in its own row band (no overlap, no crossing).
+	// Flights are measured from the DOM and again whenever the stage resizes.
 	import { onMount } from 'svelte';
 
-	// widths (% of the text) of the lines; MARKED are the sentences that get picked
-	const LINES = [100, 92, 96, 88, 98, 84, 70];
+	// widths (% of the text) of the lines; MARKED are the sentences that get picked,
+	// in question order
+	const LINES = [94, 100, 86, 96, 90, 98, 64];
 	const MARKED = [1, 3, 5];
-	const QUESTION_BARS = [70, 58, 64];
-	// which question each marked sentence answers: scrambled, not in text order
-	const ANSWERS_TO = [2, 0, 1];
+	const QUESTION_BARS = [74, 60, 68];
 
 	let stage: HTMLElement;
-	let text: HTMLElement;
-	let bars = $state<HTMLElement[]>([]);
-	let slots = $state<HTMLElement[]>([]);
-	type Fly = { left: number; top: number; w: number; h: number; dx: number; dy: number; sx: number; sy: number };
-	let flies = $state<Fly[]>([]);
+	const bars: HTMLElement[] = [];
+	const slots: HTMLElement[] = [];
+	// per marked line: its start box and the move onto its answer line, as CSS variables
+	let flies = $state<string[]>([]);
 
 	function measure() {
-		const t = text.getBoundingClientRect();
 		const s = stage.getBoundingClientRect();
-		// the text is centred (sliding) at times, so positions are taken relative to the text:
-		// its final place is the stage's left edge
-		flies = MARKED.map((barIndex, i) => {
-			const a = bars[barIndex].getBoundingClientRect();
-			const b = slots[ANSWERS_TO[i]].getBoundingClientRect();
-			const left = a.left - t.left;
-			const top = a.top - t.top;
-			return {
-				left,
-				top,
-				w: a.width,
-				h: a.height,
-				dx: b.left - s.left - left,
-				dy: b.top - s.top - top,
-				sx: b.width / a.width,
-				sy: b.height / a.height
-			};
+		flies = MARKED.map((b, i) => {
+			const a = bars[b].getBoundingClientRect();
+			const z = slots[i].getBoundingClientRect();
+			// the passage's width is animated, so the full-width bar comes from the stage
+			// (3cqw padding each side) rather than from the bar's current box
+			const w = ((s.width * 0.94 * LINES[b]) / 100).toFixed(2);
+			// rest the line just above the answer line (clientHeight excludes the border)
+			const land = z.top + slots[i].clientHeight - a.height * 1.2;
+			return `--x: ${a.left - s.left}px; --y: ${a.top - s.top}px; --w: ${w}px; --cw: ${z.width}px; --dx: ${z.left - a.left}px; --dy: ${land - a.top}px`;
 		});
 	}
 	onMount(() => {
@@ -54,16 +44,9 @@
 
 <div class="rd" dir="ltr" aria-hidden="true">
 	<div class="in" bind:this={stage}>
-		<div class="text" bind:this={text}>
+		<div class="text">
 			{#each LINES as w, i (i)}
-				<span
-					class="bar"
-					class:m0={i === MARKED[0]}
-					class:m1={i === MARKED[1]}
-					class:m2={i === MARKED[2]}
-					bind:this={bars[i]}
-					style="width: {w}%"
-				></span>
+				<span class="bar" bind:this={bars[i]} style="width: {w}%"></span>
 			{/each}
 		</div>
 
@@ -73,16 +56,13 @@
 					<span class="qhead"
 						><span class="num">{i + 1}</span><span class="qbar" style="width: {w}%"></span></span
 					>
-					<span class="slot" bind:this={slots[i]}></span>
+					<span class="slot sl{i}" bind:this={slots[i]}></span>
 				</span>
 			{/each}
 		</div>
 
-		{#each flies as f, i (i)}
-			<span
-				class="fly f{i}"
-				style="left: {f.left}px; top: {f.top}px; width: {f.w}px; height: {f.h}px; --dx: {f.dx}px; --dy: {f.dy}px; --sx: {f.sx}; --sy: {f.sy}"
-			></span>
+		{#each MARKED as _, i (i)}
+			<span class="fly f{i}" style={flies[i]}></span>
 		{/each}
 
 		<svg class="glass" viewBox="0 0 40 40">
@@ -101,33 +81,36 @@
 		margin-inline: auto;
 	}
 	.in {
+		/* the text's line pitch: 7 bars of 2.6cqw between 3cqw paddings in a 40cqw stage */
+		--p: calc((40cqw - 6cqw - 2.6cqw) / 6);
 		position: relative;
 		aspect-ratio: 100 / 40;
 	}
 	.text,
 	.question {
 		position: absolute;
-		top: 0;
-		bottom: 0;
+		inset: 0;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
-		padding: 3cqw;
-		border-radius: 2.6cqw;
-		background: var(--color-surface);
-		box-shadow: inset 0 0 0 1px var(--color-line);
 	}
 	.text {
-		left: 0;
-		width: 52cqw;
+		justify-content: space-between;
+		padding: 3cqw;
+		/* at rest (and without motion): gone; only the picked lines remain, in the left column,
+		   as wide as the answers (3 + 42 + 3cqw) */
+		width: 48cqw;
+		opacity: 0;
 	}
+	/* rows of 9.2cqw (head 3.4 + answer 5.8) every two text lines: each head sits just above
+	   its marked line, each answer line just below it */
 	.question {
-		left: 58cqw;
-		width: 42cqw;
-		gap: 1.2cqw;
+		align-items: flex-end;
+		gap: calc(2 * var(--p) - 9.2cqw);
+		padding: calc(3cqw + var(--p) - 4.6cqw) 3cqw 0;
 	}
 	.bar,
-	.qbar {
+	.qbar,
+	.fly {
 		display: block;
 		height: 2.6cqw;
 		border-radius: 1.3cqw;
@@ -136,61 +119,55 @@
 	.qrow {
 		display: flex;
 		flex-direction: column;
-		gap: 1cqw;
+		width: 47cqw;
 	}
 	.qhead {
 		display: flex;
 		align-items: center;
-		gap: 1.2cqw;
+		gap: 1.6cqw;
+		height: 3.4cqw;
 	}
 	.num {
 		display: grid;
+		flex: none;
 		place-items: center;
-		width: 3.6cqw;
-		height: 3.6cqw;
+		width: 3.4cqw;
+		height: 3.4cqw;
 		border-radius: 50%;
 		background: var(--color-brand);
 		color: #fff;
-		font-size: 2.5cqw;
+		font-size: 2.4cqw;
 		font-weight: 800;
 		line-height: 1;
 	}
 	.qbar {
-		height: 1.8cqw;
+		height: 2cqw;
 		background: color-mix(in oklab, var(--color-line), var(--color-ink) 12%);
 	}
+	/* the blank answer line under the question */
 	.slot {
 		display: block;
-		height: 5.2cqw;
-		border-radius: 1.4cqw;
-		border: 0.35cqw dashed var(--color-line);
+		height: 5.8cqw;
+		margin-left: 5cqw;
+		border-bottom: 0.4cqw solid var(--color-brand);
 	}
-	/* the three marker colours: yellow, green, blue */
-	.m0,
+	/* the three highlighter colours: yellow, green, blue; at rest: landed */
+	.fly {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: var(--cw);
+		background: var(--c);
+		transform: translate(var(--dx), var(--dy));
+	}
 	.f0 {
 		--c: var(--color-mark-yellow);
 	}
-	.m1,
 	.f1 {
 		--c: color-mix(in oklab, #7ddcae, var(--color-surface) 25%);
 	}
-	.m2,
 	.f2 {
 		--c: color-mix(in oklab, #8ec1f7, var(--color-surface) 25%);
-	}
-	.m0,
-	.m1,
-	.m2 {
-		background: var(--c);
-	}
-	.fly {
-		position: absolute;
-		display: block;
-		border-radius: 1.3cqw;
-		background: var(--c);
-		transform-origin: 0 0;
-		/* end state: landed in the answer box */
-		transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
 	}
 	.glass {
 		position: absolute;
@@ -217,13 +194,9 @@
 		.text,
 		.question,
 		.glass,
-		.m0,
-		.m1,
-		.m2,
-		.fly {
-			animation-duration: 10s;
-			animation-iteration-count: infinite;
-			animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		.fly,
+		.slot {
+			animation: 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 		}
 		.text {
 			animation-name: text;
@@ -234,15 +207,6 @@
 		.glass {
 			animation-name: glass;
 		}
-		.m0 {
-			animation-name: mark0;
-		}
-		.m1 {
-			animation-name: mark1;
-		}
-		.m2 {
-			animation-name: mark2;
-		}
 		.f0 {
 			animation-name: fly0;
 		}
@@ -252,30 +216,54 @@
 		.f2 {
 			animation-name: fly2;
 		}
+		.sl0 {
+			animation-name: sl0;
+		}
+		.sl1 {
+			animation-name: sl1;
+		}
+		.sl2 {
+			animation-name: sl2;
+		}
 	}
 
-	/* 0-8 the text alone, centred · 8-54 the glass skims, sentences light up (21, 37, 51)
-	   56-62 the text slides aside, the question appears · 64-86 the sentences lift and fly
-	   · hold · 96-100 reset */
+	/* 0-52 the glass skims, the highlighter follows it on lines 2, 4, 6 (16-22, 32-38, 46-52)
+	   · 54-59 the text dims to a ghost passage · 57-62 it narrows to the left column with
+	   the highlighted lines (shrinking to answer size)
+	   · 60-65 the questions fade in · 64-77, 69-82, 74-87 each line lifts, glides, lands
+	   · hold · 94-97 the answers fade out, 96-100 the passage widens and brightens back */
 	@keyframes text {
 		0%,
-		56% {
-			transform: translateX(24cqw);
+		54% {
+			opacity: 1;
 		}
-		62%,
-		100% {
-			transform: none;
-		}
-	}
-	@keyframes question {
 		0%,
-		56% {
+		57% {
+			width: 100%;
+		}
+		59%,
+		96% {
 			opacity: 0;
 		}
 		62%,
 		96% {
+			width: 48cqw;
+		}
+		100% {
+			opacity: 1;
+			width: 100%;
+		}
+	}
+	@keyframes question {
+		0%,
+		60% {
+			opacity: 0;
+		}
+		65%,
+		94% {
 			opacity: 1;
 		}
+		97%,
 		100% {
 			opacity: 0;
 		}
@@ -283,156 +271,203 @@
 	@keyframes glass {
 		0% {
 			opacity: 0;
-			transform: translate(80cqw, -6cqw);
+			transform: translate(92cqw, -6cqw);
 		}
 		8% {
 			opacity: 1;
-			transform: translate(25cqw, -1.5cqw);
+			transform: translate(8cqw, -1.5cqw);
 		}
 		14% {
-			transform: translate(62cqw, -1.5cqw);
+			transform: translate(78cqw, -1.5cqw);
 		}
 		16% {
-			transform: translate(25cqw, 3.7cqw);
+			transform: translate(-1cqw, 3.7cqw);
 		}
 		22% {
-			transform: translate(58cqw, 3.7cqw);
+			transform: translate(84cqw, 3.7cqw);
 		}
 		25% {
-			transform: translate(25cqw, 8.9cqw);
+			transform: translate(8cqw, 8.9cqw);
 		}
 		30% {
-			transform: translate(62cqw, 8.9cqw);
+			transform: translate(72cqw, 8.9cqw);
 		}
 		32% {
-			transform: translate(25cqw, 14.1cqw);
+			transform: translate(-1cqw, 14.1cqw);
 		}
 		38% {
-			transform: translate(58cqw, 14.1cqw);
+			transform: translate(80cqw, 14.1cqw);
 		}
 		40% {
-			transform: translate(25cqw, 19.3cqw);
+			transform: translate(8cqw, 19.3cqw);
 		}
 		44% {
-			transform: translate(62cqw, 19.3cqw);
+			transform: translate(76cqw, 19.3cqw);
 		}
 		46% {
-			transform: translate(25cqw, 24.5cqw);
+			transform: translate(-1cqw, 24.5cqw);
 		}
 		52% {
-			transform: translate(52cqw, 24.5cqw);
+			transform: translate(82cqw, 24.5cqw);
 			opacity: 1;
 		}
 		58%,
 		100% {
-			transform: translate(85cqw, 32cqw);
+			transform: translate(92cqw, 32cqw);
 			opacity: 0;
 		}
 	}
-	@keyframes mark0 {
-		0%,
-		19% {
-			background: var(--color-line);
-		}
-		23%,
-		100% {
-			background: var(--c);
-		}
-	}
-	@keyframes mark1 {
-		0%,
-		35% {
-			background: var(--color-line);
-		}
-		39%,
-		100% {
-			background: var(--c);
-		}
-	}
-	@keyframes mark2 {
-		0%,
-		49% {
-			background: var(--color-line);
-		}
-		53%,
-		100% {
-			background: var(--c);
-		}
-	}
-	/* each marked sentence: hidden under its bar, lifts off, flies, lands (and is reset) */
+	/* each highlight: drawn behind the glass, shrinks to answer size, lifts (shadow and a
+	   slight scale), glides right a hair past, drops onto its answer line, fades at reset */
 	@keyframes fly0 {
 		0%,
-		63% {
-			opacity: 0;
+		16% {
+			width: 0;
 			transform: none;
 		}
+		22%,
+		57% {
+			width: var(--w);
+			transform: none;
+		}
+		62%,
 		64% {
-			opacity: 1;
-		}
-		67% {
-			opacity: 1;
-			transform: translate(0, -1.6cqw) scale(1.04, 1.5);
-			box-shadow: 0 1.4cqw 2cqw rgb(0 0 0 / 0.22);
-		}
-		78%,
-		96% {
-			opacity: 1;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+			width: var(--cw);
+			transform: none;
 			box-shadow: none;
 		}
+		66% {
+			transform: translate(0, 0) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1.04);
+		}
+		74% {
+			transform: translate(var(--dx), calc(var(--dy) - 0.8cqw)) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.34, 1.8, 0.64, 1);
+		}
+		77%,
+		94% {
+			opacity: 1;
+			transform: translate(var(--dx), var(--dy));
+			box-shadow: none;
+		}
+		97%,
 		100% {
 			opacity: 0;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+			width: var(--cw);
+			transform: translate(var(--dx), var(--dy));
 		}
 	}
 	@keyframes fly1 {
 		0%,
-		67% {
-			opacity: 0;
+		32% {
+			width: 0;
 			transform: none;
 		}
-		68% {
-			opacity: 1;
+		38%,
+		57% {
+			width: var(--w);
+			transform: none;
 		}
-		71% {
-			opacity: 1;
-			transform: translate(0, -1.6cqw) scale(1.04, 1.5);
-			box-shadow: 0 1.4cqw 2cqw rgb(0 0 0 / 0.22);
-		}
-		82%,
-		96% {
-			opacity: 1;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+		62%,
+		69% {
+			width: var(--cw);
+			transform: none;
 			box-shadow: none;
 		}
+		71% {
+			transform: translate(0, 0) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1.04);
+		}
+		79% {
+			transform: translate(var(--dx), calc(var(--dy) - 0.8cqw)) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.34, 1.8, 0.64, 1);
+		}
+		82%,
+		94% {
+			opacity: 1;
+			transform: translate(var(--dx), var(--dy));
+			box-shadow: none;
+		}
+		97%,
 		100% {
 			opacity: 0;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+			width: var(--cw);
+			transform: translate(var(--dx), var(--dy));
 		}
 	}
 	@keyframes fly2 {
 		0%,
-		71% {
-			opacity: 0;
+		46% {
+			width: 0;
 			transform: none;
 		}
-		72% {
-			opacity: 1;
+		52%,
+		57% {
+			width: var(--w);
+			transform: none;
 		}
-		75% {
-			opacity: 1;
-			transform: translate(0, -1.6cqw) scale(1.04, 1.5);
-			box-shadow: 0 1.4cqw 2cqw rgb(0 0 0 / 0.22);
-		}
-		86%,
-		96% {
-			opacity: 1;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+		62%,
+		74% {
+			width: var(--cw);
+			transform: none;
 			box-shadow: none;
 		}
+		76% {
+			transform: translate(0, 0) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1.04);
+		}
+		84% {
+			transform: translate(var(--dx), calc(var(--dy) - 0.8cqw)) scale(1.05);
+			box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.18);
+			animation-timing-function: cubic-bezier(0.34, 1.8, 0.64, 1);
+		}
+		87%,
+		94% {
+			opacity: 1;
+			transform: translate(var(--dx), var(--dy));
+			box-shadow: none;
+		}
+		97%,
 		100% {
 			opacity: 0;
-			transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+			width: var(--cw);
+			transform: translate(var(--dx), var(--dy));
+		}
+	}
+	/* the answer line takes the brand colour as its sentence lands */
+	@keyframes sl0 {
+		0%,
+		76% {
+			border-bottom-color: var(--color-line);
+		}
+		77%,
+		100% {
+			border-bottom-color: var(--color-brand);
+		}
+	}
+	@keyframes sl1 {
+		0%,
+		81% {
+			border-bottom-color: var(--color-line);
+		}
+		82%,
+		100% {
+			border-bottom-color: var(--color-brand);
+		}
+	}
+	@keyframes sl2 {
+		0%,
+		86% {
+			border-bottom-color: var(--color-line);
+		}
+		87%,
+		100% {
+			border-bottom-color: var(--color-brand);
 		}
 	}
 </style>
