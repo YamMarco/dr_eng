@@ -15,7 +15,6 @@
 	import { MOBILE_BUILD } from '$lib/platform';
 	import { auth } from '$lib/auth.svelte';
 	import { i18n, type Language } from '$lib/i18n/index.svelte';
-	import { debugStore } from '$lib/debug.svelte';
 	import { themeStore, type ThemeMode } from '$lib/theme.svelte';
 	import { voicePref } from '$lib/voicePref.svelte';
 	import { RATE, speakWord } from '$lib/speech';
@@ -228,66 +227,9 @@
 	</section>
 
 	{#if auth.isAdmin}
-		<section
-			in:fly={{ y: 12, duration: 300, delay: staggerDelay(6), easing: cubicOut }}
-			class="mt-6 rounded-3xl bg-surface shadow-sm ring-1 shadow-overlay/5 ring-line/70"
-		>
-			<h2 class="px-5 pt-5 text-sm font-bold text-muted">{i18n.dict.settings.developerSection}</h2>
-			<ul class="mt-2 flex flex-col divide-y divide-line/70">
-				<li class="flex items-center justify-between gap-4 px-5 py-4">
-					<span>
-						<span class="block font-semibold">{i18n.dict.settings.debugTools}</span>
-						<span class="block text-sm text-muted">{i18n.dict.settings.debugToolsDesc}</span>
-					</span>
-					<Toggle
-						checked={debugStore.enabled}
-						onchange={(value) => debugStore.setEnabled(value)}
-						label={i18n.dict.settings.debugTools}
-					/>
-				</li>
-				<!-- Staff tools: need the server, so not in the mobile app. -->
-				{#if !MOBILE_BUILD}
-					<li>
-						<a
-							href={resolve('/vocab-images')}
-							class="flex items-center justify-between gap-4 px-5 py-4 font-semibold transition hover:bg-brand-soft"
-						>
-							{i18n.dict.nav.vocabImages}
-							<ChevronLeft size={18} class="text-muted" aria-hidden="true" />
-						</a>
-					</li>
-					<li>
-						<a
-							href={resolve('/dashboard')}
-							data-sveltekit-preload-data="off"
-							class="flex items-center justify-between gap-4 px-5 py-4 font-semibold transition hover:bg-brand-soft"
-						>
-							{i18n.dict.nav.dashboard}
-							<ChevronLeft size={18} class="text-muted" aria-hidden="true" />
-						</a>
-					</li>
-					<li>
-						<a
-							href={resolve('/kanban')}
-							data-sveltekit-preload-data="off"
-							class="flex items-center justify-between gap-4 px-5 py-4 font-semibold transition hover:bg-brand-soft"
-						>
-							{i18n.dict.nav.kanban}
-							<ChevronLeft size={18} class="text-muted" aria-hidden="true" />
-						</a>
-					</li>
-					<li>
-						<a
-							href={resolve('/lessons')}
-							data-sveltekit-preload-data="off"
-							class="flex items-center justify-between gap-4 px-5 py-4 font-semibold transition hover:bg-brand-soft"
-						>
-							{i18n.dict.nav.lessons}
-							<ChevronLeft size={18} class="text-muted" aria-hidden="true" />
-						</a>
-					</li>
-				{/if}
-			</ul>
-		</section>
+		<!-- Loaded on demand: the staff section never reaches a student's browser. -->
+		{#await import('$lib/components/DeveloperSection.svelte') then { default: DeveloperSection }}
+			<DeveloperSection />
+		{/await}
 	{/if}
 </main>

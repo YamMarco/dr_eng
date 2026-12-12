@@ -1,14 +1,20 @@
-# Costs dashboard (`ops/`)
+# Staff panel (`ops/`)
 
-Staff-only running costs at `ops.engup.co.il`: this month (live), past months, and the 50/50 split.
-A separate SvelteKit app and Vercel project (root directory `ops`), sharing no code bundle with the
-student app. Hebrew UI, RTL.
+Staff-only panel at `ops.engup.co.il`. A separate SvelteKit app and Vercel project (root directory
+`ops`), sharing no code bundle with the student app. Hebrew UI, RTL. Reached from the app's settings
+(developer section, admins only, opens in a new tab).
+
+## Pages
+- `/` עלויות: running costs, this month (live), past months, and the 50/50 split.
+- `/dashboard` לוח בקרה: non-staff user count (`ops.user_count()`).
+- `/kanban` לוח משימות: staff task board (to do / doing / done; assignee, priority, tags; done tasks untouched 14 days fold into an archive), table `public.kanban_tasks`. Edits apply at once and save through the page's form actions; a failed save reloads the board. On mobile the columns swipe and a card select moves tasks.
+- Nav links out (new tab) to the app's `/lessons` (teachers use it too) and `/vocab-images` (needs the app's content); both stay admin-guarded there.
 
 ## Security
 - Sign-in: the app's own accounts (Supabase Auth), `app_metadata.role = "admin"` only, Turnstile on the form. A wrong password and a non-staff account get the same answer.
 - Session: host-only `__Host-` cookies (httpOnly, Secure, SameSite=Strict). Every request re-checks the token with Supabase (`auth.getUser`) and the role; sign in again 12 h after typing the password (the token's `amr` time).
-- Every page renders on the server; no client data API. `cache-control: no-store`, strict CSP (only Turnstile outside), `noindex`, `robots.txt` disallow, `frame-ancestors 'none'`. Hooks match `route.id`.
-- Database: the restricted `ops_app` user (`drizzle/0024_ops.sql`): the `ops` schema's two tables (not exposed by the Supabase API) and `ops.usage()`, which returns only sizes and a user count. Never the app's `DATABASE_URL`.
+- Every page renders on the server; no client data API (writes are form actions). `cache-control: no-store`, strict CSP (only Turnstile outside), `noindex`, `robots.txt` disallow, `frame-ancestors 'none'`. Hooks match `route.id`.
+- Database: the restricted `ops_app` user (`drizzle/0024_ops.sql`, `0025_ops_staff_pages.sql`): the `ops` schema's two tables (not exposed by the Supabase API), `public.kanban_tasks` (RLS, no API policies), and `ops.usage()` / `ops.user_count()`, which return only sizes and counts. Never the app's `DATABASE_URL`.
 - Keys are read-only where the service offers it, set only on the ops Vercel project, never `PUBLIC_*`.
 - `/api/cron/snapshot` (daily, Vercel Cron) checks `CRON_SECRET` with a constant-time compare and fails closed.
 

@@ -1,4 +1,4 @@
-// Staff kanban board (/kanban): values shared by the page and /api/kanban.
+// Staff kanban board (/kanban): values shared by the page and its server actions.
 
 export const STATUSES = ['todo', 'doing', 'done'] as const;
 export const PEOPLE = ['yam', 'emil'] as const;

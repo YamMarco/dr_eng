@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import {
 		ArrowDownWideNarrow,
 		ArrowUpNarrowWide,
 		ChevronLeft,
 		LoaderCircle
 	} from '@lucide/svelte';
-	import AppBar from '$lib/components/AppBar.svelte';
-	import { apiFetch } from '$lib/api';
+	import { deserialize } from '$app/forms';
+	import { invalidateAll } from '$app/navigation';
 	import {
 		ARCHIVE_DAYS,
 		SORTS,
@@ -23,11 +23,15 @@
 	} from '$lib/kanban';
 	import TaskCard from './TaskCard.svelte';
 
-	// Staff board of project tasks, stored in the kanban_tasks table (/api/kanban).
-	// Edits apply at once and save in the background; a failed save reloads the board.
+	// Staff board of project tasks (table kanban_tasks), loaded on the server.
+	// Edits apply at once and save in the background through the page's form actions;
+	// a failed save reloads the board.
 
-	let tasks = $state<Task[]>([]);
-	let loading = $state(true);
+	let { data } = $props();
+
+	// A local copy, edited optimistically; replaced by the server's after a reload.
+	let tasks = $state<Task[]>(untrack(() => data.tasks));
+	let loading = $state(false);
 	let failed = $state(false);
 	let newTitle = $state('');
 	let dragId = $state<string | null>(null);
@@ -58,7 +62,9 @@
 	}
 
 	const SORT_STORE = 'kanban-sort';
-	let sort = $state(storedSort());
+	let sort = $state<{ key: SortKey; desc: boolean }>({ key: 'priority', desc: true });
+	// Rendered on the server first: apply this browser's choice once in the browser.
+	onMount(() => (sort = storedSort()));
 
 	let allTags = $derived([...new Set(tasks.flatMap((t) => t.tags))].sort());
 
@@ -82,27 +88,29 @@
 		}
 	}
 
-	async function load() {
+	async function reload() {
 		loading = true;
-		const res = await apiFetch('/api/kanban').catch(() => null);
-		if (res?.ok) tasks = await res.json();
-		else failed = true;
+		await invalidateAll().catch(() => {});
+		tasks = data.tasks;
 		loading = false;
 	}
 
-	onMount(load);
-
-	async function send(path: string, init: RequestInit): Promise<Response | null> {
-		const res = await apiFetch(path, {
-			...init,
-			headers: { 'Content-Type': 'application/json' }
+	/** Runs one of the page's form actions; on failure, says so and reloads the board. */
+	async function act(action: string, fields: Record<string, string>) {
+		const body = new FormData();
+		for (const [key, value] of Object.entries(fields)) body.set(key, value);
+		const res = await fetch(`?/${action}`, {
+			method: 'POST',
+			body,
+			headers: { 'x-sveltekit-action': 'true' }
 		}).catch(() => null);
-		if (!res?.ok) {
-			failed = true;
-			await load();
-			return null;
-		}
-		return res;
+		// Signed out: hooks redirect to /login, which fetch follows.
+		if (res?.redirected) return void location.assign(res.url);
+		const result = res?.ok ? deserialize(await res.text()) : null;
+		if (result?.type === 'success') return result.data;
+		failed = true;
+		await reload();
+		return undefined;
 	}
 
 	async function add(event: SubmitEvent) {
@@ -110,22 +118,21 @@
 		const title = newTitle.trim();
 		if (!title) return;
 		newTitle = '';
-		const body = { title, status: 'todo', priority: 2, assignee: null, tags: [] };
-		const res = await send('/api/kanban', { method: 'POST', body: JSON.stringify(body) });
-		if (res) tasks.push(await res.json());
+		const created = await act('add', { title });
+		if (created?.task) tasks.push(created.task as Task);
 	}
 
 	function save(id: string, patch: TaskPatch) {
 		const task = tasks.find((t) => t.id === id);
 		if (!task) return;
 		Object.assign(task, patch, { updatedAt: new Date().toISOString() });
-		send(`/api/kanban/${id}`, { method: 'PATCH', body: JSON.stringify(patch) });
+		act('update', { id, patch: JSON.stringify(patch) });
 	}
 
 	function remove(task: Task) {
 		if (!confirm(`למחוק את "${task.title}"?`)) return;
 		tasks = tasks.filter((t) => t.id !== task.id);
-		send(`/api/kanban/${task.id}`, { method: 'DELETE' });
+		act('remove', { id: task.id });
 	}
 
 	function drop(status: Status) {
@@ -150,9 +157,8 @@
 	/>
 {/snippet}
 
-<AppBar title="לוח משימות" back="/app/settings" />
-
-<main class="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28">
+<main class="mx-auto w-full max-w-6xl px-4 py-6 sm:py-10">
+	<h1 class="mb-6 text-2xl font-bold">לוח משימות</h1>
 	<form onsubmit={add} class="mb-6 flex gap-2">
 		<input
 			type="text"

@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 const lesson = { kind: 'lesson', question: 'q', text: 'hello' };
 
 test('staff APIs refuse when accounts are off outside dev', async ({ request }) => {
-	for (const path of ['/api/dashboard', '/api/kanban', '/api/content-edit/rules'])
+	for (const path of ['/api/content-edit/rules', '/api/content-edit/review'])
 		expect((await request.get(path)).status(), path).toBe(403);
 });
 
@@ -30,7 +30,7 @@ test('CORS: the mobile app origin only, student APIs only', async ({ request }) 
 	expect(allowed(await preflight('/api/grade', 'https://evil.example'))).not.toBe(
 		'https://evil.example'
 	);
-	expect(allowed(await preflight('/api/kanban', 'https://localhost'))).not.toBe(
+	expect(allowed(await preflight('/api/content-edit/rules', 'https://localhost'))).not.toBe(
 		'https://localhost'
 	);
 });

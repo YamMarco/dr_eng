@@ -54,17 +54,7 @@
 </script>
 
 <div class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-10">
-	<header class="flex flex-wrap items-center justify-between gap-3">
-		<div>
-			<h1 class="text-2xl font-bold">עלויות EngUp</h1>
-			<p class="text-sm text-muted" dir="ltr">{data.email}</p>
-		</div>
-		<form method="POST" action="?/logout">
-			<button class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:bg-line">
-				יציאה
-			</button>
-		</form>
-	</header>
+	<h1 class="text-2xl font-bold">עלויות EngUp</h1>
 
 	<!-- This month -->
 	<section class="rounded-2xl border border-line bg-surface p-4 sm:p-6">

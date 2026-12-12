@@ -16,7 +16,6 @@ export const ar: DictionaryOverride = {
 		mainNav: 'التنقل الرئيسي',
 		home: 'الرئيسية',
 		settings: 'الإعدادات',
-		vocabImages: 'صور الكلمات',
 		toSite: 'إلى الصفحة الرئيسية'
 	},
 	appTitle: 'EngUp',

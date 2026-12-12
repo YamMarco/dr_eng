@@ -161,7 +161,7 @@ export const pushSubscriptions = pgTable(
 	(table) => [index().on(table.userId)]
 ).enableRLS();
 
-/** Staff kanban board of project tasks (/kanban). Values: $lib/kanban.ts. */
+/** Staff kanban board of project tasks, on the ops app (ops/src/routes/kanban; drizzle/0025). */
 export const kanbanTasks = pgTable('kanban_tasks', {
 	id: uuid().primaryKey().defaultRandom(),
 	title: text().notNull(),

@@ -4,13 +4,13 @@ import { buildReport, history } from '$lib/server/report';
 import { signOut } from '$lib/server/session';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async () => {
 	const [report, past, ledger] = await Promise.all([
 		buildReport(),
 		history().catch(() => null),
 		entries().catch(() => null)
 	]);
-	return { email: locals.user?.email ?? '', report, past, ledger };
+	return { report, past, ledger };
 };
 
 export const actions: Actions = {

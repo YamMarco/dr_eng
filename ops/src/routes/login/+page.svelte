@@ -27,7 +27,7 @@
 			};
 		}}
 	>
-		<h1 class="text-xl font-bold">עלויות EngUp</h1>
+		<h1 class="text-xl font-bold">פאנל צוות EngUp</h1>
 		<p class="text-sm text-muted">כניסה לצוות בלבד, עם החשבון של האפליקציה.</p>
 		<label class="block space-y-1">
 			<span class="text-sm font-medium">אימייל</span>

@@ -8,7 +8,11 @@
 	--color-surface: #ffffff;
 	--color-brand: #3f6b57;
 	--color-brand-soft: #e7f0eb;
+	--color-brand-hover: #2f5444;
+	--color-accent: #e9c46a;
 	--color-accent-soft: #fbf1da;
+	--color-danger: #d14e2c;
+	--color-danger-soft: #fad5c9;
 	--color-clay: #b5603b;
 	--color-clay-soft: #f7e7de;
 	--color-ink: #1f2937;
@@ -22,7 +26,11 @@
 		--color-surface: #1a221e;
 		--color-brand: #7fc3a3;
 		--color-brand-soft: #23382d;
+		--color-brand-hover: #3b7a5f;
+		--color-accent: #e9c46a;
 		--color-accent-soft: #3a3220;
+		--color-danger: #ee8267;
+		--color-danger-soft: #55291d;
 		--color-clay: #e39a77;
 		--color-clay-soft: #3b2820;
 		--color-ink: #e8ece9;
