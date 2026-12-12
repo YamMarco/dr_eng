@@ -13,7 +13,8 @@
 	import { isScored } from '$lib/quiz/scoring';
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
 	import QuizRunner from '$lib/quiz/QuizRunner.svelte';
-	import QuizSolution from '$lib/quiz/QuizSolution.svelte';
+	import Walkthrough from '$lib/quiz/walkthrough/Walkthrough.svelte';
+	import { walkthroughs } from '$lib/quiz/walkthrough/walkthroughs';
 	import CobeRunner from '$lib/cobe/CobeRunner.svelte';
 	import MicCheck from '$lib/cobe/MicCheck.svelte';
 	import { examMs, isCobe } from '$lib/cobe/exam';
@@ -33,6 +34,8 @@
 	});
 	let running = $state(false);
 	let viewingSolution = $state(false);
+	// The guided solution, for exams that have one; the button stays disabled for the rest.
+	let walkthrough = $derived(quizNode ? walkthroughs[quizNode.id] : undefined);
 	let t = $derived(i18n.dict.quizzes);
 	// Re-read on return from the runner (running flips back to false), so a
 	// just-finished attempt shows up without a full page reload.
@@ -174,8 +177,8 @@
 	<CobeRunner quiz={quizNode} session={cobeSession} onExit={exitCobe} />
 {:else if running && quizNode}
 	<QuizRunner quiz={quizNode} onExit={() => (running = false)} />
-{:else if viewingSolution && quizNode}
-	<QuizSolution quiz={quizNode} onBack={() => (viewingSolution = false)} />
+{:else if viewingSolution && quizNode && walkthrough}
+	<Walkthrough quiz={quizNode} script={walkthrough} onBack={() => (viewingSolution = false)} />
 {:else}
 	<!-- Fits the screen above the nav (4rem below on phones, 3.5rem above on desktop):
 	     only the tips scroll, so the exam's facts and the start button stay in view. -->
@@ -286,10 +289,16 @@
 					{/if}
 					{#if lastAttempt && !cobe}
 						<Button
-							variant={lockedUntil ? 'primary' : 'secondary'}
+							variant={lockedUntil && walkthrough ? 'primary' : 'secondary'}
+							disabled={!walkthrough}
 							onclick={() => (viewingSolution = true)}
 						>
 							{i18n.dict.quiz.viewSolutionButton}
+							{#if !walkthrough}
+								<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-sm font-bold text-ink"
+									>{i18n.dict.common.comingSoon}</span
+								>
+							{/if}
 						</Button>
 					{/if}
 				{:else}
