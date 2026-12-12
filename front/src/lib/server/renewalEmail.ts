@@ -34,7 +34,7 @@ export function renewalHtml(r: Renewal): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F9F7F4">
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
-<tr><td style="${font}font-size:22px;font-weight:900;color:#1F2937;padding-bottom:14px;" dir="ltr" align="left">Eng<span style="color:#2A9D8F;">Up</span></td></tr>
+<tr><td style="${font}font-size:22px;font-weight:900;color:#1F2937;padding-bottom:14px;" dir="ltr" align="left">Eng<span style="color:#3F6B57;">Up</span></td></tr>
 <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:20px;border:1px solid #ECE8E1;padding:24px;">
 <p style="${p}font-weight:700;">המנוי שלכם מתחדש בעוד שבוע</p>
 <p style="${p}">ב-${israelDay(r.at)} המסלול ${planName(r.planId)} מתחדש לחודש נוסף, בחיוב של ${formatPrice(r.price)} ₪.</p>

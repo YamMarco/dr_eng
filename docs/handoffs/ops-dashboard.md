@@ -1,17 +1,17 @@
 # Handoff: costs dashboard (ops.engup.co.il)
 
-Built and merged: the `ops/` app (see `docs/ops.md`). Not live yet: nothing below has been done. The service connections were written without access to the services (the dev sandbox blocks them), so each needs a first real run.
+Live at `ops.engup.co.il` (Vercel project `engup-ops`, see `docs/ops.md`). The service connections were written without access to the services, so each needs a first real run once its key is set.
 
 ## To do
 
 ### Go live (owner)
-- [ ] Run migration `0024_ops` (`cd front && npm run db:migrate`).
-- [ ] Supabase SQL editor: `ALTER ROLE ops_app WITH LOGIN PASSWORD '<long random>';` and build `OPS_DATABASE_URL` (transaction pooler, user `ops_app.<project-ref>`).
-- [ ] Vercel: new project from the repo, root directory `ops`, region Frankfurt.
-- [ ] Domain `ops.engup.co.il` on that project + DNS CNAME `ops` → `cname.vercel-dns.com`.
-- [ ] Env vars (Production only), per `ops/.env.example`: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `OPS_DATABASE_URL`, `CRON_SECRET` (new random value).
-- [ ] Turnstile widget: add `ops.engup.co.il` to its hostnames.
-- [ ] Give Emil the admin role if he hasn't it (`front/scripts/create-admin.mjs`).
+- [x] Run migration `0024_ops` (`cd front && npm run db:migrate`).
+- [x] Supabase SQL editor: `ALTER ROLE ops_app WITH LOGIN PASSWORD '<long random>';` and build `OPS_DATABASE_URL` (transaction pooler, user `ops_app.<project-ref>`).
+- [x] Vercel: project `engup-ops`, root directory `ops`, region Frankfurt.
+- [x] Domain `ops.engup.co.il` on that project + DNS CNAME `ops` at sitesdepot.
+- [x] Env vars (Production only), per `ops/.env.example`: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `OPS_DATABASE_URL`, `CRON_SECRET` (new random value).
+- [x] Turnstile widget: add `ops.engup.co.il` to its hostnames.
+- [x] Give Emil the admin role if he hasn't it (`front/scripts/create-admin.mjs`).
 - [ ] Sign in, check the 3 moved payments in the split (domain, half-domain refund, Gemini) and the balance (Emil owes Yam ₪7.50).
 
 ### Keys (owner), one at a time, each checked on the page's "חיבורים"
