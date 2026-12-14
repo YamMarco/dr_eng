@@ -46,6 +46,7 @@ Reusable checklist for auditing this app (SvelteKit + Supabase + Drizzle + LLM r
 
 ### Config and deployment (A02)
 8. Headers: CSP (start strict, loosen as needed), HSTS, `frame-ancestors 'none'` / `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, screen share: `self` + Daily, see platform.md; everything else off).
+   Crawlers: the site is open; `/app`, `/api` (and `/_app` for AI crawlers) are closed in `static/robots.txt`, and the Vercel firewall rule "Block AI crawlers from the app" denies known AI crawlers (by user agent) on those paths. Lesson and exam content still ships in the public bundle, so this stops honest and named bots only.
 9. CORS: exact origin allowlist, never `*` on authenticated routes; `Allow-Credentials` only with specific origins.
 10. Production: no public source maps, `/.git` not served, error pages without stack traces, no verbose logging.
 11. Environments: preview deployments never use production DB, payment or LLM keys (previews are reachable by URL).
