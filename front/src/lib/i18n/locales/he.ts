@@ -1049,6 +1049,8 @@ export const he = {
 		titlePrefix: 'שיעורים - מודול',
 		emptyTitle: (letter: string) => `השיעורים של מודול ${letter} יתווספו בקרוב`,
 		startHere: 'התחילו כאן',
+		examNodeTitle: 'מבחן',
+		examNode: (title: string) => `מבחן: ${title}`,
 		/** A path node's name for screen readers (the eye gets the icon and the caption). */
 		nodeLabel: (title: string, state: 'open' | 'done' | 'locked') =>
 			state === 'done' ? `${title}, הושלם` : state === 'locked' ? `${title}, נעול` : title

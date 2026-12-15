@@ -2,7 +2,11 @@
 	import { afterNavigate, beforeNavigate, pushState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { FlaskConical } from '@lucide/svelte';
+	import { ClipboardCheck, FlaskConical } from '@lucide/svelte';
+	import { getQuizNodesByModule } from '$lib/quiz';
+	import { isLiterature } from '$lib/quiz/examParts';
+	import { getQuiz } from '$lib/quizzes';
+	import { examRow } from '$lib/quiz/stats';
 	import { draw, fade, fly, scale } from 'svelte/transition';
 	import { backOut } from 'svelte/easing';
 	import AppBar from '$lib/components/AppBar.svelte';
@@ -127,6 +131,34 @@
 
 	let nodeById = $derived(new SvelteMap(nodes.map((node) => [node.lesson.id, node])));
 
+	// Literature (D, F): an exam node one row under the last lesson of each work that has an
+	// exam (the quiz's `section`), in the work's color, linking to the exam. Never locked,
+	// like the exam list.
+	const EXAM_GAP = 120 * Y_SPREAD;
+	let examNodes = $derived.by(() =>
+		getQuizNodesByModule(mod.id).flatMap((quiz) => {
+			const listed = getQuiz(quiz.id);
+			if (!listed || !quiz.section || !isLiterature(quiz)) return [];
+			const inSection = nodes.filter((node) => node.sectionId === quiz.section);
+			// the section's last lesson: one no other lesson of the section requires, lowest down
+			const required = new Set(inSection.flatMap((node) => node.lesson.required));
+			const last = inSection
+				.filter((node) => !required.has(node.lesson.id))
+				.sort((a, b) => b.y - a.y)[0];
+			if (!last) return [];
+			return [
+				{
+					id: quiz.id,
+					from: last,
+					x: last.x,
+					y: last.y + EXAM_GAP,
+					theme: last.theme,
+					best: examRow(listed).best
+				}
+			];
+		})
+	);
+
 	// One divider per section, above that section's topmost node (not array
 	// order — an intro node may be authored last in the file). Centred on the
 	// canvas, in the section's color, so it never reads as a node title.
@@ -194,10 +226,21 @@
 				});
 			}
 		}
+		for (const exam of examNodes)
+			result.push({
+				id: `${exam.from.lesson.id}->${exam.id}`,
+				x1: canvasCenter + exam.from.x,
+				y1: exam.from.y + (exam.from.isBig ? 40 : 32),
+				x2: canvasCenter + exam.x,
+				y2: exam.y + 32,
+				targetY: exam.y
+			});
 		return result;
 	});
 
-	let canvasHeight = $derived(nodes.reduce((max, node) => Math.max(max, node.y), 0) + 200);
+	let canvasHeight = $derived(
+		[...nodes, ...examNodes].reduce((max, node) => Math.max(max, node.y), 0) + 200
+	);
 
 	// Load-up animation for the path: every node sharing a y (parallel-track
 	// rows converge on the same value) pops in together, row by row, starting
@@ -772,6 +815,42 @@
 									{/if}
 								</div>
 							{/if}
+						</div>
+					{/each}
+
+					{#each examNodes as exam (exam.id)}
+						<!-- A rounded square, not a round lesson puck: it opens the work's exam. -->
+						<div
+							class="absolute -translate-x-1/2"
+							style="left: {canvasCenter + exam.x}px; top: {exam.y}px"
+							in:scale={{ start: 0.35, duration: 300, delay: delayForY(exam.y), easing: backOut }}
+						>
+							<a
+								href={resolve('/app/unit/[unitId]/module/[moduleId]/exam/[quizId]', {
+									unitId: group.id,
+									moduleId: mod.id,
+									quizId: exam.id
+								})}
+								aria-label={i18n.dict.lessons.examNode(i18n.title(exam.id))}
+								class="flex h-16 w-16 items-center justify-center rounded-2xl shadow-md transition active:scale-95 {exam
+									.theme.node}"
+							>
+								<ClipboardCheck size={28} aria-hidden="true" />
+							</a>
+							<div
+								class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
+							>
+								<span
+									class="rounded-md bg-canvas/90 px-1.5 text-xs leading-tight font-bold text-ink"
+								>
+									{i18n.dict.lessons.examNodeTitle}
+								</span>
+								{#if exam.best !== undefined}
+									<span class="rounded-full px-2 py-0.5 text-xs font-bold {exam.theme.soft}">
+										{i18n.dict.quizzes.statusBest(exam.best)}
+									</span>
+								{/if}
+							</div>
 						</div>
 					{/each}
 				</div>
