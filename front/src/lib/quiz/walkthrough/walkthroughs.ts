@@ -1,4 +1,6 @@
 import type { Walkthrough } from './types.ts';
+import type { LitWalkthrough } from './literature.ts';
+import { dExamThankYouMaamWalkthrough } from './d-exam-thank-you-maam.ts';
 import { cExam2Walkthrough } from './c-exam-2.ts';
 import { cExam3Walkthrough } from './c-exam-3.ts';
 import { cExam4Walkthrough } from './c-exam-4.ts';
@@ -18,4 +20,9 @@ export const walkthroughs: Record<string, Walkthrough> = {
 	[gExam3Walkthrough.quizId]: gExam3Walkthrough,
 	[gExam4Walkthrough.quizId]: gExam4Walkthrough,
 	[gExam5Walkthrough.quizId]: gExam5Walkthrough
+};
+
+/** Guided solutions of literature exams (D, F) by exam id: no passage, four steps per question. */
+export const litWalkthroughs: Record<string, LitWalkthrough> = {
+	[dExamThankYouMaamWalkthrough.quizId]: dExamThankYouMaamWalkthrough
 };

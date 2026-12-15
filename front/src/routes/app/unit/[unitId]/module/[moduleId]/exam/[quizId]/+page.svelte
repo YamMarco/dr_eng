@@ -14,7 +14,8 @@
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
 	import QuizRunner from '$lib/quiz/QuizRunner.svelte';
 	import Walkthrough from '$lib/quiz/walkthrough/Walkthrough.svelte';
-	import { walkthroughs } from '$lib/quiz/walkthrough/walkthroughs';
+	import LitWalkthrough from '$lib/quiz/walkthrough/LitWalkthrough.svelte';
+	import { litWalkthroughs, walkthroughs } from '$lib/quiz/walkthrough/walkthroughs';
 	import CobeRunner from '$lib/cobe/CobeRunner.svelte';
 	import MicCheck from '$lib/cobe/MicCheck.svelte';
 	import { examMs, isCobe } from '$lib/cobe/exam';
@@ -36,6 +37,9 @@
 	let viewingSolution = $state(false);
 	// The guided solution, for exams that have one; the button stays disabled for the rest.
 	let walkthrough = $derived(quizNode ? walkthroughs[quizNode.id] : undefined);
+	// Literature exams (D, F) have their own kind of guided solution (no passage).
+	let litWalkthrough = $derived(quizNode ? litWalkthroughs[quizNode.id] : undefined);
+	let hasSolution = $derived(!!walkthrough || !!litWalkthrough);
 	let t = $derived(i18n.dict.quizzes);
 	// Bumped when a record is written here (an expired COBE attempt), so the stats re-read.
 	// Re-read on return from the runner (running flips back to false), so a
@@ -187,6 +191,12 @@
 	<QuizRunner quiz={quizNode} onExit={() => (running = false)} />
 {:else if viewingSolution && quizNode && walkthrough}
 	<Walkthrough quiz={quizNode} script={walkthrough} onBack={() => (viewingSolution = false)} />
+{:else if viewingSolution && quizNode && litWalkthrough}
+	<LitWalkthrough
+		quiz={quizNode}
+		script={litWalkthrough}
+		onBack={() => (viewingSolution = false)}
+	/>
 {:else}
 	<!-- Fits the screen above the nav (4rem below on phones, 3.5rem above on desktop):
 	     only the tips scroll, so the exam's facts and the start button stay in view. -->
@@ -298,18 +308,18 @@
 					{#if !cobe}
 						<!-- Open after the first submitted attempt, for exams that have a guided solution. -->
 						<Button
-							variant={lockedUntil && walkthrough && taken ? 'primary' : 'secondary'}
-							disabled={!walkthrough || !taken}
+							variant={lockedUntil && hasSolution && taken ? 'primary' : 'secondary'}
+							disabled={!hasSolution || !taken}
 							onclick={() => (viewingSolution = true)}
 						>
 							{i18n.dict.quiz.viewSolutionButton}
-							{#if !walkthrough}
+							{#if !hasSolution}
 								<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-sm font-bold text-ink"
 									>{i18n.dict.common.comingSoon}</span
 								>
 							{/if}
 						</Button>
-						{#if walkthrough && !taken}
+						{#if hasSolution && !taken}
 							<p class="-mt-1 text-center text-sm font-semibold text-muted">{t.solutionAfterTry}</p>
 						{/if}
 					{/if}
