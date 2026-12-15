@@ -55,7 +55,9 @@ Order: intro, then Part A vocabulary next to Part B reading, then Part C writing
 
 ## Module D (4 points, literature)
 
-5 works side by side, one section each, so a student opens the one their class studies: **d-1** The Road Not Taken, **d-2** Count That Day Lost, **d-3** Introduction to Poetry, **d-4** Thank You, Ma'am (story), **d-5** As I Grew Older. No exams.
+5 works side by side, one section each, so a student opens the one their class studies: **d-1** The Road Not Taken, **d-2** Count That Day Lost, **d-3** Introduction to Poetry, **d-4** Thank You, Ma'am (story), **d-5** As I Grew Older.
+
+Exams (5 open questions × 20, 40-60 words each, 60 min, graded by the D literature rubric): `d-exam-thank-you-maam`, `d-exam-split-cherry-tree`, `d-exam-as-i-grew-older`, `d-exam-road-not-taken`, `d-exam-intro-poetry`. The Split Cherry Tree has an exam but no lessons. An exam's `section` names its work's lesson section; in the exam list its icon takes that section's lesson-path color (no section = the default look), and the lesson map shows an exam node (link, never locked) one row under that section's last lesson.
 
 Each work is the same 8-lesson chain (`d-<work>-<step>`):
 
@@ -92,7 +94,9 @@ Exams: `e-exam-1` Can AI Make Students Smarter?, `e-exam-2` Gen Z Old Trends, `e
 
 ## Module F (5 points, literature)
 
-Two stories side by side, then a comparison. Story texts are not in the app (copyright): students read them in class. No exams.
+Two stories side by side, then a comparison. Story texts are not in the app (copyright): students read them in class.
+
+Exams (5 open questions × 20, 50-80 words each, 90 min, graded by the F literature rubric): `f-exam-summers-reading`, `f-exam-know-all`, `f-exam-road-not-taken`, `f-exam-intro-poetry`, `f-exam-as-i-grew-older`, `f-exam-split-cherry-tree`. The shared works ask the same questions as in D; only the length and the rubric differ. Only the two stories have lessons.
 
 Each story is a 7-lesson chain: **f-1** A Summer's Reading (`f-summer-*`), **f-2** Mr. Know-All (`f-know-all-*`).
 

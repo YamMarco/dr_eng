@@ -3,6 +3,8 @@
 // ids and maxima here are what the grader's reply is validated against.
 import moduleCWriting from './module-c-writing.json';
 import moduleGWriting from './module-g-writing.json';
+import moduleDLiterature from './module-d-literature.json';
+import moduleFLiterature from './module-f-literature.json';
 import cobe from './cobe.json';
 
 export type RubricCriterion = {
@@ -24,8 +26,14 @@ export type Rubric = {
 
 export const essayRubric = moduleCWriting as Rubric;
 
-/** Exam writing rubrics by id (each module's essay names its own: modules.ts). */
-export const writingRubrics = { c: essayRubric, g: moduleGWriting as Rubric };
+/** Exam writing rubrics by id (each module's essay or literature answers name their own: modules.ts).
+ *  'lit-d' / 'lit-f': one literature answer (20 points), six criteria. */
+export const writingRubrics = {
+	c: essayRubric,
+	g: moduleGWriting as Rubric,
+	'lit-d': moduleDLiterature as Rubric,
+	'lit-f': moduleFLiterature as Rubric
+};
 export type WritingRubricId = keyof typeof writingRubrics;
 
 export * from './modules';

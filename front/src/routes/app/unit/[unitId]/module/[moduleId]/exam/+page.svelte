@@ -11,6 +11,10 @@
 	import { auth } from '$lib/auth.svelte';
 	import HubRow from '$lib/dashboard/HubRow.svelte';
 	import { ClipboardCheck } from '@lucide/svelte';
+	import { getQuizNode } from '$lib/quiz';
+	import { isLiterature } from '$lib/quiz/examParts';
+	import { moduleSections } from '$lib/content/meta';
+	import { themeForSectionIndex } from '$lib/sectionThemes';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,6 +25,16 @@
 	let t = $derived(i18n.dict.quizzes);
 
 	const chip = 'shrink-0 rounded-full px-2.5 py-1 text-xs font-bold';
+
+	// Literature (D, F): an exam on a work with lessons takes that section's lesson-path color;
+	// one on a work without lessons keeps the default look.
+	let sectionIds = $derived(moduleSections(mod.id).map((s) => s.id));
+	function toneOf(quizId: string): string | undefined {
+		const quiz = getQuizNode(quizId);
+		if (!quiz?.section || !isLiterature(quiz)) return undefined;
+		const index = sectionIds.indexOf(quiz.section);
+		return index < 0 ? undefined : `${themeForSectionIndex(index).node} shadow-sm`;
+	}
 </script>
 
 <!-- Always visible, not gated by editStore.available — /edit-exam itself is
@@ -60,6 +74,7 @@
 					<li>
 						<HubRow
 							icon={ClipboardCheck}
+							tone={toneOf(row.quiz.id)}
 							title={i18n.title(row.quiz.id)}
 							href={resolve('/app/unit/[unitId]/module/[moduleId]/exam/[quizId]', {
 								unitId: group.id,

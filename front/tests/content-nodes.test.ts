@@ -21,7 +21,9 @@ import { cobe1Lessons } from '../src/lib/content/cobe/cobe-1.ts';
 import { cobe2Lessons } from '../src/lib/content/cobe/cobe-2.ts';
 import { cobe3Lessons } from '../src/lib/content/cobe/cobe-3.ts';
 import { cQuizzes } from '../src/lib/quiz/c/index.ts';
+import { dQuizzes } from '../src/lib/quiz/d/index.ts';
 import { eQuizzes } from '../src/lib/quiz/e/index.ts';
+import { fQuizzes } from '../src/lib/quiz/f/index.ts';
 import { gQuizzes } from '../src/lib/quiz/g/index.ts';
 import { cobeQuizzes } from '../src/lib/quiz/cobe/index.ts';
 
@@ -58,9 +60,14 @@ test('every lesson node passes the save schema', () => {
 });
 
 test('every exam passes the save schema', () => {
-	const bad = [...cQuizzes, ...eQuizzes, ...gQuizzes, ...cobeQuizzes].flatMap((q) =>
-		issues(quizNodeSchema.safeParse(q)).map((m) => `${q.id}: ${m}`)
-	);
+	const bad = [
+		...cQuizzes,
+		...dQuizzes,
+		...eQuizzes,
+		...fQuizzes,
+		...gQuizzes,
+		...cobeQuizzes
+	].flatMap((q) => issues(quizNodeSchema.safeParse(q)).map((m) => `${q.id}: ${m}`));
 	assert.deepEqual(bad, []);
 });
 

@@ -9,6 +9,9 @@ import type { Mark } from '../src/lib/feedback/types.ts';
 import { readFileSync } from 'node:fs';
 import { applyLength, mechanicsCount } from '../src/lib/feedback/exam.ts';
 import { MODULE_RULES, readingDeductions } from '../src/lib/content/rubrics/modules.ts';
+import { examParts } from '../src/lib/quiz/examParts.ts';
+import { dQuizzes } from '../src/lib/quiz/d/index.ts';
+import { fQuizzes } from '../src/lib/quiz/f/index.ts';
 
 test('nearest level wins, screen overrides section', () => {
 	const r = resolveRules([{ llmGrade: true, maxTypos: 3 }, undefined, { maxTypos: 0 }, {}]);
@@ -29,6 +32,7 @@ test('prompt files, tag list and Hebrew labels stay in step', () => {
 	const short = readFileSync('src/lib/server/prompts/grade-short.md', 'utf8');
 	const essay = readFileSync('src/lib/server/prompts/grade-essay.md', 'utf8');
 	const reading = readFileSync('src/lib/server/prompts/grade-reading.md', 'utf8');
+	const literature = readFileSync('src/lib/server/prompts/grade-literature.md', 'utf8');
 	const he = readFileSync('src/lib/i18n/locales/he.ts', 'utf8');
 	// the bullet block right after "use only these ids:"
 	const listed = (md: string) => {
@@ -37,7 +41,7 @@ test('prompt files, tag list and Hebrew labels stay in step', () => {
 	};
 	const ids = TAGS.map((t) => t.id).sort();
 	assert.equal(TAG_IDS.size, ids.length);
-	for (const md of [short, essay, reading])
+	for (const md of [short, essay, reading, literature])
 		assert.deepEqual(
 			listed(md)
 				.map((m) => m[1])
@@ -175,9 +179,40 @@ test('every exam module has its prompt sections', () => {
 	const base = (kind: string) => readFileSync(`src/lib/server/prompts/grade-${kind}.md`, 'utf8');
 	assert.ok(base('reading').includes('{{MODULE}}'));
 	assert.ok(base('essay').includes('{{MODULE}}'));
+	assert.ok(base('literature').includes('{{MODULE}}'));
 	for (const [id, rules] of Object.entries(MODULE_RULES)) {
-		assert.ok(readFileSync(`src/lib/server/prompts/grade-reading-${id}.md`, 'utf8').trim(), id);
+		if (rules.reading)
+			assert.ok(readFileSync(`src/lib/server/prompts/grade-reading-${id}.md`, 'utf8').trim(), id);
+		if (rules.literature)
+			assert.ok(
+				readFileSync(`src/lib/server/prompts/grade-literature-${id}.md`, 'utf8').trim(),
+				id
+			);
 		if (rules.essay)
 			assert.ok(readFileSync(`src/lib/server/prompts/grade-essay-${id}.md`, 'utf8').trim(), id);
+	}
+});
+
+test('literature (D, F): rubric criteria make 20, every answer graded in one literature part', () => {
+	for (const m of ['d', 'f'] as const) {
+		const rubric = JSON.parse(
+			readFileSync(`src/lib/content/rubrics/module-${m}-literature.json`, 'utf8')
+		) as { totalPoints: number; criteria: { id: string; max: number }[] };
+		assert.equal(MODULE_RULES[m].literature?.rubric, `lit-${m}`);
+		assert.equal(
+			rubric.criteria.reduce((sum, c) => sum + c.max, 0),
+			rubric.totalPoints
+		);
+		const prompt = readFileSync(`src/lib/server/prompts/grade-literature-${m}.md`, 'utf8');
+		for (const c of rubric.criteria) assert.ok(prompt.includes(`- ${c.id} (0-${c.max})`), c.id);
+	}
+	for (const quiz of [...dQuizzes, ...fQuizzes]) {
+		assert.deepEqual([...examParts(quiz)], [['questions', 'literature']], quiz.id);
+		const points = quiz.parts.flatMap((p) => p.screens).map((s) => ('points' in s ? s.points : 0));
+		assert.equal(
+			points.reduce((a, b) => (a ?? 0) + (b ?? 0), 0),
+			100,
+			quiz.id
+		);
 	}
 });

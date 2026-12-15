@@ -52,6 +52,11 @@ export type ReadingVerdict = {
 /** The exam essay: one score per rubric criterion (content, vocabulary, language, mechanics). */
 export type EssayVerdict = { scores: Record<string, number>; marks: LlmMark[] };
 
+/** Literature answers (D, F), one call per part: each scored per rubric criterion (out of 20). */
+export type LiteratureVerdict = {
+	answers: { id: string; scores: Record<string, number>; marks: LlmMark[] }[];
+};
+
 /** Software mechanics counts handed to the essay grader (it sees spelling-corrected text). */
 export type MechanicsCount = { spelling: number; punctuation: number; runOn: number };
 
@@ -90,7 +95,20 @@ export type ReadingRequest = {
 	items: ReadingItem[];
 };
 
-export type GradeRequest = SingleRequest | ReadingRequest;
+/** One literature answer inside a batch: the work is read in class, so no passage. */
+export type LiteratureItem = {
+	id: string;
+	question: string;
+	/** Typo-corrected. */
+	text: string;
+	notes?: string;
+	mechanics?: MechanicsCount;
+};
+
+/** Every answer of a literature exam part, each scored by the module's rubric (exams only). */
+export type LiteratureRequest = { kind: 'literature'; items: LiteratureItem[] };
+
+export type GradeRequest = SingleRequest | ReadingRequest | LiteratureRequest;
 
 /** Which exam attempt, for the server's 24h retake lock (server/examLock). */
 export type ExamRef = {
@@ -100,18 +118,20 @@ export type ExamRef = {
 };
 
 /** One grading part of an exam; `id` from quiz/examParts. */
-export type ExamPart = { id: string } & (ReadingRequest | (SingleRequest & { kind: 'essay' }));
+export type ExamPart = { id: string } & (
+	ReadingRequest | LiteratureRequest | (SingleRequest & { kind: 'essay' })
+);
 
 /** Every open answer of an exam attempt in one request: each part graded with its own prompt. */
 export type ExamRequest = ExamRef & { kind: 'exam'; parts: ExamPart[] };
 
-export type PartVerdict = ReadingVerdict | EssayVerdict | SpeakingVerdict;
+export type PartVerdict = ReadingVerdict | EssayVerdict | LiteratureVerdict | SpeakingVerdict;
 /** Per part id: its verdict, or null when it failed (a retry grades only those). */
 export type ExamVerdicts = { results: Record<string, PartVerdict | null> };
 
 /** One graded open exam answer, stored with the attempt so a report never re-grades. */
 export type ExamGrade = {
-	kind: 'reading' | 'essay' | 'speaking';
+	kind: 'reading' | 'essay' | 'literature' | 'speaking';
 	/** failed = the LLM was unavailable; counts 0 until re-graded. */
 	status: 'graded' | 'failed';
 	/** Failed because today's AI quota is used up. */
@@ -124,9 +144,9 @@ export type ExamGrade = {
 	general?: string[];
 	/** Scored 0 by rule, no LLM call (empty, not English, under 25 words). */
 	gate?: GateReason;
-	/** essay: points per rubric criterion, after the length deduction. */
+	/** essay / literature: points per rubric criterion (essay: after the length deduction). */
 	criteria?: Record<string, number>;
-	/** essay: the rubric the criteria belong to; default 'c'. */
+	/** essay / literature: the rubric the criteria belong to; default 'c'. */
 	rubric?: WritingRubricId;
 	lengthDeduction?: number;
 	validWords?: number;

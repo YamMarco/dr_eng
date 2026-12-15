@@ -10,13 +10,19 @@ import READING_G from './prompts/grade-reading-g.md?raw';
 import ESSAY_PROMPT from './prompts/grade-essay.md?raw';
 import ESSAY_C from './prompts/grade-essay-c.md?raw';
 import ESSAY_G from './prompts/grade-essay-g.md?raw';
+import LITERATURE_PROMPT from './prompts/grade-literature.md?raw';
+import LITERATURE_D from './prompts/grade-literature-d.md?raw';
+import LITERATURE_F from './prompts/grade-literature-f.md?raw';
 import { CONTENT_TAGS, FATAL_TAGS, TAG_IDS } from '$lib/feedback/tags';
 import { MODULE_RULES, writingRubrics, type ModuleId } from '$lib/content/rubrics';
 import type {
 	EssayVerdict,
 	GradeRequest,
 	LessonVerdict,
+	LiteratureRequest,
+	LiteratureVerdict,
 	LlmMark,
+	MechanicsCount,
 	ReadingRequest,
 	ReadingVerdict,
 	SingleRequest
@@ -33,13 +39,19 @@ const KINDS: Record<
 	lesson: { prompt: LESSON_PROMPT, role: 'grade-short', maxTokens: 1000, maxMarks: 6 },
 	// per batch; ask() adds room for every answer in it
 	reading: { prompt: READING_PROMPT, role: 'grade-reading', maxTokens: 1000, maxMarks: 4 },
-	essay: { prompt: ESSAY_PROMPT, role: 'grade-essay', maxTokens: 3000, maxMarks: 8 }
+	essay: { prompt: ESSAY_PROMPT, role: 'grade-essay', maxTokens: 3000, maxMarks: 8 },
+	// per batch, like reading; marks per answer
+	literature: { prompt: LITERATURE_PROMPT, role: 'grade-essay', maxTokens: 1500, maxMarks: 5 }
 };
 
 /** Each module's own section of the exam prompts (the module's rules: content/rubrics/modules.ts). */
-const MODULE_PROMPTS: Record<'reading' | 'essay', Partial<Record<ModuleId, string>>> = {
+const MODULE_PROMPTS: Record<
+	'reading' | 'essay' | 'literature',
+	Partial<Record<ModuleId, string>>
+> = {
 	reading: { c: READING_C, e: READING_E, g: READING_G },
-	essay: { c: ESSAY_C, g: ESSAY_G }
+	essay: { c: ESSAY_C, g: ESSAY_G },
+	literature: { d: LITERATURE_D, f: LITERATURE_F }
 };
 
 /** The system prompt exactly as the model gets it: the kind's .md file with the module's section
@@ -54,7 +66,24 @@ export function systemPrompt(kind: GradeRequest['kind'], module?: ModuleId): str
 const block = (label: string, text: string) =>
 	`${label}:\n"""\n${text.replaceAll('"""', '"')}\n"""`;
 
+const mechanicsLine = (m: MechanicsCount) =>
+	`MECHANICS COUNT: spelling ${m.spelling}, punctuation/capitalization ${m.punctuation}, run-on sentences ${m.runOn}`;
+
 export function userPrompt(req: GradeRequest): string {
+	if (req.kind === 'literature')
+		return req.items
+			.map((it) =>
+				[
+					`ANSWER ${it.id}`,
+					`QUESTION: ${it.question}`,
+					it.notes ? block('EDITOR NOTES', it.notes) : '',
+					it.mechanics ? mechanicsLine(it.mechanics) : '',
+					block('STUDENT ANSWER', it.text)
+				]
+					.filter(Boolean)
+					.join('\n')
+			)
+			.join('\n\n');
 	if (req.kind === 'reading')
 		return [
 			block('PASSAGE', req.passage),
@@ -76,9 +105,7 @@ export function userPrompt(req: GradeRequest): string {
 		block('QUESTION', req.question),
 		req.notes ? block('EDITOR NOTES', req.notes) : '',
 		req.fixes === false ? 'FIXES: off' : '',
-		m
-			? `MECHANICS COUNT: spelling ${m.spelling}, punctuation/capitalization ${m.punctuation}, run-on sentences ${m.runOn}`
-			: '',
+		m ? mechanicsLine(m) : '',
 		block('STUDENT ANSWER', req.text)
 	]
 		.filter(Boolean)
@@ -106,7 +133,8 @@ function ask<S extends z.ZodType>(
 ): Promise<z.output<S>> {
 	const { role } = KINDS[req.kind];
 	const maxTokens =
-		KINDS[req.kind].maxTokens + (req.kind === 'reading' ? 300 * req.items.length : 0);
+		KINDS[req.kind].maxTokens +
+		(req.kind === 'reading' || req.kind === 'literature' ? 300 * req.items.length : 0);
 	return chatJson(
 		{ role, system: systemPrompt(req.kind, module), user: userPrompt(req), maxTokens },
 		schema
@@ -166,4 +194,33 @@ export async function gradeEssay(req: SingleRequest, module: ModuleId): Promise<
 		Object.entries(parsed.scores as Record<string, number>).map(([k, v]) => [k, Math.round(v)])
 	);
 	return { scores, marks: cleanMarks(parsed.marks, 'essay') };
+}
+
+/** A literature exam part (D, F): each answer scored per criterion of the module's rubric. */
+export async function gradeLiterature(
+	req: LiteratureRequest,
+	module: ModuleId
+): Promise<LiteratureVerdict> {
+	const rubric = writingRubrics[MODULE_RULES[module].literature?.rubric ?? 'lit-d'];
+	// out-of-range scores are clamped below, not refused: a slightly off reply is still useful
+	const shape = Object.fromEntries(rubric.criteria.map((c) => [c.id, z.number()]));
+	const parsed = await ask(
+		req,
+		z.object({
+			answers: z.array(z.object({ id: z.string(), scores: z.object(shape), marks: marksSchema }))
+		}),
+		module
+	);
+	const byId = new Map(parsed.answers.map((a) => [a.id, a]));
+	// answers the model skipped are left out; the route fails the part so a retry grades it
+	const answers = req.items.flatMap((item) => {
+		const a = byId.get(item.id);
+		if (!a) return [];
+		const raw = a.scores as Record<string, number>;
+		const scores = Object.fromEntries(
+			rubric.criteria.map((c) => [c.id, Math.max(0, Math.min(c.max, Math.round(raw[c.id] ?? 0)))])
+		);
+		return [{ id: item.id, scores, marks: cleanMarks(a.marks, 'literature') }];
+	});
+	return { answers };
 }

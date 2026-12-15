@@ -91,15 +91,24 @@
 		const writing = writingPart?.screens[0];
 		if (writing?.type === 'writing-task' && writing.minWords && writing.maxWords)
 			list.push(withPoints(t.writingRule(writing.minWords, writing.maxWords), writingPart?.points));
+		// Literature (D, F): every question is a short written answer with a length target.
+		const answer = !writingPart && questionParts[0]?.screens[0];
+		if (answer && answer.type === 'writing-task' && answer.minWords && answer.maxWords)
+			list.push(t.answerLengthRule(answer.minWords, answer.maxWords));
 		list.push(t.timeRule(quizNode?.options.durationMinutes ?? 90), t.feedbackRule);
 		return list;
 	});
 	// "Title – body" tips show the title bold.
 	let tips = $derived(
 		(
-			(<Record<string, string[]>>{ c: t.tipsC, e: t.tipsE, g: t.tipsG, cobe: t.tipsCobe })[
-				data.mod.id
-			] ?? t.tips
+			(<Record<string, string[]>>{
+				c: t.tipsC,
+				d: t.tipsLit,
+				e: t.tipsE,
+				f: t.tipsLit,
+				g: t.tipsG,
+				cobe: t.tipsCobe
+			})[data.mod.id] ?? t.tips
 		).map((tip) => {
 			const [title, ...body] = tip.split(' – ');
 			return body.length ? { title, body: body.join(' – ') } : { title: '', body: tip };

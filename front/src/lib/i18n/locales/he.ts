@@ -890,7 +890,12 @@ export const he = {
 			content: 'תוכן וארגון',
 			vocabulary: 'אוצר מילים',
 			language: 'שימוש בשפה',
-			mechanics: 'כתיב ופיסוק'
+			mechanics: 'כתיב ופיסוק',
+			// literature (D, F)
+			clarity: 'בהירות',
+			understanding: 'הבנה',
+			evidence: 'פרטים מהיצירה',
+			grammar: 'דקדוק'
 		} as Record<string, string>,
 		lengthDeduction: (points: number, words: number) =>
 			`הורדה על אורך (${words} מילים): ${points}- נק'`,
@@ -932,6 +937,7 @@ export const he = {
 		questionsRule: (n: number) => `${n} שאלות`,
 		timeRule: (minutes: number) => `${minutes} דקות`,
 		writingRule: (min: number, max: number) => `כתיבה ${min}–${max} מילים`,
+		answerLengthRule: (min: number, max: number) => `${min}–${max} מילים לכל תשובה`,
 		scoreboardTitle: 'התוצאות שלכם',
 		bestScoreLabel: 'השיא שלכם',
 		lastScoreLabel: 'ניסיון אחרון',
@@ -984,6 +990,13 @@ export const he = {
 		timeRuleCobe: (minutes: number) => `${minutes} דקות כולל הקליפ`,
 		prepDescCobe:
 			'30 דקות לכל המבחן, כולל הצפייה בקליפ. המשוב מגיע בסיום, והציון לא משפיע על ציון הבגרות.',
+		// Modules D and F: open questions on a literary work.
+		tipsLit: [
+			'ענו על כל חלקי השאלה – שאלה עם שני חלקים צריכה תשובה לשניהם.',
+			'שני פרטים שונים מהיצירה – אירוע, מעשה או דימוי, ולכל פרט הסבר מה הוא מראה.',
+			'במילים שלכם – אין צורך בציטוט מדויק. מילות קישור כמו because, for example, however עוזרות.',
+			'בדקו לפני ההגשה – דקדוק, כתיב וסימני פיסוק.'
+		],
 		tipsCobe: [
 			'כמה לדבר – בחלק ב׳ חובה לפחות דקה, ומומלץ עד שתיים. בחלקים א׳ ו-ג׳ כדקה לכל הקלטה. פחות מ-20 שניות מקבל 0.',
 			'שתי שאלות, הקלטה אחת – כל הקלטה עונה על סט של שתי שאלות. תשובה רק לאחת מורידה חצי מניקוד התוכן.',
@@ -1042,6 +1055,8 @@ export const he = {
 		titlePrefix: 'שיעורים - מודול',
 		emptyTitle: (letter: string) => `השיעורים של מודול ${letter} יתווספו בקרוב`,
 		startHere: 'התחילו כאן',
+		examNodeTitle: 'מבחן',
+		examNode: (title: string) => `מבחן: ${title}`,
 		/** A path node's name for screen readers (the eye gets the icon and the caption). */
 		nodeLabel: (title: string, state: 'open' | 'done' | 'locked') =>
 			state === 'done' ? `${title}, הושלם` : state === 'locked' ? `${title}, נעול` : title

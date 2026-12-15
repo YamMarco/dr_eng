@@ -1,7 +1,8 @@
 // Layer 2 endpoint: the student's (already typo-corrected, anonymous) text and its
 // question in, a tag-and-span verdict out. No user info ever reaches the LLM.
 // An exam attempt's open answers come in one request: a part per reading passage (its answers
-// batched, the reading prompt) + the essay (the essay prompt), graded in parallel. The 24h retake
+// batched, the reading prompt) + the essay (the essay prompt), or a literature part (D, F: every
+// answer by the module's rubric), graded in parallel. The 24h retake
 // lock starts once every part came back graded (server/examLock).
 import { dev } from '$app/environment';
 import { error } from '@sveltejs/kit';
@@ -13,6 +14,7 @@ import {
 	MAX_TEXT,
 	gradeEssay,
 	gradeLesson,
+	gradeLiterature,
 	gradeReading,
 	systemPrompt,
 	userPrompt
@@ -46,12 +48,20 @@ const reading = z.object({
 		.min(1)
 		.max(MAX_READING_ITEMS)
 });
+const mechanics = z.object({ spelling: count, punctuation: count, runOn: count }).optional();
 const essay = z.object({
 	kind: z.literal('essay'),
 	question,
 	text,
 	notes,
-	mechanics: z.object({ spelling: count, punctuation: count, runOn: count }).optional()
+	mechanics
+});
+const literature = z.object({
+	kind: z.literal('literature'),
+	items: z
+		.array(z.object({ id: z.string().max(20), question, text, notes, mechanics }))
+		.min(1)
+		.max(MAX_READING_ITEMS)
 });
 const partId = z.string().min(1).max(80);
 const body = z.discriminatedUnion('kind', [
@@ -70,7 +80,11 @@ const body = z.discriminatedUnion('kind', [
 		attempt: z.number().int().positive(),
 		parts: z
 			.array(
-				z.discriminatedUnion('kind', [reading.extend({ id: partId }), essay.extend({ id: partId })])
+				z.discriminatedUnion('kind', [
+					reading.extend({ id: partId }),
+					essay.extend({ id: partId }),
+					literature.extend({ id: partId })
+				])
 			)
 			.min(1)
 			.max(MAX_EXAM_PARTS)
@@ -105,7 +119,10 @@ async function gradeParts(req: ExamBody & { module: ModuleId; done: Record<strin
 			.map(async (p) => {
 				try {
 					if (p.kind === 'essay') graded[p.id] = await gradeEssay(p, req.module);
-					else {
+					else if (p.kind === 'literature') {
+						const verdict = await gradeLiterature(p, req.module);
+						if (verdict.answers.length === p.items.length) graded[p.id] = verdict;
+					} else {
 						const verdict = await gradeReading(p, req.module);
 						// an answer the model skipped fails the part: a retry grades it again
 						if (verdict.answers.length === p.items.length) graded[p.id] = verdict;
@@ -140,28 +157,42 @@ export const POST = llmRoute({
 	}
 });
 
-/** Dev only: the assembled prompt for ?kind=lesson|reading|essay (&module=c|e|g), to copy into AI Studio. */
+/** Dev only: the assembled prompt for ?kind=lesson|reading|essay|literature (&module=c|d|e|f|g), to copy into AI Studio. */
 export const GET: RequestHandler = ({ url }) => {
 	if (!dev) throw error(404);
 	const kind =
-		(['reading', 'essay'] as const).find((k) => k === url.searchParams.get('kind')) ?? 'lesson';
+		(['reading', 'essay', 'literature'] as const).find((k) => k === url.searchParams.get('kind')) ??
+		'lesson';
 	const sample: GradeRequest =
-		kind === 'reading'
+		kind === 'literature'
 			? {
 					kind,
-					passage: '[I] <paragraph>\n\n[II] <paragraph>',
 					items: [
-						{ id: 'q1', question: '<question>', paragraph: 'I', points: 8, text: '<answer>' },
-						{ id: 'q2', question: '<question>', paragraph: 'II', points: 7, text: '<answer>' }
+						{
+							id: 'q1',
+							question: '<question>',
+							notes: '<notes>',
+							mechanics: { spelling: 0, punctuation: 0, runOn: 0 },
+							text: '<answer>'
+						}
 					]
 				}
-			: {
-					kind,
-					question: '<question>',
-					text: '<student answer>',
-					notes: '<notes>',
-					...(kind === 'essay' && { mechanics: { spelling: 0, punctuation: 0, runOn: 0 } })
-				};
+			: kind === 'reading'
+				? {
+						kind,
+						passage: '[I] <paragraph>\n\n[II] <paragraph>',
+						items: [
+							{ id: 'q1', question: '<question>', paragraph: 'I', points: 8, text: '<answer>' },
+							{ id: 'q2', question: '<question>', paragraph: 'II', points: 7, text: '<answer>' }
+						]
+					}
+				: {
+						kind,
+						question: '<question>',
+						text: '<student answer>',
+						notes: '<notes>',
+						...(kind === 'essay' && { mechanics: { spelling: 0, punctuation: 0, runOn: 0 } })
+					};
 	return new Response(
 		`${systemPrompt(kind, moduleId(url.searchParams.get('module') ?? '') ?? 'c')}\n\n----- user message -----\n${userPrompt(sample)}\n`,
 		{ headers: { 'Content-Type': 'text/plain; charset=utf-8' } }

@@ -1,0 +1,198 @@
+{
+	"id": "module-f-literature",
+	"title": "Module F (5 points, B2) - Literature answer rubric",
+	"source": "EngUp literature assessment bank (2026-12), adapted from the English Inspectorate Aligned Literature Handbook (September 2025), sections 3.3 and 5, written production rubrics",
+	"totalPoints": 20,
+	"criteria": [
+		{
+			"id": "clarity",
+			"name": "Clarity",
+			"max": 3,
+			"levels": [
+				{
+					"band": "3",
+					"points": 3,
+					"descriptors": ["clear and well organized"]
+				},
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": ["mostly clear"]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["difficult to follow"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["no coherent response"]
+				}
+			],
+			"notes": []
+		},
+		{
+			"id": "understanding",
+			"name": "Understanding",
+			"max": 3,
+			"levels": [
+				{
+					"band": "3",
+					"points": 3,
+					"descriptors": ["accurate and complete"]
+				},
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": ["mostly accurate but incomplete"]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["limited relevant understanding"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["absent or incorrect"]
+				}
+			],
+			"notes": []
+		},
+		{
+			"id": "evidence",
+			"name": "Evidence",
+			"max": 4,
+			"levels": [
+				{
+					"band": "4",
+					"points": 4,
+					"descriptors": ["two distinct accurate details, both explained"]
+				},
+				{
+					"band": "3",
+					"points": 3,
+					"descriptors": ["two accurate details with weak linkage"]
+				},
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": [
+						"one accurate relevant detail with explanation, or two relevant details without explanation"
+					]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["vague but relevant reference"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["no valid support"]
+				}
+			],
+			"notes": []
+		},
+		{
+			"id": "vocabulary",
+			"name": "Vocabulary",
+			"max": 5,
+			"levels": [
+				{
+					"band": "5",
+					"points": 5,
+					"descriptors": ["varied and appropriate vocabulary and phrases at the target level"]
+				},
+				{
+					"band": "4",
+					"points": 4,
+					"descriptors": ["minor limitations"]
+				},
+				{
+					"band": "3",
+					"points": 3,
+					"descriptors": ["adequate but repetitive or occasional misuse"]
+				},
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": ["frequent errors"]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["very limited usable vocabulary"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["no assessable English"]
+				}
+			],
+			"notes": []
+		},
+		{
+			"id": "grammar",
+			"name": "Grammar",
+			"max": 3,
+			"levels": [
+				{
+					"band": "3",
+					"points": 3,
+					"descriptors": ["generally accurate basic and complex structures"]
+				},
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": ["errors but meaning clear"]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["frequent errors impede meaning"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["no assessable control"]
+				}
+			],
+			"notes": []
+		},
+		{
+			"id": "mechanics",
+			"name": "Mechanics",
+			"max": 2,
+			"levels": [
+				{
+					"band": "2",
+					"points": 2,
+					"descriptors": [
+						"generally accurate spelling, punctuation, capitalization and paragraphing"
+					]
+				},
+				{
+					"band": "1",
+					"points": 1,
+					"descriptors": ["recurring errors but readable"]
+				},
+				{
+					"band": "0",
+					"points": 0,
+					"descriptors": ["serious interference or absent"]
+				}
+			],
+			"notes": []
+		}
+	],
+	"generalComments": [
+		"50% content (clarity, understanding, evidence) / 50% language.",
+		"One score per component, holistic (not per error); integers only.",
+		"Accept paraphrases and justified alternative readings; no exact quotation needed.",
+		"No separate length penalty; no creativity bonus.",
+		"Off-topic: understanding and evidence 0; score only the language and organization shown."
+	],
+	"lengthDeductions": []
+}
