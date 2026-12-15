@@ -70,15 +70,20 @@
 				<p class="leading-relaxed">{paragraph}</p>
 			{/each}
 			{#if section.features}
-				<ul class="mt-2 flex flex-wrap gap-2">
-					{#each section.features as feature, f (feature)}
+				<ul class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
+					{#each section.features as feature, f (feature.title)}
 						{@const Icon = featureIcons[f]}
-						<li
-							class="about-chip flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-sm font-semibold text-brand-dark"
-							style="--i: {f}; --tilt: {f % 2 ? 7 : -7}deg"
-						>
-							<Icon size={16} aria-hidden="true" />
-							{feature}
+						<li class="flex items-start gap-3">
+							<span
+								class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-dark"
+								aria-hidden="true"
+							>
+								<Icon size={18} />
+							</span>
+							<span class="flex flex-col">
+								<span class="font-bold">{feature.title}</span>
+								<span class="text-muted">{feature.text}</span>
+							</span>
 						</li>
 					{/each}
 				</ul>
