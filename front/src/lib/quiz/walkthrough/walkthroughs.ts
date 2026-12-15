@@ -1,6 +1,21 @@
 import type { Walkthrough } from './types.ts';
 import type { LitWalkthrough } from './literature.ts';
 import { dExamThankYouMaamWalkthrough } from './d-exam-thank-you-maam.ts';
+import { fExamSummersReadingWalkthrough } from './f-exam-summers-reading.ts';
+import { fExamKnowAllWalkthrough } from './f-exam-know-all.ts';
+import {
+	dExamSplitCherryTreeWalkthrough,
+	fExamSplitCherryTreeWalkthrough
+} from './lit-split-cherry-tree.ts';
+import {
+	dExamAsIGrewOlderWalkthrough,
+	fExamAsIGrewOlderWalkthrough
+} from './lit-as-i-grew-older.ts';
+import {
+	dExamRoadNotTakenWalkthrough,
+	fExamRoadNotTakenWalkthrough
+} from './lit-road-not-taken.ts';
+import { dExamIntroPoetryWalkthrough, fExamIntroPoetryWalkthrough } from './lit-intro-poetry.ts';
 import { cExam2Walkthrough } from './c-exam-2.ts';
 import { cExam3Walkthrough } from './c-exam-3.ts';
 import { cExam4Walkthrough } from './c-exam-4.ts';
@@ -23,6 +38,18 @@ export const walkthroughs: Record<string, Walkthrough> = {
 };
 
 /** Guided solutions of literature exams (D, F) by exam id: no passage, four steps per question. */
-export const litWalkthroughs: Record<string, LitWalkthrough> = {
-	[dExamThankYouMaamWalkthrough.quizId]: dExamThankYouMaamWalkthrough
-};
+export const litWalkthroughs: Record<string, LitWalkthrough> = Object.fromEntries(
+	[
+		dExamThankYouMaamWalkthrough,
+		dExamSplitCherryTreeWalkthrough,
+		dExamAsIGrewOlderWalkthrough,
+		dExamRoadNotTakenWalkthrough,
+		dExamIntroPoetryWalkthrough,
+		fExamSummersReadingWalkthrough,
+		fExamKnowAllWalkthrough,
+		fExamRoadNotTakenWalkthrough,
+		fExamIntroPoetryWalkthrough,
+		fExamAsIGrewOlderWalkthrough,
+		fExamSplitCherryTreeWalkthrough
+	].map((w) => [w.quizId, w])
+);

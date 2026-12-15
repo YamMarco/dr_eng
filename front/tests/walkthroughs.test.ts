@@ -75,6 +75,10 @@ for (const w of Object.values(walkthroughs)) {
 	});
 }
 
+test('every literature exam has a guided solution', () => {
+	for (const q of [...dQuizzes, ...fQuizzes]) assert.ok(litWalkthroughs[q.id], q.id);
+});
+
 for (const w of Object.values(litWalkthroughs)) {
 	test(`literature walkthrough ${w.quizId} matches its exam`, () => {
 		const quiz = [...dQuizzes, ...fQuizzes].find((q) => q.id === w.quizId);

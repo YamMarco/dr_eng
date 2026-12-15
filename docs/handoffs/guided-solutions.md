@@ -1,4 +1,4 @@
-# Handoff: guided exam solutions (C and G live, E not yet)
+# Handoff: guided exam solutions (C, G, D and F live, E not yet)
 
 On a Module C or G reading exam page, "צפייה בפתרונות" opens a step-by-step guided solution that follows the method the app teaches. The button always shows (not on COBE). It stays disabled, with the line "הפתרון נפתח אחרי שתגישו את המבחן פעם אחת.", until the student has submitted the exam once (synced results). Exams without a script, all of Module E for now, show it disabled with "בקרוב". Live on engup.co.il since commit 8b5dad6f.
 
@@ -8,6 +8,12 @@ On a Module C or G reading exam page, "צפייה בפתרונות" opens a step
 - **Four steps per question:** understand (Hebrew paraphrase; the traffic light is the student rating how well they understand the question, and nothing more), key word (magnets, then the paragraph), prove (evidence marked in the text), answer (by question type).
 - When there are alternative model answers, each one is shown as a separate card with "או" between them.
 - The full method and the rules for writing a script are in the skill `.claude/skills/solve-reading-exam/SKILL.md`. Use it for any new script.
+
+## Literature (D, F)
+
+No passage (the works are read in class), so a separate dialog (`LitWalkthrough.svelte`, one column) with four steps per question: understand (Hebrew question, its parts, key words), recall (2-3 moments from the work, each with what it shows), build (English sentence starters, then the exam's model answer coloured by role: answer / detail from the work / what it shows), check (the common mistake + checklist). Scripts: `walkthrough/<exam-id>.ts` for D/F-only works, `walkthrough/lit-<work>.ts` for works in both modules (one script, two exam ids); type and closing method in `literature.ts`, registry `litWalkthroughs`. The test checks that every D/F exam has a script and that each question's coloured pieces join to the model answer exactly.
+
+Open: the Split Cherry Tree Q5 model answer mentions Pa objecting to killing a snake; not verified against the story.
 
 ## Where things are
 
