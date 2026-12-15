@@ -15,16 +15,18 @@
 		/** No href = muted, not a link. */
 		href?: string;
 		trailing?: Snippet;
+		/** Classes for the icon tile in place of the brand look (e.g. a lesson section's color). */
+		tone?: string;
 	};
 
-	let { icon: Icon, title, sub, progress, href, trailing }: Props = $props();
+	let { icon: Icon, title, sub, progress, href, trailing, tone }: Props = $props();
 </script>
 
 {#snippet body()}
 	<span
-		class="flex size-11 shrink-0 items-center justify-center rounded-2xl {href
-			? 'bg-linear-to-br from-brand-soft to-brand/30 text-brand-dark shadow-sm'
-			: 'bg-line/60 text-muted'}"
+		class="flex size-11 shrink-0 items-center justify-center rounded-2xl {!href
+			? 'bg-line/60 text-muted'
+			: (tone ?? 'bg-linear-to-br from-brand-soft to-brand/30 text-brand-dark shadow-sm')}"
 	>
 		<Icon size={20} aria-hidden="true" />
 	</span>

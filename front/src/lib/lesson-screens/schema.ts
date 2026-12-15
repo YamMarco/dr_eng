@@ -750,6 +750,7 @@ export const quizNodeSchema = z.strictObject({
 	kind: z.enum(['assorted', 'ministry']),
 	year: z.number().int().optional(),
 	titleEn: z.string().optional(),
+	section: z.string().optional(),
 	draft: z.boolean().optional(),
 	options: z.looseObject({}),
 	parts: z

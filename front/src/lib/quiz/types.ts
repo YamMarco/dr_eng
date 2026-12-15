@@ -52,6 +52,8 @@ export interface QuizNode {
 	/** Required when kind is 'ministry'. */
 	year?: number;
 	titleEn?: string;
+	/** The lesson section this exam practises (literature: its row takes the section's color). */
+	section?: string;
 	/** Hidden from students (lists, exam page, every /api): only the editor shows it. */
 	draft?: boolean;
 	options: QuizOptions;

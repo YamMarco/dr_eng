@@ -10,6 +10,7 @@ export const fQuizzes: QuizNode[] = [
 		uuid: 'f-t-3071',
 		kind: 'assorted',
 		titleEn: "A Summer's Reading",
+		section: 'f-1',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 90,
@@ -92,6 +93,7 @@ export const fQuizzes: QuizNode[] = [
 		uuid: 'f-t-5926',
 		kind: 'assorted',
 		titleEn: 'Mr. Know-All',
+		section: 'f-2',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 90,

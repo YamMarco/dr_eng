@@ -10,6 +10,7 @@ export const dQuizzes: QuizNode[] = [
 		uuid: 'd-t-4183',
 		kind: 'assorted',
 		titleEn: "Thank You, Ma'am",
+		section: 'd-4',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 60,
@@ -171,6 +172,7 @@ export const dQuizzes: QuizNode[] = [
 		uuid: 'd-t-2964',
 		kind: 'assorted',
 		titleEn: 'As I Grew Older',
+		section: 'd-5',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 60,
@@ -252,6 +254,7 @@ export const dQuizzes: QuizNode[] = [
 		uuid: 'd-t-6315',
 		kind: 'assorted',
 		titleEn: 'The Road Not Taken',
+		section: 'd-1',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 60,
@@ -334,6 +337,7 @@ export const dQuizzes: QuizNode[] = [
 		uuid: 'd-t-8847',
 		kind: 'assorted',
 		titleEn: 'Introduction to Poetry',
+		section: 'd-3',
 		options: {
 			passThreshold: 0.6,
 			durationMinutes: 60,
