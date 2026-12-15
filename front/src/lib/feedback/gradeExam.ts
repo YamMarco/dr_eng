@@ -3,7 +3,9 @@
 //     -> 'reading': each scored 0..points for content, then the module's grammar /
 //     spelling deductions in code;
 //   - the writing-task with minWords -> 'essay': the module's official rubric, then the
-//     length deduction in code.
+//     length deduction in code;
+//   - in a literature module (D, F) every writing-task of a part -> 'literature': each answer
+//     scored per criterion of the module's rubric (out of 20), no passage, no length deduction.
 // The server grades the parts in parallel, each with its kind's prompt for the exam's module.
 // Every module rule lives in content/rubrics/modules.ts.
 // Empty / not-English / under-25-words answers score 0 by rule and are never sent.
@@ -17,7 +19,7 @@ import {
 	type ModuleId,
 	type WritingRubricId
 } from '$lib/content/rubrics';
-import { partIdOf } from '$lib/quiz/examParts';
+import { isLiterature, partIdOf } from '$lib/quiz/examParts';
 import { screensWithIds } from '$lib/quiz/screenIds';
 import { countedIds } from '$lib/quiz/scoring';
 import type { QuizNode } from '$lib/quiz/types';
@@ -33,6 +35,7 @@ import type {
 	ExamPart,
 	ExamRef,
 	ExamVerdicts,
+	LiteratureVerdict,
 	LlmMark,
 	Mark,
 	ReadingVerdict
@@ -51,8 +54,11 @@ type OpenAnswer = {
 	module: ModuleId;
 };
 
-/** The module's essay rubric (Module C's when a module has none, which the server refuses). */
-const rubricOf = (a: OpenAnswer): WritingRubricId => MODULE_RULES[a.module].essay?.rubric ?? 'c';
+/** The module's essay or literature rubric (Module C's when a module has none, which the server refuses). */
+const rubricOf = (a: OpenAnswer): WritingRubricId =>
+	(a.kind === 'literature'
+		? MODULE_RULES[a.module].literature?.rubric
+		: MODULE_RULES[a.module].essay?.rubric) ?? 'c';
 
 /** An answer after the local checks: either finished (scored 0 by rule) or ready to send. */
 type Checked =
@@ -71,6 +77,7 @@ export function openAnswers(quiz: QuizNode, answers: Record<string, unknown>): O
 		.flatMap((s) => (s.type === 'passage' ? [s.paragraphs.map((p) => p.text).join('\n\n')] : []))
 		.join('\n\n');
 	const out: OpenAnswer[] = [];
+	const literature = isLiterature(quiz);
 	for (const part of quiz.parts) {
 		let passage = '';
 		const counted = countedIds(part, answers);
@@ -79,10 +86,10 @@ export function openAnswers(quiz: QuizNode, answers: Record<string, unknown>): O
 			// Answers beyond a part's `choose` aren't scored, so never sent.
 			if (screen.type !== 'writing-task' || !counted.has(id)) continue;
 			const text = typeof answers[id] === 'string' ? (answers[id] as string) : '';
-			const essay = screen.minWords !== undefined;
+			const essay = !literature && screen.minWords !== undefined;
 			out.push({
 				id,
-				kind: essay ? 'essay' : 'reading',
+				kind: literature ? 'literature' : essay ? 'essay' : 'reading',
 				screen,
 				text,
 				group: partIdOf(part.id, id, essay),
@@ -95,7 +102,8 @@ export function openAnswers(quiz: QuizNode, answers: Record<string, unknown>): O
 }
 
 const maxOf = (a: OpenAnswer) =>
-	a.screen.points ?? (a.kind === 'essay' ? writingRubrics[rubricOf(a)].totalPoints : 1);
+	a.screen.points ??
+	(a.kind === 'essay' || a.kind === 'literature' ? writingRubrics[rubricOf(a)].totalPoints : 1);
 
 async function check(a: OpenAnswer): Promise<Checked> {
 	const base = { kind: a.kind, max: maxOf(a), text: a.text, status: 'graded' as const };
@@ -163,6 +171,40 @@ const essayPart = (c: Ready): ExamPart => ({
 	notes: c.a.screen.gradingNotes,
 	mechanics: mechanicsCount(c.report.issues)
 });
+
+const literaturePart = (group: Ready[]): ExamPart => ({
+	id: group[0].a.group,
+	kind: 'literature',
+	items: group.map((c, i) => ({
+		id: readingId(i),
+		question: c.a.screen.prompt,
+		text: c.corrected.text,
+		notes: c.a.screen.gradingNotes,
+		mechanics: mechanicsCount(c.report.issues)
+	}))
+});
+
+/** Each answer: the sum of its rubric criteria, scaled to the screen's points when they differ. */
+function literatureGrades(group: Ready[], verdict: LiteratureVerdict): ExamGrade[] {
+	const byId = new Map(verdict.answers.map((v) => [v.id, v]));
+	return group.map((c, i) => {
+		const v = byId.get(readingId(i));
+		if (!v) return failed(c);
+		const rubric = writingRubrics[rubricOf(c.a)];
+		const raw = rubric.criteria.reduce((sum, cr) => sum + (v.scores[cr.id] ?? 0), 0);
+		const max = maxOf(c.a);
+		return {
+			kind: 'literature',
+			status: 'graded',
+			earned: Math.round((raw * max) / rubric.totalPoints),
+			max,
+			text: c.a.text,
+			criteria: v.scores,
+			rubric: rubricOf(c.a),
+			...withLlmMarks(c, v.marks)
+		};
+	});
+}
 
 function readingGrades(group: Ready[], verdict: ReadingVerdict): ExamGrade[] {
 	const byId = new Map(verdict.answers.map((v) => [v.id, v]));
@@ -245,7 +287,13 @@ export async function gradeExam(
 		({ results } = await postGrade<ExamVerdicts>({
 			kind: 'exam',
 			...attempt,
-			parts: groups.map((g) => (g[0].a.kind === 'essay' ? essayPart(g[0]) : readingPart(g)))
+			parts: groups.map((g) =>
+				g[0].a.kind === 'essay'
+					? essayPart(g[0])
+					: g[0].a.kind === 'literature'
+						? literaturePart(g)
+						: readingPart(g)
+			)
 		}));
 	} catch (e) {
 		for (const g of groups) for (const c of g) out[c.a.id] = failed(c, e);
@@ -257,7 +305,9 @@ export async function gradeExam(
 			? group.map((c) => failed(c))
 			: group[0].a.kind === 'essay'
 				? [essayGrade(group[0], v as EssayVerdict)]
-				: readingGrades(group, v as ReadingVerdict);
+				: group[0].a.kind === 'literature'
+					? literatureGrades(group, v as LiteratureVerdict)
+					: readingGrades(group, v as ReadingVerdict);
 		group.forEach((c, i) => (out[c.a.id] = graded[i]));
 	}
 	return out;

@@ -1,9 +1,10 @@
 // Each exam module's own grading rules, one entry per module. Official sources: /rubrics
-// (handbook-4pt/5pt-2025 for the open-question deductions, C/G-writing for the essays).
+// (handbook-4pt/5pt-2025 for the open-question deductions, C/G-writing for the essays;
+// D/F literature: module-d/f-literature.json, from the Aligned Literature Handbook 2025).
 // The LLM instructions per module are server-side: server/prompts/grade-<kind>-<module>.md.
 // Plain TS (no JSON import) so the Node tests and checks/length.ts can use it.
 
-export type ModuleId = 'c' | 'e' | 'g';
+export type ModuleId = 'c' | 'd' | 'e' | 'f' | 'g';
 /** How bad the grammar of an open answer is, as judged by the grader. */
 export type Grammar = 'none' | 'minor' | 'major';
 
@@ -12,7 +13,8 @@ export type Grammar = 'none' | 'minor' | 'major';
 export type LengthTable = { min: number; max: number; zeroBelow: number; rows: [number, number][] };
 
 export type ModuleRules = {
-	reading: {
+	/** Open reading answers (C, E, G). */
+	reading?: {
 		/** Grammar points off an open answer, by its value: the first row whose
 		 *  maxPoints covers the answer (the last row above it). minor = low end, major = high end. */
 		grammar: { maxPoints: number; minor: number; major: number }[];
@@ -21,6 +23,8 @@ export type ModuleRules = {
 	};
 	/** The module's writing task, if it has one. */
 	essay?: { rubric: 'c' | 'g'; length: LengthTable };
+	/** Literature (D, F): every open answer is scored by this rubric, no passage, no length table. */
+	literature?: { rubric: 'lit-d' | 'lit-f' };
 };
 
 export const MODULE_RULES: Record<ModuleId, ModuleRules> = {
@@ -50,6 +54,9 @@ export const MODULE_RULES: Record<ModuleId, ModuleRules> = {
 			}
 		}
 	},
+	// Aligned Literature Handbook 2025, 4 points (B1): clarity 4, understanding 4, evidence 4,
+	// vocabulary 5, grammar 2, mechanics 1 per 20-point answer.
+	d: { literature: { rubric: 'lit-d' } },
 	// 4- and 5-point handbooks, Module E: 5-7 pts -1..-2, 8-10 pts -2..-3, no spelling deduction.
 	e: {
 		reading: {
@@ -60,6 +67,8 @@ export const MODULE_RULES: Record<ModuleId, ModuleRules> = {
 			spelling: 0
 		}
 	},
+	// Aligned Literature Handbook 2025, 5 points (B2): 3 / 3 / 4 / 5 / 3 / 2.
+	f: { literature: { rubric: 'lit-f' } },
 	// 5-point handbook, Module G: 6-7 pts -1..-2, 8-10 pts -2..-3, 1 point for spelling per item.
 	g: {
 		reading: {
@@ -108,6 +117,7 @@ export function readingDeductions(
 	typos: number
 ): { grammar: number; spelling: number } {
 	const rules = MODULE_RULES[module].reading;
+	if (!rules) return { grammar: 0, spelling: 0 };
 	const row = rules.grammar.find((r) => points <= r.maxPoints) ?? rules.grammar.at(-1)!;
 	return {
 		grammar: grammar === 'none' ? 0 : row[grammar],
