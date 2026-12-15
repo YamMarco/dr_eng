@@ -57,7 +57,7 @@ Order: intro, then Part A vocabulary next to Part B reading, then Part C writing
 
 5 works side by side, one section each, so a student opens the one their class studies: **d-1** The Road Not Taken, **d-2** Count That Day Lost, **d-3** Introduction to Poetry, **d-4** Thank You, Ma'am (story), **d-5** As I Grew Older.
 
-Exams (5 open questions × 20, 40-60 words each, 60 min, graded by the D literature rubric): `d-exam-thank-you-maam`, `d-exam-split-cherry-tree`, `d-exam-as-i-grew-older`, `d-exam-road-not-taken`, `d-exam-intro-poetry`. The Split Cherry Tree has an exam but no lessons. An exam's `section` names its work's lesson section; in the exam list its icon takes that section's lesson-path color (no section = neutral).
+Exams (5 open questions × 20, 40-60 words each, 60 min, graded by the D literature rubric): `d-exam-thank-you-maam`, `d-exam-split-cherry-tree`, `d-exam-as-i-grew-older`, `d-exam-road-not-taken`, `d-exam-intro-poetry`. The Split Cherry Tree has an exam but no lessons. An exam's `section` names its work's lesson section; in the exam list its icon takes that section's lesson-path color (no section = the default look).
 
 Each work is the same 8-lesson chain (`d-<work>-<step>`):
 

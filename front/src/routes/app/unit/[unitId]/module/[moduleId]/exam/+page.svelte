@@ -27,15 +27,13 @@
 	const chip = 'shrink-0 rounded-full px-2.5 py-1 text-xs font-bold';
 
 	// Literature (D, F): an exam on a work with lessons takes that section's lesson-path color;
-	// one on a work without lessons stays neutral, so it never borrows another work's color.
+	// one on a work without lessons keeps the default look.
 	let sectionIds = $derived(moduleSections(mod.id).map((s) => s.id));
 	function toneOf(quizId: string): string | undefined {
 		const quiz = getQuizNode(quizId);
-		if (!quiz || !isLiterature(quiz)) return undefined;
-		const index = quiz.section ? sectionIds.indexOf(quiz.section) : -1;
-		return index < 0
-			? 'bg-canvas text-ink ring-1 ring-line'
-			: `${themeForSectionIndex(index).node} shadow-sm`;
+		if (!quiz?.section || !isLiterature(quiz)) return undefined;
+		const index = sectionIds.indexOf(quiz.section);
+		return index < 0 ? undefined : `${themeForSectionIndex(index).node} shadow-sm`;
 	}
 </script>
 
