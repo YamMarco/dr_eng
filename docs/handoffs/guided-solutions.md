@@ -17,7 +17,7 @@ Same dialog as C/G (`Walkthrough.svelte`, `method: 'e'` in the script), with E's
 - **Part II vocabulary (5 sets, 4 screens each):** the six words with their Hebrew, then one screen per definition: its core words boxed, the Hebrew, the word, and the trap when there is one. This method is not taught in any lesson (vocabulary is taught only by the word decks); it was agreed with the owner for the walkthrough.
 - Scripts: `walkthrough/e-exam-1..4.ts`; shared opening `eOpening` in `method.ts`; set data `vocab` (types `VocabSetScript`). The test also checks every set, in order, and that each clue is inside its definition.
 
-Found while solving E (exam content was not changed): 14 of the 16 MCQs have the right answer first in the authored order (harmless now: the exam runner shuffles MCQ options once per sitting); in the real 2026 key (`rubrics/E-answer-key.md`, answers only, no question paper) all 4 MCQ answers read like topic options, and 2 of the 5 open answers (Q2, Q9) have no given opening; our exams have one topic MCQ each and openings everywhere (the e-question-kinds lesson also says "usually only 1-2"); e-exam-4 vocabulary set 4: "in every case; always" is close to "automatically".
+Found while solving E and still open: 14 of the 16 MCQs have the right answer first in the authored order (harmless now: the exam runner shuffles MCQ options once per sitting); in the real 2026 key (`rubrics/E-answer-key.md`, answers only, no question paper) all 4 MCQ answers read like topic options, and 2 of the 5 open answers (Q2, Q9) have no given opening; our exams have one topic MCQ each and openings everywhere (the e-question-kinds lesson also says "usually only 1-2"); e-exam-4 vocabulary set 4: "in every case; always" is close to "automatically".
 
 ## Literature (D, F)
 
@@ -40,6 +40,6 @@ Open: the Split Cherry Tree Q5 model answer mentions Pa objecting to killing a s
 
 ## Next
 
-1. E exam fixes from "Found while solving E" (owner's call: shuffle options or reorder the authored ones).
+1. E exams vs the real 2026 paper (see "Found while solving E"): more topic MCQs and an open question without an opening, if the owner wants them.
 2. Optional: fix the g-exam-3 typo through the prod /edit editor; remove the unused i18n keys.
 3. For each new script: run the test and svelte-check, compare it with the answer key, and visually check it on phone and desktop.
