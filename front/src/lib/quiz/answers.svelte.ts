@@ -14,6 +14,8 @@ export interface QuizAnswerSlot {
 	readonly id: string;
 	get(): unknown;
 	set(value: unknown): void;
+	/** This screen's option order for the sitting (`order[slot]` = authored index): shuffled once, kept when the student comes back. */
+	optionOrder(n: number): number[];
 }
 
 export function provideQuizAnswerSlot(slot: QuizAnswerSlot) {

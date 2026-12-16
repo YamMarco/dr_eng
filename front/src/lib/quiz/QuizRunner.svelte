@@ -12,6 +12,7 @@
 	import Sheet from '$lib/components/Sheet.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { screenComponents } from '$lib/lesson-screens/registry';
+	import { optionOrder } from '$lib/lesson-screens/shuffle';
 	import { createScreenMode } from '$lib/lesson-screens/mode.svelte';
 	import { createLessonScore } from '$lib/lesson-screens/score.svelte';
 	import { createLessonSession } from '$lib/lesson-screens/session.svelte';
@@ -215,6 +216,11 @@
 		isLastScreen ? i18n.dict.quiz.submitButton : i18n.dict.quiz.nextButton
 	);
 
+	// MCQ options are shuffled once per sitting, so "the answer is usually the first"
+	// can't be learned; answers stay authored indices, so scoring and review don't change.
+	// A plain cache: written once per screen, never rendered.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const optionOrders = new Map<string, number[]>();
 	const slot: QuizAnswerSlot = {
 		get id() {
 			return currentEntry?.id ?? '';
@@ -224,6 +230,12 @@
 		},
 		set(value: unknown) {
 			if (currentEntry) answers[currentEntry.id] = value;
+		},
+		optionOrder(n: number) {
+			const id = currentEntry?.id ?? '';
+			let order = optionOrders.get(id);
+			if (order?.length !== n) optionOrders.set(id, (order = optionOrder(n)));
+			return order;
 		}
 	};
 	provideQuizAnswerSlot(slot);
