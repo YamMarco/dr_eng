@@ -593,7 +593,7 @@ export const eQuizzes: QuizNode[] = [
 								feedback: 'הביטוי **to squeeze** פירושו לסחוט, ללחוץ, ולכן הוא מתאים להגדרה.'
 							}
 						],
-						itemGlosses: ['לסחוט, ללחוץ', 'לערער על', 'לפחות, לרדת', 'לצוד', 'להעניק', 'לחתום'],
+						itemGlosses: ['לסחוט, ללחוץ', 'לערער על', 'לפחות, לרדת', 'לצוד', 'להציג, להעניק', 'לחתום'],
 						points: 6
 					},
 					{
@@ -679,7 +679,7 @@ export const eQuizzes: QuizNode[] = [
 						itemGlosses: [
 							'בקושי',
 							'בסך הכול; לגמרי',
-							'בדיוק!',
+							'בדיוק',
 							'בתקווה ש-',
 							'בעדינות, קלות',
 							'הצידה'
@@ -720,7 +720,7 @@ export const eQuizzes: QuizNode[] = [
 							'להפוך ל-',
 							'לצעוד אחורה',
 							'לעשות עבודה טובה',
-							'שנגמר ל-',
+							'להיגמר (ל-)',
 							'לשבת זקוף'
 						],
 						points: 6
@@ -1205,6 +1205,18 @@ export const eQuizzes: QuizNode[] = [
 						paragraphRef: 'II'
 					},
 					{
+						type: 'writing-task',
+						prompt:
+							'In line 21, the writer mentions "limited money and resources." What must students do with them in the game? COMPLETE THE SENTENCE.\n\nThey must ____________.',
+						modelAnswer: 'design a small town',
+						explanation:
+							'השורה ממשיכה משפט שהתחיל בשורה 20.\n"students might play a game in which they must design a small town with limited money and resources."\n\nמילות מפתח בשאלה: line 21; limited money and resources\nמילות מפתח בטקסט: they must design\n\nטיפ: שאלה על שורה אחת? קוראים את כל המשפט שהשורה שייכת לו, גם אם הוא מתחיל בשורה הקודמת.',
+						gradingNotes:
+							'Expected: design / build a small town (with them). Evidence (lines 20-21): "they must design a small town with limited money and resources." The answer continues "They must", so a base verb follows.',
+						points: 8,
+						paragraphRef: 'III'
+					},
+					{
 						type: 'mcq',
 						prompt:
 							'Why does the teacher ask students to explain their choices after the town-building game?',
@@ -1221,18 +1233,6 @@ export const eQuizzes: QuizNode[] = [
 						explanation:
 							'מילות מפתח בשאלה: Why; explain their choices\nמילות מפתח בטקסט: The discussion is important: it helps\n\nטיפ: נקודתיים (:) אחרי משפט מובילות להסבר שלו.',
 						points: 7,
-						paragraphRef: 'III'
-					},
-					{
-						type: 'writing-task',
-						prompt:
-							'In line 21, the writer mentions "limited money and resources." What must students do with them in the game? COMPLETE THE SENTENCE.\n\nThey must ____________.',
-						modelAnswer: 'design a small town',
-						explanation:
-							'השורה ממשיכה משפט שהתחיל בשורה 20.\n"students might play a game in which they must design a small town with limited money and resources."\n\nמילות מפתח בשאלה: line 21; limited money and resources\nמילות מפתח בטקסט: they must design\n\nטיפ: שאלה על שורה אחת? קוראים את כל המשפט שהשורה שייכת לו, גם אם הוא מתחיל בשורה הקודמת.',
-						gradingNotes:
-							'Expected: design / build a small town (with them). Evidence (lines 20-21): "they must design a small town with limited money and resources." The answer continues "They must", so a base verb follows.',
-						points: 8,
 						paragraphRef: 'III'
 					},
 					{

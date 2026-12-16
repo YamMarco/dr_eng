@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { trapFocus } from '$lib/focusTrap';
 	import AppBar from '$lib/components/AppBar.svelte';
+	import SolveProgress from './SolveProgress.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import { optFeedback, optText } from '$lib/lesson-screens/option';
 	import { mcqCorrect, type LessonScreen } from '$lib/lesson-screens/types';
@@ -68,7 +69,6 @@
 
 	let at = $state(0);
 	let beat = $derived(beats[at]);
-	let sectionIndex = $derived(sections.findLastIndex((s) => s.start <= at));
 
 	let qs = $derived(beat.kind === 'q' ? script.questions[beat.q] : null);
 	let question = $derived(qs ? reading.screens[qs.screen] : null);
@@ -210,30 +210,13 @@
 >
 	<AppBar title="פתרון מודרך" onback={onBack} width="lg:max-w-6xl" />
 
-	<!-- Where you are: one bar segment per section, filling step by step. -->
-	<div class="mx-auto w-full max-w-6xl shrink-0 px-4 pb-3 sm:px-6">
-		<div class="flex items-baseline justify-between gap-3">
-			<p class="text-[15px] font-black">{sections[sectionIndex].label}</p>
-			<p class="text-sm font-semibold text-muted tabular-nums">
-				{sectionIndex + 1}/{sections.length}
-			</p>
-		</div>
-		<div class="mt-2 flex gap-1" aria-hidden="true">
-			{#each sections as s, i (s.label)}
-				{@const len = (sections[i + 1]?.start ?? beats.length) - s.start}
-				<div class="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
-					<div
-						class="h-full origin-right rounded-full bg-accent transition-transform duration-500"
-						style="transform: scaleX({i < sectionIndex
-							? 1
-							: i > sectionIndex
-								? 0
-								: (at - s.start + 1) / len})"
-					></div>
-				</div>
-			{/each}
-		</div>
-	</div>
+	<SolveProgress
+		{sections}
+		{at}
+		total={beats.length}
+		onjump={go}
+		class="mx-auto w-full max-w-6xl px-4 sm:px-6"
+	/>
 
 	<div
 		bind:this={scrollEl}

@@ -92,6 +92,22 @@ export const eExam4Walkthrough: Walkthrough = {
 		},
 		{
 			screen: 5,
+			hebrew:
+				'בשורה 21 מוזכרים "limited money and resources". מה התלמידים צריכים לעשות איתם במשחק? ממשיכים את They must.',
+			asks: 'פעולה',
+			blockers: [['resources', 'משאבים (ב-Glossary)']],
+			magnets: ['line 21', 'limited money and resources'],
+			magnetNote: 'שאלת שורה: מוצאים את שורה 21 באמצע פסקה III. היא ממשיכה משפט שהתחיל בשורה 20.',
+			para: 'p3',
+			marks: [
+				{ para: 'p3', text: 'limited money and resources', kind: 'magnet' },
+				{ para: 'p3', text: 'they must design a small town', kind: 'evidence' }
+			],
+			findNote: 'קוראים את כל המשפט, גם את החלק בשורה הקודמת: they must design a small town.',
+			answerNote: 'אחרי must בא פועל בסיס: design.'
+		},
+		{
+			screen: 6,
 			hebrew: 'למה המורה מבקש מהתלמידים להסביר את הבחירות שלהם אחרי משחק בניית העיר?',
 			asks: 'מטרה',
 			magnets: ['explain their choices', 'town-building game'],
@@ -110,22 +126,6 @@ export const eExam4Walkthrough: Walkthrough = {
 				'המשפט שאחרי מילת המפתח: The discussion is important, והנקודתיים מובילות להסבר. הדיון מחבר את המשחק לרעיונות מהחיים.',
 			answerNote:
 				'פוסלים מה שלא כתוב (העיר הכי טובה, עיר אמיתית) ופרט מהמשחק שלא עונה על למה (כסף מוגבל).'
-		},
-		{
-			screen: 6,
-			hebrew:
-				'בשורה 21 מוזכרים "limited money and resources". מה התלמידים צריכים לעשות איתם במשחק? ממשיכים את They must.',
-			asks: 'פעולה',
-			blockers: [['resources', 'משאבים (ב-Glossary)']],
-			magnets: ['line 21', 'limited money and resources'],
-			magnetNote: 'שאלת שורה: מוצאים את שורה 21 באמצע פסקה III. היא ממשיכה משפט שהתחיל בשורה 20.',
-			para: 'p3',
-			marks: [
-				{ para: 'p3', text: 'limited money and resources', kind: 'magnet' },
-				{ para: 'p3', text: 'they must design a small town', kind: 'evidence' }
-			],
-			findNote: 'קוראים את כל המשפט, גם את החלק בשורה הקודמת: they must design a small town.',
-			answerNote: 'אחרי must בא פועל בסיס: design.'
 		},
 		{
 			screen: 7,

@@ -17,7 +17,7 @@ Same dialog as C/G (`Walkthrough.svelte`, `method: 'e'` in the script), with E's
 - **Part II vocabulary (5 sets, 4 screens each):** the six words with their Hebrew, then one screen per definition: its core words boxed, the Hebrew, the word, and the trap when there is one. This method is not taught in any lesson (vocabulary is taught only by the word decks); it was agreed with the owner for the walkthrough.
 - Scripts: `walkthrough/e-exam-1..4.ts`; shared opening `eOpening` in `method.ts`; set data `vocab` (types `VocabSetScript`). The test also checks every set, in order, and that each clue is inside its definition.
 
-Found while solving E (exam content was not changed): 14 of the 16 MCQs have the right answer first in the authored order (harmless now: the exam runner shuffles MCQ options once per sitting); in the real 2026 key (`rubrics/E-answer-key.md`, answers only, no question paper) all 4 MCQ answers read like topic options, and 2 of the 5 open answers (Q2, Q9) have no given opening; our exams have one topic MCQ each and openings everywhere (the e-question-kinds lesson also says "usually only 1-2"); e-exam-4 Q5 (lines 22-26) comes before Q6 (line 21); e-exam-4 vocabulary set 4: "in every case; always" is close to "automatically"; e-exam-2 glosses: "בדיוק!", "שנגמר ל-", "to present" = "להעניק".
+Found while solving E (exam content was not changed): 14 of the 16 MCQs have the right answer first in the authored order (harmless now: the exam runner shuffles MCQ options once per sitting); in the real 2026 key (`rubrics/E-answer-key.md`, answers only, no question paper) all 4 MCQ answers read like topic options, and 2 of the 5 open answers (Q2, Q9) have no given opening; our exams have one topic MCQ each and openings everywhere (the e-question-kinds lesson also says "usually only 1-2"); e-exam-4 vocabulary set 4: "in every case; always" is close to "automatically".
 
 ## Literature (D, F)
 
@@ -28,7 +28,7 @@ Open: the Split Cherry Tree Q5 model answer mentions Pa objecting to killing a s
 ## Where things are
 
 - Scripts: `front/src/lib/quiz/walkthrough/<exam-id>.ts`, one per exam (c-exam-2..4, g-exam-1..5), registered in `walkthroughs.ts`. Don't name the registry `index.ts`, because a test treats every `quiz/<folder>/index.ts` as a module's exam list.
-- UI: `Walkthrough.svelte` (the dialog: coach and steps) and `SolvePassage.svelte` (the text with its marks). Phone shows one column with the focused paragraph; desktop shows two columns.
+- UI: `Walkthrough.svelte` (the dialog: coach and steps) and `SolvePassage.svelte` (the text with its marks). Phone shows one column with the focused paragraph; desktop shows two columns. The header (`SolveProgress.svelte`, shared with literature) names the current section; tapping it opens a sheet to jump to any question.
 - `front/tests/walkthroughs.test.ts` checks every script against its exam: the screens match, the marked text exists, magnets are in the question, and every question has evidence and an answer.
 - The old answer-key screen (`QuizSolution.svelte`) and the `/solve-demo` prototype are gone. Their i18n keys (`solutionTitle` and others) are now unused and can be removed.
 
