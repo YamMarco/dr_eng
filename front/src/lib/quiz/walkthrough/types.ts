@@ -29,6 +29,8 @@ export interface ScanStep {
 	marks: PassageMark[];
 	/** The category this step marks across the text (kept on in later steps). */
 	spot?: SkimSpot;
+	/** Show the passage's glossary in the coach (Module E opening). */
+	glossary?: boolean;
 }
 
 export interface QuestionScript {
@@ -56,8 +58,31 @@ export interface QuestionScript {
 	options?: string[];
 }
 
+/** One definition of a vocabulary set (Module E Part II), in the exam's order. */
+export interface VocabDefScript {
+	/** The definition's core words (exact text in it), boxed. */
+	clue: string;
+	/** The definition said in Hebrew. */
+	he: string;
+	/** The word it is easy to confuse with, and why not. */
+	trap?: string;
+}
+
+/** A vocabulary set: six words, three definitions. Words and answers come from the exam. */
+export interface VocabSetScript {
+	/** Index of the set in the vocabulary part's screens. */
+	screen: number;
+	/** What the six words have in common and what to notice. */
+	note: string;
+	defs: VocabDefScript[];
+}
+
 export interface Walkthrough {
 	quizId: string;
+	/** 'e': Module E's method (question type first, no skim marking; source: content/e/e-1.ts). */
+	method?: 'e';
 	scan: ScanStep[];
 	questions: QuestionScript[];
+	/** Module E Part II, one entry per set. */
+	vocab?: VocabSetScript[];
 }

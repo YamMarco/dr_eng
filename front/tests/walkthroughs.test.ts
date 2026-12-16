@@ -8,8 +8,13 @@ import { fQuizzes } from '../src/lib/quiz/f/index.ts';
 import { flatText as flat, spotCount } from '../src/lib/quiz/walkthrough/marks.ts';
 import { cQuizzes } from '../src/lib/quiz/c/index.ts';
 import { gQuizzes } from '../src/lib/quiz/g/index.ts';
+import { eQuizzes } from '../src/lib/quiz/e/index.ts';
 
-const quizzes = [...cQuizzes, ...gQuizzes];
+const quizzes = [...cQuizzes, ...gQuizzes, ...eQuizzes];
+
+test('every Module E exam has a guided solution', () => {
+	for (const q of eQuizzes) assert.ok(walkthroughs[q.id]?.method === 'e', q.id);
+});
 
 for (const w of Object.values(walkthroughs)) {
 	test(`walkthrough ${w.quizId} matches its exam`, () => {
@@ -69,6 +74,29 @@ for (const w of Object.values(walkthroughs)) {
 					if (typeof o === 'string' && !q.options?.[i])
 						problems.push(`Q${q.screen}: option ${i} has no reason`);
 				});
+		}
+
+		// Module E Part II: one script per set, one line per definition, its clue inside the definition.
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const sets = (quiz.parts[1]?.screens ?? []) as any[];
+		if (w.vocab) {
+			assert.deepEqual(
+				w.vocab.map((v) => v.screen),
+				sets.map((_, i) => i),
+				'every vocabulary set, in exam order'
+			);
+			for (const v of w.vocab) {
+				const set = sets[v.screen];
+				if (set.type !== 'match-definitions') problems.push(`set ${v.screen}: not a matching set`);
+				if (v.defs.length !== set.definitions.length)
+					problems.push(
+						`set ${v.screen}: ${v.defs.length} lines for ${set.definitions.length} definitions`
+					);
+				v.defs.forEach((d, i) => {
+					if (!set.definitions[i]?.text.includes(d.clue))
+						problems.push(`set ${v.screen} definition ${i}: clue "${d.clue}" not in it`);
+				});
+			}
 		}
 
 		assert.deepEqual(problems, []);

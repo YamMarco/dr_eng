@@ -6,7 +6,9 @@
 	import { mcqCorrect, type LessonScreen } from '$lib/lesson-screens/types';
 	import type { QuizNode } from '../types';
 	import SolvePassage from './SolvePassage.svelte';
-	import { METHOD } from './method';
+	import VocabBoard from './VocabBoard.svelte';
+	import VocabCoach from './VocabCoach.svelte';
+	import { E_METHOD, METHOD, STEP_LABELS } from './method';
 	import { flatText, pieces, spotCount } from './marks';
 	import type { PassageMark, SkimSpot, SpotKind, Walkthrough } from './types';
 
@@ -14,9 +16,14 @@
 		$props();
 
 	type Beat =
-		{ kind: 'scan'; i: number } | { kind: 'q'; q: number; step: number } | { kind: 'done' };
+		| { kind: 'scan'; i: number }
+		| { kind: 'q'; q: number; step: number }
+		| { kind: 'v'; set: number; step: number }
+		| { kind: 'done' };
 
-	const STEPS = ['מבינים', 'מילת מפתח', 'מוכיחים', 'עונים'];
+	// Module E: the question type first, no skim marking, a vocabulary part (content/e/e-1.ts).
+	let isE = $derived(script.method === 'e');
+	let STEPS = $derived(isE ? STEP_LABELS.e : STEP_LABELS.cg);
 	const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
 	let reading = $derived(quiz.parts[0]);
@@ -32,20 +39,29 @@
 			.trim()
 	);
 	let paragraphs = $derived(passage?.paragraphs ?? []);
+	let glossary = $derived(passage?.glossary ?? []);
+	type VocabSet = Extract<LessonScreen, { type: 'match-definitions' }>;
+	let vocabScreens = $derived((quiz.parts[1]?.screens ?? []) as VocabSet[]);
+	let vocab = $derived(script.vocab ?? []);
 
 	let beats = $derived<Beat[]>([
 		...script.scan.map((_, i) => ({ kind: 'scan' as const, i })),
 		...script.questions.flatMap((_, q) =>
 			[0, 1, 2, 3].map((step) => ({ kind: 'q' as const, q, step }))
 		),
+		...vocab.flatMap((_, set) => [0, 1, 2, 3].map((step) => ({ kind: 'v' as const, set, step }))),
 		{ kind: 'done' }
 	]);
 
 	let sections = $derived([
-		{ label: 'סקירת הטקסט', start: 0 },
+		{ label: isE ? 'לפני השאלות' : 'סקירת הטקסט', start: 0 },
 		...script.questions.map((qs, q) => ({
 			label: `שאלה ${qs.screen}`,
 			start: script.scan.length + q * 4
+		})),
+		...vocab.map((_, set) => ({
+			label: `אוצר מילים, סט ${set + 1}`,
+			start: script.scan.length + script.questions.length * 4 + set * 4
 		})),
 		{ label: 'סיכום', start: beats.length - 1 }
 	]);
@@ -56,6 +72,7 @@
 
 	let qs = $derived(beat.kind === 'q' ? script.questions[beat.q] : null);
 	let question = $derived(qs ? reading.screens[qs.screen] : null);
+	let vocabSet = $derived(beat.kind === 'v' ? vocabScreens[vocab[beat.set].screen] : null);
 
 	// What the passage shows at this step.
 	let allSpots = $derived(script.scan.flatMap((s) => (s.spot ? [s.spot] : [])));
@@ -127,6 +144,17 @@
 				.map((t) => t.trim())
 				.filter(Boolean);
 		return [];
+	}
+
+	/** E completions print their opening under the question ("By ____."): split it around the blank. */
+	function stemOf(q: Screen): { before: string; after: string } | null {
+		if (!isE || q.type !== 'writing-task') return null;
+		const line = String(q.prompt)
+			.split('\n')
+			.findLast((l) => /_{3,}/.test(l));
+		if (!line) return null;
+		const [before, after = ''] = line.split(/_{3,}/);
+		return { before: before.trim(), after: after.trim() };
 	}
 
 	const romansOf = (para: string) =>
@@ -225,10 +253,21 @@
 									.slice(0, beat.i + 1)
 									.flatMap((x) => (x.spot ? [x.spot.kind] : []))}
 								<p class="text-sm font-bold text-brand-dark">
-									סוקרים לפני השאלות ({beat.i + 1}/{script.scan.length})
+									{isE ? 'לפני השאלות' : 'סוקרים לפני השאלות'} ({beat.i + 1}/{script.scan.length})
 								</p>
 								<h3 class="mt-1 text-2xl font-black tracking-tight text-balance">{s.title}</h3>
 								<p class="mt-2 text-[17px] leading-relaxed text-pretty">{s.body}</p>
+								{#if s.glossary && glossary.length}
+									<ul class="mt-4 flex flex-col gap-2" aria-label="Glossary">
+										{#each glossary as g (g.term)}
+											<li class="flex items-baseline gap-2 rounded-2xl bg-canvas px-3.5 py-2.5">
+												<span class="font-bold" lang="en" dir="ltr">{g.term}</span>
+												<span class="text-muted">=</span>
+												<span>{g.he}</span>
+											</li>
+										{/each}
+									</ul>
+								{/if}
 								{#if shown.length > 0}
 									<ul class="mt-4 grid grid-cols-2 gap-2" aria-label="מה סימנו">
 										{#each legend.filter((l) => shown.includes(l.spot.kind)) as l (l.spot.kind)}
@@ -304,32 +343,53 @@
 										<p class="mt-3 text-[17px] leading-relaxed font-semibold text-pretty">
 											{qs.hebrew}
 										</p>
-										<!-- The traffic light: the student's own check, once, here. -->
-										<div class="mt-4 rounded-2xl bg-canvas p-3.5">
+										{#if isE}
+											<!-- E teaches no traffic light: only the words that may stop you. -->
 											{#if qs.blockers?.length}
-												<p class="flex items-center gap-2 text-[15px] font-bold">
-													<span class="lamp lit bg-accent" aria-hidden="true"></span>
-													רמזור צהוב? אלה המילים שעלולות לעצור:
-												</p>
-												<ul class="mt-2.5 flex flex-wrap gap-2">
-													{#each qs.blockers as [en, he] (en)}
-														<li
-															class="rounded-xl bg-surface px-3 py-1.5 text-[15px] ring-1 ring-line"
-														>
-															<span class="font-bold" lang="en" dir="ltr">{en}</span>
-															<span class="text-muted"> = </span>{he}
-														</li>
-													{/each}
-												</ul>
-											{:else}
-												<p class="flex items-center gap-2 text-[15px] font-bold">
-													<span class="lamp lit bg-brand" aria-hidden="true"></span>
-													רמזור ירוק: אפשר להסביר את השאלה בעברית.
-												</p>
+												<div class="mt-4 rounded-2xl bg-canvas p-3.5">
+													<p class="text-[15px] font-bold">מילים שעלולות לעצור:</p>
+													<ul class="mt-2.5 flex flex-wrap gap-2">
+														{#each qs.blockers as [en, he] (en)}
+															<li
+																class="rounded-xl bg-surface px-3 py-1.5 text-[15px] ring-1 ring-line"
+															>
+																<span class="font-bold" lang="en" dir="ltr">{en}</span>
+																<span class="text-muted"> = </span>{he}
+															</li>
+														{/each}
+													</ul>
+												</div>
 											{/if}
-										</div>
+										{:else}
+											<!-- The traffic light: the student's own check, once, here. -->
+											<div class="mt-4 rounded-2xl bg-canvas p-3.5">
+												{#if qs.blockers?.length}
+													<p class="flex items-center gap-2 text-[15px] font-bold">
+														<span class="lamp lit bg-accent" aria-hidden="true"></span>
+														רמזור צהוב? אלה המילים שעלולות לעצור:
+													</p>
+													<ul class="mt-2.5 flex flex-wrap gap-2">
+														{#each qs.blockers as [en, he] (en)}
+															<li
+																class="rounded-xl bg-surface px-3 py-1.5 text-[15px] ring-1 ring-line"
+															>
+																<span class="font-bold" lang="en" dir="ltr">{en}</span>
+																<span class="text-muted"> = </span>{he}
+															</li>
+														{/each}
+													</ul>
+												{:else}
+													<p class="flex items-center gap-2 text-[15px] font-bold">
+														<span class="lamp lit bg-brand" aria-hidden="true"></span>
+														רמזור ירוק: אפשר להסביר את השאלה בעברית.
+													</p>
+												{/if}
+											</div>
+										{/if}
 									{:else if beat.step === 1}
-										<h3 class="text-xl font-black tracking-tight">מה מחפשים בטקסט?</h3>
+										<h3 class="text-xl font-black tracking-tight">
+											{isE ? 'איפה מחפשים?' : 'מה מחפשים בטקסט?'}
+										</h3>
 										<p class="mt-2 text-[17px] leading-relaxed text-pretty">{qs.magnetNote}</p>
 										<p
 											class="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-[15px] font-bold text-brand-dark"
@@ -339,7 +399,8 @@
 										</p>
 									{:else if beat.step === 2}
 										<h3 class="text-xl font-black tracking-tight">
-											קוראים סביב מילת המפתח, {qs.para.includes(',') ? 'בפסקאות' : 'בפסקה'}
+											{isE ? 'מוכיחים' : 'קוראים סביב מילת המפתח,'}
+											{qs.para.includes(',') ? 'בפסקאות' : 'בפסקה'}
 											{@render romans(qs.para)}
 										</h3>
 										<p class="mt-2 text-[17px] leading-relaxed text-pretty">{qs.findNote}</p>
@@ -408,6 +469,7 @@
 										</ul>
 									{:else}
 										{@const options = answersOf(question, qs.answer)}
+										{@const stem = stemOf(question)}
 										<h3 class="text-xl font-black tracking-tight">
 											{question.type === 'sentence-completion'
 												? 'משלימים את המשפט'
@@ -447,6 +509,12 @@
 																>{option}</span
 															>
 															<span class="text-muted">{question.after}</span>
+														{:else if stem}
+															<span class="text-muted">{stem.before}</span>
+															<span
+																class="underline decoration-brand decoration-2 underline-offset-4"
+																>{option}</span
+															><span class="text-muted">{stem.after}</span>
 														{:else}
 															{option}
 														{/if}
@@ -456,13 +524,20 @@
 										</ol>
 									{/if}
 								</div>
+							{:else if beat.kind === 'v' && vocabSet}
+								<VocabCoach
+									set={vocabSet}
+									script={vocab[beat.set]}
+									setNumber={beat.set + 1}
+									step={beat.step}
+								/>
 							{:else}
 								<p class="text-sm font-bold text-brand-dark">סיימתם את הפתרון</p>
 								<h3 class="mt-1 text-2xl font-black tracking-tight text-balance">
 									השיטה, בכל שאלה מחדש
 								</h3>
 								<ol class="mt-4 flex flex-col gap-2">
-									{#each METHOD as line, i (i)}
+									{#each isE ? E_METHOD : METHOD as line, i (i)}
 										<li
 											class="opt-in flex items-start gap-3 rounded-2xl bg-canvas p-3.5"
 											style="--d: {i * 110}ms"
@@ -482,16 +557,23 @@
 			</section>
 
 			<!-- The passage: the end (left) column on desktop, under the coach on a phone. -->
-			<section class="lg:h-full lg:overflow-y-auto lg:pb-6" aria-label="הטקסט">
-				<SolvePassage
-					title={passageTitle}
-					{paragraphs}
-					focus={view.focus}
-					marks={view.marks}
-					spots={view.spots}
-					fresh={view.fresh}
-					quiet={view.quiet}
-				/>
+			<section
+				class="lg:h-full lg:overflow-y-auto lg:pb-6"
+				aria-label={beat.kind === 'v' ? 'המילים' : 'הטקסט'}
+			>
+				{#if beat.kind === 'v' && vocabSet}
+					<VocabBoard set={vocabSet} setNumber={beat.set + 1} step={beat.step} />
+				{:else}
+					<SolvePassage
+						title={passageTitle}
+						{paragraphs}
+						focus={view.focus}
+						marks={view.marks}
+						spots={view.spots}
+						fresh={view.fresh}
+						quiet={view.quiet}
+					/>
+				{/if}
 			</section>
 		</div>
 	</div>

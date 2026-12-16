@@ -1,6 +1,6 @@
-# Handoff: guided exam solutions (C, G, D and F live, E not yet)
+# Handoff: guided exam solutions (C, G, D, F and E)
 
-On a Module C or G reading exam page, "צפייה בפתרונות" opens a step-by-step guided solution that follows the method the app teaches. The button always shows (not on COBE). It stays disabled, with the line "הפתרון נפתח אחרי שתגישו את המבחן פעם אחת.", until the student has submitted the exam once (synced results). Exams without a script, all of Module E for now, show it disabled with "בקרוב". Live on engup.co.il since commit 8b5dad6f.
+On a Module C or G reading exam page, "צפייה בפתרונות" opens a step-by-step guided solution that follows the method the app teaches. The button always shows (not on COBE). It stays disabled, with the line "הפתרון נפתח אחרי שתגישו את המבחן פעם אחת.", until the student has submitted the exam once (synced results). Exams without a script show it disabled with "בקרוב". Live on engup.co.il since commit 8b5dad6f.
 
 ## The method (decided by the owner)
 
@@ -8,6 +8,16 @@ On a Module C or G reading exam page, "צפייה בפתרונות" opens a step
 - **Four steps per question:** understand (Hebrew paraphrase; the traffic light is the student rating how well they understand the question, and nothing more), key word (magnets, then the paragraph), prove (evidence marked in the text), answer (by question type).
 - When there are alternative model answers, each one is shown as a separate card with "או" between them.
 - The full method and the rules for writing a script are in the skill `.claude/skills/solve-reading-exam/SKILL.md`. Use it for any new script.
+
+## Module E
+
+Same dialog as C/G (`Walkthrough.svelte`, `method: 'e'` in the script), with E's own method from the E lessons (`content/e/e-1.ts`), not C's:
+- **Opening (3 screens):** title, the glossary ("peek and continue"), the time plan 50 / 15 / 10. No skim marking and no traffic light: E starts from the question.
+- **Four steps per question:** question type (Hebrew paraphrase + type + words that may stop you), where to look (topic -> the whole paragraph, named in 3-4 words; lines -> only those lines; refers -> the sentence before; search -> question word + content word, synonyms allowed), prove, answer (topic -> the 3 traps; completion -> opening + answer = one sentence, shown together; Give ONE -> every correct answer as a card with "או").
+- **Part II vocabulary (5 sets, 4 screens each):** the six words with their Hebrew, then one screen per definition: its core words boxed, the Hebrew, the word, and the trap when there is one. This method is not taught in any lesson (vocabulary is taught only by the word decks); it was agreed with the owner for the walkthrough.
+- Scripts: `walkthrough/e-exam-1..4.ts`; shared opening `eOpening` in `method.ts`; set data `vocab` (types `VocabSetScript`). The test also checks every set, in order, and that each clue is inside its definition.
+
+Found while solving E (exam content was not changed): 14 of the 16 MCQs have the right answer first (exams keep authored option order); the real 2026 key (`rubrics/E-answer-key.md`) has 4 topic-style MCQs and one open question with no opening, our exams have one topic MCQ each and openings everywhere (the e-question-kinds lesson also says "usually only 1-2"); e-exam-4 Q5 (lines 23-26) comes before Q6 (line 21); e-exam-4 vocabulary set 4: "in every case; always" is close to "automatically"; e-exam-2 glosses: "בדיוק!", "שנגמר ל-", "to present" = "להעניק".
 
 ## Literature (D, F)
 
@@ -30,6 +40,6 @@ Open: the Split Cherry Tree Q5 model answer mentions Pa objecting to killing a s
 
 ## Next
 
-1. Module E walkthroughs: E is a different reading method (5-point level), so agree on its method with the owner before writing scripts. The skill covers only C and G.
+1. E exam fixes from "Found while solving E" (owner's call: shuffle options or reorder the authored ones).
 2. Optional: fix the g-exam-3 typo through the prod /edit editor; remove the unused i18n keys.
 3. For each new script: run the test and svelte-check, compare it with the answer key, and visually check it on phone and desktop.

@@ -24,8 +24,12 @@ import { gExam2Walkthrough } from './g-exam-2.ts';
 import { gExam3Walkthrough } from './g-exam-3.ts';
 import { gExam4Walkthrough } from './g-exam-4.ts';
 import { gExam5Walkthrough } from './g-exam-5.ts';
+import { eExam1Walkthrough } from './e-exam-1.ts';
+import { eExam2Walkthrough } from './e-exam-2.ts';
+import { eExam3Walkthrough } from './e-exam-3.ts';
+import { eExam4Walkthrough } from './e-exam-4.ts';
 
-/** Guided solutions by exam id. Method: .claude/skills/solve-reading-exam. */
+/** Guided solutions by exam id. Method: .claude/skills/solve-reading-exam (C, G; E has its own section there). */
 export const walkthroughs: Record<string, Walkthrough> = {
 	[cExam2Walkthrough.quizId]: cExam2Walkthrough,
 	[cExam3Walkthrough.quizId]: cExam3Walkthrough,
@@ -34,7 +38,11 @@ export const walkthroughs: Record<string, Walkthrough> = {
 	[gExam2Walkthrough.quizId]: gExam2Walkthrough,
 	[gExam3Walkthrough.quizId]: gExam3Walkthrough,
 	[gExam4Walkthrough.quizId]: gExam4Walkthrough,
-	[gExam5Walkthrough.quizId]: gExam5Walkthrough
+	[gExam5Walkthrough.quizId]: gExam5Walkthrough,
+	[eExam1Walkthrough.quizId]: eExam1Walkthrough,
+	[eExam2Walkthrough.quizId]: eExam2Walkthrough,
+	[eExam3Walkthrough.quizId]: eExam3Walkthrough,
+	[eExam4Walkthrough.quizId]: eExam4Walkthrough
 };
 
 /** Guided solutions of literature exams (D, F) by exam id: no passage, four steps per question. */
