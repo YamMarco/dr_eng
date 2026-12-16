@@ -24,7 +24,7 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: 'ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד״ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
+          text: 'על פניו ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד״ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
         },
         {
           type: "preface",

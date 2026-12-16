@@ -430,7 +430,7 @@ export const cobe1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: '{p:callout}טריק לזיכרון (בבחינה השאלות לא כתובות על המסך!): חוזרים על מילות השאלה במשפט הראשון. *"I live in... My favourite place is... because..."*',
+              text: '{p:callout}טריק לזיכרון (בבחינה אין מילות מפתח!): חוזרים על מילות השאלה במשפט הראשון. *"I live in... My favourite place is... because..."*',
             },
             {
               type: "preface",
@@ -574,7 +574,7 @@ export const cobe1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "{p:callout}טריק לזיכרון (בבחינה השאלות לא כתובות על המסך!): חוזרים על מילות השאלה במשפט הראשון.",
+              text: "{p:callout}טריק לזיכרון (בבחינה אין מילות מפתח!): חוזרים על מילות השאלה במשפט הראשון.",
             },
             {
               type: "preface",
