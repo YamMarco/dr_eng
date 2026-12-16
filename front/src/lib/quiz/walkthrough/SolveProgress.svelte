@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { ChevronDown } from '@lucide/svelte';
+	import { cubicInOut } from 'svelte/easing';
+	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import Sheet from '$lib/components/Sheet.svelte';
 
 	// Where you are in a guided solution: the section's name (tap it to jump to any
@@ -22,6 +24,22 @@
 
 	let current = $derived(sections.findLastIndex((s) => s.start <= at));
 	let open = $state(false);
+
+	// The bar as one number: 3.5 = three sections full and half of the fourth. One tween
+	// moves it, so a jump sweeps across the segments in order instead of each one on its own.
+	let position = $derived(
+		current +
+			(at - sections[current].start + 1) /
+				((sections[current + 1]?.start ?? total) - sections[current].start)
+	);
+	const fill = new Tween(0, {
+		easing: cubicInOut,
+		duration: (from, to) =>
+			prefersReducedMotion.current ? 0 : Math.min(900, 300 + 90 * Math.abs(to - from))
+	});
+	$effect(() => {
+		fill.target = position;
+	});
 
 	function jump(start: number) {
 		open = false;
@@ -47,11 +65,10 @@
 	</div>
 	<div class="mt-1 flex gap-1" aria-hidden="true">
 		{#each sections as s, i (s.label)}
-			{@const len = (sections[i + 1]?.start ?? total) - s.start}
 			<div class="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
 				<div
-					class="h-full origin-right rounded-full bg-accent transition-transform duration-500"
-					style="transform: scaleX({i < current ? 1 : i > current ? 0 : (at - s.start + 1) / len})"
+					class="h-full origin-right rounded-full bg-accent"
+					style="transform: scaleX({Math.min(1, Math.max(0, fill.current - i))})"
 				></div>
 			</div>
 		{/each}
