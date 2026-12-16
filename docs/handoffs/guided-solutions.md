@@ -41,5 +41,6 @@ Open: the Split Cherry Tree Q5 model answer mentions Pa objecting to killing a s
 ## Next
 
 1. E exams vs the real 2026 paper (see "Found while solving E"): more topic MCQs and an open question without an opening, if the owner wants them.
-2. Optional: fix the g-exam-3 typo through the prod /edit editor; remove the unused i18n keys.
+2. Keeping solutions in step with exam edits: `docs/handoffs/content-sync.md` (agreed, not built).
+3. Optional: fix the g-exam-3 typo through the prod /edit editor; remove the unused i18n keys.
 3. For each new script: run the test and svelte-check, compare it with the answer key, and visually check it on phone and desktop.
