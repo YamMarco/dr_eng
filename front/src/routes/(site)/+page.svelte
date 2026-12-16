@@ -79,7 +79,8 @@
 				class="max-w-[27em] text-lg text-pretty text-muted motion-safe:animate-rise sm:text-xl"
 				style="animation-delay: {staggerDelay(2)}ms"
 			>
-				{t.intro}
+				{t.intro}<br class="max-sm:hidden" />
+				{t.introMore}
 			</p>
 			<div
 				class="flex flex-col items-start gap-4 motion-safe:animate-rise"
@@ -105,8 +106,9 @@
 		<div
 			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
 		>
-			<div {@attach reveal}>
+			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.fits.title, t.fits.body)}
+				<Button href={plans} class="sm:w-auto sm:px-8">{t.fits.cta}</Button>
 			</div>
 			<div {@attach reveal}><AnywhereMap t={t.pace} /></div>
 		</div>
@@ -164,11 +166,10 @@
 		>
 			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.exam.title, t.exam.body)}
-				<span
-					class="familiar inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-bold text-white"
-				>
+				<Button href={plans} class="familiar sm:w-auto sm:px-8">
 					{t.exam.familiar}
-				</span>
+					<ArrowLeft size={20} aria-hidden="true" />
+				</Button>
 			</div>
 			<div {@attach reveal} class="rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6">
 				<ExamTrend t={t.exam.trend} />
