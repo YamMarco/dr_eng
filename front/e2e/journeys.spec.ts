@@ -28,7 +28,7 @@ test.describe('new student', () => {
 /** Plays the opening lesson of module C to its "well done" screen. */
 async function finishFirstLesson(page: import('@playwright/test').Page) {
 	await page.goto('/app/unit/4/module/c');
-	await page.getByRole('link', { name: 'מתחילים' }).click();
+	await page.getByRole('link', { name: /פתיחה - Module C/ }).click();
 	const runner = page.getByRole('dialog', { name: 'פתיחה - Module C' });
 	await expect(runner.getByRole('progressbar')).toBeVisible();
 	const next = runner.getByRole('button', { name: 'המשך', exact: true });
