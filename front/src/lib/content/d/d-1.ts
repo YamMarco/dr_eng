@@ -290,7 +290,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								},
@@ -425,7 +425,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								}
@@ -851,7 +851,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								},

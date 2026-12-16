@@ -243,7 +243,7 @@ export const eExam1Walkthrough: Walkthrough = {
 			screen: 3,
 			note: 'כל המילים תוארי פועל. ההגדרות קצרות: מתרגמים אותן מילה במילה.',
 			defs: [
-				{ clue: 'not often', he: 'לא הרבה פעמים = לעתים רחוקות.' },
+				{ clue: 'not often', he: 'לא הרבה פעמים = לעיתים רחוקות.' },
 				{ clue: 'on purpose', he: 'בכוונה, לא במקרה.' },
 				{ clue: 'below', he: 'מתחת לדבר אחר.' }
 			]

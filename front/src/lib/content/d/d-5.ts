@@ -1186,7 +1186,7 @@ export const d5Lessons: LessonNode[] = [
 							correctIndex: 2,
 							explanation:
 								'{d:rtl}כילד, החלום היה ״זוהר כמו שמש״. ככל שגדל, החומה עלתה - הוא גילה את הגזענות. הכותרת מחברת בין ההתבגרות לבין הגילוי הכואב הזה.\n{d:rtl}📜 ראיה מהשיר:\n{p:text}"It was a long time ago." (line 1)\n{p:text}"Bright like a sun—" (line 5)\n{p:text}"And then the wall rose," (line 7)\n{p:callout}**טיפ לבגרות:** שאלה על כותרת? חשבו מה היא מוסיפה למשמעות השיר.',
-							hint: '{p:ul}**Why do you think** - למה לדעתך\n{p:ul}**called** - נקרא\n{d:rtl}מתי הייתה לו חלום? ומתי עלתה החומה?'
+							hint: '{p:ul}**Why do you think** - למה לדעתך\n{p:ul}**called** - נקרא\n{d:rtl}מתי היה לו חלום? ומתי עלתה החומה?'
 						},
 						{
 							type: 'mcq',
@@ -1475,7 +1475,7 @@ export const d5Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה לחזור.'
+							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה כדאי לחזור.'
 						},
 						{
 							type: 'mcq',

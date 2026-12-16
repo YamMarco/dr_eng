@@ -33,7 +33,7 @@ export const sectionMeta: SectionMeta[] = [
 		titleEn: 'Part C - Writing',
 		intro: {
 			greeting: '70-90 words, every time',
-			goal: 'שבעה מיקרו-סקילס שבונים פסקה שלב אחר שלב, ואחריהם ארבעה שיעורי נושא על שאלות בגרות אמיתיות.'
+			goal: 'שבע מיומנויות קטנות שבונות פסקה שלב אחר שלב, ואחריהם ארבעה שיעורי נושא על שאלות בגרות אמיתיות.'
 		}
 	},
 	{
@@ -63,7 +63,7 @@ export const sectionMeta: SectionMeta[] = [
 		titleEn: 'Introduction to Poetry',
 		intro: {
 			greeting: 'Billy Collins, 1988',
-			goal: 'מורה שרוצה שהתלמידים יחקרו שיר ויהנו ממנו, והתלמידים שרוצים רק ״להוציא ממנו תשובה״.'
+			goal: 'מורה שרוצה שהתלמידים יחקרו שיר וייהנו ממנו, והתלמידים שרוצים רק ״להוציא ממנו תשובה״.'
 		}
 	},
 	{

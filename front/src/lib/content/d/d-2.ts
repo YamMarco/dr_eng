@@ -20,7 +20,7 @@ export const d2Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## מה הופך יום ליום טוב?\n{d:rtl}תחשבו על אתמול בערב, לפני השינה. איך ידעתם אם היה לכם יום טוב? אולי נהניתם, אולי קיבלתם ציון טוב, אולי פשוט נחתם.\n\n{d:rtl}השיר שנלמד עכשיו נותן תשובה אחרת לשאלה הזאת: יום טוב הוא יום שבו עשינו משהו טוב בשביל מישהו אחר - אפילו משהו קטן מאוד.\n\n{p:text}This poem asks a simple question: at the end of the day, did you do something kind for another person?'
+							text: '## מה הופך יום ליום טוב?\n{d:rtl}חשבו על אתמול בערב, לפני השינה. איך ידעתם אם היה לכם יום טוב? אולי נהניתם, אולי קיבלתם ציון טוב, אולי פשוט נחתם.\n\n{d:rtl}השיר שנלמד עכשיו נותן תשובה אחרת לשאלה הזאת: יום טוב הוא יום שבו עשינו משהו טוב בשביל מישהו אחר - אפילו משהו קטן מאוד.\n\n{p:text}This poem asks a simple question: at the end of the day, did you do something kind for another person?'
 						},
 						{
 							type: 'preface',
@@ -28,7 +28,7 @@ export const d2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '## המשורר ומילות המפתח\n### ✍️ Who wrote the poem?\n{p:text}We do not know for sure. Many books say that the writer is George Eliot, an English woman writer (1819-1880). The Ministry of Education lists the poem as "Anonymous" (the writer is unknown).\n{d:rtl}לא בטוח מי כתב את השיר. בהרבה ספרים ואתרים כתוב שהכותבת היא ג׳ורג׳ אליוט - סופרת אנגלייה מהמאה ה־19, שכתבה בשם של גבר. ברשימה של משרד החינוך השיר מופיע כ־Anonymous, כלומר כותב לא ידוע. בתשובות כדאי לכתוב פשוט: the poet או the speaker.'
+							text: '## המשורר ומילות המפתח\n### ✍️ Who wrote the poem?\n{p:text}We do not know for sure. Many books say that the writer is George Eliot, an English woman writer (1819-1880). The Ministry of Education lists the poem as "Anonymous" (the writer is unknown).\n{d:rtl}לא ברור מי כתב את השיר. בהרבה ספרים ואתרים כתוב שהכותבת היא ג׳ורג׳ אליוט - סופרת אנגלייה מהמאה ה־19, שכתבה בשם של גבר. ברשימה של משרד החינוך השיר מופיע כ־Anonymous, כלומר כותב לא ידוע. בתשובות כדאי לכתוב פשוט: the poet או the speaker.'
 						},
 						{
 							type: 'preface',

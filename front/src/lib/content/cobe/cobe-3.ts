@@ -157,7 +157,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"Describe the major events in the clip you have just watched."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"Describe the major events in the clip you have just watched."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 0,
 							explanation: 'אירועים = רמה 1.'
@@ -165,7 +165,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"How does the boy\'s mother feel that day?"**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"How does the boy\'s mother feel that day?"**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 0,
 							explanation: 'שימו לב: גם זה רמה 1 - הבנה של מה שרואים בסרטון.'
@@ -173,7 +173,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"What do you think (other) parents can learn from it? Explain."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"What do you think (other) parents can learn from it? Explain."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 1,
 							explanation: 'מה אפשר ללמוד = פרשנות, רמה 2.'
@@ -181,7 +181,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"If you were the boy, what would you do with the money? Explain."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"If you were the boy, what would you do with the money? Explain."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 1,
 							explanation: '"If you were..." = רמה 2.'

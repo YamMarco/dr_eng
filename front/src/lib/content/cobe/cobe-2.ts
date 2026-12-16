@@ -35,7 +35,7 @@ export const cobe2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### נזכרים בפרויקט\n\nבונים **כרטיס פרויקט**: ראשי פרקים, כאן מותר גם בעברית (זה רק לתרגול).\n\n{p:callout}טיפ ממורים: מתכוננים בבית - על מה היה הפרויקט, 2-3 עובדות מעניינות ורפלקציה אחת. מתרגלים להגיד אותם בקצרה (מתרגלים, לא קוראים).'
+							text: '### נזכרים בפרויקט\n\nבונים **כרטיס פרויקט**: ראשי פרקים, כאן מותר גם בעברית (זה רק לתרגול).\n\n{p:callout}טיפ ממורים: מתכוננים בבית - על מה היה הפרויקט, 2-3 עובדות מעניינות ורפלקציה אחת. מתרגלים להגיד אותן בקצרה (מתרגלים, לא קוראים).'
 						},
 						{
 							type: 'self-check',
@@ -196,7 +196,7 @@ export const cobe2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### נזכרים בפרויקט\n\nבונים **כרטיס פרויקט**: ראשי פרקים, מותר גם בעברית. **רק דברים שבאמת עשיתם.**\n\n{p:callout}טיפ ממורים: מתכוננים בבית - על מה היה הפרויקט, 2-3 עובדות מעניינות ורפלקציה אחת. מתרגלים להגיד אותם (לא קוראים).'
+							text: '### נזכרים בפרויקט\n\nבונים **כרטיס פרויקט**: ראשי פרקים, מותר גם בעברית. **רק דברים שבאמת עשיתם.**\n\n{p:callout}טיפ ממורים: מתכוננים בבית - על מה היה הפרויקט, 2-3 עובדות מעניינות ורפלקציה אחת. מתרגלים להגיד אותן (לא קוראים).'
 						},
 						{
 							type: 'self-check',
@@ -900,7 +900,7 @@ export const cobe2Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '### מותחים את התשובה לדקה ⏱️\n\nתשובה קצרה: *"My project was about dogs."* (3 שניות 😬)\n\nמוסיפים **מותחנים**. כל תוספת = בערך 10 שניות.'
+							text: '### מותחים את התשובה לדקה ⏱️\n\nתשובה קצרה: *"My project was about dogs."* (3 שניות 😬)\n\nמוסיפים **הרחבות**. כל תוספת = בערך 10 שניות.'
 						},
 						{
 							type: 'steps',
@@ -915,7 +915,7 @@ export const cobe2Lessons: LessonNode[] = [
 						{
 							type: 'speak',
 							prompt: 'Tell me about your project.',
-							tip: 'מותחים: למה, דוגמה, עובדה, רגש, ומה עכשיו. 5 מותחנים ≈ דקה. (העובדות - מהפרויקט שלכם.)',
+							tip: 'מותחים: למה, דוגמה, עובדה, רגש, ומה עכשיו. 5 הרחבות ≈ דקה. (העובדות - מהפרויקט שלכם.)',
 							targetSeconds: 60,
 							checklist: ['למה', 'דוגמה', 'עובדה מהפרויקט', 'רגש', 'עכשיו או בעתיד', 'דקה לפחות'],
 							part: 'B'
@@ -1041,7 +1041,7 @@ export const cobe2Lessons: LessonNode[] = [
 						{
 							type: 'speak',
 							prompt: 'Tell me about your project.',
-							tip: '5 מותחני עומק ≈ דקה וחצי: למה זה חשוב, ראיה, ניגוד, תוצאה, שינוי אישי.',
+							tip: '5 הרחבות עומק ≈ דקה וחצי: למה זה חשוב, ראיה, ניגוד, תוצאה, שינוי אישי.',
 							targetSeconds: 90,
 							checklist: ['למה זה חשוב', 'ראיה (נתון / דוגמה)', 'ניגוד', 'תוצאה', 'שינוי אישי'],
 							part: 'B'
@@ -1180,7 +1180,7 @@ export const cobe2Lessons: LessonNode[] = [
 							type: 'speak',
 							prompt:
 								'What was your project about and what were you hoping to learn from it? What did you already know about the topic you chose and what did you discover? Explain through examples from your project.',
-							tip: 'פחות מדקה? הוסיפו מותחן (למה, דוגמה, עובדה, רגש, עכשיו) ונסו שוב.',
+							tip: 'פחות מדקה? הוסיפו הרחבה (למה, דוגמה, עובדה, רגש, עכשיו) ונסו שוב.',
 							targetSeconds: 75,
 							modelAnswer:
 								'My project was about teenagers and sleep. I chose this topic because I always feel tired in the morning. I was hoping to learn how many hours teenagers really need. Before the project, I already knew that phones are bad for sleep. I discovered that teenagers need eight to ten hours, but most students in my class sleep only six. For example, in our survey, twenty out of thirty students said they use their phone in bed after midnight. Now my friends and I put our phones away at eleven.',
@@ -1255,7 +1255,7 @@ export const cobe2Lessons: LessonNode[] = [
 							type: 'speak',
 							prompt:
 								'What was your project about and what were you hoping to learn from it? What did you already know about the topic you chose and what did you discover? Explain through examples from your project.',
-							tip: 'פחות מדקה? הוסיפו מותחן עומק: ראיה, ניגוד, תוצאה.',
+							tip: 'פחות מדקה? הוסיפו הרחבת עומק: ראיה, ניגוד, תוצאה.',
 							targetSeconds: 90,
 							modelAnswer:
 								'My project focused on food waste in school cafeterias. I chose this topic because every day I saw full trays going into the bin. I was hoping to find out how much food is wasted and what could reduce it. Before the project, I already knew that food waste is a global problem, but I assumed it was mostly about restaurants. In our survey of 120 students, almost 40 percent said they throw away at least half of their lunch. When we tried offering two portion sizes, the waste dropped. As a result, the school decided to continue the pilot.',

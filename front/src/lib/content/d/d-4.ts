@@ -20,7 +20,7 @@ export const d4Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: "## מה הייתם עושים?\n{d:rtl}תדמיינו: אתם הולכים ברחוב בלילה, ונער מנסה לחטוף לכם את התיק. מה הייתם עושים?\n\n{d:rtl}בסיפור שנלמד עכשיו, האישה עושה משהו שאף אחד לא מצפה לו. בסוף הסיפור תוכלו להשוות בין מה שאתם הייתם עושים לבין מה שהיא עשתה.\n\n{p:text}In this story, a boy tries to steal a woman's purse. Her reaction is a big surprise."
+							text: "## מה הייתם עושים?\n{d:rtl}דמיינו: אתם הולכים ברחוב בלילה, ונער מנסה לחטוף לכם את התיק. מה הייתם עושים?\n\n{d:rtl}בסיפור שנלמד עכשיו, האישה עושה משהו שאף אחד לא מצפה לו. בסוף הסיפור תוכלו להשוות בין מה שאתם הייתם עושים לבין מה שהיא עשתה.\n\n{p:text}In this story, a boy tries to steal a woman's purse. Her reaction is a big surprise."
 						},
 						{
 							type: 'preface',
@@ -579,7 +579,7 @@ export const d4Lessons: LessonNode[] = [
 							],
 							correctIndex: 2,
 							explanation:
-								'{d:rtl}ההצעה ללכת למכולת מראה שרוג׳ר רוצה לעזור, ושחשוב לו שהיא תסמוך עליו - אחרי שעה קודם ניסה לגנוב ממנה.\n{d:rtl}📜 ראיה מהסיפור:\n{p:text}Her purse is on the bed. Roger sits where she can see him, because he does not want her to mistrust him now. He even offers to go to the store for her. (event 8)\n{p:callout}**טיפ לבגרות:** ראיה חזקה = מעשה. ״הוא מציע עזרה״ חזק יותר מ״הוא נחמד״.',
+								'{d:rtl}ההצעה ללכת למכולת מראה שרוג׳ר רוצה לעזור, ושחשוב לו שהיא תסמוך עליו - אחרי שרק שעה קודם ניסה לגנוב ממנה.\n{d:rtl}📜 ראיה מהסיפור:\n{p:text}Her purse is on the bed. Roger sits where she can see him, because he does not want her to mistrust him now. He even offers to go to the store for her. (event 8)\n{p:callout}**טיפ לבגרות:** ראיה חזקה = מעשה. ״הוא מציע עזרה״ חזק יותר מ״הוא נחמד״.',
 							hint: '{p:ul}**What does this show** - מה זה מראה\n{d:rtl}מי שרוצה לברוח לא מציע עזרה…'
 						},
 						{

@@ -24,7 +24,7 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: 'לכאורה, ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד"ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
+          text: 'לכאורה, ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד״ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
         },
         {
           type: "preface",
@@ -60,7 +60,7 @@ export const c2Lessons: LessonNode[] = [
                 "בכותרת",
                 "רק בפסקה II",
                 "בכל הטקסט",
-                "בפסקה הראשונה והשניה כי הראשונה כוללת את הרעיון המרכזי\n",
+                "בפסקה הראשונה והשנייה כי הראשונה כוללת את הרעיון המרכזי\n",
               ],
               correctIndex: 1,
               layout: "rows",
@@ -79,9 +79,9 @@ export const c2Lessons: LessonNode[] = [
               translationHe: "לפי / על פי",
               exampleEn:
                 "**According to** Dr. Diallo, most trees die when nobody cares for them.",
-              exampleHe: 'לפי ד"ר דיאלו, רוב העצים מתים כשאף אחד לא דואג להם.',
+              exampleHe: 'לפי ד״ר דיאלו, רוב העצים מתים כשאף אחד לא דואג להם.',
               hookHe:
-                "{d:rtl}according to =לפי אחריה בא שם של משהו.\n{d:rtl}זה הרמז: עונים רק מה שהאדם הזה אמר.",
+                "{d:rtl}according to = לפי. אחריה בא שם של מישהו.\n{d:rtl}זה הרמז: עונים רק מה שהאדם הזה אמר.",
               image: "/vocab-images/word-d4bc2dbeed.jpg",
             },
             {
@@ -223,7 +223,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "mcq",
               prompt:
-                '{d:rtl}תלמיד כתב **"They became responsible and focused."** ,עבור** "Give TWO answers"**. מה חסר?',
+                '{d:rtl}תלמיד כתב **"They became responsible and focused."** לשאלה **"Give TWO answers"**. מה חסר?',
               options: [
                 "הפרדה לשתי תשובות ממוספרות (1) ו-(2)",
                 "כלום, זה בסדר",
@@ -422,7 +422,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "self-check",
               prompt:
-                'תלמיד קיבל את ההוראה "Give TWO answers" וכתב. מה הבעיה? תשובה אחת ארוכה עם "and" באמצע',
+                'תלמיד קיבל את ההוראה "Give TWO answers" וכתב תשובה אחת ארוכה עם "and" באמצע. מה הבעיה?',
               answerLang: "he",
               modelAnswer:
                 "זו עדיין תשובה אחת: הבודק של בחינת הבגרות מחפש שתי נקודות נפרדות וממוספרות, לא משפט אחד ארוך שיש בתוכו שתי תשובות.",
@@ -444,7 +444,7 @@ export const c2Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}**עוד שלוש סוגי  שאלות** . המילים המודגשות הן ההוראות, והפעם הן אומרות איך לענות.\n\n1. **Complete the sentence**: People left the island **because** ...\n\n2. **Circle the correct answer**: Why did the scientists remove the goats?\n\n3. **Explain** why the trees grew back. Use **in order to**.\n\n{d:rtl}לכמה מהן אתם יודעים להסביר מה הן מבקשות?",
+          text: "{d:rtl}**עוד שלושה סוגי שאלות**. המילים המודגשות הן ההוראות, והפעם הן אומרות איך לענות.\n\n1. **Complete the sentence**: People left the island **because** ...\n\n2. **Circle the correct answer**: Why did the scientists remove the goats?\n\n3. **Explain** why the trees grew back. Use **in order to**.\n\n{d:rtl}לכמה מהן אתם יודעים להסביר מה הן מבקשות?",
         },
         {
           type: "preface",
@@ -545,7 +545,7 @@ export const c2Lessons: LessonNode[] = [
               translationHe: "להסביר",
               exampleEn: "**Explain** why the trees grew back.",
               exampleHe: "הסבירו למה העצים חזרו לגדול.",
-              hookHe: "explain = להסביר: לתת סיבה או תיאור  מהטקסט, ",
+              hookHe: "explain = להסביר: לתת סיבה או תיאור מהטקסט. ",
               image: "/vocab-images/word-e366dfea6d.jpg",
             },
             {
@@ -1263,7 +1263,7 @@ export const c2Lessons: LessonNode[] = [
               translationHe: "לדוגמה",
               exampleEn:
                 "Many animals live here. **For example**, there are foxes and owls.",
-              exampleHe: "הרבה חיות חיות כאן. לדוגמה, יש שועלים וינשופים.",
+              exampleHe: "יש כאן הרבה חיות. לדוגמה, יש שועלים וינשופים.",
               hookHe:
                 "for example = לדוגמה. אחריה מגיע משהו קונקרטי: שם, מספר או מקום. זה לא רעיון חדש, זו הדגמה של מה שנאמר קודם.",
               image: "/vocab-images/word-b4d474a89c.jpg",
@@ -2033,7 +2033,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "word-card",
               word: "discover / found",
-              translationHe: "לגלות / מצא",
+              translationHe: "לגלות / למצוא",
               exampleEn: "Scientists **discovered** a new way to plant trees.",
               exampleHe: "{d:rtl}\n{d:rtl}מדענים גילו דרך חדשה לשתול עצים.",
               hookHe:
@@ -2102,7 +2102,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "match-pairs",
               pairs: [
-                { en: "discover / found", he: "לגלות / מצא" },
+                { en: "discover / found", he: "לגלות / למצוא" },
                 { en: "results", he: "תוצאה / תוצאות" },
               ],
             },
@@ -2170,7 +2170,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "match-pairs",
               pairs: [
-                { en: "discover / found", he: "לגלות / מצא" },
+                { en: "discover / found", he: "לגלות / למצוא" },
                 { en: "results", he: "תוצאה / תוצאות" },
                 { en: "researchers", he: "חוקרים" },
                 { en: "affect", he: "להשפיע על" },
@@ -2217,7 +2217,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "match-pairs",
               pairs: [
-                { en: "discover / found", he: "לגלות / מצא" },
+                { en: "discover / found", he: "לגלות / למצוא" },
                 { en: "results", he: "תוצאה / תוצאות" },
                 { en: "researchers", he: "חוקרים" },
                 { en: "affect", he: "להשפיע על" },
@@ -3118,7 +3118,7 @@ export const c2Lessons: LessonNode[] = [
               type: "summary",
               title: "ONE SENTENCE",
               lines: [
-                '"improve, develop, achieve, skill, education - אני מזהה, וגם משתמש בהם בכתיבה."',
+                '"improve, develop, achieve, skill, education - אני מזהה, וגם משתמש בהן בכתיבה."',
               ],
             },
           ],
@@ -3469,7 +3469,7 @@ export const c2Lessons: LessonNode[] = [
               correctIndex: 1,
               layout: "honeycomb",
               explanation:
-                'הצעה לעבוד בחו"ל שאפשר לנצל = opportunity. benefit הוא יתרון שכבר מקבלים, ו-effect ו-cause הם השפעה וסיבה.',
+                'הצעה לעבוד בחו״ל שאפשר לנצל = opportunity. benefit הוא יתרון שכבר מקבלים, ו-effect ו-cause הם השפעה וסיבה.',
             },
             {
               type: "cloze-pick",
@@ -3951,7 +3951,7 @@ export const c2Lessons: LessonNode[] = [
               type: "summary",
               title: "ONE SENTENCE",
               lines: [
-                '"responsible, encourage, support, society, health - אני מזהה, וגם משתמש בהם בכתיבה."',
+                '"responsible, encourage, support, society, health - אני מזהה, וגם משתמש בהן בכתיבה."',
               ],
             },
           ],
@@ -4121,7 +4121,7 @@ export const c2Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}🎯 אתגר הסיום – מוכנים לבדוק את עצמכם?\n{d:rtl}\n{d:rtl}**5 סבבים. בכל סבב אתגר חדש. בכל שלב אתם משתפרים! 🚀**בכל סבב תפגשו משפטים חדשים ומילים מכל מה שלמדתם – והכול מעורבב!⭐\n{d:rtl}  **מתקדמים ברמה** – כל סבב קצת יותר מאתגר.🔄 **טועים? לומדים!** – מילים שפספסתם יחזרו לתרגול נוסף.💪 **לא הצלחתם לעבור?** – תמיד אפשר לנסות שוב!🏆 **המטרה שלכם:** לעבור את כל חמשת הסבבים ולהוכיח שאתם שולטים במילים!**מוכנים לאתגר? בואו נתחיל!**",
+          text: "{d:rtl}🎯 אתגר הסיום - מוכנים לבדוק את עצמכם?\n{d:rtl}\n{d:rtl}**5 סבבים. בכל סבב אתגר חדש. בכל שלב אתם משתפרים! 🚀**\n{d:rtl}בכל סבב תפגשו משפטים חדשים ומילים מכל מה שלמדתם - והכול מעורבב! ⭐\n\n{d:rtl}**מתקדמים ברמה** - כל סבב קצת יותר מאתגר.\n{d:rtl}🔄 **טועים? לומדים!** - מילים שפספסתם יחזרו לתרגול נוסף.\n{d:rtl}💪 **לא הצלחתם לעבור?** - תמיד אפשר לנסות שוב!\n{d:rtl}🏆 **המטרה שלכם:** לעבור את כל חמשת הסבבים ולהוכיח שאתם שולטים במילים!\n\n{d:rtl}**מוכנים לאתגר? בואו נתחיל!**",
         },
         { type: "preface", text: "{d:rtl}" },
       ],
@@ -4652,7 +4652,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "writing-task",
               prompt:
-                "כתבו משפט אחד באנגלית שמשתמש בלפחות שתי מילים מהמסלולים שלמדתם.",
+                "כתבו משפט אחד באנגלית שמשתמש בלפחות שתי מילים מהשיעורים שלמדתם.",
               wordBank: [
                 "however",
                 "as a result",
@@ -4685,27 +4685,27 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}### 🎯 איך זה עובד?\n\n{d:rtl}✅ מסיימים שיעור אחד ⬇️\n{d:rtl}\n{d:rtl}✅ עוברים לשיעור הבא ⬇️\n{d:rtl}\n{d:rtl}✅ בונים בסיס טוב ⬇️\n{d:rtl}\n{d:rtl}✅ מתרגלים ומגיעים מוכנים יותר לבחינה\n\n{d:rtl}תזכרו: כל שיעור מלמד משהו שתצטרכו בהמשך.",
+          text: "{d:rtl}### 🎯 איך זה עובד?\n\n{d:rtl}✅ מסיימים שיעור אחד ⬇️\n{d:rtl}\n{d:rtl}✅ עוברים לשיעור הבא ⬇️\n{d:rtl}\n{d:rtl}✅ בונים בסיס טוב ⬇️\n{d:rtl}\n{d:rtl}✅ מתרגלים ומגיעים מוכנים יותר לבחינה\n\n{d:rtl}זכרו: כל שיעור מלמד משהו שתצטרכו בהמשך.",
         },
         {
           type: "preface",
-          text: "{d:rtl}### 🙋 נתקעתם? אנחנו כאן בשבילכם.\n\n{d:rtl}בכל שבוע מתקיימים שיעורים שבהם אפשר:\n{d:rtl}\n{d:rtl}לשאול שאלות, לקבל הסבר נוסף, לתרגל יחד ובכך להבין דברים שלא היו ברורים\n\n{d:rtl}🔗 **הלינק להרשמה לשיעורים נמצא למטה.**\n\n{d:rtl}## ▶️ מתחילים!",
+          text: "{d:rtl}### 🙋 נתקעתם? אנחנו כאן בשבילכם.\n\n{d:rtl}בכל שבוע מתקיימים שיעורים שבהם אפשר:\n{d:rtl}\n{d:rtl}לשאול שאלות, לקבל הסבר נוסף, לתרגל יחד ובכך להבין דברים שלא היו ברורים.\n\n{d:rtl}📅 **את מועדי השיעורים תמצאו בלוח השיעורים באפליקציה.**\n\n{d:rtl}## ▶️ מתחילים!",
         },
         {
           type: "preface",
-          text: "{d:rtl}📘 מתחילים מהטקסט \n\n{d:rtl}ב־**Module C** יש שני חלקים עיקריים:\n\n{d:rtl}**חלק 1 - הבנת הנקרא: 70 נקודות**\n\n{d:rtl}**חלק 2 - כתיבה: 30 נקודות**\n{d:rtl}\n{d:rtl}אנחנו מתחילים קודם מהחלק הגדול יותר של הבחינה: **הטקסט - **\n\n{d:rtl}רק אחרי שנלמד איך להתמודד עם הטקסט, נעבור לחלק השני ונלמד  **איך לכתוב חיבור בצורה פשוטה וברורה **👀 \n",
+          text: "{d:rtl}📘 מתחילים מהטקסט \n\n{d:rtl}ב־**Module C** יש שני חלקים עיקריים:\n\n{d:rtl}**חלק 1 - הבנת הנקרא: 70 נקודות**\n\n{d:rtl}**חלק 2 - כתיבה: 30 נקודות**\n{d:rtl}\n{d:rtl}אנחנו מתחילים קודם מהחלק הגדול יותר של הבחינה: **הטקסט**\n\n{d:rtl}רק אחרי שנלמד איך להתמודד עם הטקסט, נעבור לחלק השני ונלמד **איך לכתוב חיבור בצורה פשוטה וברורה** 👀 \n",
         },
         {
           type: "preface",
-          text: "{d:rtl}אך יש לנו שאלה לפני זה: **מה יכול לגרום לכם לאבד נקודות, גם אם הבנתם בערך את השאלה?**\n\n{d:rtl}בלא מעט פעמים זאת פשוט מילה אחת בתוך השאלה. מילה שלא הכרתם. או מילה שחשבתם שאתם יודעים, אבל הבנתם אותה לא נכון.\n\n{d:rtl}### 💡 מילה אחת יכולה לשנות את כל התשובה.",
+          text: "{d:rtl}אך יש לנו שאלה לפני זה: **מה יכול לגרום לכם לאבד נקודות, גם אם הבנתם בערך את השאלה?**\n\n{d:rtl}לא מעט פעמים זו פשוט מילה אחת בתוך השאלה. מילה שלא הכרתם. או מילה שחשבתם שאתם יודעים, אבל הבנתם אותה לא נכון.\n\n{d:rtl}### 💡 מילה אחת יכולה לשנות את כל התשובה.",
         },
         {
           type: "preface",
-          text: "{d:rtl}לכן ב־Module C, אוצר מילים הוא לא תוספת. הוא חלק מהדרך. אוצר מילים חזק יעזור לכם גם בטקטס וגם בחלק החיבור. כמו שאומרים: ידע זה כוח! \n\n{d:rtl}אז לפני שנלמד שיטות ונפתור תרגילים, נתחיל מהבסיס:\n{d:rtl}# \n{d:rtl}# 📚 לומדים את המילים שצריך להכיר\n\n{d:rtl}לא צריך לדעת כל מילה באנגלית.\n\n{d:rtl}צריך ללמוד ולדעת לזהות את המילים החשובות שיעזרו לכם להגיע לתשובה.",
+          text: "{d:rtl}לכן ב־Module C, אוצר מילים הוא לא תוספת. הוא חלק מהדרך. אוצר מילים חזק יעזור לכם גם בטקסט וגם בחלק החיבור. כמו שאומרים: ידע זה כוח! \n\n{d:rtl}אז לפני שנלמד שיטות ונפתור תרגילים, נתחיל מהבסיס:\n{d:rtl}# 📚 לומדים את המילים שצריך להכיר\n\n{d:rtl}לא צריך לדעת כל מילה באנגלית.\n\n{d:rtl}צריך ללמוד ולדעת לזהות את המילים החשובות שיעזרו לכם להגיע לתשובה.",
         },
         {
           type: "preface",
-          text: "{d:rtl}**אבל רגע, למה צריך ללמוד מילים בכלל? הרי יש מילון בבחינה.**\n{d:rtl}\n{d:rtl}**++אכן מותר להשתמש במילון, אבל יש גם שעון שמתקתק!++**\n\n{d:rtl}המילון יכול לעזור כשנתקלים במילה אחת בפסקה שמכירים. אבל אם כמעט בכל שורה צריך לעצור ולחפש מילה, **מאבדים זמן** - וגם **את הרצף** של הטקסט.  ",
+          text: "{d:rtl}**אבל רגע, למה צריך ללמוד מילים בכלל? הרי יש מילון בבחינה.**\n{d:rtl}\n{d:rtl}**++אכן מותר להשתמש במילון, אבל יש גם שעון שמתקתק!++**\n\n{d:rtl}המילון יכול לעזור כשנתקלים במילה אחת בפסקה שלא מכירים. אבל אם כמעט בכל שורה צריך לעצור ולחפש מילה, **מאבדים זמן** - וגם **את הרצף** של הטקסט.  ",
         },
         {
           type: "preface",
@@ -4717,7 +4717,7 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}ב־Module C יש **שלוש קבוצות של מילים** שכדאי להכיר:\n\n{d:rtl}**1. מילות תוכן: **מילים שעוזרות להבין על מה הטקסט מדבר ומה המידע החשוב בו.\n\n{d:rtl}**2. מילות ניווט: **מילים שעוזרות לעקוב אחרי הכיוון של הדיון בטקסט: סיבה, תוצאה, ניגוד, דוגמה, הוספה ועוד.\n\n{d:rtl}**3. מילות שאלה: **מילים שחוזרות בהוראות ובשאלות, ואומרות לכם בדיוק מה צריך למצוא ומה צריך לכתוב.\n\n{d:rtl}**אז בואו נתחיל !**",
+          text: "{d:rtl}ב־Module C יש **שלוש קבוצות של מילים** שכדאי להכיר:\n\n{d:rtl}**1. מילות תוכן:** מילים שעוזרות להבין על מה הטקסט מדבר ומה המידע החשוב בו.\n\n{d:rtl}**2. מילות ניווט:** מילים שעוזרות לעקוב אחרי הכיוון של הדיון בטקסט: סיבה, תוצאה, ניגוד, דוגמה, הוספה ועוד.\n\n{d:rtl}**3. מילות שאלה:** מילים שחוזרות בהוראות ובשאלות, ואומרות לכם בדיוק מה צריך למצוא ומה צריך לכתוב.\n\n{d:rtl}**אז בואו נתחיל!**",
         },
         { type: "preface", text: "" },
       ],

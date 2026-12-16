@@ -109,7 +109,7 @@ export const f2Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "### The narrator\n{p:text}The story is told by a first-person narrator ('I'). We see everything through his eyes, and his opinions are not always fair.\n{d:rtl}\n{d:rtl}את הסיפור מספר ״אני״ - מספר בגוף ראשון. אנחנו רואים הכול דרך העיניים שלו, והדעות שלו לא תמיד הוגנות כפי שנראה בהמשך וזה חלק מהסיפור.",
+              text: "### The narrator\n{p:text}The story is told by a first-person narrator ('I'). We see everything through his eyes, and his opinions are not always fair.\n{d:rtl}\n{d:rtl}את הסיפור מספר ״אני״ - מספר בגוף ראשון. אנחנו רואים הכול דרך העיניים שלו, והדעות שלו לא תמיד הוגנות, כפי שנראה בהמשך, וזה חלק מהסיפור.",
             },
             {
               type: "mcq",
@@ -124,7 +124,7 @@ export const f2Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "### Prejudice\n{p:text}The narrator decides to dislike Mr. Kelada before he even meets him, because of his name and his Eastern origin. He is also annoyed by Mr. Kelada's behavior: he is too friendly, too loud and too sure of himself.\n{d:rtl}\n{d:rtl}המספר מחליט לא לחבב את מר קלדה  אפילו עוד לפני שפגש אותו - בגלל השם שלו והמוצא המזרחי שלו. הוא גם מתעצבן מההתנהגות של מר קלדה: הוא חברותי מדי, רעשן ובטוח בעצמו מדי. הוא מדבר עם כולם ומתערב בחיים של כולם לפי נקודת המבט של המספר.",
+              text: "### Prejudice\n{p:text}The narrator decides to dislike Mr. Kelada before he even meets him, because of his name and his Eastern origin. He is also annoyed by Mr. Kelada's behavior: he is too friendly, too loud and too sure of himself.\n{d:rtl}\n{d:rtl}המספר מחליט לא לחבב את מר קלדה אפילו עוד לפני שפגש אותו - בגלל השם שלו והמוצא המזרחי שלו. הוא גם מתעצבן מההתנהגות של מר קלדה: הוא חברותי מדי, רעשן ובטוח בעצמו מדי. הוא מדבר עם כולם ומתערב בחיים של כולם - לפחות לפי נקודת המבט של המספר.",
             },
             {
               type: "writing-task",
@@ -476,7 +476,7 @@ export const f2Lessons: LessonNode[] = [
           screens: [
             {
               type: "preface",
-              text: "## תרשים העלילה\n{d:rtl}כל הסיפור בתשעה שלבים או פחות. שווה לחזור לפני מבחן.",
+              text: "## תרשים העלילה\n{d:rtl}כל הסיפור בתשעה שלבים. שווה לחזור לפני מבחן.",
             },
             {
               type: "steps",

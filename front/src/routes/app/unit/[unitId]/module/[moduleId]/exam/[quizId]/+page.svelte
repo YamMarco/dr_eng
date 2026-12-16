@@ -102,7 +102,7 @@
 		list.push(t.timeRule(quizNode?.options.durationMinutes ?? 90), t.feedbackRule);
 		return list;
 	});
-	// "Title – body" tips show the title bold.
+	// "Title - body" tips show the title bold.
 	let tips = $derived(
 		(
 			(<Record<string, string[]>>{
@@ -114,8 +114,8 @@
 				cobe: t.tipsCobe
 			})[data.mod.id] ?? t.tips
 		).map((tip) => {
-			const [title, ...body] = tip.split(' – ');
-			return body.length ? { title, body: body.join(' – ') } : { title: '', body: tip };
+			const [title, ...body] = tip.split(' - ');
+			return body.length ? { title, body: body.join(' - ') } : { title: '', body: tip };
 		})
 	);
 
@@ -251,7 +251,7 @@
 					<ol class="flex list-decimal flex-col gap-1.5 ps-5 text-sm leading-relaxed lg:gap-1">
 						{#each tips as tip (tip.body)}
 							<li>
-								{#if tip.title}<strong>{tip.title}</strong> –{/if}
+								{#if tip.title}<strong>{tip.title}</strong> -{/if}
 								{tip.body}
 							</li>
 						{/each}

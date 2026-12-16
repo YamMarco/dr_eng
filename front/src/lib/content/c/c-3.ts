@@ -35,11 +35,11 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "ושוב - קחו מאיתנו את הטיפ המאוד חשוב:\n\nהמטרה בבחינה היא לא לנחש איזו דעה המעריך רוצה לשמוע.\n\n**המטרה היא להביע את הדעה שלכם בצורה ברורה ולתת לה סיבות טובות.**",
+          text: "ושוב - קחו מאיתנו את הטיפ החשוב מאוד:\n\nהמטרה בבחינה היא לא לנחש איזו דעה המעריך רוצה לשמוע.\n\n**המטרה היא להביע את הדעה שלכם בצורה ברורה ולתת לה סיבות טובות.**",
         },
         {
           type: "preface",
-          text: "אז לאלה שמסתבכים ומבזבזים זמן יקר בכדי לבחור עמדה:\n\n🟢 אין באמת סיבה מיוחדת להתנגד? בחרו YES והתקדמו.\nאל תבזבזו שתי דקות לפחות על החלטה שאפשר לקבל בעשר שניות.",
+          text: "אז לאלה שמסתבכים ומבזבזים זמן יקר כדי לבחור עמדה:\n\n🟢 אין באמת סיבה מיוחדת להתנגד? בחרו YES והתקדמו.\nאל תבזבזו אפילו שתי דקות על החלטה שאפשר לקבל בעשר שניות.",
         },
       ],
       rounds: [
@@ -54,7 +54,7 @@ export const c3Lessons: LessonNode[] = [
             {
               type: "mcq",
               prompt:
-                '### \n{d:rtl}### בואו נעבור על עוד דוגמה:\n\n{d:rtl}### 🟢 שלב 1 - מבינים את השאלה\n{p:text}**Do you think teenagers should have part-time jobs?**\n{d:rtl}לא מספיק להבין רק:\n{d:rtl}**teenagers** = בני נוער\n{d:rtl}**jobs** = עבודות\n{d:rtl}צריך להבין גם:\n{d:rtl}**part-time jobs** = עבודות במשרה חלקית\n{d:rtl}כלומר, השאלה היא:\n{d:rtl}**האם לדעתכם בני נוער צריכים לעבוד במשרה חלקית?**\n{d:rtl}### 🟡 שלב 2 - לא מסתבכים\n{d:rtl}אל תבזבזו זמן על:\n{d:rtl}**"אני בעד או נגד?"**\n{d:rtl}אם אין לכם סיבה מיוחדת לבחור אחרת - לכו על **YES**.\n{d:rtl}### 🟢 שלב 3 - כותבים פתיח ברור\n{p:text}✅ **I think teenagers should have part-time jobs.**\n{d:rtl}קצר. ברור. נכון.\n{d:rtl}### ⭐ הכלל שלנו\n{d:rtl}**מבינים את כל השאלה ← בוחרים YES ← כותבים פתיח ← ממשיכים.**',
+                '{d:rtl}### בואו נעבור על עוד דוגמה:\n\n{d:rtl}### 🟢 שלב 1 - מבינים את השאלה\n{p:text}**Do you think teenagers should have part-time jobs?**\n{d:rtl}לא מספיק להבין רק:\n{d:rtl}**teenagers** = בני נוער\n{d:rtl}**jobs** = עבודות\n{d:rtl}צריך להבין גם:\n{d:rtl}**part-time jobs** = עבודות במשרה חלקית\n{d:rtl}כלומר, השאלה היא:\n{d:rtl}**האם לדעתכם בני נוער צריכים לעבוד במשרה חלקית?**\n{d:rtl}### 🟡 שלב 2 - לא מסתבכים\n{d:rtl}אל תבזבזו זמן על:\n{d:rtl}**"אני בעד או נגד?"**\n{d:rtl}אם אין לכם סיבה מיוחדת לבחור אחרת - לכו על **YES**.\n{d:rtl}### 🟢 שלב 3 - כותבים פתיח ברור\n{p:text}✅ **I think teenagers should have part-time jobs.**\n{d:rtl}קצר. ברור. נכון.\n{d:rtl}### ⭐ הכלל שלנו\n{d:rtl}**מבינים את כל השאלה ← בוחרים YES ← כותבים פתיח ← ממשיכים.**',
               options: [
                 "I think part-time jobs are an interesting topic for teenagers.",
                 "I think teenagers should have part-time jobs.",
@@ -226,7 +226,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}יש לכם עמדה ברורה!  מצוין.\n\n{d:rtl}אבל המורה רוצה גם לדעת **למה.**\n\n{d:rtl}המילה שמחברת את הדעה לסיבה היא: **because**\n{p:text}I think students should volunteer because this act teaches responsibility.\n\n{d:rtl}עמדה + because + סיבה = משפט שמרוויח נקודות.",
+          text: "{d:rtl}יש לכם עמדה ברורה! מצוין.\n\n{d:rtl}אבל המורה רוצה גם לדעת **למה.**\n\n{d:rtl}המילה שמחברת את הדעה לסיבה היא: **because**\n{p:text}I think students should volunteer because this act teaches responsibility.\n\n{d:rtl}עמדה + because + סיבה = משפט שמרוויח נקודות.",
         },
         {
           type: "preface",
@@ -435,7 +435,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}יש לכם סיבה אחת בכדי להסביר את הדעה שלכם או את הרעיון המרכזי שבחרתם.\n\n{d:rtl}אבל סיבה אחת לא תמיד מספיקה.\n\n{d:rtl}המורה רוצה לראות שיש לכם יותר מטיעון אחד.\n{d:rtl}בשביל זה יש: In addition.\n\n{p:text}In addition, volunteering looks good on a resume.\n\n{d:rtl}שימו לב - זו סיבה שנייה. שונה מהראשונה.\n{d:rtl}לא אותה מחשבה עם מילים אחרות.",
+          text: "{d:rtl}יש לכם סיבה אחת כדי להסביר את הדעה שלכם או את הרעיון המרכזי שבחרתם.\n\n{d:rtl}אבל סיבה אחת לא תמיד מספיקה.\n\n{d:rtl}המורה רוצה לראות שיש לכם יותר מטיעון אחד.\n{d:rtl}בשביל זה יש: In addition.\n\n{p:text}In addition, volunteering looks good on a resume.\n\n{d:rtl}שימו לב - זו סיבה שנייה. שונה מהראשונה.\n{d:rtl}לא אותה מחשבה עם מילים אחרות.",
         },
         {
           type: "preface",
@@ -501,7 +501,7 @@ export const c3Lessons: LessonNode[] = [
               ],
               correctIndex: 1,
               explanation:
-                "הרובריקה אומרת במפורש: מורידים נקודות כשרעיונות שלמים חוזרים על עצמם.",
+                "המחוון אומר במפורש: מורידים נקודות כשרעיונות שלמים חוזרים על עצמם.",
             },
           ],
         },
@@ -638,7 +638,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: '{d:rtl}יש לכם עמדה. יש לכם שתי סיבות. מצוין.\n\n{d:rtl}אבל סיבה בלי הסבר ודוגמאות  נשמעת חסרה ולא מספקת\n\n{p:ul}{d:ltr}**"Volunteering teaches skills."** - בסדר.\n{p:ul}{d:ltr}**"For example, students learn to work in a team and ****communicate with adults." **-  הרבה יותר טוב\n\n{p:callout}{d:rtl}**For example** = הוכחה שאתם יודעים על מה אתם מדברים.',
+          text: '{d:rtl}יש לכם עמדה. יש לכם שתי סיבות. מצוין.\n\n{d:rtl}אבל סיבה בלי הסבר ודוגמאות נשמעת חסרה ולא מספקת.\n\n{p:ul}{d:ltr}**"Volunteering teaches skills."** - בסדר.\n{p:ul}{d:ltr}**"For example, students learn to work in a team and communicate with adults."** - הרבה יותר טוב\n\n{p:callout}{d:rtl}**For example** = הוכחה שאתם יודעים על מה אתם מדברים.',
         },
         {
           type: "preface",
@@ -931,11 +931,11 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}החיבור שלנו צריכה סיום.\n\n{d:rtl}לא תשובה חדשה. לא סיבה חדשה.\n{d:rtl}פשוט משפט אחד שאומר: הנה מה שחשבתי לאורך כל החיבור.\n\n{p:text}In conclusion, I believe that volunteering should be part of every student's life.\n\n{d:rtl}קצר. ברור. סוגר.",
+          text: "{d:rtl}החיבור שלנו צריך סיום.\n\n{d:rtl}לא תשובה חדשה. לא סיבה חדשה.\n{d:rtl}פשוט משפט אחד שאומר: הנה מה שחשבתי לאורך כל החיבור.\n\n{p:text}In conclusion, I believe that volunteering should be part of every student's life.\n\n{d:rtl}קצר. ברור. סוגר.",
         },
         {
           type: "preface",
-          text: "{p:text}❌ In conclusion, volunteering is good and teaches skills and also helps society and is important for the future.\n\n{d:rtl}משפט אחד ארוך עם הכל  הוא פחות מתאים בשלב זה.\n\n{p:text}✅ In conclusion, I believe that volunteering makes teenagers better people and better citizens.\n\n{d:rtl}המשפט הזה לעומת זאת כולל רעיון אחד וזה באמת נשמע כמו סיום.",
+          text: "{p:text}❌ In conclusion, volunteering is good and teaches skills and also helps society and is important for the future.\n\n{d:rtl}משפט אחד ארוך עם הכול הוא פחות מתאים בשלב זה.\n\n{p:text}✅ In conclusion, I believe that volunteering makes teenagers better people and better citizens.\n\n{d:rtl}המשפט הזה לעומת זאת כולל רעיון אחד וזה באמת נשמע כמו סיום.",
         },
         {
           type: "summary",
@@ -1555,7 +1555,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: '{d:rtl}חבר׳ה, שאלה שמתחילה ב-**"Do you think"** היא הכי נפוצה בבגרות.\n\n{d:rtl}היא מבקשת ממכם שני דברים בלבד:\n{d:rtl}1. להגיד YES או NO\n{d:rtl}2. להסביר למה\n\n{d:rtl}זהו. לא סיפור חיים. לא הסבר על העולם.\n{d:rtl}YES/NO + סיבות.',
+          text: '{d:rtl}חבר׳ה, שאלה שמתחילה ב-**"Do you think"** היא הכי נפוצה בבגרות.\n\n{d:rtl}היא מבקשת מכם שני דברים בלבד:\n{d:rtl}1. להגיד YES או NO\n{d:rtl}2. להסביר למה\n\n{d:rtl}זהו. לא סיפור חיים. לא הסבר על העולם.\n{d:rtl}YES/NO + סיבות.',
         },
         {
           type: "preface",
@@ -1615,7 +1615,7 @@ export const c3Lessons: LessonNode[] = [
               ],
               correctIndex: 2,
               explanation:
-                "off topic = 0 על כל המטלה. לפני הכל - ודאו שאתם עונים על השאלה שנשאלה.",
+                "off topic = 0 על כל המטלה. לפני הכול - ודאו שאתם עונים על השאלה שנשאלה.",
             },
             {
               type: "mcq",
@@ -1883,7 +1883,7 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}הטעות הנפוצה ביותר בסוג הזה:\n\n{p:text}❌ There are many ways to spend a vacation. Some people travel. Others rest.\n\n{d:rtl}זה לא בחירה. זה תיאור של העולם.\n\n{p:text}{d:ltr}✅ In my opinion, the best way to spend a vacation is to travel because you discover new cultures.\n\n{d:rtl}הבדל קטן בפתיחה, הבדל גדול בציון.",
+          text: "{d:rtl}הטעות הנפוצה ביותר בסוג הזה:\n\n{p:text}❌ There are many ways to spend a vacation. Some people travel. Others rest.\n\n{d:rtl}זו לא בחירה. זה תיאור של העולם.\n\n{p:text}{d:ltr}✅ In my opinion, the best way to spend a vacation is to travel because you discover new cultures.\n\n{d:rtl}הבדל קטן בפתיחה, הבדל גדול בציון.",
         },
         {
           type: "summary",
@@ -2148,11 +2148,11 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: '{d:rtl}**🧩 סוג 3: שאלת:  "מה הייתם עושים?"**\n{d:rtl}\n*In your opinion, what should change…?*\n*What would you suggest to improve…?*\n{d:rtl}\n{d:rtl}כאן לא שואלים אתכם **אם**, וגם לא **מה אתם מעדיפים**.\n{d:rtl}\n{d:rtl}כאן אתם **היועצים**: מבקשים מכם להמציא פתרון.\n',
+          text: '{d:rtl}**🧩 סוג 3: שאלת "מה הייתם עושים?"**\n{d:rtl}\n*In your opinion, what should change…?*\n*What would you suggest to improve…?*\n{d:rtl}\n{d:rtl}כאן לא שואלים אתכם **אם**, וגם לא **מה אתם מעדיפים**.\n{d:rtl}\n{d:rtl}כאן אתם **היועצים**: מבקשים מכם להמציא פתרון.\n',
         },
         {
           type: "preface",
-          text: "{d:rtl}מה צריך בתשובה? **שני דברים**:\n{d:rtl}\n{d:rtl}💡 הצעה ספציפית: מה בדיוק כדאי לשנות?\n{d:rtl}🎯 הסבר: למה זה יעזור?\n\n{a:right}{d:rtl}דוגמה:\n{a:center}{d:rtl}*In your opinion, what should schools change to help *\n{a:center}{d:rtl}*students?*\n{a:left}{d:rtl}\n{a:left}{d:rtl}*Schools should be better*❌\n\n✅ *Schools should start at 9:00 instead of 8:00, because students will sleep more and concentrate better in class.*\n\n{d:rtl}הנוסחה:      ________ ‎ I think ___ should ___ because ",
+          text: "{d:rtl}מה צריך בתשובה? **שני דברים**:\n{d:rtl}\n{d:rtl}💡 הצעה ספציפית: מה בדיוק כדאי לשנות?\n{d:rtl}🎯 הסבר: למה זה יעזור?\n\n{a:right}{d:rtl}דוגמה:\n{a:center}{d:rtl}*In your opinion, what should schools change to help *\n{a:center}{d:rtl}*students?*\n{a:left}{d:rtl}\n{a:left}{d:rtl}*Schools should be better*❌\n\n✅ *Schools should start at 9:00 instead of 8:00, because students will sleep more and concentrate better in class.*\n\n{d:rtl}הנוסחה: I think ___ should ___ because ",
         },
         {
           type: "preface",
@@ -2566,7 +2566,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: 'ועכשיו עוברים לחלק שהרבה תלמידים קצת נלחצים ממנו:\n**הכתיבה.**\n\nאבל לפני שמתחילים, חשוב לדעת דבר אחד:\nלא צריך לכתוב אנגלית "מושלמת".\n\nצריך לדעת **לבנות תשובה נכונה, ברורה ומסודרת**.\nבחלק הזה נלמד את זה שלב אחרי שלב:\n\nאיך מתחילים, איך בונים משפטים, איך מחברים בין רעיונות, ואיך בודקים שלא שכחנו משהו חשוב.\n\n**המטרה שלנו: להפוך את הכתיבה ממשהו מלחיץ - למשהו שיש לו שיטה. אז בואו נתחיל! **',
+          text: 'ועכשיו עוברים לחלק שהרבה תלמידים קצת נלחצים ממנו:\n**הכתיבה.**\n\nאבל לפני שמתחילים, חשוב לדעת דבר אחד:\nלא צריך לכתוב אנגלית "מושלמת".\n\nצריך לדעת **לבנות תשובה נכונה, ברורה ומסודרת**.\nבחלק הזה נלמד את זה שלב אחרי שלב:\n\nאיך מתחילים, איך בונים משפטים, איך מחברים בין רעיונות, ואיך בודקים שלא שכחנו משהו חשוב.\n\n**המטרה שלנו: להפוך את הכתיבה ממשהו מלחיץ - למשהו שיש לו שיטה. אז בואו נתחיל!**',
         },
       ],
       rounds: [{ screens: [] }],

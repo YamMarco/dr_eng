@@ -155,7 +155,7 @@ export const gQuizzes: QuizNode[] = [
 						],
 						correctIndices: [1, 3],
 						partialFeedback:
-							'כמעט! אחת התשובות שבחרתם נכונה. רמז: מה שהרעיון כן מופיע במשפט שמתחיל במילה:\n"Rather, …"',
+							'כמעט! אחת התשובות שבחרתם נכונה. רמז: מה שהרעיון כן אומר מופיע במשפט שמתחיל במילה:\n"Rather, …"',
 						points: 6,
 						paragraphRef: 'IV'
 					},

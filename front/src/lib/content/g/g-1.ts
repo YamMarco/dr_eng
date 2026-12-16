@@ -275,9 +275,9 @@ export const g1Lessons: LessonNode[] = [
 					type: 'summary',
 					title: '🚦 שיטת הרמזור',
 					lines: [
-						'🔴 עוצרים - קוראים את השאלה לאט. מה בדיוק שואלים?',
-						'🟡 חושבים - יש מגנט? שם, מספר, תאריך או מילה בולטת.',
-						'🟢 מחפשים - הולכים לאזור, קוראים סביב המגנט ובודקים שזה באמת עונה על השאלה.'
+						'🔴 אדום - לא מבינים מה שואלים: עוצרים ומפרקים את השאלה.',
+						'🟡 צהוב - מבינים חלקית: מפענחים את המילה שעוצרת, ורק אז ממשיכים.',
+						'🟢 ירוק - אפשר להסביר את השאלה בעברית: מחפשים מגנט (שם, מספר, תאריך), קוראים סביבו ובודקים שזה באמת עונה על השאלה.'
 					]
 				}
 			],
@@ -286,12 +286,12 @@ export const g1Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '{d:rtl}דוגמה:\n{p:text}Why did Sarah Mitchell request a meeting with Ben Cohen?\n{d:rtl}🔴 שואלים: למה היא ביקשה פגישה.\n{d:rtl}🟡 מגנטים: Mitchell, Ben Cohen ← פסקה I.\n{d:rtl}🟢 בפסקה I: she wants Cohen to teach her how to use the new digital marketing platform.'
+							text: '{d:rtl}דוגמה:\n{p:text}Why did Sarah Mitchell request a meeting with Ben Cohen?\n{d:rtl}🟢 מבינים: למה היא ביקשה פגישה? ירוק, ממשיכים.\n{d:rtl}מגנטים: Mitchell, Ben Cohen ← פסקה I.\n{d:rtl}בפסקה I: she wants Cohen to teach her how to use the new digital marketing platform.'
 						},
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}According to Dr. Shapira, what began in the early 2010s?\n\n{d:rtl}🟡 מה המגנטים בשאלה?',
+								'{p:text}According to Dr. Shapira, what began in the early 2010s?\n\n{d:rtl}מה המגנטים בשאלה?',
 							options: ['"Dr. Shapira" + "2010s"', '"what" + "began"', '"according" + "early"'],
 							correctIndex: 0,
 							explanation:
@@ -318,7 +318,7 @@ export const g1Lessons: LessonNode[] = [
 							kicker: 'סיבוב 2',
 							level: 4,
 							title: 'שאלות בסגנון בחינה',
-							subtitle: '🔴 מה שואלים? 🟡 איזה רמז יעזור למצוא? 🟢 קראו סביב הרמז ובדקו את התשובה.'
+							subtitle: '🚦 מבינים את השאלה? רק בירוק מחפשים: מוצאים רמז, קוראים סביבו ובודקים את התשובה.'
 						},
 						{
 							type: 'passage-quiz',
@@ -675,7 +675,7 @@ export const g1Lessons: LessonNode[] = [
 										],
 										[
 											'The idea that experience flows downward',
-											'לא בדיוק. זה הרעיון הישן, והוא מופיע אחרי "this trend". refer to מחפשים לפני המילים.'
+											'לא בדיוק. זה הרעיון הישן, והוא מופיע אחרי "this trend". את מה שהמילים מפנות אליו מחפשים לפניהן.'
 										],
 										[
 											'The fast pace of technological change',
