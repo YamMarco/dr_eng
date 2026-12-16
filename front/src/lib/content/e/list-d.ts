@@ -54,7 +54,7 @@ export const listD = [
 		'artistic',
 		'adj',
 		'good at art, or connected with art',
-		'אומנותי',
+		'אמנותי',
 		'She is very **artistic** and loves to paint.'
 	),
 	w(
@@ -134,7 +134,7 @@ export const listD = [
 		'boiled',
 		'adj',
 		'cooked in very hot water',
-		'מבושל, רתוח',
+		'מבושל, מורתח',
 		'I had a **boiled** egg for breakfast.'
 	),
 	w(

@@ -165,7 +165,7 @@ export const titlesHe: Record<string, string> = {
 	'c-topic-volunteer': 'Do you think? - התנדבות',
 	'c-topic-vacation': 'What do you think? - חופשה',
 	'c-topic-school': 'What changes? - בית ספר',
-	'c-topic-cellphone': 'At what age? - פלאפונים',
+	'c-topic-cellphone': 'At what age? - טלפונים ניידים',
 	'c-a45c17de': 'כתיבה - הקדמה',
 	'c-exam-2': 'Smart Glasses That Help Blind People See',
 	'c-exam-2.description': 'מבחן תרגול מלא בסגנון בגרות - קריאה וכתיבה.',

@@ -16,6 +16,7 @@
 	import { auth } from '$lib/auth.svelte';
 	import { i18n, type Language } from '$lib/i18n/index.svelte';
 	import { themeStore, type ThemeMode } from '$lib/theme.svelte';
+	import { sounds } from '$lib/sounds.svelte';
 	import { voicePref } from '$lib/voicePref.svelte';
 	import { RATE, speakWord } from '$lib/speech';
 	import { staggerDelay } from '$lib/motion';
@@ -29,8 +30,6 @@
 
 	const selectClass =
 		'min-h-11 rounded-xl border-2 border-line bg-canvas px-3 py-2 font-semibold text-ink transition focus:border-brand';
-
-	let soundEffects = $state(true);
 
 	const languages: { value: Language; label: string }[] = [
 		{ value: 'he', label: 'עברית' },
@@ -145,7 +144,7 @@
 					<span class="block font-semibold">{i18n.dict.settings.soundEffects}</span>
 					<span class="block text-sm text-muted">{i18n.dict.settings.soundEffectsDesc}</span>
 				</span>
-				<Toggle bind:checked={soundEffects} label={i18n.dict.settings.soundEffects} />
+				<Toggle bind:checked={sounds.on} onchange={(v) => sounds.setOn(v)} label={i18n.dict.settings.soundEffects} />
 			</li>
 			<li class="flex items-center justify-between gap-4 px-5 py-4">
 				<span>

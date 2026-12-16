@@ -93,7 +93,7 @@ export const gExam1Walkthrough: Walkthrough = {
 			findNote:
 				'המשפט עם מילת המפתח אומר רק שהיא מרגישה רע. הסיבה במשפט שאחריו: convinced = בטוחה, כמעט believes.',
 			answerNote:
-				'ממשיכים את הגזע ולא פותחים משפט חדש: אחרי believes that באים her friends או she, לא I.'
+				'ממשיכים את הקטע ולא פותחים משפט חדש: אחרי believes that באים her friends או she, לא I.'
 		},
 		{
 			screen: 2,

@@ -39,7 +39,7 @@ export const cExam3Walkthrough: Walkthrough = {
 		},
 		{
 			title: 'מסמנים שלילה',
-			body: 'מילים כמו not ו-never הופכות את המשמעות. בפסקה II היא אפילו הסיפור כולו: האריה did not eat את העז.',
+			body: 'מילים כמו not ו-never הופכות את המשמעות. בפסקה II השלילה היא אפילו הסיפור כולו: האריה did not eat את העז.',
 			focus: 'all',
 			marks: [],
 			spot: { kind: 'negation', label: 'שלילה', words: ['not', 'never'] }

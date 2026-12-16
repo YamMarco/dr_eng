@@ -2,12 +2,19 @@
 // Method and authoring: .claude/skills/solve-reading-exam. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { walkthroughs } from '../src/lib/quiz/walkthrough/walkthroughs.ts';
+import { litWalkthroughs, walkthroughs } from '../src/lib/quiz/walkthrough/walkthroughs.ts';
+import { dQuizzes } from '../src/lib/quiz/d/index.ts';
+import { fQuizzes } from '../src/lib/quiz/f/index.ts';
 import { flatText as flat, spotCount } from '../src/lib/quiz/walkthrough/marks.ts';
 import { cQuizzes } from '../src/lib/quiz/c/index.ts';
 import { gQuizzes } from '../src/lib/quiz/g/index.ts';
+import { eQuizzes } from '../src/lib/quiz/e/index.ts';
 
-const quizzes = [...cQuizzes, ...gQuizzes];
+const quizzes = [...cQuizzes, ...gQuizzes, ...eQuizzes];
+
+test('every Module E exam has a guided solution', () => {
+	for (const q of eQuizzes) assert.ok(walkthroughs[q.id]?.method === 'e', q.id);
+});
 
 for (const w of Object.values(walkthroughs)) {
 	test(`walkthrough ${w.quizId} matches its exam`, () => {
@@ -69,6 +76,53 @@ for (const w of Object.values(walkthroughs)) {
 				});
 		}
 
+		// Module E Part II: one script per set, one line per definition, its clue inside the definition.
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const sets = (quiz.parts[1]?.screens ?? []) as any[];
+		if (w.vocab) {
+			assert.deepEqual(
+				w.vocab.map((v) => v.screen),
+				sets.map((_, i) => i),
+				'every vocabulary set, in exam order'
+			);
+			for (const v of w.vocab) {
+				const set = sets[v.screen];
+				if (set.type !== 'match-definitions') problems.push(`set ${v.screen}: not a matching set`);
+				if (v.defs.length !== set.definitions.length)
+					problems.push(
+						`set ${v.screen}: ${v.defs.length} lines for ${set.definitions.length} definitions`
+					);
+				v.defs.forEach((d, i) => {
+					if (!set.definitions[i]?.text.includes(d.clue))
+						problems.push(`set ${v.screen} definition ${i}: clue "${d.clue}" not in it`);
+				});
+			}
+		}
+
 		assert.deepEqual(problems, []);
+	});
+}
+
+test('every literature exam has a guided solution', () => {
+	for (const q of [...dQuizzes, ...fQuizzes]) assert.ok(litWalkthroughs[q.id], q.id);
+});
+
+for (const w of Object.values(litWalkthroughs)) {
+	test(`literature walkthrough ${w.quizId} matches its exam`, () => {
+		const quiz = [...dQuizzes, ...fQuizzes].find((q) => q.id === w.quizId);
+		assert.ok(quiz, 'exam exists');
+		const screens = quiz.parts[0].screens.filter((s) => s.type === 'writing-task');
+		assert.equal(w.questions.length, screens.length, 'one script per question');
+		w.questions.forEach((q, i) => {
+			const model = screens[i].type === 'writing-task' ? screens[i].modelAnswer : undefined;
+			assert.equal(q.build.map((b) => b.text).join(''), model, `Q${i + 1} build = model answer`);
+			assert.ok(
+				q.build.some((b) => b.role === 'answer'),
+				`Q${i + 1} has an answer piece`
+			);
+			assert.ok(q.build.filter((b) => b.role === 'detail').length >= 1, `Q${i + 1} has details`);
+			assert.ok(q.recall.length >= 2, `Q${i + 1} recalls two moments`);
+			assert.ok(q.parts.length && q.starters.length && q.trap, `Q${i + 1} complete`);
+		});
 	});
 }

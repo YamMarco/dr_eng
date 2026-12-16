@@ -60,11 +60,13 @@
 	let missed = $state<number[]>([]);
 	let lastMiss = $derived(missed.at(-1));
 
-	// Lesson mode shows the options in a fresh order each time, so "the answer
-	// is always the second one" can't be learned. `order[slot]` = the authored
-	// index shown in that slot; `picks` / `right` stay authored indices.
-	// Quiz mode keeps the authored order (an exam paper is fixed).
-	const shuffled = untrack(() => optionOrder(screen.options.length, mode === 'lesson'));
+	// Options show in a shuffled order, so "the answer is always the second one"
+	// can't be learned. `order[slot]` = the authored index shown in that slot;
+	// `picks` / `right` stay authored indices. Lessons shuffle on every mount; an
+	// exam shuffles once per sitting (the runner keeps the order on revisits).
+	const shuffled = untrack(() =>
+		answerSlot ? answerSlot.optionOrder(screen.options.length) : optionOrder(screen.options.length)
+	);
 	let order = $derived(fitOrder(shuffled, screen.options.length));
 
 	// eslint-disable-next-line no-useless-assignment

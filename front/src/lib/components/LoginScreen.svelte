@@ -59,6 +59,9 @@
 			(mode === 'signin' || mode === 'signup' || mode === 'forgot' || mode === 'sent')
 	);
 
+	/** Cloudflare has not cleared the form yet: nothing can be sent ('failed' = blocked script, Supabase decides). */
+	let waitingCaptcha = $derived(needsCaptcha && captchaStatus === 'pending');
+
 	// An expired or used email link comes back with the error in the URL. Runs once the router
 	// is ready (on first load, replaceState before that throws and crashes the page).
 	afterNavigate(() => {
@@ -147,22 +150,14 @@
 	}
 
 	async function run(action: (token?: string) => Promise<void>, onDone?: () => void) {
-		// A second tap or an autofill auto-submit while one is in flight.
-		if (busy) return;
+		// A second tap or an autofill auto-submit while one is in flight, or before Cloudflare
+		// has cleared the form (the button is disabled too; this covers Enter and autofill).
+		if (busy || waitingCaptcha) return;
 		busy = true;
 		failed = null;
 		fix = null;
 		resent = false;
-		// The widget usually solves itself within a moment; a submit meanwhile (e.g. right
-		// after the browser autofills) waits for it and then goes on by itself. Long enough
-		// for a challenge that needs a click.
-		const token = needsCaptcha ? await captcha?.getToken(20000) : undefined;
-		// Still unsolved (e.g. a challenge waiting for a click): don't spend an attempt on a doomed request.
-		if (needsCaptcha && !token && captchaStatus === 'pending') {
-			failed = t.errors.captchaPending;
-			busy = false;
-			return;
-		}
+		const token = needsCaptcha ? await captcha?.getToken(0) : undefined;
 		try {
 			await action(token);
 			onDone?.();
@@ -286,7 +281,7 @@
 							{t.wrongAddress}
 						</button>
 						{#if sentKind === 'confirm'}
-							<button type="button" class="{linkBtn} self-start" disabled={busy} onclick={resend}>
+							<button type="button" class="{linkBtn} self-start" disabled={busy || waitingCaptcha} onclick={resend}>
 								{t.resendConfirm}
 							</button>
 						{/if}
@@ -425,7 +420,7 @@
 							</div>
 						{/if}
 						{@render notices()}
-						<Button type="submit" class={span} {busy}>{busy ? t.busy : submitLabel}</Button>
+						<Button type="submit" class={span} {busy} disabled={waitingCaptcha}>{busy ? t.busy : submitLabel}</Button>
 
 						{#if mode === 'signin'}
 							<div class="flex flex-wrap justify-between gap-x-2">

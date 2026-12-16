@@ -17,7 +17,7 @@ export const cobe1Lessons: LessonNode[] = [
           screens: [
             {
               type: "preface",
-              text: "{d:rtl}### ברוכים הבאים ל-COBE\n\n{d:rtl}ה-COBE הוא מבחן דיבור במחשב: **שומעים שאלה, עונים בקול, והמחשב מקליט.**\n\n{d:rtl}**חלק א׳** - שאלות כלליות (25 נקודות)\n{d:rtl}**חלק ב׳** - שאלות על הפרוייקט הפרויקט שלכם (25 נקודות)\n{d:rtl}**חלק ג׳** - שאלות על קליפ קצר (50 נקודות)",
+              text: "{d:rtl}### ברוכים הבאים ל-COBE\n\n{d:rtl}ה-COBE הוא מבחן דיבור במחשב: **שומעים שאלה, עונים בקול, והמחשב מקליט.**\n\n{d:rtl}**חלק א׳** - שאלות כלליות (25 נקודות)\n{d:rtl}**חלק ב׳** - שאלות על הפרויקט שלכם (25 נקודות)\n{d:rtl}**חלק ג׳** - שאלות על קליפ קצר (50 נקודות)",
             },
             {
               type: "preface",
@@ -63,7 +63,7 @@ export const cobe1Lessons: LessonNode[] = [
               type: "speak",
               prompt:
                 "Tell me your first name, how old you are and how you are feeling today.",
-              tip: "{d:rtl}אלפי תמיד פותח את סט בשאלות בשאלת חימום. עונים בקצרה וברוגע.",
+              tip: "{d:rtl}אלפי פותח כל סט שאלות בשאלת חימום. עונים בקצרה וברוגע.",
               targetSeconds: 15,
               modelAnswer:
                 "My name is Noa. I'm seventeen years old, and I'm feeling a little nervous, but I'm ready.",
@@ -254,7 +254,7 @@ export const cobe1Lessons: LessonNode[] = [
               options: ["נכון", "לא נכון"],
               correctIndex: 0,
               explanation:
-                "נכון, אבל ברמת 5 יחידות שואפים כמעט בלי היסוסים ארוכים.",
+                "נכון, אבל ברמת 5 יחידות שואפים לדבר כמעט בלי היסוסים ארוכים.",
             },
             {
               type: "mcq",
@@ -754,7 +754,7 @@ export const cobe1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "### בנק המשפטים שלי 🏦\n\nמשפטים מוכנים שמתאימים כמעט לכל שאלה. הם לא תשובות בעל פה: הם עוזרים להתחיל ולחבר רעיונות.",
+              text: "### בנק המשפטים שלי 🏦\n\nמשפטים מוכנים שמתאימים כמעט לכל שאלה. הם לא תשובות לשינון: הם עוזרים להתחיל ולחבר רעיונות.",
             },
             {
               type: "steps",
@@ -798,7 +798,7 @@ export const cobe1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "### מילים: העיר ובית הספר\n\nמילים כדי לדבר על המקום שבו אתם גרים, על בית הספר ועל החברים.",
+              text: "### מילים: העיר ובית הספר\n\nמילים לדיבור על המקום שבו אתם גרים, על בית הספר ועל החברים.",
             },
             {
               type: "match-pairs",
@@ -964,7 +964,7 @@ export const cobe1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "### בנק המשפטים שלי 🏦\n\nצירופים מוכנים, לא נאומים בעל פה: הם עוזרים להתחיל, לחבר ולסיים.",
+              text: "### בנק המשפטים שלי 🏦\n\nצירופים מוכנים, לא נאומים לשינון: הם עוזרים להתחיל, לחבר ולסיים.",
             },
             {
               type: "steps",
@@ -1495,7 +1495,7 @@ export const cobe1Lessons: LessonNode[] = [
               checklist: [
                 "מי ולמה",
                 "דוגמה ספציפית",
-                "מה אני צריך לעשות כדי להיות כמוה",
+                "מה אני צריך לעשות כדי להיות כמו האדם הזה",
               ],
               part: "A",
             },

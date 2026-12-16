@@ -290,7 +290,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								},
@@ -425,7 +425,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								}
@@ -851,7 +851,7 @@ export const d1Lessons: LessonNode[] = [
 										{
 											n: 10,
 											en: 'Had worn them really about the same,',
-											he: 'בשתי הדרכים הלכו בערך אותו דבר.'
+											he: 'בשתי הדרכים הלכו בערך באותה מידה.'
 										}
 									]
 								},
@@ -1360,7 +1360,7 @@ export const d1Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה לחזור.'
+							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה כדאי לחזור.'
 						},
 						{
 							type: 'mcq',

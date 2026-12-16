@@ -737,7 +737,7 @@ export const listA = [
 		'occasional',
 		'adj',
 		'happening sometimes, but not often',
-		'מזדמן, לעתים',
+		'מזדמן, לעיתים',
 		'We have the **occasional** argument.'
 	),
 	w(
@@ -1102,7 +1102,7 @@ export const listA = [
 		'דגימה, דוגמה',
 		'The nurse took a blood **sample**.'
 	),
-	w('seldom', 'adv', 'not often; rarely', 'לעתים רחוקות', 'We **seldom** go to the cinema.'),
+	w('seldom', 'adv', 'not often; rarely', 'לעיתים רחוקות', 'We **seldom** go to the cinema.'),
 	w('sense', 'noun', 'good judgment', 'שכל ישר', 'He had the **sense** to call the police.', '-'),
 	w(
 		'set up',

@@ -79,7 +79,7 @@ test.describe('rushed and interrupted', () => {
 				'I think this is a good idea because it helps people a lot. They can walk in the street, read signs and find the bus. For example a student can read the board in class.'
 			);
 		await context.setOffline(true);
-		await page.getByRole('button', { name: 'הגש מבחן' }).click();
+		await page.getByRole('button', { name: 'הגשת המבחן' }).click();
 		await expect(page.getByRole('button', { name: 'בדיקה חוזרת' }).first()).toBeVisible({
 			timeout: 15_000
 		});

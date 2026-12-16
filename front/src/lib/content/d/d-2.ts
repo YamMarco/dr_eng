@@ -20,7 +20,7 @@ export const d2Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## מה הופך יום ליום טוב?\n{d:rtl}תחשבו על אתמול בערב, לפני השינה. איך ידעתם אם היה לכם יום טוב? אולי נהניתם, אולי קיבלתם ציון טוב, אולי פשוט נחתם.\n\n{d:rtl}השיר שנלמד עכשיו נותן תשובה אחרת לשאלה הזאת: יום טוב הוא יום שבו עשינו משהו טוב בשביל מישהו אחר - אפילו משהו קטן מאוד.\n\n{p:text}This poem asks a simple question: at the end of the day, did you do something kind for another person?'
+							text: '## מה הופך יום ליום טוב?\n{d:rtl}חשבו על אתמול בערב, לפני השינה. איך ידעתם אם היה לכם יום טוב? אולי נהניתם, אולי קיבלתם ציון טוב, אולי פשוט נחתם.\n\n{d:rtl}השיר שנלמד עכשיו נותן תשובה אחרת לשאלה הזאת: יום טוב הוא יום שבו עשינו משהו טוב בשביל מישהו אחר - אפילו משהו קטן מאוד.\n\n{p:text}This poem asks a simple question: at the end of the day, did you do something kind for another person?'
 						},
 						{
 							type: 'preface',
@@ -28,7 +28,7 @@ export const d2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '## המשורר ומילות המפתח\n### ✍️ Who wrote the poem?\n{p:text}We do not know for sure. Many books say that the writer is George Eliot, an English woman writer (1819-1880). The Ministry of Education lists the poem as "Anonymous" (the writer is unknown).\n{d:rtl}לא בטוח מי כתב את השיר. בהרבה ספרים ואתרים כתוב שהכותבת היא ג׳ורג׳ אליוט - סופרת אנגלייה מהמאה ה־19, שכתבה בשם של גבר. ברשימה של משרד החינוך השיר מופיע כ־Anonymous, כלומר כותב לא ידוע. בתשובות כדאי לכתוב פשוט: the poet או the speaker.'
+							text: '## המשורר ומילות המפתח\n### ✍️ Who wrote the poem?\n{p:text}We do not know for sure. Many books say that the writer is George Eliot, an English woman writer (1819-1880). The Ministry of Education lists the poem as "Anonymous" (the writer is unknown).\n{d:rtl}לא ברור מי כתב את השיר. בהרבה ספרים ואתרים כתוב שהכותבת היא ג׳ורג׳ אליוט - סופרת אנגלייה מהמאה ה־19, שכתבה בשם של גבר. ברשימה של משרד החינוך השיר מופיע כ־Anonymous, כלומר כותב לא ידוע. בתשובות כדאי לכתוב פשוט: the poet או the speaker.'
 						},
 						{
 							type: 'preface',
@@ -1094,7 +1094,7 @@ export const d2Lessons: LessonNode[] = [
 						{
 							type: 'writing-task',
 							prompt:
-								'{p:text}**Now you! Give two examples of how you can use the message of the poem in your own life.**\n{d:rtl}עכשיו תורכם! תנו שתי דוגמאות לאיך אתם יכולים ליישם את המסר של השיר בחיים שלכם. (40-60 מילים)',
+								'{p:text}**Now you! Give two examples of how you can use the message of the poem in your own life.**\n{d:rtl}עכשיו תורכם! תנו שתי דוגמאות לדרכים שבהן תוכלו ליישם את המסר של השיר בחיים שלכם. (40-60 מילים)',
 							wordBank: [
 								'The message of the poem is that',
 								'First, I can',
@@ -1179,7 +1179,7 @@ export const d2Lessons: LessonNode[] = [
 							],
 							correctIndex: 1,
 							explanation:
-								'{d:rtl}livelong = כל היום הארוך. ״all the livelong day״ = במשך כל היום, מהבוקר עד הערב.\n{d:rtl}📜 ראיה מהשיר:\n{p:text}"But if, through all the livelong day," (line 9)\n{p:callout}**טיפ לבגרות:** מילים ישנות? חפשו בתוכן מילה שאתם מכירים: livelong ← long.',
+								'{d:rtl}livelong = כל היום הארוך. ״all the livelong day״ = במשך כל היום, מהבוקר עד הערב.\n{d:rtl}📜 ראיה מהשיר:\n{p:text}"But if, through all the livelong day," (line 9)\n{p:callout}**טיפ לבגרות:** מילים ישנות? חפשו בתוך המילה מילה שאתם מכירים: livelong ← long.',
 							hint: '{d:rtl}long = ארוך.'
 						},
 						{
@@ -1247,7 +1247,7 @@ export const d2Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה לחזור.'
+							text: '## בדיקת שליטה\n{d:rtl}8 שאלות אחרונות. כאן אין רמזים - רק משוב בסוף כל שאלה. בסוף תקבלו ציון והמלצה על מה כדאי לחזור.'
 						},
 						{
 							type: 'mcq',

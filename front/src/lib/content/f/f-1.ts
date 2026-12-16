@@ -535,7 +535,7 @@ export const f1Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## תרשים העלילה\n{d:rtl}כל הסיפור בתשעה שלבים או פחות. שווה לחזור לפני מבחן.'
+							text: '## תרשים העלילה\n{d:rtl}כל הסיפור בתשעה שלבים. שווה לחזור לפני מבחן.'
 						},
 						{
 							type: 'steps',

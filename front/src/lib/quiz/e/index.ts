@@ -219,19 +219,19 @@ export const eQuizzes: QuizNode[] = [
 								text: 'to take part in an activity',
 								itemIndex: 4,
 								feedback:
-									'ההגדרה באנגלית משמעה: לקחת חלק בפעילות. הביטוי to participate פירושו להשתתף, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: לקחת חלק בפעילות. המילה to participate פירושה להשתתף, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to stop something from happening',
 								itemIndex: 0,
 								feedback:
-									'ההגדרה באנגלית משמעה: לעצור דבר מה לפני שהוא קורה. הביטוי to prevent פירושו למנוע, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: לעצור דבר מה לפני שהוא קורה. המילה to prevent פירושה למנוע, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to see or understand the difference between things',
 								itemIndex: 3,
 								feedback:
-									'ההגדרה באנגלית משמעה: להבחין בהבדל בין דברים. הביטוי to distinguish פירושו להבחין, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: להבחין בהבדל בין דברים. המילה to distinguish פירושה להבחין, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['למנוע', 'להמליץ', 'להגיב', 'להבחין', 'להשתתף', 'להיות ראוי'],
@@ -252,19 +252,19 @@ export const eQuizzes: QuizNode[] = [
 								text: 'a disagreement between people',
 								itemIndex: 4,
 								feedback:
-									'ההגדרה באנגלית משמעה: חילוקי דעות בין אנשים. הביטוי a dispute פירושו סכסוך, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: חילוקי דעות בין אנשים. המילה a dispute פירושה סכסוך, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'something that is more important than other things',
 								itemIndex: 2,
 								feedback:
-									'ההגדרה באנגלית משמעה: דבר שחשוב יותר מדברים אחרים. הביטוי a priority פירושו עדיפות, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: דבר שחשוב יותר מדברים אחרים. המילה a priority פירושה עדיפות, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'something that is found or learned for the first time',
 								itemIndex: 1,
 								feedback:
-									'ההגדרה באנגלית משמעה: דבר שמוצאים או לומדים בפעם הראשונה. הביטוי a discovery פירושו תגלית, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: דבר שמוצאים או לומדים בפעם הראשונה. המילה a discovery פירושה תגלית, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['תוצאה, השלכה', 'תגלית', 'עדיפות', 'אסון', 'סכסוך', 'מטרה, יעד'],
@@ -278,19 +278,19 @@ export const eQuizzes: QuizNode[] = [
 								text: 'suitable for a particular situation',
 								itemIndex: 4,
 								feedback:
-									'ההגדרה באנגלית משמעה: מתאים למצב מסוים. הביטוי appropriate פירושו מתאים, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: מתאים למצב מסוים. המילה appropriate פירושה מתאים, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'not easily seen or found',
 								itemIndex: 3,
 								feedback:
-									'ההגדרה באנגלית משמעה: נסתר, לא קל לראות או למצוא. הביטוי hidden פירושו נסתר, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: נסתר, לא קל לראות או למצוא. המילה hidden פירושה נסתר, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'able to be trusted',
 								itemIndex: 0,
 								feedback:
-									'ההגדרה באנגלית משמעה: אפשר לסמוך עליו. הביטוי reliable פירושו מהימן, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: אפשר לסמוך עליו. המילה reliable פירושה מהימן, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['מהימן', 'נדיב', 'תכוף', 'נסתר', 'מתאים', 'מזדמן'],
@@ -304,22 +304,22 @@ export const eQuizzes: QuizNode[] = [
 								text: 'not often',
 								itemIndex: 1,
 								feedback:
-									'ההגדרה באנגלית משמעה: לא הרבה פעמים. הביטוי seldom פירושו לעתים רחוקות, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: לא הרבה פעמים. המילה seldom פירושה לעיתים רחוקות, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'on purpose; not by accident',
 								itemIndex: 0,
 								feedback:
-									'ההגדרה באנגלית משמעה: בכוונה, לא במקרה. הביטוי deliberately פירושו בכוונה, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: בכוונה, לא במקרה. המילה deliberately פירושה בכוונה, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'below something else',
 								itemIndex: 5,
 								feedback:
-									'ההגדרה באנגלית משמעה: מתחת לדבר אחר. הביטוי underneath פירושו מתחת, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: מתחת לדבר אחר. המילה underneath פירושה מתחת, ולכן היא מתאימה להגדרה.'
 							}
 						],
-						itemGlosses: ['בכוונה', 'לעתים רחוקות', 'אחרת', 'חוץ מזה, בנוסף', 'לצערנו', 'מתחת'],
+						itemGlosses: ['בכוונה', 'לעיתים רחוקות', 'אחרת', 'חוץ מזה, בנוסף', 'לצערנו', 'מתחת'],
 						points: 6
 					},
 					{
@@ -337,19 +337,19 @@ export const eQuizzes: QuizNode[] = [
 								text: 'to continue doing something',
 								itemIndex: 0,
 								feedback:
-									'ההגדרה באנגלית משמעה: להמשיך לעשות דבר מה. הביטוי to keep on פירושו להמשיך (לעשות), ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: להמשיך לעשות דבר מה. הביטוי to keep on פירושו להמשיך (לעשות), ולכן הוא מתאים להגדרה.'
 							},
 							{
 								text: 'to make the amount of something smaller',
 								itemIndex: 2,
 								feedback:
-									'ההגדרה באנגלית משמעה: להקטין את הכמות של דבר מה. הביטוי to cut down פירושו לצמצם, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: להקטין את הכמות של דבר מה. הביטוי to cut down פירושו לצמצם, ולכן הוא מתאים להגדרה.'
 							},
 							{
 								text: 'to give special attention to something',
 								itemIndex: 3,
 								feedback:
-									'ההגדרה באנגלית משמעה: להקדיש תשומת לב מיוחדת לדבר מה. הביטוי to focus on פירושו להתמקד ב־, ולכן הוא מתאים להגדרה.'
+									'פירוש ההגדרה באנגלית: להקדיש תשומת לב מיוחדת לדבר מה. הביטוי to focus on פירושו להתמקד ב־, ולכן הוא מתאים להגדרה.'
 							}
 						],
 						itemGlosses: [
@@ -580,20 +580,20 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'to become smaller or less',
 								itemIndex: 2,
-								feedback: 'הביטוי **to decrease** פירושו לפחות, לרדת, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to decrease** פירושה לפחות, לרדת, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to write your name on a document',
 								itemIndex: 5,
-								feedback: 'הביטוי **to sign** פירושו לחתום, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to sign** פירושה לחתום, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to press something firmly',
 								itemIndex: 0,
-								feedback: 'הביטוי **to squeeze** פירושו לסחוט, ללחוץ, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to squeeze** פירושה לסחוט, ללחוץ, ולכן היא מתאימה להגדרה.'
 							}
 						],
-						itemGlosses: ['לסחוט, ללחוץ', 'לערער על', 'לפחות, לרדת', 'לצוד', 'להעניק', 'לחתום'],
+						itemGlosses: ['לסחוט, ללחוץ', 'לערער על', 'לפחות, לרדת', 'לצוד', 'להציג, להעניק', 'לחתום'],
 						points: 6
 					},
 					{
@@ -610,17 +610,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'a pattern or decoration',
 								itemIndex: 3,
-								feedback: 'הביטוי **a design** פירושו עיטור, דוגמה, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **a design** פירושה עיטור, דוגמה, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'teaching in a subject or skill',
 								itemIndex: 4,
-								feedback: 'הביטוי **an instruction** פירושו הוראה, הדרכה, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **an instruction** פירושה הוראה, הדרכה, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'information used for writing or study',
 								itemIndex: 1,
-								feedback: 'הביטוי **material** פירושו חומר (לימודי), ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **material** פירושה חומר (לימודי), ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: [
@@ -640,17 +640,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'strange; unusual',
 								itemIndex: 3,
-								feedback: 'הביטוי **peculiar** פירושו מוזר, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **peculiar** פירושה מוזר, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'believed or done by many people',
 								itemIndex: 4,
-								feedback: 'הביטוי **popular** פירושו רווח, נפוץ, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **popular** פירושה רווח, נפוץ, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'morally wrong',
 								itemIndex: 2,
-								feedback: 'הביטוי **immoral** פירושו לא מוסרי, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **immoral** פירושה לא מוסרי, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['רפוי, רחב', 'מוגבל', 'לא מוסרי', 'מוזר', 'רווח, נפוץ', 'מסוים'],
@@ -663,23 +663,23 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'completely or in total',
 								itemIndex: 1,
-								feedback: 'הביטוי **altogether** פירושו בסך הכול; לגמרי, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **altogether** פירושה בסך הכול; לגמרי, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to one side',
 								itemIndex: 5,
-								feedback: 'הביטוי **aside** פירושו הצידה, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **aside** פירושה הצידה, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'only just; almost not',
 								itemIndex: 0,
-								feedback: 'הביטוי **barely** פירושו בקושי, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **barely** פירושה בקושי, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: [
 							'בקושי',
 							'בסך הכול; לגמרי',
-							'בדיוק!',
+							'בדיוק',
 							'בתקווה ש-',
 							'בעדינות, קלות',
 							'הצידה'
@@ -720,7 +720,7 @@ export const eQuizzes: QuizNode[] = [
 							'להפוך ל-',
 							'לצעוד אחורה',
 							'לעשות עבודה טובה',
-							'שנגמר ל-',
+							'להיגמר (ל-)',
 							'לשבת זקוף'
 						],
 						points: 6
@@ -943,17 +943,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'not to like someone or something',
 								itemIndex: 0,
-								feedback: 'הביטוי **to dislike** פירושו לא לאהוב, לסלוד, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to dislike** פירושה לא לאהוב, לסלוד, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to follow someone quickly in order to catch them',
 								itemIndex: 4,
-								feedback: 'הביטוי **to chase** פירושו לרדוף אחרי, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to chase** פירושה לרדוף אחרי, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to work out an amount using numbers',
 								itemIndex: 2,
-								feedback: 'הביטוי **to calculate** פירושו לחשב, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to calculate** פירושה לחשב, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['לא לאהוב, לסלוד', 'לרמות', 'לחשב', 'לחקור', 'לרדוף אחרי', 'להביס'],
@@ -966,17 +966,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'one of the letters a, e, i, o, u',
 								itemIndex: 5,
-								feedback: 'הביטוי **a vowel** פירושו תנועה (אות), ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **a vowel** פירושה תנועה (אות), ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'stress caused by having too much to do',
 								itemIndex: 0,
-								feedback: 'הביטוי **pressure** פירושו לחץ, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **pressure** פירושה לחץ, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'something bought for less than its usual price',
 								itemIndex: 3,
-								feedback: 'הביטוי **a bargain** פירושו מציאה, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **a bargain** פירושה מציאה, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['לחץ', 'כוכב לכת', 'חבר מושבעים', 'מציאה', 'כיכר לחם', 'תנועה (אות)'],
@@ -989,17 +989,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'first; at the beginning',
 								itemIndex: 2,
-								feedback: 'הביטוי **initial** פירושו ראשוני, התחלתי, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **initial** פירושה ראשוני, התחלתי, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'exact and clear; a particular one',
 								itemIndex: 3,
-								feedback: 'הביטוי **specific** פירושו ספציפי, מסוים, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **specific** פירושה ספציפי, מסוים, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'from an earlier time',
 								itemIndex: 4,
-								feedback: 'הביטוי **former** פירושו לשעבר, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **former** פירושה לשעבר, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: [
@@ -1019,22 +1019,22 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'in spite of that; still',
 								itemIndex: 5,
-								feedback: 'הביטוי **nevertheless** פירושו למרות זאת, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **nevertheless** פירושה למרות זאת, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'inside a building',
 								itemIndex: 0,
-								feedback: 'הביטוי **indoors** פירושו בפנים, בבית, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **indoors** פירושה בפנים, בבית, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'basically; in the most important ways',
 								itemIndex: 2,
-								feedback: 'הביטוי **essentially** פירושו ביסודו, בעיקרון, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **essentially** פירושה ביסודו, בעיקרון, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: [
 							'בפנים, בבית',
-							'מפגר, מאחור',
+							'מאחר, נשאר מאחור',
 							'ביסודו, בעיקרון',
 							'כמובן, באופן טבעי',
 							'בכל מקום ש-',
@@ -1205,6 +1205,18 @@ export const eQuizzes: QuizNode[] = [
 						paragraphRef: 'II'
 					},
 					{
+						type: 'writing-task',
+						prompt:
+							'In line 21, the writer mentions "limited money and resources." What must students do with them in the game? COMPLETE THE SENTENCE.\n\nThey must ____________.',
+						modelAnswer: 'design a small town',
+						explanation:
+							'השורה ממשיכה משפט שהתחיל בשורה 20.\n"students might play a game in which they must design a small town with limited money and resources."\n\nמילות מפתח בשאלה: line 21; limited money and resources\nמילות מפתח בטקסט: they must design\n\nטיפ: שאלה על שורה אחת? קוראים את כל המשפט שהשורה שייכת לו, גם אם הוא מתחיל בשורה הקודמת.',
+						gradingNotes:
+							'Expected: design / build a small town (with them). Evidence (lines 20-21): "they must design a small town with limited money and resources." The answer continues "They must", so a base verb follows.',
+						points: 8,
+						paragraphRef: 'III'
+					},
+					{
 						type: 'mcq',
 						prompt:
 							'Why does the teacher ask students to explain their choices after the town-building game?',
@@ -1221,18 +1233,6 @@ export const eQuizzes: QuizNode[] = [
 						explanation:
 							'מילות מפתח בשאלה: Why; explain their choices\nמילות מפתח בטקסט: The discussion is important: it helps\n\nטיפ: נקודתיים (:) אחרי משפט מובילות להסבר שלו.',
 						points: 7,
-						paragraphRef: 'III'
-					},
-					{
-						type: 'writing-task',
-						prompt:
-							'In line 21, the writer mentions "limited money and resources." What must students do with them in the game? COMPLETE THE SENTENCE.\n\nThey must ____________.',
-						modelAnswer: 'design a small town',
-						explanation:
-							'השורה ממשיכה משפט שהתחיל בשורה 20.\n"students might play a game in which they must design a small town with limited money and resources."\n\nמילות מפתח בשאלה: line 21; limited money and resources\nמילות מפתח בטקסט: they must design\n\nטיפ: שאלה על שורה אחת? קוראים את כל המשפט שהשורה שייכת לו, גם אם הוא מתחיל בשורה הקודמת.',
-						gradingNotes:
-							'Expected: design / build a small town (with them). Evidence (lines 20-21): "they must design a small town with limited money and resources." The answer continues "They must", so a base verb follows.',
-						points: 8,
 						paragraphRef: 'III'
 					},
 					{
@@ -1292,17 +1292,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'to put something in the ground and cover it',
 								itemIndex: 1,
-								feedback: 'הביטוי **to bury** פירושו לקבור, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to bury** פירושה לקבור, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to use rude words',
 								itemIndex: 0,
-								feedback: 'הביטוי **to swear** פירושו לקלל, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to swear** פירושה לקלל, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'to ask someone questions, often officially',
 								itemIndex: 3,
-								feedback: 'הביטוי **to question** פירושו לחקור, לתשאל, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **to question** פירושה לחקור, לתשאל, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: [
@@ -1322,17 +1322,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'the spirit of a dead person',
 								itemIndex: 5,
-								feedback: 'הביטוי **a ghost** פירושו רוח רפאים, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **a ghost** פירושה רוח רפאים, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'a sign that shows a direction',
 								itemIndex: 2,
-								feedback: 'הביטוי **an arrow** פירושו חץ, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **an arrow** פירושה חץ, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'a device that controls the flow of water',
 								itemIndex: 1,
-								feedback: 'הביטוי **a tap** פירושו ברז, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **a tap** פירושה ברז, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['תעודה', 'ברז', 'חץ', 'הרצאה', 'מוסר השכל', 'רוח רפאים'],
@@ -1345,17 +1345,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'causing pain',
 								itemIndex: 1,
-								feedback: 'הביטוי **painful** פירושו כואב, מכאיב, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **painful** פירושה כואב, מכאיב, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'unable to hear',
 								itemIndex: 0,
-								feedback: 'הביטוי **deaf** פירושו חירש, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **deaf** פירושה חירש, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'later than planned',
 								itemIndex: 5,
-								feedback: 'הביטוי **delayed** פירושו מעוכב, מאחר, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **delayed** פירושה מעוכב, מאחר, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['חירש', 'כואב, מכאיב', 'שיכור', 'תלול', 'חלק', 'מעוכב, מאחר'],
@@ -1368,17 +1368,17 @@ export const eQuizzes: QuizNode[] = [
 							{
 								text: 'in every case; always',
 								itemIndex: 4,
-								feedback: 'הביטוי **necessarily** פירושו בהכרח, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **necessarily** פירושה בהכרח, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'soon',
 								itemIndex: 2,
-								feedback: 'הביטוי **shortly** פירושו בקרוב, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **shortly** פירושה בקרוב, ולכן היא מתאימה להגדרה.'
 							},
 							{
 								text: 'at or to a small height or level',
 								itemIndex: 1,
-								feedback: 'הביטוי **low** פירושו נמוך, ולכן הוא מתאים להגדרה.'
+								feedback: 'המילה **low** פירושה נמוך, ולכן היא מתאימה להגדרה.'
 							}
 						],
 						itemGlosses: ['בפנים, בלב', 'נמוך', 'בקרוב', 'אוטומטית', 'בהכרח', 'באופן אישי'],

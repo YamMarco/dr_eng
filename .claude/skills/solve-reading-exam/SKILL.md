@@ -1,6 +1,6 @@
 ---
 name: solve-reading-exam
-description: Solve a Module C or G reading exam the way the app teaches it (skim, then understand / key word / prove / answer per question) and write its guided-solution script. Use when writing or checking a walkthrough under front/src/lib/quiz/walkthrough/, when asked to "solve" a C or G exam, or when explaining the reading method. Not for COBE, Module E, or the writing parts.
+description: Solve a Module C, G or E reading exam the way the app teaches it (C/G - skim, then understand / key word / prove / answer; E - question type first, plus its vocabulary part) and write its guided-solution script. Use when writing or checking a walkthrough under front/src/lib/quiz/walkthrough/, when asked to "solve" a C, G or E exam, or when explaining the reading method. Not for COBE, literature or the writing parts.
 ---
 
 # Solving a C / G reading exam
@@ -92,3 +92,13 @@ One file per exam: `front/src/lib/quiz/walkthrough/<exam-id>.ts`, typed `Walkthr
 2. Compare your solved answers with the exam's key. List every mismatch, ambiguous question, or
    key whose proof isn't in the text - report them, don't edit the exam.
 3. `npx svelte-check`, then screenshot one phone and one desktop step of the new exam.
+
+## Module E (different method - read `front/src/lib/content/e/e-1.ts` first)
+
+E is not C/G relabelled. Script: `method: 'e'`, `scan: eOpening('<title in one Hebrew line>')`, nine questions, and `vocab` for Part II.
+- **No skim marking, no traffic light.** E starts from the question. `blockers` are only words that may stop the student.
+- **Step 1 = question type** (`asks`): שאלת נושא, מסקנה משורות, הפניה, משותף, מה לומדים על X, סיבה / דרך / פעולה, plus `· Give ONE` when asked.
+- **Step 2 = where to look** (`magnetNote`): topic -> no key word, read the whole paragraph; lines -> only those lines, said as a place ("סוף פסקה III"); refers -> the sentence before; search -> question word says what to find, a content word from the question finds it (the text may use a synonym: say which).
+- **Step 3**: for a topic question, give the paragraph a 3-4 word name in `findNote`; evidence = the sentences that carry it.
+- **Step 4**: topic -> the 3 traps (true detail, another paragraph's topic, wrong question word). Completion -> the verb form after the opening (By + ing; to / must / can / might + base verb; may be + past participle); the dialog shows opening + answer together. Give ONE / several correct answers -> list them all in `answer`.
+- **Vocabulary** (`vocab`, one entry per set, `defs` in the exam's definition order): `note` = what the six words share (word class) and what to notice; per definition `clue` (its core words, exact text), `he` (the definition in Hebrew = the word's meaning), `trap` only for a real near-miss (look-alike or close meaning).

@@ -18,7 +18,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: '{d:rtl}בקבוצת הוואטסאפ של האנגלית יש כבר מאות הודעות, ואז תמיד מגיע החבר ששואל: **"נו, מתי הבחינה? ומה החומר?"**\n{d:rtl}**מ**ה אתם עושים? גוללים 500 הודעות מההתחלה?\n\n{d:rtl}ברור שלא. אז מה כן?',
+          text: '{d:rtl}בקבוצת הוואטסאפ של האנגלית יש כבר מאות הודעות, ואז תמיד מגיע החבר ששואל: **"נו, מתי הבחינה? ומה החומר?"**\n{d:rtl}מה אתם עושים? גוללים 500 הודעות מההתחלה?\n\n{d:rtl}ברור שלא. אז מה כן?',
         },
         {
           type: "preface",
@@ -34,7 +34,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "אבל בפועל,** הרבה תלמידים** נופלים לאחת משתי טעויות.\n\n**הקבוצה הראשונה** מתחילה לקרוא את הטקסט מהמילה הראשונה ומנסה להבין ולזכור הכול.\n\nמה קורה? עומס. לחץ. בלאקאוט.\n\nאחרי הרבה זמן הם עדיין בתוך הטקסט, והזמן לשאלות ולכתיבה מתחיל להיגמר.",
+          text: "אבל בפועל, **הרבה תלמידים** נופלים לאחת משתי טעויות.\n\n**הקבוצה הראשונה** מתחילה לקרוא את הטקסט מהמילה הראשונה ומנסה להבין ולזכור הכול.\n\nמה קורה? עומס. לחץ. בלאקאוט.\n\nאחרי הרבה זמן הם עדיין בתוך הטקסט, והזמן לשאלות ולכתיבה מתחיל להיגמר.",
         },
         {
           type: "preface",
@@ -52,7 +52,7 @@ export const c1Lessons: LessonNode[] = [
           type: "summary",
           title: "  צריך להפנים שני עקרונות  ",
           lines: [
-            "1 · הטקסט שם: התשובה כתובה בתוכו. ועל מנת לעשות זאת לא צריך אנגלית מושלמת.",
+            "1 · הטקסט שם: התשובה כתובה בתוכו, וכדי למצוא אותה לא צריך אנגלית מושלמת.",
             "2 · מה זאת אומרת? פשוט מאוד לא צריך לקרוא ולהבין הכל - רק למצוא את מה שהשאלה מבקשת תוך כדי הבנת הרעיון המרכזי של הטקסט.",
           ],
         },
@@ -62,7 +62,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "כבר הבנו שהפסקה מדברת על **elephants**, לכן אין צורך לחפש שוב רק את המילה הזאת.\n\nעכשיו מסתכלים על שתי מילים חשובות:\n**where** = איזה מידע צריך למצוא? ← **מקום**\n**live** = מה צריך למצוא על הפילים? ← **איפה הם חיים**",
+          text: "כבר הבנו שהפסקה מדברת על **elephants**, ולכן אין טעם לחפש את המילה הזאת לבד.\n\nעכשיו מסתכלים על שתי מילים חשובות:\n**where** = איזה מידע צריך למצוא? ← **מקום**\n**live** = מה צריך למצוא על הפילים? ← **איפה הם חיים**",
         },
         {
           type: "preface",
@@ -154,7 +154,7 @@ export const c1Lessons: LessonNode[] = [
               kicker: "סיבוב 3",
               level: 1,
               title: "חזרה על המושגים",
-              subtitle: "קל, בלי לחץ.\n📌 זכור: אני מחפש, לא קורא.",
+              subtitle: "קל, בלי לחץ.\n📌 זכרו: אני מחפש, לא קורא.",
             },
             {
               type: "mcq",
@@ -183,7 +183,7 @@ export const c1Lessons: LessonNode[] = [
               kicker: "סיבוב 4",
               level: 2,
               title: "עם טקסטים אמיתיים",
-              subtitle: "כמו בקורס.",
+              subtitle: "כמו בבחינה.",
             },
             {
               type: "mcq",
@@ -557,15 +557,15 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "למה זה כל כך חשוב?\n\nכשאתם יודעים את הנושא, אתם הרבה יותר רגועים. אתם לא מרגישים שכל הטקסט הוא אוסף של מילים לא מוכרות.\nלמשל: אם הבנתם שהטקסט עוסק ב-**trees**, ואתם רואים forest / plant / environment - גם בלי להכיר כל מילה, המוח כבר מבין את הכיוון. יש פה חידוש מסויים או פיתרון לבעיה.\n\n**הכותרת + הפסקה הראשונה = מפת הדרכים שלכם.**",
+          text: "למה זה כל כך חשוב?\n\nכשאתם יודעים את הנושא, אתם הרבה יותר רגועים. אתם לא מרגישים שכל הטקסט הוא אוסף של מילים לא מוכרות.\nלמשל: אם הבנתם שהטקסט עוסק ב-**trees**, ואתם רואים forest / plant / environment - גם בלי להכיר כל מילה, המוח כבר מבין את הכיוון. יש פה חידוש מסוים או פתרון לבעיה.\n\n**הכותרת + הפסקה הראשונה = מפת הדרכים שלכם.**",
         },
         {
           type: "preface",
-          text: "{d:rtl}אבל רגע... **טעות נפוצה** של תלמידים בשאלות הינה: הם קוראים שאלה ו**לא ממש מבינים אותה,** ובכל זאת הם ישר מתחילים לחפש תשובה בטקסט.\n\n{d:rtl}לפני שאתם מחפשים תשובה, בודקים דבר אחד:\n{d:rtl}\n{d:rtl}**האם אני באמת מבין את השאלה? **",
+          text: "{d:rtl}אבל רגע... **טעות נפוצה** של תלמידים בשאלות הינה: הם קוראים שאלה ו**לא ממש מבינים אותה,** ובכל זאת הם ישר מתחילים לחפש תשובה בטקסט.\n\n{d:rtl}לפני שאתם מחפשים תשובה, בודקים דבר אחד:\n{d:rtl}\n{d:rtl}**האם אני באמת מבין את השאלה?**",
         },
         {
           type: "preface",
-          text: '{d:rtl}בכדי להבין את זה יותר טוב, הנה סיטואציה  שקורת כמעט בכל מבחן:\n\n{d:rtl}תלמיד מגיע לשאלה 3 ומרים יד.\n{d:rtl}אני, המורה, שואל: **"מה הבעיה?"**\n{d:rtl}והוא אומר: **"אני לא מוצא את התשובה."**\n{d:rtl}אני שואל: **"אתה מבין מה השאלה מבקשת?"**\n{d:rtl}והתשובה היא: **"כן... נראה לי."**\n{d:rtl}אז אני תמיד עונה:\n{d:rtl}**"תסביר לי בעברית מה אתה צריך למצוא."**\n{d:rtl}\n{d:rtl}**הוא לא יודע להסביר** ומתברר שהבעיה היא בכלל לא בטקסט.\n{d:rtl}הוא עדיין לא הבין את השאלה.\n{d:rtl}לכן הכלל שלנו פשוט: **אם אתם לא יודעים להסביר בעברית מה השאלה רוצה - עדיין לא מתחילים לחפש את התשובה.**',
+          text: '{d:rtl}כדי להבין את זה יותר טוב, הנה סיטואציה שקורית כמעט בכל מבחן:\n\n{d:rtl}תלמיד מגיע לשאלה 3 ומרים יד.\n{d:rtl}אני, המורה, שואל: **"מה הבעיה?"**\n{d:rtl}והוא אומר: **"אני לא מוצא את התשובה."**\n{d:rtl}אני שואל: **"אתה מבין מה השאלה מבקשת?"**\n{d:rtl}והתשובה היא: **"כן... נראה לי."**\n{d:rtl}אז אני תמיד עונה:\n{d:rtl}**"תסביר לי בעברית מה אתה צריך למצוא."**\n{d:rtl}\n{d:rtl}**הוא לא יודע להסביר** ומתברר שהבעיה היא בכלל לא בטקסט.\n{d:rtl}הוא עדיין לא הבין את השאלה.\n{d:rtl}לכן הכלל שלנו פשוט: **אם אתם לא יודעים להסביר בעברית מה השאלה רוצה - עדיין לא מתחילים לחפש את התשובה.**',
         },
         {
           type: "preface",
@@ -585,7 +585,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}במקרים כמו בשאלון הזה שהשימוש במילון** לא מותר**  ועדיין לא יודעים את המשמעות של כל מילה בשאלה אפשר ללכת לפי השלבים שנפרט בהמשך. \n{d:rtl}",
+          text: "{d:rtl}לא יודעים את המשמעות של כל מילה בשאלה? לא מנחשים. אפשר ללכת לפי השלבים שנפרט בהמשך.\n{d:rtl}",
         },
         {
           type: "preface",
@@ -609,7 +609,7 @@ export const c1Lessons: LessonNode[] = [
           steps: [
             "**Read the title** - מה הנושא?",
             "**Read the first paragraph** - מה הכיוון של הטקסט?",
-            "עוברים לשאלה ובודקים רמזור: \n🔴 לא מבין - עוצר ומפרק.\n🟡 מבין חלקית - מפרק את השאלה.\n🟢 מבין - ממשיך.",
+            "עוברים לשאלה ובודקים רמזור: \n🔴 לא מבין - עוצר ומפרק.\n🟡 מבין חלקית - מפענח את המילה שעוצרת.\n🟢 מבין - ממשיך.",
             "רק אחרי שהרמזור ירוק - מחפשים את התשובה בטקסט.",
           ],
         },
@@ -997,11 +997,11 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: 'השאלה:\n{p:text}**According to Dr. Diallo, why do most trees die?**\n\nקודם בודקים: האם אני מבין מה רוצים ממני?\n\n**According to Dr. Diallo** = לפי ד"ר דיאלו\n**why** = למה / מה הסיבה\n**most trees die** = רוב העצים מתים',
+          text: 'השאלה:\n{p:text}**According to Dr. Diallo, why do most trees die?**\n\nקודם בודקים: האם אני מבין מה רוצים ממני?\n\n**According to Dr. Diallo** = לפי ד״ר דיאלו\n**why** = למה / מה הסיבה\n**most trees die** = רוב העצים מתים',
         },
         {
           type: "preface",
-          text: '{d:rtl}עכשיו אני יכול להסביר את השאלה בעברית:\n{d:rtl}\n{d:rtl}**לפי ד"ר דיאלו, למה רוב העצים מתים?**\n\n{d:rtl}🟢 **ירוק - השאלה ברורה.**',
+          text: '{d:rtl}עכשיו אני יכול להסביר את השאלה בעברית:\n{d:rtl}\n{d:rtl}**לפי ד״ר דיאלו, למה רוב העצים מתים?**\n\n{d:rtl}🟢 **ירוק - השאלה ברורה.**',
         },
         {
           type: "preface",
@@ -1442,7 +1442,7 @@ export const c1Lessons: LessonNode[] = [
             {
               type: "mark-all",
               instruction: "סמנו כל מספר וכל שם פרטי במשפט.",
-              text: 'לפי ד"ר רונית כהן, 30% מהתלמידים בחיפה ישנים פחות מ-7 שעות.',
+              text: 'לפי ד״ר רונית כהן, 30% מהתלמידים בחיפה ישנים פחות מ-7 שעות.',
               dir: "rtl",
               correctIndices: [],
               categories: [
@@ -1668,7 +1668,7 @@ export const c1Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "עכשיו שהבנו איך למצוא את המילים, נבין איך להשתמש בהן לטובתנו",
+          text: "עכשיו אחרי שהבנו איך למצוא את המילים, נבין איך להשתמש בהן לטובתנו",
         },
         {
           type: "summary",
@@ -1691,7 +1691,7 @@ export const c1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "{d:rtl}מספר או שם בשאלה הם** Eye Catchers**: הם אומרים לכם לאן ללכת בטקסט.",
+              text: "{d:rtl}מספר או שם בשאלה הם **Eye Catchers**: הם אומרים לכם לאן ללכת בטקסט.",
             },
             {
               type: "mcq",
@@ -1957,7 +1957,7 @@ export const c1Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "המילה הכי מסוכנת בבחינה:\n\nNOT\n\n90% מהתלמידים שרואים NOT בשאלה עונים על השאלה ההפוכה. הם מחפשים מה נכון - במקום מה לא נכון.\nNOT משנה את כל השאלה.",
+          text: "המילה הכי מסוכנת בבחינה:\n\nNOT\n\nהרבה תלמידים שרואים NOT בשאלה עונים על השאלה ההפוכה. הם מחפשים מה נכון - במקום מה לא נכון.\nNOT משנה את כל השאלה.",
         },
         {
           type: "summary",
@@ -1970,7 +1970,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "WATCH IT\n\nהשאלה: Which of the following is NOT mentioned in the text?\n\ni) 30% of adults cannot swim → מוזכר, פסקה I ✓\nii) Adults become stronger swimmers → מוזכר, פסקה II ✓\niii) The cost of adult swimming classes ← לא מוזכר בכלל ✗\n\nהתשובה: iii. המחיר לא מוזכר.",
+          text: "WATCH IT\n\nהשאלה: Which of the following is NOT mentioned in the text?\n\ni) 30% of adults cannot swim → מוזכר, פסקה I ✓\nii) Adults become stronger swimmers → מוזכר, פסקה II ✓\niii) The cost of adult swimming classes → לא מוזכר בכלל ✗\n\nהתשובה: iii. המחיר לא מוזכר.",
         },
       ],
       rounds: [
@@ -2216,7 +2216,7 @@ export const c1Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "עכשיו שהבנו איך למצוא את המילים, נבין איך להשתמש בהן לטובתנו",
+          text: "עכשיו אחרי שהבנו איך למצוא את המילים, נבין איך להשתמש בהן לטובתנו",
         },
         {
           type: "summary",
@@ -2358,7 +2358,7 @@ export const c1Lessons: LessonNode[] = [
             {
               type: "summary",
               title: "ONE SENTENCE",
-              lines: ['"ראיתי NOT? אני ציד - מחפש מה לא נכון."'],
+              lines: ['"ראיתי NOT? אני צייד - מחפש מה לא נכון."'],
             },
           ],
         },
@@ -2829,7 +2829,7 @@ export const c1Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "עכשיו שלמדנו לזהות כמו צלפים את המילים שלנו, נבין איך להשתמש בהן במבחן לטובתנו",
+          text: "עכשיו אחרי שלמדנו לזהות כמו צלפים את המילים שלנו, נבין איך להשתמש בהן במבחן לטובתנו",
         },
         {
           type: "summary",
@@ -3396,10 +3396,10 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "summary",
-          title: '{d:rtl}יש לנו 4 צעדים בסה"כ',
+          title: '{d:rtl}יש לנו 4 צעדים בסה״כ',
           lines: [
             "1 · קראו את כל 4 האפשרויות לפני שחוזרים לטקסט.",
-            "{d:rtl}2 · חצו  או סמנו ב-X כל אפשרות שסותרת את הטקסט/ נכונה אבל לא קשורה לשאלה.",
+            "{d:rtl}2 · חצו (או סמנו ב-X) כל אפשרות שסותרת את הטקסט, או שנכונה אבל לא קשורה לשאלה.",
             "3 · חזרו לטקסט ומצאו הוכחה בפסקה הנכונה.",
             "4 · ענו - תשובה אחת בלבד.",
           ],
@@ -3416,18 +3416,6 @@ export const c1Lessons: LessonNode[] = [
         {
           type: "preface",
           text: '{d:rtl}כלל זהב ל-"What do we learn from paragraph X?"\n\n{d:rtl}לכו רק לפסקה X. אל תקראו פסקאות אחרות.\n{d:rtl}השאלה מגבילה אתכם לפסקה אחת. כל מידע מפסקה אחרת = שגוי, גם אם הוא נכון בטקסט.\n\n{d:rtl}⚠️ אין לכם הוכחה בפסקה הנכונה? אל תענו. חזרו לטקסט.\n{d:rtl}🚦 ולפני שעונים - בדקו רמזור. רק ירוק = עונים.',
-        },
-        {
-          type: "summary",
-          title: "",
-          lines: [
-            "✅ **קיבלו עיצוב:** משפטים באנגלית, ציטוטים, דוגמאות ❌/✅, פתיחי משפט, כותרות קטעים",
-            "⏭️ **דולגו - תוויות ממשק:** PRACTICE · Round 1, WATCH IT",
-            "⏭️ **דולגו - רשימות מילים:** cause · affect · require",
-            "⏭️ **דולגו - ביטויים קצרים:** started a project, plant one billion trees",
-            "⏭️ **דולגו - תווית ושאלה באותה שורה:** WATCH IT - How did the area change…",
-            '❓ **להחלטה:** שורות בעברית עם ציטוט באנגלית באמצע, למשל: התלמיד קרא "Many people cannot swim."',
-          ],
         },
       ],
       rounds: [
@@ -3746,10 +3734,10 @@ export const c1Lessons: LessonNode[] = [
           title: "מה מחפשים לפי מילת השאלה",
           lines: [
             'Why? → because / since / as a result / therefore → עונים "Because…"',
-            "When? ← שנה, תאריך, תקופה (in 2019, ago) ← הזמן מהטקסט",
+            "When? → שנה, תאריך, תקופה (in 2019, ago) → הזמן מהטקסט",
             'How? → by / through / using + פעולה → "By…"',
-            "Where? ← שם מקום, in / at / on ← המקום מהטקסט",
-            "What? ← המשפט שמתאר את הנושא ← מעתיקים את המשפט",
+            "Where? → שם מקום, in / at / on → המקום מהטקסט",
+            "What? → המשפט שמתאר את הנושא → מעתיקים את המשפט",
           ],
         },
         {
@@ -4026,7 +4014,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "\n---\n🟩 סוג ב׳: מטרה ← מה רצו להשיג?\n*They brought goats in order to ___*\n🔎 מחפשים בטקסט: to / in order to / so that✏️ משלימים בפועל: *in order to eat the plants.*\n\n---\n💡 איך לזכור?\nbecause 🔙 מסתכלים אחורה: מה גרם לזה?in order to 🔜 מסתכלים קדימה: מה רצו שיקרה?",
+          text: "\n---\n🟩 סוג ב׳: מטרה ← מה רצו להשיג?\n*They brought goats in order to ___*\n🔎 מחפשים בטקסט: to / in order to / so that\n✏️ משלימים בפועל: *in order to eat the plants.*\n\n---\n💡 איך לזכור?\nbecause 🔙 מסתכלים אחורה: מה גרם לזה?\nin order to 🔜 מסתכלים קדימה: מה רצו שיקרה?",
         },
         {
           type: "summary",
@@ -4053,7 +4041,7 @@ export const c1Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}🟩 In order to ___ ← שאלה על מטרה (בשביל מה עשו את זה?)\n{d:rtl}\n{d:rtl}מחפשים בטקסט: so that / to / in order to\n{d:rtl}\n{d:rtl}📖 בטקסט: *They removed the goats so that the plants could grow.*✏️ \n{d:rtl}\n{d:rtl}תשובה: *In order to let the plants grow back.*\n{d:rtl}⚠️ שימו לב: אחרי In order to בא פועל בצורת בסיס (*let, help, save*).",
+          text: "{d:rtl}🟩 In order to ___ ← שאלה על מטרה (בשביל מה עשו את זה?)\n{d:rtl}\n{d:rtl}מחפשים בטקסט: so that / to / in order to\n{d:rtl}\n{d:rtl}📖 בטקסט: *They removed the goats so that the plants could grow.*\n{d:rtl}\n{d:rtl}תשובה: *In order to let the plants grow back.*\n{d:rtl}⚠️ שימו לב: אחרי In order to בא פועל בצורת בסיס (*let, help, save*).",
         },
         {
           type: "preface",
@@ -4147,7 +4135,7 @@ export const c1Lessons: LessonNode[] = [
           screens: [
             {
               type: "preface",
-              text: "{d:rtl}דקדוק בתשובות קריאה:\n{d:rtl}\n{d:rtl}**לא מורידים **נקודות על שגיאות דקדוק קלות בחלק א׳. מה שחשוב הוא המידע הנכון מהטקסט.",
+              text: "{d:rtl}דקדוק בתשובות קריאה:\n{d:rtl}\n{d:rtl}**לא מורידים** נקודות על שגיאות דקדוק קלות בחלק א׳. מה שחשוב הוא המידע הנכון מהטקסט.",
             },
             {
               type: "preface",
@@ -4706,7 +4694,7 @@ export const c1Lessons: LessonNode[] = [
               level: 4,
               title: "רמת בחינה",
               subtitle:
-                "טקסט חדש, אותם ארבעה סוגי שאלות: בחירה מרובה, NOT, תשובה קצרה, השלמת משפט ושתי תשובות.\nבשאלות הכתובות מקלידים בעצמכם - מילה אחת לא מספיקה, כותבים משפט מהטקסט.",
+                "טקסט חדש, אותם סוגי שאלות: בחירה מרובה, NOT, תשובה קצרה, השלמת משפט ושתי תשובות.\nבשאלות הכתובות מקלידים בעצמכם - מילה אחת לא מספיקה, כותבים משפט מהטקסט.",
             },
             {
               type: "passage-mcq",
@@ -4811,7 +4799,7 @@ export const c1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "{d:rtl}however / but מסמנים** פנייה** בטקסט. בדרך כלל אחריהם מגיעה הנקודה של הכותב - אבל לזכור שתמיד עונים על מה שהשאלה שואלת.",
+              text: "{d:rtl}however / but מסמנים **פנייה** בטקסט. בדרך כלל אחריהם מגיעה הנקודה של הכותב - אבל זכרו שתמיד עונים על מה שהשאלה שואלת.",
             },
             {
               type: "mcq",
@@ -4828,7 +4816,7 @@ export const c1Lessons: LessonNode[] = [
             },
             {
               type: "preface",
-              text: "הנקודה של הכותב: **אף פעם לא מאוחר מדי ללמוד לשחות.** גם מי שלא יודע לשחות היום, ואפילו מבוגר, עדיין יכול ללמוד.\n\n**איך יודעים?** המילה **However** מסמנת ניגוד. מה שבא אחריה הוא בדרך כלל המסר החשוב:\n\n**לפני However:** הבעיה, הרבה אנשים לא יודעים לשחות.\n**אחרי However:** המסר, זה לא סוף פלוגה, אפשר ללמוד בכל גיל.\n\n**טיפ:** כשרואים *However / But / Although*, כדאי לשים לב במיוחד למה שבא אחרי המילה.",
+              text: "הנקודה של הכותב: **אף פעם לא מאוחר מדי ללמוד לשחות.** גם מי שלא יודע לשחות היום, ואפילו מבוגר, עדיין יכול ללמוד.\n\n**איך יודעים?** המילה **However** מסמנת ניגוד. מה שבא אחריה הוא בדרך כלל המסר החשוב:\n\n**לפני However:** הבעיה - הרבה אנשים לא יודעים לשחות.\n**אחרי However:** המסר - זה לא סוף העולם, אפשר ללמוד בכל גיל.\n\n**טיפ:** כשרואים *However / But / Although*, כדאי לשים לב במיוחד למה שבא אחרי המילה.",
             },
             {
               type: "mcq",
@@ -4896,7 +4884,7 @@ export const c1Lessons: LessonNode[] = [
             {
               type: "self-check",
               text: "I  Every year, forests around the world are destroyed by fire, farming, and pollution. However, there is good news. In 2019, a group of scientists started a project to plant one billion trees in Africa by 2030. The project, called Green Africa, has already planted over 200 million trees in 15 countries.",
-              prompt: "{d:rtl}כתבו מה הם החדשות הטובות - מה שבא אחרי however.",
+              prompt: "{d:rtl}כתבו מהן החדשות הטובות - מה שבא אחרי however.",
               modelAnswer:
                 "There is good news: in 2019 scientists started a project to plant one billion trees in Africa.",
             },
@@ -5590,7 +5578,7 @@ export const c1Lessons: LessonNode[] = [
                   prompt:
                     'השאלה: "According to Councillor David Green, what is one drawback of the hives?" - מה הצבע לפני שמחפשים?',
                   options: [
-                    "🟢 ירוק - הכל ברור",
+                    "🟢 ירוק - הכול ברור",
                     "🟡 צהוב - המילה drawback לא ברורה",
                     "🔴 אדום - מוותרים",
                   ],

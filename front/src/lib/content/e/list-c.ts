@@ -121,7 +121,7 @@ export const listC = [
 		'be out of',
 		'chunk',
 		'to have no more of something left',
-		'שנגמר ל-',
+		'נגמר ל-, לא נשאר',
 		'We will **be out of** milk by tomorrow.',
 		'to'
 	),

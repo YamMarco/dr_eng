@@ -28,7 +28,7 @@ export const cobe3Lessons: LessonNode[] = [
 							options: ['Answer in simple English', 'Leave it empty', "Say 'I think'"],
 							correctIndex: 1,
 							explanation:
-								'אסור להשאיר את חלק ג׳ ריק. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש מהשנה). גם תשובה קצרה מקבלת נקודות!'
+								'אסור להשאיר את חלק ג׳ ריק. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש השנה). גם תשובה קצרה מקבלת נקודות!'
 						},
 						{
 							type: 'preface',
@@ -75,7 +75,7 @@ export const cobe3Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### צופים כמו בלש 🔍\n\nבזמן הצפייה שואלים בראש חמש שאלות. בבחינה אי אפשר לכתוב, אז מתרגלים לזכור.'
+							text: '### צופים כמו בלש 🔍\n\nבזמן הצפייה שואלים את עצמכם חמש שאלות. בבחינה אי אפשר לכתוב, אז מתרגלים לזכור.'
 						},
 						{
 							type: 'match-pairs',
@@ -148,7 +148,7 @@ export const cobe3Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '{p:callout}{i:warn}מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש מהשנה). גם תשובה קצרה מקבלת נקודות!'
+							text: '{p:callout}{i:warn}מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש השנה). גם תשובה קצרה מקבלת נקודות!'
 						},
 						{
 							type: 'preface',
@@ -157,7 +157,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"Describe the major events in the clip you have just watched."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"Describe the major events in the clip you have just watched."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 0,
 							explanation: 'אירועים = רמה 1.'
@@ -165,7 +165,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"How does the boy\'s mother feel that day?"**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"How does the boy\'s mother feel that day?"**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 0,
 							explanation: 'שימו לב: גם זה רמה 1 - הבנה של מה שרואים בסרטון.'
@@ -173,7 +173,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"What do you think (other) parents can learn from it? Explain."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"What do you think (other) parents can learn from it? Explain."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 1,
 							explanation: 'מה אפשר ללמוד = פרשנות, רמה 2.'
@@ -181,7 +181,7 @@ export const cobe3Lessons: LessonNode[] = [
 						{
 							type: 'mcq',
 							prompt:
-								'{p:text}**"If you were the boy, what would you do with the money? Explain."**\n\nלאיזה סט שייכת השאלה?',
+								'{p:text}**"If you were the boy, what would you do with the money? Explain."**\n\nלאיזו רמה שייכת השאלה?',
 							options: ['🎬 Set 1 - What happened', '💭 Set 2 - What I think'],
 							correctIndex: 1,
 							explanation: '"If you were..." = רמה 2.'
@@ -840,7 +840,7 @@ export const cobe3Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### שאלות "אילו הייתם..."\n\nשאלה מדוגמה רשמית:\n\n{p:text}"If you were the boy, what would you do with the money? Explain."\n\n{p:text}If I were the girl, I would... because...\n\nאין תשובה נכונה אחת - העיקר להסביר. בחירה חיובית קל להסביר.'
+							text: '### שאלות "אילו הייתם..."\n\nשאלה מדוגמה רשמית:\n\n{p:text}"If you were the boy, what would you do with the money? Explain."\n\n{p:text}If I were the girl, I would... because...\n\nאין תשובה נכונה אחת - העיקר להסביר. את הבחירה החיובית קל יותר להסביר.'
 						},
 						{
 							type: 'mcq',
@@ -1183,7 +1183,7 @@ export const cobe3Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### תחנת סיום - חלק ג׳ 🏆\n\nמצב בחינה: צופים בקליפ ← מקליטים את **סט 1** ← מקליטים את **סט 2** ← מקשיבים ובודקים.\n\n{p:callout}{i:warn}מקליטים את **שני** הסטים. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש מהשנה). גם תשובה קצרה מקבלת נקודות!'
+							text: '### תחנת סיום - חלק ג׳ 🏆\n\nמצב בחינה: צופים בקליפ ← מקליטים את **סט 1** ← מקליטים את **סט 2** ← מקשיבים ובודקים.\n\n{p:callout}{i:warn}מקליטים את **שני** הסטים. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש השנה). גם תשובה קצרה מקבלת נקודות!'
 						},
 						{
 							type: 'video',
@@ -1322,7 +1322,7 @@ export const cobe3Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### תחנת סיום - חלק ג׳ 🏆\n\nמצב בחינה: צופים ← מקליטים את **רמה 1** ← מקליטים את **רמה 2** ← בודקים.\n\n{p:callout}{i:warn}מקליטים את **שני** הסטים. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש מהשנה). גם תשובה קצרה מקבלת נקודות!'
+							text: '### תחנת סיום - חלק ג׳ 🏆\n\nמצב בחינה: צופים ← מקליטים את **רמה 1** ← מקליטים את **רמה 2** ← בודקים.\n\n{p:callout}{i:warn}מקליטים את **שני** הסטים. מי שלא עונה בכלל על חלק ג׳ **נכשל בכל ה-COBE** (כלל חדש השנה). גם תשובה קצרה מקבלת נקודות!'
 						},
 						{
 							type: 'video',

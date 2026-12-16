@@ -13,6 +13,7 @@
 // recordAnswer) whenever an answer is checked.
 
 import { getContext, setContext } from 'svelte';
+import { sounds } from '$lib/sounds.svelte';
 
 const KEY = Symbol('lesson-score');
 
@@ -39,7 +40,9 @@ export function getLessonScore(): LessonScore {
 	return score;
 }
 
-export function recordAnswer(score: LessonScore, correct: boolean) {
+/** `sound: false` for answers graded afterwards (writing), where a right/wrong beep would mislead. */
+export function recordAnswer(score: LessonScore, correct: boolean, sound = true) {
+	if (sound) sounds.answer(correct);
 	score.log.push(correct);
 	if (correct) score.correct += 1;
 	score.verdict = (score.verdict ?? true) && correct;
