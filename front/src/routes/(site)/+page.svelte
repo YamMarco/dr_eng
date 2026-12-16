@@ -1,10 +1,7 @@
 <script lang="ts">
 	import './landing.css';
 	import { ArrowLeft, Check } from '@lucide/svelte';
-	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import Button from '$lib/components/Button.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
@@ -21,23 +18,9 @@
 	import ScanDemo from '$lib/site/home/ScanDemo.svelte';
 	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
 	import WordMemory from '$lib/site/home/WordMemory.svelte';
-	import { docExtras, docHome } from '$lib/site/home/docVersion';
 
 	// Public front door: what EngUp is and why it works, one way in (a plan).
-	// Temporary copy comparison: ?v=1 = the partner's document, default = hybrid.
-	// Pre-rendered as the hybrid; the query string is read after hydration so the HTML matches.
-	let mounted = $state(false);
-	onMount(() => (mounted = true));
-	let doc = $derived(mounted && page.url.searchParams.get('v') === '1');
-	function pick(v1: boolean) {
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve('/') plus a query string
-		goto(`${resolve('/')}${v1 ? '?v=1' : ''}`, {
-			replaceState: true,
-			noScroll: true,
-			keepFocus: true
-		});
-	}
-	let t = $derived(doc ? docHome(i18n.dict.site.home) : i18n.dict.site.home);
+	let t = $derived(i18n.dict.site.home);
 	const plans = resolve('/plans');
 	const about = resolve('/about');
 
@@ -60,7 +43,7 @@
 		<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-5xl">
 			{title}
 		</h2>
-		<p class="max-w-[36em] text-lg text-pretty whitespace-pre-line text-muted">{body}</p>
+		<p class="max-w-[36em] text-lg text-pretty text-muted">{body}</p>
 	</div>
 {/snippet}
 
@@ -71,7 +54,7 @@
 			<span class="flex items-center gap-1.5 font-bold">
 				<Check size={18} class="shrink-0 text-brand" aria-hidden="true" />{t.guarantee}
 			</span>
-			{#if t.guaranteeFine}<span class="text-[0.6875rem] text-muted">{t.guaranteeFine}</span>{/if}
+			<span class="text-[0.6875rem] text-muted">{t.guaranteeFine}</span>
 		</p>
 	{/if}
 {/snippet}
@@ -254,7 +237,6 @@
 		>
 			<div {@attach reveal} class="flex flex-col gap-6">
 				{@render heading(t.founder.title, t.founder.body)}
-				{#if doc}<h3 class="text-2xl font-black text-balance">{docExtras.teacherTitle}</h3>{/if}
 				<div class="flex items-center gap-4">
 					<!-- Until a photo: swap for <img src=… alt={t.founder.name} class="size-16 rounded-full object-cover" /> -->
 					<span
@@ -266,11 +248,6 @@
 						<span class="text-muted">{t.founder.role}</span>
 					</div>
 				</div>
-				{#if doc}
-					{#each docExtras.bio as paragraph (paragraph)}
-						<p class="max-w-[36em] text-pretty">{paragraph}</p>
-					{/each}
-				{/if}
 				<p class="max-w-[36em] text-pretty">
 					{t.founder.writtenBy}
 					<a
@@ -291,9 +268,7 @@
 {#snippet price(bg: string)}
 	<section class="{bg} py-12 sm:py-16 lg:py-20">
 		<div
-			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:gap-16 {doc
-				? ''
-				: 'lg:grid-cols-2'}"
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
 		>
 			<div {@attach reveal} class="flex flex-col items-start gap-4">
 				<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-4xl">
@@ -307,28 +282,25 @@
 					{t.price.cta}<ArrowLeft size={18} aria-hidden="true" />
 				</a>
 			</div>
-			<!-- Version 1 (the document) leaves out the comparison with a private tutor. -->
-			{#if !doc}
-				<ul {@attach reveal} class="price-bars flex flex-col gap-5">
-					{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
-						<li class="flex flex-col gap-2">
-							<div class="flex items-baseline justify-between gap-3">
-								<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
-								<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
-									<span class="text-3xl font-black">{row.value}</span>
-									<span class="text-sm font-semibold">{t.price.perMonth}</span>
-								</span>
-							</div>
-							<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
-								<div
-									class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
-									style="width: {(row.value / tutorMonth) * 100}%"
-								></div>
-							</div>
-						</li>
-					{/each}
-				</ul>
-			{/if}
+			<ul {@attach reveal} class="price-bars flex flex-col gap-5">
+				{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
+					<li class="flex flex-col gap-2">
+						<div class="flex items-baseline justify-between gap-3">
+							<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
+							<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
+								<span class="text-3xl font-black">{row.value}</span>
+								<span class="text-sm font-semibold">{t.price.perMonth}</span>
+							</span>
+						</div>
+						<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
+							<div
+								class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
+								style="width: {(row.value / tutorMonth) * 100}%"
+							></div>
+						</div>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</section>
 {/snippet}
@@ -364,9 +336,7 @@
 					{t.final.cta}
 					<ArrowLeft size={20} aria-hidden="true" />
 				</Button>
-				{#if refund}<span class="text-[0.6875rem] text-muted"
-						>{doc ? docExtras.finalFine : t.guaranteeFine}</span
-					>{/if}
+				{#if refund}<span class="text-[0.6875rem] text-muted">{t.guaranteeFine}</span>{/if}
 			</div>
 		</div>
 	</section>
@@ -385,21 +355,3 @@
 	{@render parents('bg-surface')}
 	{@render final()}
 </main>
-
-<!-- Temporary: switch between the two copy versions (see docVersion.ts). -->
-<div
-	role="group"
-	aria-label="גרסת הטקסט"
-	class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full bg-ink p-1 text-sm font-bold text-white shadow-lg"
->
-	{#each [{ v1: true, label: 'גרסה 1: המסמך' }, { v1: false, label: 'גרסה 2: משולבת' }] as option (option.label)}
-		<button
-			type="button"
-			aria-pressed={doc === option.v1}
-			onclick={() => pick(option.v1)}
-			class="min-h-11 rounded-full px-4 transition {doc === option.v1
-				? 'bg-white text-ink'
-				: 'hover:bg-white/15'}">{option.label}</button
-		>
-	{/each}
-</div>
