@@ -1,0 +1,4 @@
+right.mp3 = sfxmint feedback-success-68, wrong.mp3 = sfxmint feedback-error-62.
+Source: https://sfxmint.com/sets/ui-soft
+License: CC0 1.0 (public domain dedication), free for commercial use, no attribution required.
+Page statement checked 2026-12-16: "Every sound is CC0 1.0."

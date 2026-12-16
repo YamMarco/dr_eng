@@ -175,7 +175,7 @@
 		// One attempt, like every other question: a miss is replayed at the end of the lesson.
 		// No verdict (LLM unavailable) records nothing, so the runner replays it too.
 		checked = true;
-		if (result.stage !== 'partial') recordAnswer(score!, result.pass);
+		if (result.stage !== 'partial') recordAnswer(score!, result.pass, false);
 		label = i18n.dict.lesson.nextQuestionButton;
 		disabled = false; // the effect below stops updating once `checked` is set
 	}
@@ -247,7 +247,7 @@
 			}
 			if (limitSec) elapsedSec = Math.floor((performance.now() - startedAt) / 1000);
 			checked = true;
-			recordAnswer(score!, allOk);
+			recordAnswer(score!, allOk, false);
 			label = i18n.dict.lesson.nextQuestionButton;
 		} else {
 			onAdvance();
