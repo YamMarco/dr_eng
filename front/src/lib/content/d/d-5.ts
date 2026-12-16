@@ -20,7 +20,7 @@ export const d5Lessons: LessonNode[] = [
 					screens: [
 						{
 							type: 'preface',
-							text: '## חלום מהילדות\n{d:rtl}לכל ילד יש חלום: להיות רופא, כדורגלן, זמר. כשגדלים, לפעמים מגלים שיש מכשולים בדרך - וחלק מהם לא תלויים בנו בכלל.\n\n{d:rtl}השיר שנלמד עכשיו מדבר על חלום כזה - ועל ״חומה״ שעלתה בינו לבין החלום ככל שגדל.\n\n{p:text}In this poem, the speaker remembers a bright dream. As he grew older, a wall rose between him and his dream.'
+							text: '## חלום מהילדות\n{d:rtl}לכל ילד יש חלום: להיות רופא, כדורגלן, זמר. כשגדלים, לפעמים מגלים שיש מכשולים בדרך - וחלק מהם לא תלויים בנו בכלל.\n\n{d:rtl}השיר שנלמד עכשיו מדבר על חלום כזה - ועל ״חומה״ שעלתה בין הדובר לבין החלום שלו ככל שגדל.\n\n{p:text}In this poem, the speaker remembers a bright dream. As he grew older, a wall rose between him and his dream.'
 						},
 						{
 							type: 'preface',

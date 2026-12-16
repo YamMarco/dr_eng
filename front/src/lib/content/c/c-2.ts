@@ -24,11 +24,11 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: 'לכאורה, ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד״ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
+          text: 'ההוראות האלה נראות פשוטות:\n\n{d:ltr}**paragraph III** → חפשו בפסקה\n{d:ltr}**According to Dr. Diallo** → חפשו מה ד״ר דיאלו אומר\n{d:ltr}**Give ONE answer** → כתבו תשובה אחת בלבד\n{d:ltr}**Give TWO answers** → כתבו שתי תשובות\n\nאז למה בכל זאת כל כך הרבה תלמידים טועים?',
         },
         {
           type: "preface",
-          text: "כי במבחן יש **לחץ וזמן מוגבל**.\n\nתלמיד יכול להבין את הטקסט מצוין - ועדיין לאבד נקודות רק מפני שלא שם לב להוראה.\n\n{p:ul}{d:rtl}לפעמים הוא כותב **תשובה אחת במקום שתיים**.\n{p:ul}{d:rtl}לפעמים הוא נותן **שתי תשובות כשביקשו אחת**.\n{p:ul}{d:rtl}לפעמים הוא מוצא מידע נכון - אבל **בפסקה הלא נכונה** או לא לפי האדם שהשאלה ביקשה.",
+          text: "כי במבחן יש **לחץ וזמן מוגבל**.\n\nתלמיד יכול להבין את הטקסט מצוין - ועדיין לאבד נקודות רק מפני שלא שם לב להוראה.\n\n{p:ul}{d:rtl}לפעמים הוא כותב **תשובה אחת במקום שתיים**.\n{p:ul}{d:rtl}לפעמים הוא נותן **שתי תשובות כשביקשו אחת**.\n{p:ul}{d:rtl}לפעמים הוא מוצא מידע נכון - אבל **בפסקה הלא נכונה** או לא מדברי האדם שהשאלה שואלת עליו.",
         },
         {
           type: "preface",
@@ -60,7 +60,7 @@ export const c2Lessons: LessonNode[] = [
                 "בכותרת",
                 "רק בפסקה II",
                 "בכל הטקסט",
-                "בפסקה הראשונה והשנייה כי הראשונה כוללת את הרעיון המרכזי\n",
+                "בפסקה הראשונה והשנייה, כי הראשונה כוללת את הרעיון המרכזי\n",
               ],
               correctIndex: 1,
               layout: "rows",
@@ -81,7 +81,7 @@ export const c2Lessons: LessonNode[] = [
                 "**According to** Dr. Diallo, most trees die when nobody cares for them.",
               exampleHe: 'לפי ד״ר דיאלו, רוב העצים מתים כשאף אחד לא דואג להם.',
               hookHe:
-                "{d:rtl}according to = לפי. אחריה בא שם של מישהו.\n{d:rtl}זה הרמז: עונים רק מה שהאדם הזה אמר.",
+                "{d:rtl}according to = לפי. אחריה בא שם של מישהו.\n{d:rtl}זה הרמז: עונים רק לפי מה שהאדם הזה אמר.",
               image: "/vocab-images/word-d4bc2dbeed.jpg",
             },
             {
@@ -872,7 +872,7 @@ export const c2Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl} מילות ניווט עוזרות לנו להבין את הטקסט בחוכמה\n{d:rtl}\n{d:rtl}לפעמים אנחנו לא מבינים כל מילה באנגלית, אבל עדיין יכולים להבין מה קורה בטקסט.\n{d:rtl}\n{d:rtl}",
+          text: "{d:rtl} מילות ניווט עוזרות לנו להבין את הטקסט.\n{d:rtl}\n{d:rtl}לפעמים אנחנו לא מבינים כל מילה באנגלית, אבל עדיין יכולים להבין מה קורה בטקסט.\n{d:rtl}\n{d:rtl}",
         },
         {
           type: "preface",
@@ -880,7 +880,7 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "מה שראינו זה ארבע מילות ניווט: פנייה, ניגוד, עוד מידע ותוצאה.\n\nהן אומרות לכם איפה יושב הרעיון החשוב, ולפעמים הן מסמנות את התשובה עצמה.\n\n כל מילה מגיעה עם תרגילים מיד אחריה.",
+          text: "בשיעור הזה: ארבע מילות ניווט - פנייה, ניגוד, עוד מידע ותוצאה.\n\nהן אומרות לכם איפה יושב הרעיון החשוב, ולפעמים הן מסמנות את התשובה עצמה.\n\n כל מילה מגיעה עם תרגילים מיד אחריה.",
         },
       ],
       rounds: [
@@ -1300,7 +1300,7 @@ export const c2Lessons: LessonNode[] = [
                 "The number of birds **increased** by 60%, but noise **decreased**.",
               exampleHe: "מספר הציפורים עלה ב-60%, אבל הרעש ירד.",
               hookHe:
-                "increase ↑ = עלה. decrease ↓ = ירד. תמיד לבדוק את הכיוון לפני שעונים, לפעמים זה ההבדל בין נכון לשגוי.",
+                "increase ↑ = עלה. decrease ↓ = ירד. תמיד לבדוק את הכיוון לפני שעונים: לפעמים זה ההבדל בין נכון לשגוי.",
               image: "/vocab-images/word-676e8c7fcb.jpg",
             },
             {
@@ -1571,7 +1571,7 @@ export const c2Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "קראו את הקטע. המילים המודגשות הן מילות תוכן.\n\n{p:text}Five years ago the river in Millbrook was full of rubbish. A local **charity** asked **residents** to help, and more than 200 **volunteers** joined the clean-up. The whole **community** worked together for three weekends. Today the **environment** around the river is healthy again.\n\nכמה מהן אתם בטוחים במשמעות שלהן, בלי לחשוב? אם פחות מחמש - השיעור הזה בשבילכם.",
+          text: "קראו את הקטע. המילים המודגשות הן מילות תוכן.\n\n{p:text}Five years ago the river in Millbrook was full of rubbish. A local **charity** asked **residents** to help, and more than 200 **volunteers** joined the clean-up. The whole **community** worked together for three weekends. Today the **environment** around the river is healthy again.\n\nבכמה מהן אתם בטוחים, בלי לחשוב? אם פחות מחמש - השיעור הזה בשבילכם.",
         },
         {
           type: "preface",
@@ -1983,7 +1983,7 @@ export const c2Lessons: LessonNode[] = [
             {
               type: "writing-task",
               prompt:
-                "כתבו שני משפטים באנגלית על איך אפשר לעזור לקהילה שלכם.\nהשתמשו בלפחות שתיים מהמילים מהשיעור.",
+                "כתבו שני משפטים באנגלית על דרכים לעזור לקהילה שלכם.\nהשתמשו בלפחות שתיים מהמילים מהשיעור.",
               wordBank: [
                 "environment",
                 "volunteers",
@@ -2433,7 +2433,7 @@ export const c2Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}קראו את הקטע. המילים המודגשות הן מילות תוכן.\n\n{p:text}Pollution can **destroy** habitats and **reduce** the number of **species**. Projects that **protect** forests can **increase** the population of endangered animals.\n\n{d:rtl}כמה מהן בפסקה אתם בטוחים במשמעות שלהן, בלי לחשוב? אם פחות מחמש - השיעור הזה בשבילכם.",
+          text: "{d:rtl}קראו את הקטע. המילים המודגשות הן מילות תוכן.\n\n{p:text}Pollution can **destroy** habitats and **reduce** the number of **species**. Projects that **protect** forests can **increase** the population of endangered animals.\n\n{d:rtl}בכמה מהן אתם בטוחים, בלי לחשוב? אם פחות מחמש - השיעור הזה בשבילכם.",
         },
         {
           type: "preface",
@@ -4693,11 +4693,11 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}📘 מתחילים מהטקסט \n\n{d:rtl}ב־**Module C** יש שני חלקים עיקריים:\n\n{d:rtl}**חלק 1 - הבנת הנקרא: 70 נקודות**\n\n{d:rtl}**חלק 2 - כתיבה: 30 נקודות**\n{d:rtl}\n{d:rtl}אנחנו מתחילים קודם מהחלק הגדול יותר של הבחינה: **הטקסט**\n\n{d:rtl}רק אחרי שנלמד איך להתמודד עם הטקסט, נעבור לחלק השני ונלמד **איך לכתוב חיבור בצורה פשוטה וברורה** 👀 \n",
+          text: "{d:rtl}📘 מתחילים מהטקסט \n\n{d:rtl}ב־**Module C** יש שני חלקים עיקריים:\n\n{d:rtl}**חלק 1 - הבנת הנקרא: 70 נקודות**\n\n{d:rtl}**חלק 2 - כתיבה: 30 נקודות**\n{d:rtl}\n{d:rtl}מתחילים מהחלק הגדול יותר של הבחינה: **הטקסט**\n\n{d:rtl}רק אחרי שנלמד איך להתמודד עם הטקסט, נעבור לחלק השני ונלמד **איך לכתוב חיבור בצורה פשוטה וברורה** 👀 \n",
         },
         {
           type: "preface",
-          text: "{d:rtl}אך יש לנו שאלה לפני זה: **מה יכול לגרום לכם לאבד נקודות, גם אם הבנתם בערך את השאלה?**\n\n{d:rtl}לא מעט פעמים זו פשוט מילה אחת בתוך השאלה. מילה שלא הכרתם. או מילה שחשבתם שאתם יודעים, אבל הבנתם אותה לא נכון.\n\n{d:rtl}### 💡 מילה אחת יכולה לשנות את כל התשובה.",
+          text: "{d:rtl}אבל קודם, שאלה: **מה יכול לגרום לכם לאבד נקודות, גם אם הבנתם בערך את השאלה?**\n\n{d:rtl}לא מעט פעמים זו פשוט מילה אחת בתוך השאלה. מילה שלא הכרתם. או מילה שחשבתם שאתם יודעים, אבל הבנתם אותה לא נכון.\n\n{d:rtl}### 💡 מילה אחת יכולה לשנות את כל התשובה.",
         },
         {
           type: "preface",
@@ -4713,7 +4713,7 @@ export const c2Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}\n\n{d:rtl}צריך לבנות **בסיס חכם בזיכרון שלנו**: רשימה של מילים שחוזרות שוב ושוב ב־Module C, ושכדאי לזהות מיד - בלי לפתוח מילון.\n\n{d:rtl}**אז בקיצור: פחות חיפושים. יותר זמן להבין ולענות ולהרוויח נקודות!**",
+          text: "{d:rtl}\n\n{d:rtl}צריך לבנות **בסיס חכם בזיכרון שלנו**: רשימה של מילים שחוזרות שוב ושוב ב־Module C, ושכדאי לזהות מיד - בלי לפתוח מילון.\n\n{d:rtl}**אז בקיצור: פחות חיפושים. יותר זמן להבין, לענות ולהרוויח נקודות!**",
         },
         {
           type: "preface",

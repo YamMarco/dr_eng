@@ -35,11 +35,11 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "ושוב - קחו מאיתנו את הטיפ החשוב מאוד:\n\nהמטרה בבחינה היא לא לנחש איזו דעה המעריך רוצה לשמוע.\n\n**המטרה היא להביע את הדעה שלכם בצורה ברורה ולתת לה סיבות טובות.**",
+          text: "ושוב, כי זה חשוב:\n\nהמטרה בבחינה היא לא לנחש איזו דעה המעריך רוצה לשמוע.\n\n**המטרה היא להביע את הדעה שלכם בצורה ברורה ולתת לה סיבות טובות.**",
         },
         {
           type: "preface",
-          text: "אז לאלה שמסתבכים ומבזבזים זמן יקר כדי לבחור עמדה:\n\n🟢 אין באמת סיבה מיוחדת להתנגד? בחרו YES והתקדמו.\nאל תבזבזו אפילו שתי דקות על החלטה שאפשר לקבל בעשר שניות.",
+          text: "ולמי שמתלבט ומבזבז זמן יקר על בחירת עמדה:\n\n🟢 אין באמת סיבה מיוחדת להתנגד? בחרו YES והתקדמו.\nאל תבזבזו אפילו שתי דקות על החלטה שאפשר לקבל בעשר שניות.",
         },
       ],
       rounds: [
@@ -435,7 +435,7 @@ export const c3Lessons: LessonNode[] = [
       preface: [
         {
           type: "preface",
-          text: "{d:rtl}יש לכם סיבה אחת כדי להסביר את הדעה שלכם או את הרעיון המרכזי שבחרתם.\n\n{d:rtl}אבל סיבה אחת לא תמיד מספיקה.\n\n{d:rtl}המורה רוצה לראות שיש לכם יותר מטיעון אחד.\n{d:rtl}בשביל זה יש: In addition.\n\n{p:text}In addition, volunteering looks good on a resume.\n\n{d:rtl}שימו לב - זו סיבה שנייה. שונה מהראשונה.\n{d:rtl}לא אותה מחשבה עם מילים אחרות.",
+          text: "{d:rtl}יש לכם סיבה אחת שמסבירה את הדעה שלכם.\n\n{d:rtl}אבל סיבה אחת לא תמיד מספיקה.\n\n{d:rtl}המורה רוצה לראות שיש לכם יותר מטיעון אחד.\n{d:rtl}בשביל זה יש: In addition.\n\n{p:text}In addition, volunteering looks good on a resume.\n\n{d:rtl}שימו לב - זו סיבה שנייה. שונה מהראשונה.\n{d:rtl}לא אותה מחשבה עם מילים אחרות.",
         },
         {
           type: "preface",
@@ -935,7 +935,7 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{p:text}❌ In conclusion, volunteering is good and teaches skills and also helps society and is important for the future.\n\n{d:rtl}משפט אחד ארוך עם הכול הוא פחות מתאים בשלב זה.\n\n{p:text}✅ In conclusion, I believe that volunteering makes teenagers better people and better citizens.\n\n{d:rtl}המשפט הזה לעומת זאת כולל רעיון אחד וזה באמת נשמע כמו סיום.",
+          text: "{p:text}❌ In conclusion, volunteering is good and teaches skills and also helps society and is important for the future.\n\n{d:rtl}משפט ארוך שמנסה להכניס הכול פחות מתאים לסיום.\n\n{p:text}✅ In conclusion, I believe that volunteering makes teenagers better people and better citizens.\n\n{d:rtl}המשפט הזה, לעומת זאת, מביא רעיון אחד, ולכן הוא נשמע כמו סיום.",
         },
         {
           type: "summary",
@@ -1567,7 +1567,7 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}טעות שתלמידים עושים: מתחילים לכתוב בלי להגיד YES או NO.\n\n{p:text}❌ Volunteer work is very important in the world today.\n{p:text}✅ I think all students should do volunteer work because it teaches responsibility.\n\n{d:rtl}הבדל של **++3 נקודות++** בתוכן. פשוט להימנע ממנה.",
+          text: "{d:rtl}טעות שתלמידים עושים: מתחילים לכתוב בלי להגיד YES או NO.\n\n{p:text}❌ Volunteer work is very important in the world today.\n{p:text}✅ I think all students should do volunteer work because it teaches responsibility.\n\n{d:rtl}הבדל של **++3 נקודות++** בתוכן, וקל להימנע מהטעות הזאת.",
         },
         {
           type: "summary",
@@ -1820,7 +1820,7 @@ export const c3Lessons: LessonNode[] = [
               level: 5,
               title: "תנאי בחינה - שאלה חדשה",
               subtitle:
-                "שאלה מרשימת הנושאים הרשמית של הבגרות, שעוד לא כתבתם עליה חיבור. אותו סוג שאלה (Do you think), אותו שלד של 6 משפטים.\nבלי בנק מילים. שעון של 20 דקות רץ למעלה, כמו בבחינה.",
+                "שאלה מרשימת הנושאים הרשמית של הבגרות, שעוד לא כתבתם עליה חיבור. אותו סוג שאלה (Do you think), אותו שלד של 6 משפטים.\nבלי בנק מילים. שעון של 20 דקות רץ בראש המסך, כמו בבחינה.",
             },
             {
               type: "writing-task",
@@ -2101,7 +2101,7 @@ export const c3Lessons: LessonNode[] = [
               level: 5,
               title: "תנאי בחינה - שאלה חדשה",
               subtitle:
-                "שאלה מרשימת הנושאים הרשמית של הבגרות, שעוד לא כתבתם עליה חיבור. אותו סוג שאלה (What do you think / Which), אותו שלד של 6 משפטים.\nבלי בנק מילים. שעון של 20 דקות רץ למעלה, כמו בבחינה.",
+                "שאלה מרשימת הנושאים הרשמית של הבגרות, שעוד לא כתבתם עליה חיבור. אותו סוג שאלה (What do you think / Which), אותו שלד של 6 משפטים.\nבלי בנק מילים. שעון של 20 דקות רץ בראש המסך, כמו בבחינה.",
             },
             {
               type: "writing-task",
@@ -2152,7 +2152,7 @@ export const c3Lessons: LessonNode[] = [
         },
         {
           type: "preface",
-          text: "{d:rtl}מה צריך בתשובה? **שני דברים**:\n{d:rtl}\n{d:rtl}💡 הצעה ספציפית: מה בדיוק כדאי לשנות?\n{d:rtl}🎯 הסבר: למה זה יעזור?\n\n{a:right}{d:rtl}דוגמה:\n{a:center}{d:rtl}*In your opinion, what should schools change to help *\n{a:center}{d:rtl}*students?*\n{a:left}{d:rtl}\n{a:left}{d:rtl}*Schools should be better*❌\n\n✅ *Schools should start at 9:00 instead of 8:00, because students will sleep more and concentrate better in class.*\n\n{d:rtl}הנוסחה: I think ___ should ___ because ",
+          text: "{d:rtl}מה צריך בתשובה? **שני דברים**:\n{d:rtl}\n{d:rtl}💡 הצעה ספציפית: מה בדיוק כדאי לשנות?\n{d:rtl}🎯 הסבר: למה זה יעזור?\n\n{a:right}{d:rtl}דוגמה:\n{a:center}{d:rtl}*In your opinion, what should schools change to help students?*\n{a:left}{d:rtl}\n{a:left}{d:rtl}❌ *Schools should be better*\n\n✅ *Schools should start at 9:00 instead of 8:00, because students will sleep more and concentrate better in class.*\n\n{d:rtl}הנוסחה: I think ___ should ___ because ",
         },
         {
           type: "preface",
@@ -2526,7 +2526,7 @@ export const c3Lessons: LessonNode[] = [
             {
               type: "writing-task",
               prompt:
-                "\"The government wants to raise the age for a driver's license to 19. Do you think this is a good idea? Give reasons to explain your opinion.\"\n\n(driver's license = רישיון נהיגה)\n\nכמו בשאלת הגיל: תגידו YES או NO, ותנו את הגיל שאתם חושבים שנכון.\n\nתנאי בחינה: 70-90 מילים, בלי בנק מילים, 20 דקות על השעון.",
+                "\"The government wants to raise the age for a driver's license to 19. Do you think this is a good idea? Give reasons to explain your opinion.\"\n\n(driver's license = רישיון נהיגה)\n\nכמו בשאלת הגיל: אמרו YES או NO, ותנו את הגיל שאתם חושבים שנכון.\n\nתנאי בחינה: 70-90 מילים, בלי בנק מילים, 20 דקות על השעון.",
               wordBank: [],
               minSentences: 5,
               minWordsUsed: 0,

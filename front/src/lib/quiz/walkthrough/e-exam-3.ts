@@ -79,7 +79,7 @@ export const eExam3Walkthrough: Walkthrough = {
 		{
 			screen: 4,
 			hebrew:
-				'לפי שורות 18-20, מה עלול לקרות כשיוצרים מפשטים נושא יותר מדי? ממשיכים את Important details may be.',
+				'לפי שורות 18-20, מה עלול לקרות כשיוצרי תוכן מפשטים נושא יותר מדי? ממשיכים את Important details may be.',
 			asks: 'תוצאה',
 			blockers: [
 				['simplify', 'לפשט'],

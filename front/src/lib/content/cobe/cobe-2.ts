@@ -349,7 +349,7 @@ export const cobe2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### משפחה 1: הנושא והסיבה\n\nמשפטים מוכנים לשאלה על מה היה הפרויקט ולמה בחרתם בו.\n\n{p:callout}רק מילות מפתח: *sleep, tired mornings, phones*. לא משפטים שלמים בעל פה.'
+							text: '### משפחה 1: הנושא והסיבה\n\nמשפטים מוכנים לשאלה על מה היה הפרויקט ולמה בחרתם בו.\n\n{p:callout}רק מילות מפתח: *sleep, tired mornings, phones*. לא משפטים שלמים לשינון.'
 						},
 						{
 							type: 'match-pairs',
@@ -819,7 +819,7 @@ export const cobe2Lessons: LessonNode[] = [
 						},
 						{
 							type: 'preface',
-							text: '### משפחה 5: עבודת צוות והתרומה שלי\n\n{p:text}My main contribution was... We divided the work: I was responsible for... Working as a team helped us... although...\n\n{p:callout}מאזנים בין שני הצדדים, ומסיימים בחיובי.'
+							text: '### משפחה 5: עבודת צוות והתרומה שלי\n\n{p:text}My main contribution was... We divided the work: I was responsible for... Working as a team helped us... although...\n\n{p:callout}מאזנים בין שני הצדדים, ומסיימים בצד החיובי.'
 						},
 						{
 							type: 'mcq',

@@ -125,7 +125,7 @@ export const eExam1Walkthrough: Walkthrough = {
 			findNote:
 				'For this reason = "בגלל זה". הסיבה כתובה לפני הביטוי: צ׳אטבוטים נותנים לפעמים מידע שנשמע נכון אבל שגוי.',
 			answerNote:
-				'ההתחלה כבר אומרת chatbots, אז ממשיכים בפועל: sometimes give wrong information. תלמידים שלא מבינים את התשובה (שורות 19-21) זה מחוץ לשורות, מלכודת.'
+				'ההתחלה כבר אומרת chatbots, אז ממשיכים בפועל: sometimes give wrong information. הפרט על תלמידים שלא מבינים את התשובה (שורות 19-21) נמצא מחוץ לשורות, ולכן הוא מלכודת.'
 		},
 		{
 			screen: 6,
