@@ -249,6 +249,13 @@
 						<span class="text-muted">{t.founder.role}</span>
 					</div>
 				</div>
+				<ul class="flex flex-col gap-1.5 text-muted">
+					{#each t.founder.credentials as credential (credential)}
+						<li class="flex items-start gap-2">
+							<Check size={18} class="mt-1 shrink-0 text-brand" aria-hidden="true" />{credential}
+						</li>
+					{/each}
+				</ul>
 				<p class="max-w-[36em] text-pretty">
 					{t.founder.writtenBy}
 					<a
