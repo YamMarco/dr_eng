@@ -7,7 +7,7 @@
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { PASSAGE_MARKS, type PassageMarksStore } from '$lib/lesson-screens/passageMarks';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { BookOpen, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import { BookOpen, ChevronLeft } from '@lucide/svelte';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
@@ -481,27 +481,6 @@
 									/>
 								</span>
 							</button>
-							<!-- Side by side: shrink the passage away so the question gets the room. -->
-							<button
-								type="button"
-								aria-pressed={passageMin}
-								disabled={focused}
-								aria-label={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
-								title={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
-								onclick={() => (passageMin = !passageMin)}
-								class="group hidden h-11 min-w-11 shrink-0 items-center justify-center transition active:scale-90 disabled:opacity-40 lg:flex"
-							>
-								<span
-									class="flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none {passageMin && !focused
-										? 'border-brand bg-brand-soft text-brand-dark'
-										: 'border-line bg-surface text-muted group-enabled:group-hover:text-ink'}"
-								>
-									{#if passageMin}<PanelLeftOpen size={16} aria-hidden="true" />{:else}<PanelLeftClose
-											size={16}
-											aria-hidden="true"
-										/>{/if}
-								</span>
-							</button>
 						{/if}
 						{#if hasNavigator}<div class="min-w-0 flex-1">{@render navigator()}</div>{/if}
 						<!-- lg+: the part's name uses the free end of this row instead of a row of its own. -->
@@ -574,7 +553,7 @@
 			class="app-col flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3 pb-6 {quizHasPassage
 				? FRAME
 				: ''} {activePassage
-				? `lg:grid lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden lg:pb-0 lg:transition-[grid-template-columns,column-gap] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${focused ? 'lg:grid-cols-[0fr_1fr] lg:gap-x-0' : passageMin ? 'lg:grid-cols-[1fr_0fr] lg:gap-x-0' : 'lg:grid-cols-[1fr_1fr] lg:gap-x-8'}`
+				? `lg:grid lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden lg:pb-0 lg:transition-[grid-template-columns] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${focused ? 'lg:grid-cols-[0fr_0rem_1fr]' : passageMin ? 'lg:grid-cols-[1fr_2rem_0fr]' : 'lg:grid-cols-[1fr_2rem_1fr]'}`
 				: ''}"
 		>
 			{#if activePassage}
@@ -583,7 +562,7 @@
 					<div
 						class="grid shrink-0 transition-[grid-template-rows,visibility] duration-150 ease-out {passageOpen
 							? 'grid-rows-[1fr]'
-							: 'invisible grid-rows-[0fr]'} lg:visible lg:col-start-2 lg:row-start-1 lg:block lg:min-h-0 lg:min-w-0"
+							: 'invisible grid-rows-[0fr]'} lg:visible lg:col-start-3 lg:row-start-1 lg:block lg:min-h-0 lg:min-w-0"
 					>
 						<div class="min-h-0 overflow-hidden lg:h-full lg:pb-6">
 							<aside
@@ -600,6 +579,28 @@
 						</div>
 					</div>
 				{/key}
+			{/if}
+			{#if activePassage}
+				<!-- The seam between question and passage: a handle to tuck the passage away or bring it back. -->
+				<button
+					type="button"
+					aria-pressed={passageMin}
+					aria-label={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
+					title={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
+					onclick={() => (passageMin = !passageMin)}
+					inert={focused && wide.current}
+					class="z-10 hidden h-14 w-7 items-center justify-center place-self-center rounded-full border border-line bg-surface text-muted shadow-sm transition duration-300 hover:text-ink active:scale-90 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
+						? 'lg:pointer-events-none lg:opacity-0'
+						: ''}"
+				>
+					<ChevronLeft
+						size={18}
+						class="transition-transform duration-500 motion-reduce:transition-none {passageMin
+							? 'rotate-180'
+							: ''}"
+						aria-hidden="true"
+					/>
+				</button>
 			{/if}
 			<div
 				inert={focused && wide.current}
@@ -629,7 +630,7 @@
 			<!-- Lines up under the question column, wherever the passage is. -->
 			<div
 				class="app-col flex gap-2 {quizHasPassage
-						? `${FRAME} lg:*:transition-[width] lg:*:duration-500 ${focused ? 'lg:justify-center lg:*:w-72' : passageMin ? 'lg:*:w-full' : 'lg:*:w-[calc(50%-1rem)]'}`
+						? `${FRAME} lg:*:transition-[width] lg:*:duration-500 ${focused ? 'lg:justify-center lg:*:w-72' : passageMin ? 'lg:*:w-[calc(100%-2rem)]' : 'lg:*:w-[calc(50%-1rem)]'}`
 						: ''}"
 			>
 				<Button
