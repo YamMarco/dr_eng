@@ -911,6 +911,8 @@ export const he = {
 		hidePassage: 'הסתרת הקטע',
 		focusPassage: 'מצב קריאה',
 		exitFocusPassage: 'חזרה לשאלה',
+		minimizePassage: 'הקטנת הקטע',
+		expandPassage: 'הרחבת הקטע',
 		passageLabel: 'קטע קריאה',
 		questionLabel: (label: string | number) => `שאלה ${label}`,
 		pointsShort: (points: number) => `${points} נק׳`,

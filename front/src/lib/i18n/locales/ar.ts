@@ -158,6 +158,8 @@ export const ar: DictionaryOverride = {
 		hidePassage: 'إخفاء النص',
 		focusPassage: 'وضع القراءة',
 		exitFocusPassage: 'العودة إلى السؤال',
+		minimizePassage: 'تصغير النص',
+		expandPassage: 'توسيع النص',
 		passageLabel: 'نص القراءة',
 		questionLabel: (label: string | number) => `سؤال ${label}`,
 		pointsShort: (points: number) => `${points} نقاط`
