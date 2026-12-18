@@ -381,7 +381,11 @@
 		total={allEntries.length}
 		currentIndex={entryIndex}
 		answered={answeredIndices}
-		onJump={jump}
+		onJump={(i) => {
+			// Reading mode is only a peek at the passage: any other item leaves it.
+			focusPassage = false;
+			jump(i);
+		}}
 		style={quiz.options.navigatorStyle ?? 'numbers'}
 		{passageIndices}
 		{hiddenIndices}
@@ -536,7 +540,7 @@
 							<aside
 								dir="ltr"
 								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none lg:max-w-full lg:transition-[max-width,padding] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:[--passage-max:1.25rem] {focused
-										? 'lg:mx-auto lg:max-w-4xl lg:p-8 lg:[--passage-max:1.5rem] xl:[--passage-max:1.5rem]'
+										? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.5rem] xl:[--passage-max:1.5rem]'
 										: 'lg:mx-auto'}"
 							>
 								<PassageBody passage={activePassage} />
