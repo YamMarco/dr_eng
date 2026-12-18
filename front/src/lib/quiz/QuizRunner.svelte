@@ -589,12 +589,12 @@
 					title={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
 					onclick={() => (passageMin = !passageMin)}
 					inert={focused && wide.current}
-					class="z-10 hidden h-14 w-7 items-center justify-center place-self-center rounded-full border border-line bg-surface text-muted shadow-sm transition duration-300 hover:text-ink active:scale-90 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
+					class="z-10 hidden h-10 w-4 items-center justify-center place-self-center rounded-full border border-line bg-surface text-muted transition duration-300 hover:text-ink active:scale-90 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
 						? 'lg:pointer-events-none lg:opacity-0'
 						: ''}"
 				>
 					<ChevronLeft
-						size={18}
+						size={14}
 						class="transition-transform duration-500 motion-reduce:transition-none {passageMin
 							? 'rotate-180'
 							: ''}"
