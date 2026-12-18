@@ -461,7 +461,6 @@
 						{#if activePassage}
 							<button
 								type="button"
-								aria-pressed={focused}
 								aria-label={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 								title={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 								onclick={() => setReading(passageEntryIndex, !focused)}
@@ -584,19 +583,18 @@
 				<!-- The seam between question and passage: a handle to tuck the passage away or bring it back. -->
 				<button
 					type="button"
-					aria-pressed={passageMin}
 					aria-label={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
 					title={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
 					onclick={() => (passageMin = !passageMin)}
 					inert={focused && wide.current}
-					class="group relative z-10 my-2 hidden items-center justify-center rounded-full outline-offset-0 transition duration-300 active:scale-95 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
+					class="group relative z-10 my-2 hidden items-center justify-center rounded-full transition duration-300 active:scale-95 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
 						? 'lg:pointer-events-none lg:opacity-0'
 						: ''}"
 				>
 					<!-- The seam itself: a thin line the full height (broken around the circle), brightening on hover. -->
 					{#each ['top-0 bottom-[calc(50%+1.25rem)]', 'bottom-0 top-[calc(50%+1.25rem)]'] as place (place)}
 						<span
-							class="absolute start-1/2 w-px -translate-x-1/2 bg-line transition-all duration-300 group-hover:w-0.5 group-hover:bg-brand group-focus-visible:w-0.5 group-focus-visible:bg-brand motion-reduce:transition-none {place}"
+							class="absolute inset-x-0 mx-auto w-px bg-line transition-[width,background-color] duration-300 group-hover:w-0.5 group-hover:bg-brand group-focus-visible:w-0.5 group-focus-visible:bg-brand motion-reduce:transition-none {place}"
 							aria-hidden="true"
 						></span>
 					{/each}
