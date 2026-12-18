@@ -12,6 +12,10 @@
 	import { examRow } from '$lib/quiz/stats';
 	import { isScored } from '$lib/quiz/scoring';
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
+	import Segmented from '$lib/components/Segmented.svelte';
+	import { hasWordHelp } from '$lib/quiz/wordHelp/words';
+	import type { WordHelpLevel } from '$lib/quiz/wordHelp/types';
+	import { wordHelpPref } from '$lib/wordHelpPref.svelte';
 	import QuizRunner from '$lib/quiz/QuizRunner.svelte';
 	import Walkthrough from '$lib/quiz/walkthrough/Walkthrough.svelte';
 	import LitWalkthrough from '$lib/quiz/walkthrough/LitWalkthrough.svelte';
@@ -182,6 +186,10 @@
 		cobeSession = null; // read again: it may be over (graded) or still running
 	}
 
+	// Translation help: only reading exams that have a word list (modules C, G).
+	const helpLevels: WordHelpLevel[] = ['practice', 'support', 'exam'];
+	let showWordHelp = $derived(!cobe && !!quizNode && hasWordHelp(quizNode.id));
+
 	const card = 'rounded-3xl bg-surface p-5 lg:p-4 shadow-sm ring-1 shadow-overlay/5 ring-line/70';
 </script>
 
@@ -268,6 +276,22 @@
 					</p>
 				{/if}
 			</section>
+
+			{#if showWordHelp && !lockedUntil}
+				<section
+					in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
+					class="{card} flex shrink-0 flex-col gap-2"
+				>
+					<h2 class="text-sm font-bold">{t.wordHelpTitle}</h2>
+					<Segmented
+						label={t.wordHelpTitle}
+						options={helpLevels.map((value) => ({ value, label: t.wordHelpLevels[value] }))}
+						value={wordHelpPref.level}
+						onchange={(level) => wordHelpPref.set(level)}
+					/>
+					<p class="text-sm leading-relaxed text-muted">{t.wordHelpHint[wordHelpPref.level]}</p>
+				</section>
+			{/if}
 
 			<div
 				in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}

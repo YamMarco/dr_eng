@@ -1009,7 +1009,18 @@ export const he = {
 		solutionAfterTry: 'הפתרון נפתח אחרי שתגישו את המבחן פעם אחת.',
 		lockedNote: (when: string) =>
 			`אפשר לפתור את המבחן שוב ${when}. בינתיים אפשר לעבור על הפתרון ועל מה שטעיתם.`,
-		lockedWhen: (time: string, today: boolean) => `${today ? 'היום' : 'מחר'} ב-${time}`
+		lockedWhen: (time: string, today: boolean) => `${today ? 'היום' : 'מחר'} ב-${time}`,
+		wordHelpTitle: 'תרגום בלחיצה',
+		wordHelpLevels: {
+			practice: 'תרגול',
+			support: 'תמיכה מוגברת',
+			exam: 'סימולציית בחינה'
+		},
+		wordHelpHint: {
+			practice: 'מילים קשות בקטע מסומנות בקו מקווקו. לחצו על מילה כדי לראות את התרגום שלה.',
+			support: 'עוד מילים בקטע מסומנות בקו מקווקו. לחצו על מילה כדי לראות את התרגום שלה.',
+			exam: 'בלי תרגום, בדיוק כמו בבחינה.'
+		}
 	},
 	unit: {
 		modulePrefix: 'מודול',

@@ -1,8 +1,10 @@
-<script lang="ts" generics="T extends { key: string | number; text: string; rowClass?: string }">
+<script lang="ts" generics="T extends { key: string | number; text: string; rowClass?: string; words?: WordSpan[] }">
 	import { i18n } from '$lib/i18n/index.svelte';
 	import Md from '$lib/components/Md.svelte';
 	import { untrack, type Snippet } from 'svelte';
 	import type { Highlight, MarkColor } from './passageMarks';
+	import WordTip from './WordTip.svelte';
+	import type { WordSpan } from '$lib/quiz/wordHelp/types';
 
 	// Reusable "select text, pick a highlight color" tool for reading
 	// passages - shared by the standalone Passage screen (with its
@@ -40,20 +42,51 @@
 	};
 	const MARK_NAMES = Object.keys(MARK_BG) as MarkColor[];
 
-	function segmentsFor(line: T): { text: string; color: MarkColor | null }[] {
-		const spans = highlights
-			.filter((h) => h.lineKey === String(line.key))
-			.sort((a, b) => a.start - b.start);
-		if (spans.length === 0) return [{ text: line.text, color: null }];
-		const segs: { text: string; color: MarkColor | null }[] = [];
-		let pos = 0;
+	type Segment = { text: string; color: MarkColor | null; word: WordSpan | null };
+
+	// Cut the line wherever a highlight or a tap-to-translate word starts or ends.
+	function segmentsFor(line: T): Segment[] {
+		const spans = highlights.filter((h) => h.lineKey === String(line.key));
+		const words = line.words ?? [];
+		if (spans.length === 0 && words.length === 0)
+			return [{ text: line.text, color: null, word: null }];
+		const cuts = new Set([0, line.text.length]);
 		for (const h of spans) {
-			if (h.start > pos) segs.push({ text: line.text.slice(pos, h.start), color: null });
-			segs.push({ text: line.text.slice(h.start, h.end), color: h.color });
-			pos = h.end;
+			cuts.add(Math.min(h.start, line.text.length));
+			cuts.add(Math.min(h.end, line.text.length));
 		}
-		if (pos < line.text.length) segs.push({ text: line.text.slice(pos), color: null });
+		for (const w of words) {
+			cuts.add(w.start);
+			cuts.add(w.end);
+		}
+		const points = [...cuts].sort((a, b) => a - b);
+		const segs: Segment[] = [];
+		for (let i = 0; i < points.length - 1; i++) {
+			const [a, b] = [points[i], points[i + 1]];
+			segs.push({
+				text: line.text.slice(a, b),
+				color: spans.find((h) => h.start <= a && h.end >= b)?.color ?? null,
+				word: words.find((w) => w.start <= a && w.end >= b) ?? null
+			});
+		}
 		return segs;
+	}
+
+	// The tapped word and where it is, for its Hebrew box.
+	let openWord = $state.raw<{ word: WordSpan; anchor: DOMRect } | null>(null);
+	const tipId = `word-tip-${Math.random().toString(36).slice(2, 8)}`;
+
+	function toggleWord(e: Event, word: WordSpan) {
+		// Dragging across words selects text (to highlight): not a tap.
+		if (!window.getSelection()?.isCollapsed) return;
+		const anchor = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		openWord = openWord?.word === word ? null : { word, anchor };
+	}
+
+	function wordKey(e: KeyboardEvent, word: WordSpan) {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		e.preventDefault();
+		toggleWord(e, word);
 	}
 
 	// Character offset of (node, offset) within container's flattened text -
@@ -159,7 +192,19 @@
 			{#if leading}{@render leading(line)}{/if}
 			<p data-line-key={line.key} class="flex-1 leading-relaxed [-webkit-touch-callout:none]">
 				{#each segmentsFor(line) as seg, i (i)}
-					{#if seg.color}
+					{#if seg.word}
+						{@const word = seg.word}
+						<span
+							role="button"
+							tabindex="0"
+							aria-describedby={openWord?.word === word ? tipId : undefined}
+							onclick={(e) => toggleWord(e, word)}
+							onkeydown={(e) => wordKey(e, word)}
+							class="cursor-pointer underline decoration-muted decoration-dotted decoration-1 underline-offset-4 {seg.color
+								? `${MARK_BG[seg.color]} rounded-xs text-mark-ink`
+								: ''}"><Md text={seg.text} /></span
+						>
+					{:else if seg.color}
 						<span class="{MARK_BG[seg.color]} rounded-xs text-mark-ink"><Md text={seg.text} /></span
 						>
 					{:else}
@@ -170,6 +215,10 @@
 		</div>
 	{/each}
 </div>
+
+{#if openWord}
+	<WordTip word={openWord.word} anchor={openWord.anchor} id={tipId} onClose={() => (openWord = null)} />
+{/if}
 
 {#if pendingSelection && toolbarPos}
 	<div

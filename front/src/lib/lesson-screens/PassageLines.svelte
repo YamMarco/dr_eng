@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import type { WordSpan } from '$lib/quiz/wordHelp/types';
+
 	export type PassageLine = {
 		key: number;
 		text: string;
@@ -7,6 +9,8 @@
 		/** Printed line number; null = not a counted line (title, glossary). */
 		lineNumber: number | null;
 		rowClass?: string;
+		/** Tap-to-translate words in this line (reading exams of modules C, G). */
+		words?: WordSpan[];
 	};
 </script>
 

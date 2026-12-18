@@ -5,12 +5,17 @@
 	import { PASSAGE_MARKS, type PassageMarksStore } from './passageMarks';
 	import { stripLineAttrs } from './miniMarkdown';
 	import type { PassageScreen } from './types';
+	import { WORD_HELP, type WordHelpContext } from '$lib/quiz/wordHelp/context';
+	import type { WordSpan } from '$lib/quiz/wordHelp/types';
 
 	// Pure display, shared by the `passage` screen and QuizRunner's
 	// "read the passage again" overlay - no advance/disabled contract here.
 	let { passage }: { passage: PassageScreen } = $props();
 
 	const marksStore = getContext<PassageMarksStore | undefined>(PASSAGE_MARKS);
+
+	// Set by the exam runner (modules C, G) when the student has translation help on.
+	const wordSpans = getContext<WordHelpContext>(WORD_HELP);
 
 	const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -23,11 +28,24 @@
 		const result: PassageLine[] = [];
 		let n = 0;
 		passage.paragraphs.forEach((paragraph, pi) => {
-			paragraph.text.split('\n').forEach((raw, li) => {
+			const texts = paragraph.text.split('\n').map(stripLineAttrs);
+			// The paragraph is matched as one text (a phrase may break across lines), then cut per line.
+			const spans = wordSpans?.(ROMAN[pi] ?? String(pi + 1), texts.join(' ')) ?? [];
+			let offset = 0;
+			texts.forEach((text, li) => {
+				const lineStart = offset;
+				offset += text.length + 1;
+				const words: WordSpan[] = [];
+				for (const span of spans) {
+					const start = Math.max(span.start, lineStart);
+					const end = Math.min(span.end, lineStart + text.length);
+					if (start < end) words.push({ ...span, start: start - lineStart, end: end - lineStart });
+				}
 				n += 1;
 				result.push({
 					key: n,
-					text: stripLineAttrs(raw),
+					text,
+					words,
 					roman: li === 0 ? (ROMAN[pi] ?? String(pi + 1)) : null,
 					lineNumber: n,
 					rowClass: li === 0 ? 'mt-3' : ''

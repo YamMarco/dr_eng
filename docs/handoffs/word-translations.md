@@ -1,5 +1,7 @@
 # Handoff: tap-to-translate words in lessons (waiting for the partner's list)
 
+Exams (modules C, G) are built separately and already live: see docs/content.md. This plan is for lesson screens only; it can reuse the exam's tip box and matching (`quiz/wordHelp`, `WordTip.svelte`) instead of a new shared list, if the owner agrees.
+
 The partner teacher ticks the word list (`lesson-words-to-translate.xlsx`, 365 harder words from the lesson screens of modules C-G, a כן/לא column, empty rows at the bottom for more words). The words marked "כן" are the first translated words. Hebrew only (no Arabic at release).
 
 ## Plan

@@ -29,6 +29,9 @@
 	import QuestionNavigator from './QuestionNavigator.svelte';
 	import PassageBody from '$lib/lesson-screens/PassageBody.svelte';
 	import type { QuizNode } from './types';
+	import { WORD_HELP, type WordHelpContext } from '$lib/quiz/wordHelp/context';
+	import { wordSpansFor } from '$lib/quiz/wordHelp/words';
+	import { wordHelpPref } from '$lib/wordHelpPref.svelte';
 	import { screenContext } from '$lib/screenContext.svelte';
 
 	let {
@@ -134,6 +137,11 @@
 
 	// Highlights per passage, shared by its own screen and the in-question panel.
 	setContext<PassageMarksStore>(PASSAGE_MARKS, new SvelteMap());
+	// Translation help (modules C, G), fixed for this attempt: the level chosen on the start screen.
+	setContext<WordHelpContext>(
+		WORD_HELP,
+		untrack(() => wordSpansFor(quiz.id, wordHelpPref.level))
+	);
 
 	let showNavigator = $derived(quiz.options.showNavigator ?? true);
 	let answeredIndices = $derived(
