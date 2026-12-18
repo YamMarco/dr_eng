@@ -131,6 +131,11 @@
 		return screen?.type === 'passage' ? screen : undefined;
 	});
 	let passageOpen = $state(false);
+	// Wide screens only: the passage alone, centred and larger (the question is hidden, not unmounted).
+	let focusPassage = $state(false);
+	let focused = $derived(focusPassage && !!activePassage);
+	// The two-pane frame; xl+ widens it so the passage text can grow.
+	const FRAME = 'lg:max-w-5xl xl:max-w-7xl';
 
 	// Highlights per passage, shared by its own screen and the in-question panel.
 	setContext<PassageMarksStore>(PASSAGE_MARKS, new SvelteMap());
@@ -423,7 +428,7 @@
 		     and the part's title on a row, the part's instructions beneath on its first question. -->
 		<div class="border-b border-line/70">
 			<div
-				class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? 'lg:max-w-5xl' : ''}"
+				class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}"
 			>
 				{#if showNavigator && allEntries.length > 1}
 					<div class="min-w-0">{@render navigator()}</div>
@@ -437,6 +442,14 @@
 							class="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:hidden"
 						>
 							{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
+						</button>
+						<button
+							type="button"
+							aria-pressed={focused}
+							onclick={() => (focusPassage = !focusPassage)}
+							class="hidden shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:block"
+						>
+							{focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 						</button>
 					{/if}
 					{#if currentEntry?.isFirstOfPart}
@@ -486,7 +499,7 @@
 		     start edge instead of re-centering everything. -->
 		<main
 			class="app-col flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3 pb-6 {quizHasPassage
-				? 'lg:max-w-5xl'
+				? FRAME
 				: ''} {activePassage
 				? 'lg:grid lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-8 lg:overflow-hidden lg:pb-0'
 				: ''}"
@@ -497,12 +510,16 @@
 					<div
 						class="grid shrink-0 transition-[grid-template-rows,visibility] duration-150 ease-out {passageOpen
 							? 'grid-rows-[1fr]'
-							: 'invisible grid-rows-[0fr]'} lg:visible lg:col-start-2 lg:row-start-1 lg:block lg:min-h-0"
+							: 'invisible grid-rows-[0fr]'} lg:visible lg:block lg:min-h-0 {focused
+							? 'lg:col-span-2 lg:col-start-1 lg:row-start-1'
+							: 'lg:col-start-2 lg:row-start-1'}"
 					>
 						<div class="min-h-0 overflow-hidden lg:h-full lg:pb-6">
 							<aside
 								dir="ltr"
-								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none"
+								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none xl:[--passage-max:1.25rem] {focused
+										? 'lg:mx-auto lg:max-w-4xl lg:p-8 lg:[--passage-max:1.5rem] xl:[--passage-max:1.5rem]'
+										: ''}"
 							>
 								<PassageBody passage={activePassage} />
 							</aside>
@@ -511,9 +528,9 @@
 				{/key}
 			{/if}
 			<div
-				class={activePassage
+				class="{activePassage
 					? 'lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6'
-					: ''}
+					: ''} {focused ? 'lg:hidden' : ''}"
 			>
 				{#if currentEntry && ScreenComponent}
 					{#key `${entryIndex}:${clearCount}`}
@@ -531,10 +548,14 @@
 			</div>
 		</main>
 
-		<div class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur">
+		<div
+			class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur {focused
+				? 'lg:hidden'
+				: ''}"
+		>
 			<!-- Lines up under the question column, wherever the passage is. -->
 			<div
-				class="app-col flex gap-2 {quizHasPassage ? 'lg:max-w-5xl lg:*:w-[calc(50%-1rem)]' : ''}"
+				class="app-col flex gap-2 {quizHasPassage ? `${FRAME} lg:*:w-[calc(50%-1rem)]` : ''}"
 			>
 				<Button
 					onclick={() => (footerDisabled && canSkip ? advance() : screenInstance?.primaryAction())}

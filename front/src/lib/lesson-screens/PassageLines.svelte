@@ -60,8 +60,8 @@
 		container-type: inline-size;
 	}
 	/* 4rem: the roman numeral and line-number gutter. 0.49em: the widest exam lines (~25em for 52 characters).
-	   Never below 12px: past that a line may still wrap. */
+	   Never below 12px: past that a line may still wrap. --passage-max lets a wide screen grow the text. */
 	.passage-fit :global(p[data-line-key]) {
-		font-size: clamp(0.75rem, calc((100cqi - 4rem) / (var(--chars) * 0.49)), 1rem);
+		font-size: clamp(0.75rem, calc((100cqi - 4rem) / (var(--chars) * 0.49)), var(--passage-max, 1rem));
 	}
 </style>

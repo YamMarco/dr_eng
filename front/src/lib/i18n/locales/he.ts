@@ -909,6 +909,8 @@ export const he = {
 		correctAnswerLabel: 'תשובה נכונה',
 		showPassage: 'הצגת הקטע',
 		hidePassage: 'הסתרת הקטע',
+		focusPassage: 'מצב קריאה',
+		exitFocusPassage: 'חזרה לשאלה',
 		passageLabel: 'קטע קריאה',
 		questionLabel: (label: string | number) => `שאלה ${label}`,
 		pointsShort: (points: number) => `${points} נק׳`,
