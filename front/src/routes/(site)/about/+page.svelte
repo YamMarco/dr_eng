@@ -31,7 +31,7 @@
 				alt=""
 				width="80"
 				height="80"
-				class="size-20 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+				class="size-20 shrink-0 -scale-x-100 rounded-full object-cover ring-2 ring-brand/30"
 			/>
 			<div class="flex flex-col">
 				<span class="text-xl font-extrabold">{t.teacher.name}</span>
