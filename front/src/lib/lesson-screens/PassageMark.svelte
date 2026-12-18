@@ -200,7 +200,7 @@
 							aria-describedby={openWord?.word === word ? tipId : undefined}
 							onclick={(e) => toggleWord(e, word)}
 							onkeydown={(e) => wordKey(e, word)}
-							class="cursor-pointer underline decoration-muted decoration-dotted decoration-1 underline-offset-4 {seg.color
+							class="cursor-pointer rounded-xs underline decoration-muted decoration-dotted decoration-1 underline-offset-4 {openWord?.word === word ? 'bg-brand-soft decoration-brand' : ''} {seg.color
 								? `${MARK_BG[seg.color]} rounded-xs text-mark-ink`
 								: ''}"><Md text={seg.text} /></span
 						>
