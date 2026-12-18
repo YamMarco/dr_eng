@@ -156,6 +156,10 @@ export const ar: DictionaryOverride = {
 		correctAnswerLabel: 'الإجابة الصحيحة',
 		showPassage: 'عرض النص',
 		hidePassage: 'إخفاء النص',
+		focusPassage: 'وضع القراءة',
+		exitFocusPassage: 'العودة إلى السؤال',
+		minimizePassage: 'تصغير النص',
+		expandPassage: 'توسيع النص',
 		passageLabel: 'نص القراءة',
 		questionLabel: (label: string | number) => `سؤال ${label}`,
 		pointsShort: (points: number) => `${points} نقاط`

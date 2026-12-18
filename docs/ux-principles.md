@@ -57,6 +57,10 @@ learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand ->
   widen via the `app-col` / `app-wide` utilities in `layout.css` (never a raw `max-w-lg`),
   and passage screens go two-pane (passage beside its questions). Phone layout is the
   base; desktop only adds `lg:` rules. **[decided]**
+- Exam passages on desktop: each passage opens in **reading mode** (the passage alone, larger,
+  with a "next" button to its first question); the book icon in the question row toggles it,
+  and any other navigator item leaves it. Side by side, a handle on the seam between question
+  and passage tucks the passage away; that choice is kept for the whole sitting. **[decided]**
 - **Writing** (essays, long answers) is steered to the desktop. **Short tasks** (words,
   reading questions, reviews) fit the phone. A phone user who reaches a writing step gets
   the note plus a phone-sized alternative, never a block. **[decided]**
