@@ -211,6 +211,16 @@
 {:else}
 	<AppBar title={t.title} back="/app/lessons" />
 	<main class="mx-auto w-full max-w-md flex-1 px-4 pt-8 pb-16">
+		<div class="mb-6 flex items-center gap-3">
+			<img
+				src="/home/emil.webp"
+				alt=""
+				width="56"
+				height="56"
+				class="size-14 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+			/>
+			<p class="font-semibold">{t.with}</p>
+		</div>
 		<form class="flex flex-col gap-1.5" onsubmit={join}>
 			<label for="lesson-name" class="font-semibold">{t.nameLabel}</label>
 			<input

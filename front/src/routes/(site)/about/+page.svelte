@@ -26,13 +26,13 @@
 		style="animation-delay: {staggerDelay(1)}ms"
 	>
 		<div class="flex items-center gap-4">
-			<!-- Until a photo: swap for <img src=… alt={t.teacher.name} class="size-20 rounded-full object-cover" /> -->
-			<span
-				class="grid size-20 shrink-0 place-items-center rounded-full bg-brand-deep text-2xl font-extrabold text-white"
-				aria-hidden="true"
-			>
-				{t.teacher.initials}
-			</span>
+			<img
+				src="/home/emil.webp"
+				alt=""
+				width="80"
+				height="80"
+				class="size-20 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+			/>
 			<div class="flex flex-col">
 				<span class="text-xl font-extrabold">{t.teacher.name}</span>
 				<span class="text-muted">{t.teacher.role}</span>

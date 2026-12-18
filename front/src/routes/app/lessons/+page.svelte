@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { CalendarCog, CalendarPlus, ChevronLeft, PlayCircle, Video } from '@lucide/svelte';
+	import { CalendarCog, CalendarPlus, ChevronLeft, PlayCircle } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Loader from '$lib/components/Loader.svelte';
@@ -133,10 +133,14 @@
 		>
 			{#if next}
 				<div class="flex items-start gap-3">
-					<span
-						class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-dark"
-					>
-						<Video size={22} aria-hidden="true" />
+					<span class="relative flex h-14 w-14 shrink-0">
+						<img
+							src="/home/emil.webp"
+							alt=""
+							width="56"
+							height="56"
+							class="size-full rounded-full object-cover ring-2 ring-brand/30"
+						/>
 						{#if live}
 							<span class="absolute -end-0.5 -top-0.5 flex h-3 w-3" aria-hidden="true">
 								<span
@@ -155,6 +159,7 @@
 							{lessonTimes(next)}{#if countdown(next.start)}
 								· {countdown(next.start)}{/if}
 						</p>
+						<p class="text-sm text-muted">{t.with}</p>
 					</div>
 				</div>
 				<div class="mt-4 flex flex-wrap items-center gap-2">

@@ -239,11 +239,14 @@
 			<div {@attach reveal} class="flex flex-col gap-6">
 				{@render heading(t.founder.title, t.founder.body)}
 				<div class="flex items-center gap-4">
-					<!-- Until a photo: swap for <img src=… alt={t.founder.name} class="size-16 rounded-full object-cover" /> -->
-					<span
-						class="grid size-16 shrink-0 place-items-center rounded-full bg-brand text-xl font-black text-white"
-						aria-hidden="true">{t.founder.initials}</span
-					>
+					<img
+						src="/home/emil.webp"
+						alt=""
+						width="64"
+						height="64"
+						loading="lazy"
+						class="size-16 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+					/>
 					<div class="flex flex-col">
 						<strong class="text-lg">{t.founder.name}</strong>
 						<span class="text-muted">{t.founder.role}</span>
