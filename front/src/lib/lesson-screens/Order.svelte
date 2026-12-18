@@ -145,7 +145,7 @@
 			</p>
 		{/if}
 		{#if screen.explanation}
-			<div class="mt-1 leading-relaxed"><Md block text={screen.explanation} /></div>
+			<div class="mt-1 leading-relaxed"><Md block tips text={screen.explanation} /></div>
 		{/if}
 	</div>
 {/if}

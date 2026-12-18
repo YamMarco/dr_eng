@@ -1,14 +1,12 @@
 <script lang="ts">
-	import type { WordSpan } from '$lib/quiz/wordHelp/types';
-
 	// The small box with a word's Hebrew, next to the tapped word. Closes on Esc,
 	// a press elsewhere or a scroll, without moving the text.
 	let {
-		word,
+		he,
 		anchor,
 		id,
 		onClose
-	}: { word: WordSpan; anchor: DOMRect; id: string; onClose: () => void } = $props();
+	}: { he: string; anchor: DOMRect; id: string; onClose: () => void } = $props();
 
 	let box = $state<HTMLElement | null>(null);
 	let place = $state<{ top: number; left: number; below: boolean; arrow: number } | null>(null);
@@ -54,7 +52,7 @@
 		? 'visible'
 		: 'hidden'}; --arrow:{place?.arrow ?? 0}px"
 >
-	<span dir="rtl" class="text-base leading-snug font-bold">{word.he}</span>
+	<span dir="rtl" class="text-base leading-snug font-bold">{he}</span>
 	<span class="tip-arrow" aria-hidden="true"></span>
 </div>
 

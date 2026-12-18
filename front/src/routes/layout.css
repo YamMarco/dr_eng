@@ -523,3 +523,16 @@ select:not([multiple], [size]):dir(rtl) {
 	background: color-mix(in srgb, var(--color-muted) 70%, transparent);
 	background-clip: content-box;
 }
+
+/* A word the student can tap for its Hebrew (lesson text of modules C, G). */
+.word-tip {
+	cursor: pointer;
+	text-decoration: underline dotted;
+	text-decoration-color: var(--color-muted);
+	text-underline-offset: 4px;
+}
+.word-tip:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
+	border-radius: 2px;
+}

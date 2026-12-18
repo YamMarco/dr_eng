@@ -151,6 +151,6 @@
 {#if checked && screen.explanation}
 	<div class="mt-4 rounded-2xl bg-accent-soft p-3">
 		<p class="mb-1 text-xs font-bold text-ink/60">{i18n.dict.exerciseKind.answerKeyLabel}</p>
-		<div class="leading-relaxed"><Md block text={screen.explanation} /></div>
+		<div class="leading-relaxed"><Md block tips text={screen.explanation} /></div>
 	</div>
 {/if}

@@ -80,7 +80,7 @@
 		{#if hasParagraphMarkers(screen.text)}
 			<PassageText text={screen.text} lineNumbers={screen.lineNumbers} />
 		{:else}
-			<div class="leading-relaxed"><Md block text={screen.text} /></div>
+			<div class="leading-relaxed"><Md block tips text={screen.text} /></div>
 		{/if}
 	</ReadingPaper>
 

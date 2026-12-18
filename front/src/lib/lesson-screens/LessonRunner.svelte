@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { trapFocus } from '$lib/focusTrap';
-	import { untrack } from 'svelte';
+	import { setContext, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { Tween } from 'svelte/motion';
 	import { fly } from 'svelte/transition';
@@ -16,6 +16,8 @@
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { screenComponents } from './registry';
 	import PrefaceRecap from './PrefaceRecap.svelte';
+	import WordTips from './WordTips.svelte';
+	import { LESSON_TIPS, withWordTips } from '$lib/words/lessonWordTips';
 	import { createLessonSession } from './session.svelte';
 	import { createLessonScore } from './score.svelte';
 	import { provideRuleChain } from '$lib/feedback/context';
@@ -96,6 +98,9 @@
 
 	const session = createLessonSession();
 	provideRuleChain(() => (lesson ? ruleChain(rules, lesson) : []));
+	// Tap-to-translate in the teaching text of module C and G lessons (ids start with the module).
+	const wordTips = untrack(() => !!lesson && /^[cg]-/.test(lesson.id));
+	if (wordTips) setContext(LESSON_TIPS, withWordTips);
 
 	$effect(() => lockScroll());
 
@@ -539,4 +544,5 @@
 		</a>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	{/if}
+	{#if wordTips}<WordTips />{/if}
 </div>

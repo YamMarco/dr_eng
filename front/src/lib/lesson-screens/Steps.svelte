@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { StepsScreen } from './types';
 	import { mdBlock } from './miniMarkdown';
+	import { useWordTips } from '$lib/words/lessonWordTips';
+
+	const tip = useWordTips();
 
 	let {
 		screen,
@@ -35,7 +38,7 @@
 			{/if}
 			<div class="min-w-0 flex-1">
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html mdBlock(step, { cards: true })}
+				{@html tip(mdBlock(step, { cards: true }))}
 			</div>
 		</li>
 	{/each}

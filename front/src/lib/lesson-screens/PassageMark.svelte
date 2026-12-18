@@ -205,10 +205,10 @@
 								: ''}"><Md text={seg.text} /></span
 						>
 					{:else if seg.color}
-						<span class="{MARK_BG[seg.color]} rounded-xs text-mark-ink"><Md text={seg.text} /></span
+						<span class="{MARK_BG[seg.color]} rounded-xs text-mark-ink"><Md tips text={seg.text} /></span
 						>
 					{:else}
-						<Md text={seg.text} />
+						<Md tips text={seg.text} />
 					{/if}
 				{/each}
 			</p>
@@ -217,7 +217,7 @@
 </div>
 
 {#if openWord}
-	<WordTip word={openWord.word} anchor={openWord.anchor} id={tipId} onClose={() => (openWord = null)} />
+	<WordTip he={openWord.word.he} anchor={openWord.anchor} id={tipId} onClose={() => (openWord = null)} />
 {/if}
 
 {#if pendingSelection && toolbarPos}

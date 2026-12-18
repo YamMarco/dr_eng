@@ -2,6 +2,9 @@
 	import type { SummaryScreen } from './types';
 	import Md from '$lib/components/Md.svelte';
 	import { mdBlock } from './miniMarkdown';
+	import { useWordTips } from '$lib/words/lessonWordTips';
+
+	const tip = useWordTips();
 
 	let {
 		screen,
@@ -28,7 +31,7 @@
 		{#each screen.lines as line (line)}
 			<li>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html mdBlock(line, { cards: true })}
+				{@html tip(mdBlock(line, { cards: true }))}
 			</li>
 		{/each}
 	</ul>

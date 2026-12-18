@@ -49,4 +49,4 @@
 		{((now - startedAt) / 1000).toFixed(1)}s
 	</span>
 </div>
-<div class="mt-4 leading-relaxed"><Md block text={screen.text} /></div>
+<div class="mt-4 leading-relaxed"><Md block tips text={screen.text} /></div>
