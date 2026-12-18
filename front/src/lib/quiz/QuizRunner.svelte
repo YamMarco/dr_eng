@@ -463,9 +463,16 @@
 							</button>
 						{/if}
 						{#if hasNavigator}<div class="min-w-0 flex-1">{@render navigator()}</div>{/if}
+						<!-- lg+: the part's name uses the free end of this row instead of a row of its own. -->
+						<h3 class="ms-auto hidden max-w-[40%] shrink-0 truncate ps-3 text-sm font-bold text-muted lg:block">
+							{i18n.title(`${quiz.id}.${currentPart.id}`)}
+						</h3>
 					</div>
 				{/if}
-				<div class="flex min-h-9 items-center gap-2">
+				{#if activePassage || currentEntry?.isFirstOfPart}
+				<div
+					class="flex min-h-9 items-center gap-2 {hasNavigator || activePassage ? 'lg:hidden' : ''}"
+				>
 					{#if activePassage}
 						<button
 							type="button"
@@ -482,6 +489,7 @@
 						</h3>
 					{/if}
 				</div>
+				{/if}
 				{#if currentEntry?.isFirstOfPart && currentPart.instructionsHe}
 					<p class="-mt-1.5 text-sm leading-relaxed text-muted">{currentPart.instructionsHe}</p>
 				{/if}
