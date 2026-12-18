@@ -49,7 +49,7 @@ export const he = {
 			intro: 'הכנה מקצועית לבגרות באנגלית ברמת 4 ו־5 יחידות.',
 			// Own line from sm up, so 4, 5 and 20 don't sit together.
 			introMore: '20 שנות ניסיון בכמה דקות, משוב ממוקד, אישי ומיידי, מתי ואיפה שאתם רוצים.',
-			ctaPlans: 'בואו נבחר לכם מסלול',
+			ctaPlans: 'תרגלו עכשיו',
 			ctaHow: 'איך זה עובד',
 			// The terms' 7-day full refund (plans.ts GUARANTEE); the condition stays next to it.
 			guarantee: 'לא מתאים? זיכוי מלא ב-7 הימים הראשונים, בלי שאלות*',
@@ -96,7 +96,7 @@ export const he = {
 			fits: {
 				title: 'לומדים מכל מקום, בקצב שלכם',
 				body: 'שיעורים של כמה דקות, נושא אחד בכל פעם. בהפסקה, באוטובוס או בערב מול המחשב. ממשיכים בדיוק מאיפה שעצרתם.',
-				cta: 'קחו את האפליקציה איתכם'
+				cta: 'להתחיל כאן ועכשיו'
 			},
 			methods: {
 				title: 'לא רק מה לענות, אלא איך לחשוב',
@@ -146,7 +146,7 @@ export const he = {
 			exam: {
 				title: 'קשה באימון. קל בבגרות.',
 				body: 'מבחנים ברמה ובתנאים של הבגרות, עם שעון והכול, איפה שאתם רוצים. מתרגלים את הלחץ כבר עכשיו, וביום עצמו כבר אין הפתעות.',
-				familiar: 'תרגלו עכשיו',
+				familiar: 'מבחן ראשון, עוד היום',
 				trend: {
 					exam: 'מודול E',
 					score: 'ציון',
@@ -226,7 +226,7 @@ export const he = {
 				},
 				facts: ['קבוצה קטנה', '4 פגישות בחודש', 'פחות משליש ממחיר מורה פרטי'],
 				writtenBy: 'כל שיעור וכל תרגיל נכתבו בידי מורים אמיתיים, בהובלת ד״ר הלון.',
-				aboutLink: 'להכיר את אמיל'
+				aboutLink: 'לפגוש את אמיל'
 			},
 			// Private-tutor price anchor; the numbers come from plans.ts.
 			price: {
@@ -266,7 +266,7 @@ export const he = {
 			final: {
 				title: 'עדיין לא מוכנים?',
 				body: 'בחרו את המסלול שלכם שיעשה לכם את הבגרות.',
-				cta: 'נסו אותנו 7 ימים',
+				cta: 'שבוע בלי התחייבות',
 				// While the 7-day refund is on (plans.ts GUARANTEE); `guaranteeFine` under the button.
 				guaranteeTitle: 'לא בטוחים?',
 				guaranteeBody: 'נסו אותנו 7 ימים, ואם זה לא בשבילכם, תקבלו את הכסף בחזרה.'
