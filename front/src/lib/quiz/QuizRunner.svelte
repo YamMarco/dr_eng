@@ -589,17 +589,26 @@
 					title={passageMin ? i18n.dict.quiz.expandPassage : i18n.dict.quiz.minimizePassage}
 					onclick={() => (passageMin = !passageMin)}
 					inert={focused && wide.current}
-					class="z-10 hidden h-10 w-4 items-center justify-center place-self-center rounded-full border border-line bg-surface text-muted transition duration-300 hover:text-ink active:scale-90 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
+					class="group relative z-10 my-2 hidden items-center justify-center rounded-full outline-offset-0 transition duration-300 active:scale-95 motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:flex {focused
 						? 'lg:pointer-events-none lg:opacity-0'
 						: ''}"
 				>
-					<ChevronLeft
-						size={14}
-						class="transition-transform duration-500 motion-reduce:transition-none {passageMin
-							? 'rotate-180'
-							: ''}"
+					<!-- The seam itself: a thin line the full height, brightening on hover, chevron mid-way. -->
+					<span
+						class="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 bg-line transition-all duration-300 group-hover:w-0.5 group-hover:bg-brand group-focus-visible:w-0.5 group-focus-visible:bg-brand motion-reduce:transition-none"
 						aria-hidden="true"
-					/>
+					></span>
+					<span
+						class="relative flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors duration-300 group-hover:border-brand group-hover:bg-brand-soft group-hover:text-brand-dark group-focus-visible:border-brand group-focus-visible:text-brand-dark motion-reduce:transition-none"
+					>
+						<ChevronLeft
+							size={14}
+							class="transition-transform duration-500 motion-reduce:transition-none {passageMin
+								? 'rotate-180'
+								: ''}"
+							aria-hidden="true"
+						/>
+					</span>
 				</button>
 			{/if}
 			<div
