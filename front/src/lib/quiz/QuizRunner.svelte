@@ -539,9 +539,9 @@
 						<div class="min-h-0 overflow-hidden lg:h-full lg:pb-6">
 							<aside
 								dir="ltr"
-								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none lg:max-w-full lg:transition-[max-width,padding] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:[--passage-max:1.25rem] {focused
-										? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.5rem] xl:[--passage-max:1.5rem]'
-										: 'lg:mx-auto'}"
+								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none lg:transition-[max-width,padding] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:[--passage-max:1.25rem] {focused
+										? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.375rem] xl:[--passage-max:1.375rem]'
+										: 'lg:mx-auto lg:max-w-full'}"
 							>
 								<PassageBody passage={activePassage} />
 							</aside>
