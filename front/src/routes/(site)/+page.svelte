@@ -24,6 +24,15 @@
 	const plans = resolve('/plans');
 	const about = resolve('/about');
 
+	// "How it works": a gentle glide to the section, not a jump (instant for reduced motion).
+	function glideToPace(event: MouseEvent) {
+		const target = document.getElementById('pace');
+		if (!target) return;
+		event.preventDefault();
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+	}
+
 	// Price anchor: a month of weekly private lessons against the group plan's month.
 	const tutorMonth = (TUTOR_HOUR * 4) / 100;
 	const groupMonth = planById('group-month')!.price / 100;
@@ -90,6 +99,7 @@
 					<Button href={plans} class="sm:w-auto sm:px-8">{t.ctaPlans}</Button>
 					<a
 						href="#pace"
+						onclick={glideToPace}
 						class="min-h-11 content-center border-b-2 border-ink/25 font-semibold transition hover:border-brand"
 						>{t.ctaHow}</a
 					>
