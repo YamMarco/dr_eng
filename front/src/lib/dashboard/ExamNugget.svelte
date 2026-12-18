@@ -44,7 +44,7 @@
 	{#if exams.total > 0 && exams.total <= MAX_DOTS}
 		<span class="ms-auto flex gap-0.5" dir="ltr" aria-hidden="true">
 			{#each { length: exams.total } as _, i (i)}
-				<span class="h-1.5 w-1.5 rounded-full {i < exams.taken ? 'bg-brand' : 'bg-line'}"></span>
+				<span class="h-1.5 w-1.5 rounded-full {i < exams.taken ? 'bg-brand-dark' : 'bg-ink/25'}"></span>
 			{/each}
 		</span>
 	{/if}

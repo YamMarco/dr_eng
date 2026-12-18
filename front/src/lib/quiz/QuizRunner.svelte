@@ -7,6 +7,7 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import { PASSAGE_MARKS, type PassageMarksStore } from '$lib/lesson-screens/passageMarks';
 	import { MediaQuery } from 'svelte/reactivity';
+	import { BookOpen } from '@lucide/svelte';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
@@ -133,14 +134,14 @@
 	let passageOpen = $state(false);
 	// Wide screens only: the passage alone, centred and larger (the question is hidden, not unmounted).
 	let focusPassage = $state(false);
-	let focused = $derived(focusPassage && !!activePassage);
-	// The two-pane frame; xl+ widens it so the passage text can grow.
+	let focused = $derived(focusPassage && !!activePassage);	// The two-pane frame; xl+ widens it so the passage text can grow.
 	const FRAME = 'lg:max-w-5xl xl:max-w-7xl';
 
 	// Highlights per passage, shared by its own screen and the in-question panel.
 	setContext<PassageMarksStore>(PASSAGE_MARKS, new SvelteMap());
 
 	let showNavigator = $derived(quiz.options.showNavigator ?? true);
+	let hasNavigator = $derived(showNavigator && allEntries.length > 1);
 	let answeredIndices = $derived(
 		new Set(allEntries.flatMap((entry, i) => (isAnswered(answers[entry.id]) ? [i] : [])))
 	);
@@ -430,8 +431,35 @@
 			<div
 				class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}"
 			>
-				{#if showNavigator && allEntries.length > 1}
-					<div class="min-w-0">{@render navigator()}</div>
+				{#if hasNavigator || activePassage}
+					<!-- lg+: the reading-mode toggle leads the row of question chips. -->
+					<div class="flex min-w-0 items-center gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
+						{#if activePassage}
+							<button
+								type="button"
+								aria-pressed={focused}
+								aria-label={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
+								title={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
+								onclick={() => (focusPassage = !focusPassage)}
+								class="group hidden h-11 min-w-11 shrink-0 items-center justify-center transition active:scale-90 lg:flex"
+							>
+								<span
+									class="flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none {focused
+										? 'border-brand bg-brand text-white'
+										: 'border-line bg-surface text-muted group-hover:text-ink'}"
+								>
+									<BookOpen
+										size={16}
+										class="transition-transform duration-300 motion-reduce:transition-none {focused
+											? 'scale-110'
+											: ''}"
+										aria-hidden="true"
+									/>
+								</span>
+							</button>
+						{/if}
+						{#if hasNavigator}<div class="min-w-0 flex-1">{@render navigator()}</div>{/if}
+					</div>
 				{/if}
 				<div class="flex min-h-9 items-center gap-2">
 					{#if activePassage}
@@ -442,14 +470,6 @@
 							class="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:hidden"
 						>
 							{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
-						</button>
-						<button
-							type="button"
-							aria-pressed={focused}
-							onclick={() => (focusPassage = !focusPassage)}
-							class="hidden shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:block"
-						>
-							{focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 						</button>
 					{/if}
 					{#if currentEntry?.isFirstOfPart}
@@ -501,7 +521,7 @@
 			class="app-col flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3 pb-6 {quizHasPassage
 				? FRAME
 				: ''} {activePassage
-				? 'lg:grid lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-8 lg:overflow-hidden lg:pb-0'
+				? `lg:grid lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden lg:pb-0 lg:transition-[grid-template-columns,column-gap] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${focused ? 'lg:grid-cols-[0fr_1fr] lg:gap-x-0' : 'lg:grid-cols-[1fr_1fr] lg:gap-x-8'}`
 				: ''}"
 		>
 			{#if activePassage}
@@ -510,16 +530,14 @@
 					<div
 						class="grid shrink-0 transition-[grid-template-rows,visibility] duration-150 ease-out {passageOpen
 							? 'grid-rows-[1fr]'
-							: 'invisible grid-rows-[0fr]'} lg:visible lg:block lg:min-h-0 {focused
-							? 'lg:col-span-2 lg:col-start-1 lg:row-start-1'
-							: 'lg:col-start-2 lg:row-start-1'}"
+							: 'invisible grid-rows-[0fr]'} lg:visible lg:col-start-2 lg:row-start-1 lg:block lg:min-h-0 lg:min-w-0"
 					>
 						<div class="min-h-0 overflow-hidden lg:h-full lg:pb-6">
 							<aside
 								dir="ltr"
-								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none xl:[--passage-max:1.25rem] {focused
+								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none lg:max-w-full lg:transition-[max-width,padding] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:[--passage-max:1.25rem] {focused
 										? 'lg:mx-auto lg:max-w-4xl lg:p-8 lg:[--passage-max:1.5rem] xl:[--passage-max:1.5rem]'
-										: ''}"
+										: 'lg:mx-auto'}"
 							>
 								<PassageBody passage={activePassage} />
 							</aside>
@@ -528,9 +546,10 @@
 				{/key}
 			{/if}
 			<div
+				inert={focused && wide.current}
 				class="{activePassage
-					? 'lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6'
-					: ''} {focused ? 'lg:hidden' : ''}"
+					? 'lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:min-w-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6 lg:transition-opacity lg:duration-300 motion-reduce:transition-none'
+					: ''} {focused ? 'lg:pointer-events-none lg:opacity-0' : ''}"
 			>
 				{#if currentEntry && ScreenComponent}
 					{#key `${entryIndex}:${clearCount}`}
@@ -549,9 +568,10 @@
 		</main>
 
 		<div
-			class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur {focused
-				? 'lg:hidden'
+			class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur lg:transition-opacity lg:duration-300 motion-reduce:transition-none {focused
+				? 'lg:pointer-events-none lg:opacity-0'
 				: ''}"
+			inert={focused && wide.current}
 		>
 			<!-- Lines up under the question column, wherever the passage is. -->
 			<div
