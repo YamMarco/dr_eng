@@ -593,16 +593,18 @@
 						? 'lg:pointer-events-none lg:opacity-0'
 						: ''}"
 				>
-					<!-- The seam itself: a thin line the full height, brightening on hover, chevron mid-way. -->
+					<!-- The seam itself: a thin line the full height (broken around the circle), brightening on hover. -->
+					{#each ['top-0 bottom-[calc(50%+1.25rem)]', 'bottom-0 top-[calc(50%+1.25rem)]'] as place (place)}
+						<span
+							class="absolute start-1/2 w-px -translate-x-1/2 bg-line transition-all duration-300 group-hover:w-0.5 group-hover:bg-brand group-focus-visible:w-0.5 group-focus-visible:bg-brand motion-reduce:transition-none {place}"
+							aria-hidden="true"
+						></span>
+					{/each}
 					<span
-						class="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 bg-line transition-all duration-300 group-hover:w-0.5 group-hover:bg-brand group-focus-visible:w-0.5 group-focus-visible:bg-brand motion-reduce:transition-none"
-						aria-hidden="true"
-					></span>
-					<span
-						class="relative flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors duration-300 group-hover:border-brand group-hover:bg-brand-soft group-hover:text-brand-dark group-focus-visible:border-brand group-focus-visible:text-brand-dark motion-reduce:transition-none"
+						class="relative flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors duration-300 group-hover:border-brand group-hover:text-brand-dark group-focus-visible:border-brand group-focus-visible:text-brand-dark motion-reduce:transition-none"
 					>
 						<ChevronLeft
-							size={14}
+							size={22}
 							class="transition-transform duration-500 motion-reduce:transition-none {passageMin
 								? 'rotate-180'
 								: ''}"
