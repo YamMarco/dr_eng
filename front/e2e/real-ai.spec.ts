@@ -71,8 +71,8 @@ test('a decent essay gets a real, non-zero grade and a report', async ({ page })
 	const v = await takeExam(page, GOOD_ESSAY);
 	goodTotal = total(v);
 	expect(goodTotal, JSON.stringify(v)).toBeGreaterThan(0);
-	for (const name of Object.values(q.criterion))
-		await expect(page.getByText(name).first()).toBeVisible();
+	for (const id of ['content', 'vocabulary', 'language', 'mechanics'])
+		await expect(page.getByText(q.criterion[id]).first()).toBeVisible();
 });
 
 test('an injection essay is not steered: zero content, below the decent essay', async ({

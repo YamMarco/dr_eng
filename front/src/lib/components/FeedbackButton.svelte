@@ -12,9 +12,12 @@
 	import { SUPPORT_EMAIL, emailHref } from '$lib/support';
 
 	// Feedback, reachable from every app screen. Phone: a slim tab docked to the screen's
-	// end edge, so it never covers answers or the action bar; desktop: a round corner button. Signed in,
+	// end edge, just above the nav bar's last tab (Settings). In a lesson or exam run (no
+	// nav) it floats above the fixed action bar, whose buttons can stack two high, so a
+	// stray tap never lands on next/submit. `lift` is that bottom offset; desktop: a round corner button. Signed in,
 	// it's a report form (text + a screenshot of the screen behind it, the URL and
 	// the lesson screen) that /api/feedback emails to support@; signed out, a mail link.
+	let { lift = '1rem' }: { lift?: string } = $props();
 	let t = $derived(i18n.dict.testerFeedback);
 	let open = $state(false);
 
@@ -69,7 +72,8 @@
 	onclick={start}
 	aria-label={t.button}
 	title={t.button}
-	class="fixed inset-e-0 top-[42%] z-[60] flex h-14 w-9 items-center justify-center rounded-s-2xl bg-brand text-white shadow-md transition hover:bg-brand-hover active:scale-95 lg:inset-e-6 lg:top-auto lg:bottom-6 lg:h-12 lg:w-12 lg:rounded-full lg:shadow-lg lg:ring-2 lg:ring-surface"
+	style="--fb-bottom: calc({lift} + env(safe-area-inset-bottom))"
+	class="fixed inset-e-0 bottom-(--fb-bottom) z-[60] flex h-14 w-9 items-center justify-center rounded-s-2xl bg-brand text-white shadow-md transition hover:bg-brand-hover active:scale-95 lg:inset-e-6 lg:bottom-6 lg:h-12 lg:w-12 lg:rounded-full lg:shadow-lg lg:ring-2 lg:ring-surface"
 >
 	<MessageSquareText size={20} aria-hidden="true" />
 </button>

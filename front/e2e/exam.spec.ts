@@ -45,8 +45,8 @@ test('a short essay can still be submitted (graded with a length deduction)', as
 test('good answers: a passing report with the essay criteria', async ({ page }) => {
 	await takeExam(page);
 	await expect(page.getByRole('heading', { name: q.passedTitle })).toBeVisible({ timeout: 15_000 });
-	for (const name of Object.values(q.criterion))
-		await expect(page.getByText(name).first()).toBeVisible();
+	for (const id of ['content', 'vocabulary', 'language', 'mechanics'])
+		await expect(page.getByText(q.criterion[id]).first()).toBeVisible();
 });
 
 test('an exam as the first thing of the day counts for the streak without the popup', async ({

@@ -24,6 +24,15 @@
 	const plans = resolve('/plans');
 	const about = resolve('/about');
 
+	// "How it works": a gentle glide to the section, not a jump (instant for reduced motion).
+	function glideToPace(event: MouseEvent) {
+		const target = document.getElementById('pace');
+		if (!target) return;
+		event.preventDefault();
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+	}
+
 	// Price anchor: a month of weekly private lessons against the group plan's month.
 	const tutorMonth = (TUTOR_HOUR * 4) / 100;
 	const groupMonth = planById('group-month')!.price / 100;
@@ -79,7 +88,8 @@
 				class="max-w-[27em] text-lg text-pretty text-muted motion-safe:animate-rise sm:text-xl"
 				style="animation-delay: {staggerDelay(2)}ms"
 			>
-				{t.intro}
+				{t.intro}<br class="max-sm:hidden" />
+				{t.introMore}
 			</p>
 			<div
 				class="flex flex-col items-start gap-4 motion-safe:animate-rise"
@@ -89,6 +99,7 @@
 					<Button href={plans} class="sm:w-auto sm:px-8">{t.ctaPlans}</Button>
 					<a
 						href="#pace"
+						onclick={glideToPace}
 						class="min-h-11 content-center border-b-2 border-ink/25 font-semibold transition hover:border-brand"
 						>{t.ctaHow}</a
 					>
@@ -105,8 +116,9 @@
 		<div
 			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
 		>
-			<div {@attach reveal}>
+			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.fits.title, t.fits.body)}
+				<Button href={plans} class="sm:w-auto sm:px-8">{t.fits.cta}</Button>
 			</div>
 			<div {@attach reveal}><AnywhereMap t={t.pace} /></div>
 		</div>
@@ -164,11 +176,10 @@
 		>
 			<div {@attach reveal} class="flex flex-col items-start gap-6">
 				{@render heading(t.exam.title, t.exam.body)}
-				<span
-					class="familiar inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-bold text-white"
-				>
+				<Button href={plans} class="familiar sm:w-auto sm:px-8">
 					{t.exam.familiar}
-				</span>
+					<ArrowLeft size={20} aria-hidden="true" />
+				</Button>
 			</div>
 			<div {@attach reveal} class="rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line sm:p-6">
 				<ExamTrend t={t.exam.trend} />
@@ -238,16 +249,26 @@
 			<div {@attach reveal} class="flex flex-col gap-6">
 				{@render heading(t.founder.title, t.founder.body)}
 				<div class="flex items-center gap-4">
-					<!-- Until a photo: swap for <img src=… alt={t.founder.name} class="size-16 rounded-full object-cover" /> -->
-					<span
-						class="grid size-16 shrink-0 place-items-center rounded-full bg-brand text-xl font-black text-white"
-						aria-hidden="true">{t.founder.initials}</span
-					>
+					<img
+						src="/home/emil.webp"
+						alt=""
+						width="64"
+						height="64"
+						loading="lazy"
+						class="size-16 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+					/>
 					<div class="flex flex-col">
 						<strong class="text-lg">{t.founder.name}</strong>
 						<span class="text-muted">{t.founder.role}</span>
 					</div>
 				</div>
+				<ul class="flex flex-col gap-1.5 text-muted">
+					{#each t.founder.credentials as credential (credential)}
+						<li class="flex items-start gap-2">
+							<Check size={18} class="mt-1 shrink-0 text-brand" aria-hidden="true" />{credential}
+						</li>
+					{/each}
+				</ul>
 				<p class="max-w-[36em] text-pretty">
 					{t.founder.writtenBy}
 					<a

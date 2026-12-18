@@ -1,14 +1,5 @@
 <script lang="ts">
-	import {
-		BookOpen,
-		Check,
-		Compass,
-		Lightbulb,
-		MessageSquareText,
-		PenLine,
-		Target,
-		Timer
-	} from '@lucide/svelte';
+	import { Check } from '@lucide/svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
 	import { resolve } from '$app/paths';
@@ -16,9 +7,6 @@
 	import { reveal } from '$lib/site/reveal';
 
 	let t = $derived(i18n.dict.about);
-
-	// Same order as about.sections[].features.
-	const featureIcons = [Compass, Lightbulb, Target, BookOpen, PenLine, Timer, MessageSquareText];
 </script>
 
 <svelte:head>
@@ -38,13 +26,13 @@
 		style="animation-delay: {staggerDelay(1)}ms"
 	>
 		<div class="flex items-center gap-4">
-			<!-- Until a photo: swap for <img src=… alt={t.teacher.name} class="size-20 rounded-full object-cover" /> -->
-			<span
-				class="grid size-20 shrink-0 place-items-center rounded-full bg-brand-deep text-2xl font-extrabold text-white"
-				aria-hidden="true"
-			>
-				{t.teacher.initials}
-			</span>
+			<img
+				src="/home/emil.webp"
+				alt=""
+				width="80"
+				height="80"
+				class="size-20 shrink-0 rounded-full object-cover ring-2 ring-brand/30"
+			/>
 			<div class="flex flex-col">
 				<span class="text-xl font-extrabold">{t.teacher.name}</span>
 				<span class="text-muted">{t.teacher.role}</span>
@@ -69,25 +57,6 @@
 			{#each section.body as paragraph (paragraph)}
 				<p class="leading-relaxed">{paragraph}</p>
 			{/each}
-			{#if section.features}
-				<ul class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
-					{#each section.features as feature, f (feature.title)}
-						{@const Icon = featureIcons[f]}
-						<li class="flex items-start gap-3">
-							<span
-								class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-dark"
-								aria-hidden="true"
-							>
-								<Icon size={18} />
-							</span>
-							<span class="flex flex-col">
-								<span class="font-bold">{feature.title}</span>
-								<span class="text-muted">{feature.text}</span>
-							</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
 		</section>
 	{/each}
 

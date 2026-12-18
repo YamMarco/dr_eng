@@ -21,6 +21,9 @@
 	$effect(() => access.sync(auth.session?.user.id));
 	$effect(() => progressSync.start(auth.session?.user.id));
 
+	// A lesson or exam run: its fixed action bar holds the next/submit buttons.
+	let inRun = $derived(noNavPatterns.some((re) => re.test(page.url.pathname)));
+
 	// Onboarding (no profile yet) is a focused two-step flow - no nav either.
 	let showNav = $derived(
 		signedIn &&
@@ -53,5 +56,5 @@
 {/if}
 
 {#if auth.ready}
-	<FeedbackButton />
+	<FeedbackButton lift={showNav ? '4.5rem' : inRun ? '11rem' : '1rem'} />
 {/if}
