@@ -48,13 +48,12 @@
 	bind:this={box}
 	{id}
 	role="tooltip"
-	class="tip fixed z-60 flex max-w-[min(20rem,calc(100vw-1rem))] flex-col items-center gap-0.5 rounded-xl bg-ink px-3.5 py-2 text-center text-canvas shadow-xl ring-1 ring-canvas/30"
+	class="tip fixed z-60 max-w-[min(20rem,calc(100vw-1rem))] rounded-xl bg-ink px-3 py-1.5 text-center text-canvas shadow-xl ring-1 ring-canvas/30"
 	class:tip-below={place?.below}
 	style="top:{place?.top ?? 0}px; left:{place?.left ?? 0}px; visibility:{place
 		? 'visible'
 		: 'hidden'}; --arrow:{place?.arrow ?? 0}px"
 >
-	<span dir="ltr" class="text-xs opacity-70">{word.en}</span>
 	<span dir="rtl" class="text-base leading-snug font-bold">{word.he}</span>
 	<span class="tip-arrow" aria-hidden="true"></span>
 </div>
