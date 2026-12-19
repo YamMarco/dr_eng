@@ -190,16 +190,6 @@
 		})
 	);
 	let currentChoice = $derived(currentEntry ? choiceParts[currentEntry.partIndex] : undefined);
-	// Every other part: how many of its questions are filled in, shown on each of its screens
-	// (the part's title and instructions are only on its first one, as in the printed exam).
-	let currentFilled = $derived.by(() => {
-		if (!currentEntry || currentChoice) return undefined;
-		const ids = screensWithIds(currentPart).flatMap(({ id, screen }) =>
-			isScored(screen) ? [id] : []
-		);
-		if (ids.length < 2) return undefined;
-		return { total: ids.length, answered: ids.filter((id) => isAnswered(answers[id])).length };
-	});
 	let choiceIndices = $derived(
 		new Set(
 			allEntries.flatMap((entry, i) =>
@@ -429,9 +419,9 @@
 		{hiddenIndices}
 		{partBreaks}
 		choice={choiceIndices}
-		bubble={currentChoice
+		bubble={currentChoice && currentChoice.n < currentChoice.total
 			? { answered: currentChoice.answered, total: currentChoice.n }
-			: currentFilled}
+			: undefined}
 		uncounted={uncountedIndices}
 	/>
 {/snippet}
