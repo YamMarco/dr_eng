@@ -157,7 +157,7 @@
 
 <div class="@container mx-auto mt-4 max-w-4xl" dir="ltr" lang="en">
 	<div
-		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] @xl:items-start @xl:gap-x-10"
+		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] @xl:items-center @xl:gap-x-10"
 	>
 		<div class="flex flex-col gap-2 @xl:col-start-2 @xl:row-start-1">
 			{#each screen.definitions as definition, d (d)}

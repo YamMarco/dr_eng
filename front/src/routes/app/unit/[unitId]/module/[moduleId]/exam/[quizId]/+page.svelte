@@ -368,13 +368,13 @@
 								<span
 									id="solution-tip"
 									role="tooltip"
-									class="pointer-events-none absolute start-1/2 bottom-full z-10 mb-2.5 w-max max-w-[90%] origin-bottom rounded-lg bg-ink px-2.5 py-1 text-center text-xs leading-snug font-semibold text-canvas shadow-md transition duration-200 ease-out motion-reduce:transition-none {solutionTip
+									class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2.5 w-max max-w-[90%] origin-bottom rounded-lg bg-ink px-2.5 py-1 text-center text-xs leading-snug font-semibold text-canvas shadow-md transition duration-200 ease-out motion-reduce:transition-none {solutionTip
 										? '-translate-x-1/2 translate-y-0 scale-100 opacity-100'
 										: '-translate-x-1/2 translate-y-1 scale-90 opacity-0'}"
 								>
 									{t.solutionAfterTry}
 									<span
-										class="absolute start-1/2 top-full -mt-1 size-2 -translate-x-1/2 rotate-45 bg-ink"
+										class="absolute top-full left-1/2 -mt-1 size-2 -translate-x-1/2 rotate-45 bg-ink"
 										aria-hidden="true"
 									></span>
 								</span>
