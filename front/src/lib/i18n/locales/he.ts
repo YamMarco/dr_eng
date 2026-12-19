@@ -916,6 +916,7 @@ export const he = {
 		} as Record<string, string>,
 		lastAttemptLabel: 'ניסיון אחרון',
 		timeLeftLabel: 'זמן שנותר',
+		timerToggleHint: 'לחצו כדי להסתיר או להציג את הזמן (הוא ממשיך לרוץ)',
 		viewSolutionButton: 'צפייה בפתרונות',
 		viewSolutionLocked: 'פתרו את המבחן פעם אחת כדי לפתוח',
 		solutionTitle: 'פתרון',
@@ -1047,14 +1048,14 @@ export const he = {
 		wordsWon: (n: number) => (n === 1 ? 'שלטתם במילה אחת' : `שלטתם ב-${n} מילים`),
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
 		wordsWonNone: '0 מילים',
-		start: 'מתחילים תרגול',
+		start: 'להתחיל תרגול',
 		newOnly: (n: number) => (n === 1 ? 'מילה חדשה אחת' : `${n} מילים חדשות`),
 		sessionSize: (reviews: number, fresh: number) =>
 			[reviews ? `${reviews} לחזרה` : '', fresh ? `${fresh} חדשות` : '']
 				.filter(Boolean)
 				.join(' · '),
 		allDoneTitle: 'סיימתם להיום!',
-		extra: 'תרגול נוסף',
+		continue: 'המשך תרגול',
 		sessionLabel: 'תרגול מילים',
 		listsTitle: 'הרשימות',
 		listsNote:
@@ -1561,8 +1562,8 @@ export const he = {
 		soundEffectsDesc: 'צליל בתשובה נכונה או שגויה',
 		voice: 'קול המילים',
 		voiceDesc: 'מי מקריא את מילות אוצר המילים',
-		voiceFemale: 'סקיי',
-		voiceMale: 'אדם',
+		voiceFemale: 'סקיי (נקבה)',
+		voiceMale: 'אדם (זכר)',
 		dailyReminders: 'תזכורת יומית',
 		dailyRemindersDesc: 'התראה אחת בשעה שתבחרו, רק בימים שעוד לא תרגלתם',
 		remindersHour: 'שעת התזכורת',

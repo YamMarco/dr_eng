@@ -1,6 +1,6 @@
 # Material
 
-Present state of what's in the app, per module, down to the lesson. Content lives in `front/src/lib/content/<module>/` (lessons), `front/src/lib/quiz/<module>/` (exams) and `front/src/lib/content/e/list-*.ts` (word decks). Titles: `lib/i18n/locales/titles.he.ts`. Screens = all screens in a lesson (preface + rounds). Nothing has been played through by a student yet.
+Present state of what's in the app, per module, down to the lesson. Content lives in `front/src/lib/content/<module>/` (lessons), `front/src/lib/quiz/<module>/` (exams) and `front/src/lib/content/e/list-*.ts` (word decks). Titles: `lib/i18n/locales/titles.he.ts`. Screens = all screens in a lesson (preface + rounds).
 
 Unit paths (`lib/curriculum.ts`): **4 points** = C, D, E, COBE. **5 points** = E, F, G, COBE.
 
@@ -12,13 +12,13 @@ Order: intro, then Part A vocabulary next to Part B reading, then Part C writing
 
 | Lesson | Title | Screens |
 |---|---|---|
-| c-5cd02dfa | פתיחה - Module C | 10 |
+| c-5cd02dfa | פתיחה - Module C | 11 |
 | c-q-words-1 | מילות שאלה: איפה ומה | 43 |
 | c-q-words-2 | מילות שאלה: איך עונים | 41 |
 | c-nav-words-1 | מילות ניווט: ניגוד וסיבה | 37 |
 | c-nav-words-2 | מילות ניווט: דוגמאות וממצאים | 33 |
-| c-content-1a/1b/1c | מילות תוכן: אנשים וקהילה / מחקר וממצאים / שינוי וסביבה | 43-48 |
-| c-content-2a/2b/2c | מילות תוכן: התפתחות ולמידה / השפעה וערך / אחריות חברתית | 44 |
+| c-content-1a/1b/1c | מילות תוכן: אנשים וקהילה / מחקר וממצאים / שינוי וסביבה | 43-47 |
+| c-content-2a/2b/2c | מילות תוכן: התפתחות ולמידה / השפעה וערך / אחריות חברתית | 44-46 |
 | c-vocab-test | מבחן סיכום - אוצר מילים | 65 |
 
 **c-1 Part B - Reading.** Scanning method (traffic light, magnets), trap words, then the question types.
@@ -33,7 +33,7 @@ Order: intro, then Part A vocabulary next to Part B reading, then Part C writing
 | c-l06 / c-not-q | NOT / תרגול | 23 / 26 |
 | c-l07 / c-limiters-q | most / only / תרגול | 26 / 23 |
 | c-l08 / c-b46b7e2b | however / but / כמו במבחן | 25 / 25 |
-| c-l09 | שאלות אמריקאיות | 23 |
+| c-l09 | שאלות אמריקאיות | 22 |
 | c-l10 | תשובה קצרה | 27 |
 | c-l11 | השלמת משפט | 32 |
 | c-l12 | שתי תשובות | 26 |
@@ -109,7 +109,7 @@ Each story is a 7-lesson chain: **f-1** A Summer's Reading (`f-summer-*`), **f-2
 | mastery | משימת שליטה (80-100 words) | 2 |
 | review | חזרה ותשובות לדוגמה | 14 |
 
-**f-3:** `f-compare` משווים בין שני הסיפורים (3 screens), after both mastery lessons.
+**f-3:** `f-compare` משווים בין שני הסיפורים, after both review lessons. Has no screens yet, so it shows as a locked placeholder.
 
 ## Module G (5 points)
 

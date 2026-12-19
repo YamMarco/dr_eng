@@ -2,7 +2,7 @@
 	import { afterNavigate, beforeNavigate, pushState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { ClipboardCheck, FlaskConical } from '@lucide/svelte';
+	import { ClipboardCheck } from '@lucide/svelte';
 	import { getQuizNodesByModule } from '$lib/quiz';
 	import { isLiterature } from '$lib/quiz/examParts';
 	import { getQuiz } from '$lib/quizzes';
@@ -32,11 +32,9 @@
 	import { prefaceSeen } from '$lib/prefaceSeen.svelte';
 	import { lessonIcon } from '$lib/lessonIcon';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { debugStore } from '$lib/debug.svelte';
 	import { moduleLocation } from '$lib/moduleLocation.svelte';
 	import { lastEngagement } from '$lib/lastEngagement.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
-	import WritingLab from '$lib/writing-lab/WritingLab.svelte';
 	import DeckGateway from '$lib/deck/DeckGateway.svelte';
 	import ChatGateway from '$lib/components/ChatGateway.svelte';
 	import { dueToday, getDecks } from '$lib/deck';
@@ -518,10 +516,6 @@
 		if (!target.closest('[data-lesson-node]')) openLabelId = null;
 	}
 
-	// Debug-only writing lab. It stays outside the real lesson graph and never
-	// changes progress or scores while the two prototype flows are evaluated.
-	let writingLabOpen = $state(false);
-
 	// The runner is an overlay, not a route: it gets its own history entry so the
 	// phone's Back closes it (returning to this path) instead of leaving the page.
 	function enterRunner() {
@@ -530,14 +524,9 @@
 	function exitRunner() {
 		if (page.state.runner) history.back();
 	}
-	function closeWritingLab() {
-		writingLabOpen = false;
-		exitRunner();
-	}
 	$effect(() => {
 		if (!page.state.runner) {
 			activeId = null;
-			writingLabOpen = false;
 		}
 	});
 </script>
@@ -551,21 +540,6 @@
 	{#snippet trailing()}
 		<!-- In the bar rather than floating, so they never cover path nodes. -->
 		<div class="flex items-center gap-2">
-			{#if debugStore.enabled}
-				<!-- Debug-only: showcase of every LLM (layer 2) grading output. -->
-				<button
-					type="button"
-					onclick={() => {
-						enterRunner();
-						writingLabOpen = true;
-					}}
-					aria-label="תצוגת בדיקת AI"
-					title="תצוגת בדיקת AI (שכבה 2)"
-					class="flex h-11 w-11 items-center justify-center rounded-lg border border-dashed border-ink/40 text-ink/60 active:scale-95"
-				>
-					<FlaskConical size={18} aria-hidden="true" />
-				</button>
-			{/if}
 			<!-- Open this module's map in the /edit workspace (any module with a
 			     lesson path). /edit itself is password-gated on the deployed site.
 			     Detachable — see src/lib/content-edit/README.md. -->
@@ -763,6 +737,15 @@
 								</span>
 							</button>
 
+							{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
+								<!-- Beside the node, out of the flow, so the start node's title sits like every other. -->
+								<span
+									class="pointer-events-none absolute start-full top-8 ms-2 -translate-y-1/2 rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-white"
+								>
+									{i18n.dict.lessons.startHere}
+								</span>
+							{/if}
+
 							{#if unlocked || done || paid}
 								<!-- Title under open/finished nodes so the path reads without tapping;
 								     locked nodes stay icon-only to keep focus on what's playable. A lesson
@@ -771,11 +754,6 @@
 								<div
 									class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
 								>
-									{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
-										<span class="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white">
-											{i18n.dict.lessons.startHere}
-										</span>
-									{/if}
 									<span
 										class="line-clamp-2 rounded-md bg-canvas/90 px-1.5 text-xs leading-tight font-bold {done
 											? 'text-muted'
@@ -884,10 +862,6 @@
 </main>
 
 <UpgradeSheet bind:open={upgradeOpen} lesson />
-
-{#if writingLabOpen}
-	<WritingLab onclose={closeWritingLab} />
-{/if}
 
 {#if activeNode && loadFailed}
 	<!-- The lesson's content could not load (offline, or a tab left open across a deploy). -->

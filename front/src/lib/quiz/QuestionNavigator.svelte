@@ -12,7 +12,8 @@
 		hiddenIndices,
 		partBreaks,
 		choice,
-		uncounted
+		uncounted,
+		bubble
 	}: {
 		total: number;
 		currentIndex: number;
@@ -28,6 +29,8 @@
 		choice?: Set<number>;
 		/** Choice questions that won't count (the part is full, or answered past N): dimmed. */
 		uncounted?: Set<number>;
+		/** A small "answered x/y" bubble that rides above the current question. */
+		bubble?: { answered: number; total: number };
 	} = $props();
 
 	let labels = $derived.by(() => {
@@ -36,6 +39,14 @@
 	});
 
 	let buttonEls = $state<(HTMLButtonElement | undefined)[]>([]);
+
+	// The bubble's centre, measured from the current chip so it glides as the student moves.
+	let bubbleLeft = $state<number | null>(null);
+	$effect(() => {
+		void labels;
+		const el = buttonEls[currentIndex];
+		bubbleLeft = el ? el.offsetLeft + el.offsetWidth / 2 : null;
+	});
 
 	// Keeps the current question in view as the student advances (or jumps)
 	// past the edge of the scrollable row.
@@ -52,7 +63,7 @@
      without needing to know which side actually overflows (numbers vs. the
      wider "קטע קריאה" pill make that vary). -->
 <div
-	class="scrollbar-none flex min-w-0 flex-nowrap items-center overflow-x-auto mask-[linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)]"
+	class="relative scrollbar-none flex min-w-0 flex-nowrap items-center overflow-x-auto mask-[linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)] pt-5"
 	dir="rtl"
 >
 	<!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
@@ -100,4 +111,19 @@
 			</button>
 		{/if}
 	{/each}
+	{#if bubble && bubbleLeft !== null}
+		<!-- Bubble above the current chip; its tail points down at it. -->
+		<span
+			class="pointer-events-none absolute top-0 -translate-x-1/2 rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-canvas tabular transition-[left] duration-300 ease-out motion-reduce:transition-none"
+			style="left: {bubbleLeft}px"
+			dir="ltr"
+			aria-hidden="true"
+		>
+			{bubble.answered}/{bubble.total}
+			<span
+				class="absolute top-full left-1/2 -mt-1 size-1.5 -translate-x-1/2 rotate-45 bg-ink"
+				aria-hidden="true"
+			></span>
+		</span>
+	{/if}
 </div>

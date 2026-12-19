@@ -13,6 +13,8 @@
 		busy?: boolean;
 		/** For a button that opens a panel (aria-expanded). */
 		expanded?: boolean;
+		/** Id of an element that explains the button (e.g. why it is disabled). */
+		describedby?: string;
 		onclick?: (event: MouseEvent) => void;
 		class?: string;
 		children: Snippet;
@@ -25,6 +27,7 @@
 		disabled = false,
 		busy = false,
 		expanded,
+		describedby,
 		onclick,
 		class: extra = '',
 		children
@@ -66,6 +69,7 @@
 		disabled={disabled || busy}
 		aria-busy={busy}
 		aria-expanded={expanded}
+		aria-describedby={describedby}
 		{onclick}
 		>{#if busy}<Loader size="sm" inherit />{/if}{@render children()}</button
 	>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Pencil } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import AppBar from '$lib/components/AppBar.svelte';
@@ -94,7 +95,7 @@
 
 <AppBar title="{t.title} - {mod.letter}" back="/app/unit/{data.group.id}/module/{mod.id}" />
 
-<main class="app-col flex-1 px-4 pt-6 pb-12">
+<main class="app-col flex-1 px-4 pt-6 pb-12 lg:max-w-5xl">
 	<p
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(0), easing: cubicOut }}
 		class="mb-4 leading-relaxed text-muted"
@@ -104,7 +105,7 @@
 
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}
-		class="mb-6 grid grid-cols-3 gap-3"
+		class="mb-4 grid grid-cols-3 gap-3"
 	>
 		<StatTile value={String(due)} label={t.statDue} />
 		<StatTile value={String(seen - known)} label={t.statLearning} />
@@ -114,28 +115,25 @@
 	{#if next}
 		<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }} class="mb-6">
 			<Button onclick={() => start(next.deck)}>
-				{next.today.reviews + next.today.fresh ? t.start : t.extra} · {t.listTitle(
-					next.deck.letter
-				)}
+				{seen ? `${t.continue} - ${t.listTitle(next.deck.letter)}` : t.start}
 			</Button>
 		</div>
 	{/if}
 
 	<section class="mb-6">
-		<h2 class="mb-1 text-lg font-black">{t.listsTitle}</h2>
 		<p class="mb-3 text-sm text-muted">
 			{locked.length ? t.freeNote(decks[0].words.length) : t.listsNote}
 		</p>
-		<ul class="flex flex-col gap-3">
+		<ul class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
 				<li
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(i + 3), easing: cubicOut }}
-					class="flex items-stretch gap-2"
+					class="relative flex"
 				>
 					<button
 						type="button"
 						onclick={() => start(deck)}
-						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card transition duration-100 hover:ring-brand/40 active:scale-[0.97] {deck ===
+						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card transition hover:bg-brand-soft/50 active:scale-[0.97] {deck ===
 						next?.deck
 							? 'ring-brand/50'
 							: 'ring-line/70'}"
@@ -156,9 +154,10 @@
 						<a
 							href="{resolve('/edit-words')}?deck={deck.id}&unit={data.group.id}"
 							title="עריכת המילים ב{listTitle(deck)}"
-							class="inline-flex min-w-11 items-center justify-center rounded-2xl border border-line px-3 text-xs font-bold transition hover:bg-line/60 active:scale-95"
+							aria-label="עריכת המילים ב{listTitle(deck)}"
+							class="absolute end-3 bottom-3 inline-flex size-7 items-center justify-center rounded-full text-muted transition hover:bg-line/60 hover:text-ink active:scale-90"
 						>
-							✎ עריכה
+							<Pencil class="size-3.5" aria-hidden="true" />
 						</a>
 					{/if}
 				</li>
@@ -179,17 +178,6 @@
 	</section>
 
 	<UpgradeSheet bind:open={upgradeOpen} />
-
-	<section
-		in:fly={{ y: 12, duration: 300, delay: staggerDelay(lists.length + 3), easing: cubicOut }}
-	>
-		<h2 class="mb-2 text-lg font-black">{t.howTitle}</h2>
-		<ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-muted">
-			{#each t.how as line (line)}
-				<li>{line}</li>
-			{/each}
-		</ul>
-	</section>
 </main>
 
 {#if session}

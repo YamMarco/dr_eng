@@ -1,6 +1,6 @@
 <script lang="ts">
-	// A progress bar that grows once from the start (right) side, then follows its value.
-	// Transform only; reduced motion shows it filled at once. Decorative (the number
+	// A progress bar that grows once from the start (right) side, follows its value, and
+	// carries a continuous drifting stripe. Reduced motion shows it filled and still. Decorative (the number
 	// beside it carries the meaning).
 	let { value, class: className = 'h-2' }: { value: number; class?: string } = $props();
 </script>
@@ -14,41 +14,39 @@
 		position: relative;
 		overflow: hidden;
 		border-radius: inherit;
+		width: calc(var(--r) * 100%);
 		background: linear-gradient(
 			to left,
 			var(--color-accent),
 			color-mix(in oklab, var(--color-accent), black 14%)
 		);
-		transform-origin: right;
-		transform: scaleX(var(--r));
-		transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 		animation: bar-grow 900ms 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 	}
-	/* One soft light sweep once the fill lands. */
+	/* Soft diagonal stripes drifting along the fill, so the bar always feels alive. */
 	.bar::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			100deg,
-			transparent 30%,
-			rgb(255 255 255 / 0.5) 50%,
-			transparent 70%
+		background-image: repeating-linear-gradient(
+			-45deg,
+			rgb(255 255 255 / 0.22) 0 8px,
+			transparent 8px 16px
 		);
-		transform: translateX(120%);
-		animation: bar-sheen 900ms 1100ms ease-out backwards;
+		background-size: 22.63px 22.63px;
+		animation: bar-flow 1.1s linear infinite;
 	}
-	@keyframes bar-sheen {
+	@keyframes bar-flow {
 		from {
-			transform: translateX(-120%);
+			background-position: 0 0;
 		}
-	}
-	:global([dir='ltr']) .bar {
-		transform-origin: left;
+		to {
+			background-position: -22.63px 0;
+		}
 	}
 	@keyframes bar-grow {
 		from {
-			transform: scaleX(0);
+			width: 0;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

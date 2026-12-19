@@ -6,7 +6,8 @@
 	import { stripLineAttrs } from './miniMarkdown';
 	import type { PassageScreen } from './types';
 	import { WORD_HELP, type WordHelpContext } from '$lib/quiz/wordHelp/context';
-	import type { WordSpan } from '$lib/quiz/wordHelp/types';
+	import type { WordEntry, WordSpan } from '$lib/quiz/wordHelp/types';
+	import { matchParagraph } from '$lib/quiz/wordHelp/match';
 
 	// Pure display, shared by the `passage` screen and QuizRunner's
 	// "read the passage again" overlay - no advance/disabled contract here.
@@ -19,6 +20,12 @@
 
 	const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
+	// The passage's own glossary terms are underlined (and tap to translate) wherever they occur,
+	// in every paragraph - the same look as the translation help of modules C and G.
+	let glossaryEntries = $derived<WordEntry[]>(
+		(passage.glossary ?? []).map((g) => [g.term, g.he, ROMAN.join(',')] as const)
+	);
+
 	// Authors write each paragraph's original exam-printout line breaks as
 	// `\n` in `text`, so line numbers here match "see line 12" the way a
 	// printed passage would - continuous across the whole passage, marked
@@ -30,7 +37,10 @@
 		passage.paragraphs.forEach((paragraph, pi) => {
 			const texts = paragraph.text.split('\n').map(stripLineAttrs);
 			// The paragraph is matched as one text (a phrase may break across lines), then cut per line.
-			const spans = wordSpans?.(ROMAN[pi] ?? String(pi + 1), texts.join(' ')) ?? [];
+			const roman = ROMAN[pi] ?? String(pi + 1);
+			const joined = texts.join(' ');
+			const helped = wordSpans?.(roman, joined);
+			const spans = helped?.length ? helped : matchParagraph(joined, roman, glossaryEntries);
 			let offset = 0;
 			texts.forEach((text, li) => {
 				const lineStart = offset;

@@ -49,7 +49,7 @@ Reusable checklist for auditing this app (SvelteKit + Supabase + Drizzle + LLM r
    Crawlers: the site is open; `/app`, `/api` (and `/_app` for AI crawlers) are closed in `static/robots.txt`, and the Vercel firewall rule "Block AI crawlers from the app" denies known AI crawlers (by user agent) on those paths. Lesson and exam content still ships in the public bundle, so this stops honest and named bots only.
 9. CORS: exact origin allowlist, never `*` on authenticated routes; `Allow-Credentials` only with specific origins.
 10. Production: no public source maps, `/.git` not served, error pages without stack traces, no verbose logging.
-11. Environments: preview deployments never use production DB, payment or LLM keys (previews are reachable by URL).
+11. Environments: preview deployments never use production DB, payment or LLM keys (previews are reachable by URL). Today `dev` shares the production database by choice (`docs/platform.md` "Environments and release"): staff-only, test accounts, additive migrations. Re-check before payments go live.
 
 ### Supply chain (A03)
 12. Lockfile committed, `npm ci` in builds, audit in CI, `--ignore-scripts` where possible, minimal deps.
@@ -82,7 +82,7 @@ Reusable checklist for auditing this app (SvelteKit + Supabase + Drizzle + LLM r
 29. No `USING (true)` or `USING (auth.uid() IS NOT NULL)` on select/update/delete; insert/update policies have `WITH CHECK`.
 30. Users can't update sensitive columns (role, plan, credits): keep them in server-only tables or use column grants.
 31. `SECURITY DEFINER` functions live outside `public`, set `search_path = ''`, validate inputs.
-32. Storage: public read OK for `vocab-images`, upload/delete restricted to staff, MIME and size limits.
+32. Storage: public read OK for `vocab-images` and `vocab-audio`, upload/delete restricted to staff; `cobe-audio` and `cobe-clips` are private with no policies (server only, short-lived links); MIME and size limits on each.
 33. 2FA on the dashboard; secret key and `DATABASE_URL` server-only.
 
 ### Mobile build
@@ -99,6 +99,7 @@ Reusable checklist for auditing this app (SvelteKit + Supabase + Drizzle + LLM r
 
 ### Ops
 40. 2FA on GitHub, Vercel, Supabase, npm, LLM provider; host secrets marked sensitive; key rotation steps known.
+41. The staff panel (`ops/`) holds read-only keys and its own restricted DB user: audit it with `docs/ops.md` "Security".
 
 ## Report format
 

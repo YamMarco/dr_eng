@@ -47,7 +47,7 @@
 >
 	{#if home}
 		<span
-			class="pointer-events-none absolute inset-0 -z-10 border-b border-line/60 bg-canvas/90 backdrop-blur-lg will-change-[opacity]"
+			class="pointer-events-none absolute inset-0 -z-10 border-b border-line/40 bg-canvas/55 backdrop-blur-xl backdrop-saturate-150 will-change-[opacity] dark:border-line/60 dark:bg-canvas/90 dark:backdrop-saturate-100"
 			style="opacity: {fade}"
 			aria-hidden="true"
 		>
@@ -91,7 +91,7 @@
 			<a
 				href={resolve('/app')}
 				class={home
-					? 'min-h-10 content-center rounded-full px-2 text-sm font-bold whitespace-nowrap text-brand-dark transition duration-100 hover:bg-brand-soft active:scale-[0.98] sm:px-3'
+					? 'min-h-10 content-center rounded-full px-1 text-sm font-bold whitespace-nowrap text-brand transition duration-100 hover:bg-line/60 active:scale-[0.98] min-[380px]:px-1.5 sm:px-3 dark:text-brand-dark'
 					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-hover active:scale-[0.98] min-[380px]:px-4'}
 			>
 				<span class="signed-in">{t.navApp}</span>
