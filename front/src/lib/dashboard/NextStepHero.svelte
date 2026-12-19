@@ -57,10 +57,10 @@
 		</span>
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col gap-0.5">
-		<span
-			dir="auto"
-			class="truncate [text-align:match-parent] text-lg leading-snug font-bold lg:text-2xl lg:font-extrabold"
-			>{title}</span
+		<!-- The line stays right-to-left (aligned with the detail line below); an English title
+		     keeps its own word order inside it. -->
+		<span class="truncate text-lg leading-snug font-bold lg:text-2xl lg:font-extrabold"
+			><bdi dir="auto">{title}</bdi></span
 		>
 		{#if sub}
 			<span class="flex min-w-0 items-center gap-1.5 text-sm text-white/80">

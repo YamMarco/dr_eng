@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { trapFocus } from '$lib/focusTrap';
-	import { setContext, untrack } from 'svelte';
+	import { setContext, tick, untrack } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -29,6 +29,8 @@
 	import QuizTimer from './QuizTimer.svelte';
 	import QuestionNavigator from './QuestionNavigator.svelte';
 	import PassageBody from '$lib/lesson-screens/PassageBody.svelte';
+	import MarkerBar from '$lib/lesson-screens/MarkerBar.svelte';
+	import { MarkerTool, PASSAGE_MARKER } from '$lib/lesson-screens/markerTool.svelte';
 	import type { QuizNode } from './types';
 	import { WORD_HELP, type WordHelpContext } from '$lib/quiz/wordHelp/context';
 	import { wordSpansFor } from '$lib/quiz/wordHelp/words';
@@ -136,15 +138,16 @@
 		const screen = allEntries[passageEntryIndex]?.screen;
 		return screen?.type === 'passage' ? screen : undefined;
 	});
-	let passageOpen = $state(false);
-	// Wide screens only. Reading mode: the passage alone, centred and larger (the question is
-	// hidden, not unmounted). Every passage opens in it (an exam starts by reading); the book
-	// button, "next" or any other navigator item leaves it. `readFlipped` holds the passages
-	// whose mode differs from that default.
+	// Reading mode, on every screen size: the passage alone and larger (the question is hidden,
+	// not unmounted). In modules C and G every passage opens in it (those exams start by
+	// reading); in the others a question opens first. The book button, "next" or any other
+	// navigator item switches it. `readFlipped` holds the passages whose mode differs from that
+	// default.
 	const readFlipped = new SvelteSet<number>();
 	const wide = new MediaQuery('min-width: 1024px');
+	const readFirst = !preview && /^[cg]$/i.test(quiz.module);
 	function readingAt(passageIndex: number) {
-		return passageIndex >= 0 && !preview !== readFlipped.has(passageIndex);
+		return passageIndex >= 0 && readFirst !== readFlipped.has(passageIndex);
 	}
 	function setReading(passageIndex: number, on: boolean) {
 		if (passageIndex < 0 || readingAt(passageIndex) === on) return;
@@ -152,8 +155,22 @@
 		else readFlipped.add(passageIndex);
 	}
 	let focused = $derived(readingAt(passageEntryIndex));
-	// Reading mode as it really shows: wide screens only (phones keep the collapsible passage).
-	let reading = $derived(focused && wide.current);
+	// Where the student stopped reading each passage (the page's scroll, which on a phone is
+	// the passage's own), so the book button returns to the same line. A plain cache.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const readScroll = new Map<number, number>();
+	let mainEl = $state<HTMLElement>();
+	function rememberReadScroll() {
+		if (focused && passageEntryIndex >= 0 && mainEl)
+			readScroll.set(passageEntryIndex, mainEl.scrollTop);
+	}
+	// Entering reading mode returns to the remembered line; any question starts at its top.
+	$effect(() => {
+		const el = mainEl;
+		const at = focused ? (readScroll.get(passageEntryIndex) ?? 0) : 0;
+		void entryIndex;
+		if (el) tick().then(() => (el.scrollTop = at));
+	});
 	// Side by side, the passage can shrink to a slim rail so the question gets the room.
 	// Kept across questions (and passages) for the whole sitting.
 	let passageMin = $state(false);
@@ -162,6 +179,10 @@
 
 	// Highlights per passage, shared by its own screen and the in-question panel.
 	setContext<PassageMarksStore>(PASSAGE_MARKS, new SvelteMap());
+	// The touch marker's tool, shared by its bar (in the strip above) and the passage text.
+	const marker = new MarkerTool();
+	setContext(PASSAGE_MARKER, marker);
+	const touch = new MediaQuery('pointer: coarse');
 	// Translation help (modules C, G), fixed for this attempt: the level chosen on the start screen.
 	setContext<WordHelpContext>(
 		WORD_HELP,
@@ -221,10 +242,9 @@
 	let passageIndices = $derived(
 		new Set(allEntries.flatMap((entry, i) => (entry.screen.type === 'passage' ? [i] : [])))
 	);
-	// lg+ pins the passage beside its questions, so the standalone passage
-	// screen is redundant there: it's skipped in navigation and hidden from the
-	// navigator. Phones keep it as the first, full-width read.
-	let hiddenIndices = $derived(wide.current ? passageIndices : undefined);
+	// The passage is read in reading mode (or beside its questions on lg+), so its standalone
+	// screen is skipped in navigation and hidden from the navigator, on every screen size.
+	let hiddenIndices = $derived(passageIndices);
 	let quizHasPassage = $derived(passageIndices.size > 0);
 	// Runs before the DOM updates, so a skipped passage never flashes.
 	$effect.pre(() => {
@@ -416,6 +436,14 @@
 	});
 </script>
 
+<!-- The touch marker: one pen in the part's row (the passage can't be selected by touch).
+     Only while the passage is on screen. -->
+{#snippet markerBar()}
+	{#if touch.current && activePassage && (focused || wide.current)}
+		<MarkerBar {marker} />
+	{/if}
+{/snippet}
+
 {#snippet navigator()}
 	<QuestionNavigator
 		total={allEntries.length}
@@ -478,8 +506,8 @@
 		<div class="border-b border-line/70">
 			<div class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}">
 				{#if hasNavigator || activePassage}
-					<!-- lg+: the reading-mode toggle leads the row of question chips. -->
-					<div class="flex min-w-0 items-end gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
+					<!-- The reading-mode toggle leads the row of question chips. -->
+					<div class="flex min-w-0 items-end gap-1">
 						{#if quizHasPassage}
 							<button
 								type="button"
@@ -487,7 +515,7 @@
 								title={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 								onclick={() =>
 									activePassage ? setReading(passageEntryIndex, !focused) : goToPassage()}
-								class="group hidden h-11 min-w-11 shrink-0 items-center justify-center transition active:scale-90 lg:flex"
+								class="group flex h-11 min-w-11 shrink-0 items-center justify-center transition active:scale-90"
 							>
 								<span
 									class="flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none {focused
@@ -511,6 +539,7 @@
 						>
 							{i18n.title(`${quiz.id}.${currentPart.id}`)}
 						</h3>
+						<span class="mb-1 hidden lg:block">{@render markerBar()}</span>
 					</div>
 				{/if}
 				{#if activePassage || currentEntry}
@@ -519,19 +548,14 @@
 							? 'lg:hidden'
 							: ''}"
 					>
-						{#if activePassage}
-							<button
-								type="button"
-								aria-expanded={passageOpen}
-								onclick={() => (passageOpen = !passageOpen)}
-								class="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:hidden"
-							>
-								{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
-							</button>
-						{/if}
-						<h3 class="min-w-0 truncate text-sm font-bold text-muted">
+						<h3
+							class="min-w-0 truncate text-sm font-bold text-muted {marker.open && touch.current
+								? 'hidden'
+								: ''}"
+						>
 							{i18n.title(`${quiz.id}.${currentPart.id}`)}
 						</h3>
+						<span class="ms-auto">{@render markerBar()}</span>
 					</div>
 				{/if}
 				{#if currentPart.instructionsHe}
@@ -584,6 +608,8 @@
 		     passage-less one (e.g. writing) only widens the column from the same
 		     start edge instead of re-centering everything. -->
 		<main
+			bind:this={mainEl}
+			onscroll={rememberReadScroll}
 			class="app-col flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3 pb-6 {quizHasPassage
 				? FRAME
 				: ''} {activePassage
@@ -594,7 +620,7 @@
 				{#key passageEntryIndex}
 					<!-- Phones: grid-rows 0fr -> 1fr animates the collapse; lg: always shown. -->
 					<div
-						class="grid shrink-0 transition-[grid-template-rows,visibility] duration-150 ease-out {passageOpen
+						class="grid shrink-0 {focused
 							? 'grid-rows-[1fr]'
 							: 'invisible grid-rows-[0fr]'} lg:visible lg:col-start-3 lg:row-start-1 lg:block lg:min-h-0 lg:min-w-0"
 					>
@@ -602,7 +628,7 @@
 							<aside
 								dir="ltr"
 								inert={passageMin && !focused && wide.current}
-								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 motion-reduce:transition-none lg:mb-0 lg:h-full lg:max-h-none lg:transition-[max-width,padding,opacity] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] xl:[--passage-max:1.25rem] {focused
+								class="mb-4 rounded-2xl bg-surface p-4 ring-1 ring-line/70 motion-reduce:transition-none max-lg:[--passage-max:1.125rem] max-lg:[--passage-min:1.125rem] lg:mb-0 lg:h-full lg:overflow-y-auto lg:overscroll-contain lg:transition-[max-width,padding,opacity] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] xl:[--passage-max:1.25rem] {focused
 									? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.375rem] xl:[--passage-max:1.375rem]'
 									: 'lg:mx-auto lg:max-w-full'} {passageMin && !focused
 									? 'lg:pointer-events-none lg:opacity-0'
@@ -647,8 +673,8 @@
 				</button>
 			{/if}
 			<div
-				inert={focused && wide.current}
-				class="{activePassage
+				inert={focused}
+				class="{focused ? 'max-lg:hidden' : ''} {activePassage
 					? 'motion-reduce:transition-none lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:min-w-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6 lg:transition-opacity lg:duration-300'
 					: ''} {focused ? 'lg:pointer-events-none lg:opacity-0' : ''}"
 			>
@@ -677,14 +703,14 @@
 			>
 				<Button
 					onclick={() =>
-						reading
+						focused
 							? setReading(passageEntryIndex, false)
 							: footerDisabled && canSkip
 								? advance()
 								: screenInstance?.primaryAction()}
-					disabled={!reading && footerDisabled && !canSkip}
+					disabled={!focused && footerDisabled && !canSkip}
 				>
-					{reading ? i18n.dict.quiz.nextButton : footerLabel}
+					{focused ? i18n.dict.quiz.nextButton : footerLabel}
 				</Button>
 			</div>
 		</div>

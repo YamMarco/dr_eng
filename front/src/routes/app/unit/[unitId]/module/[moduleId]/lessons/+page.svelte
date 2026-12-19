@@ -56,7 +56,7 @@
 	// branching, parallel tracks that converge, ...) is just data.
 	const MIN_CANVAS_WIDTH = 400;
 	const NODE_HALF_WIDTH = 40; // the big node is h-20 w-20
-	const LABEL_HALF_WIDTH = 88; // the node label popup is w-44
+	const LABEL_HALF_WIDTH = 112; // the node label popup is w-56 on screen (it undoes the canvas scale)
 	// Authored y positions are stretched at render time so the titles under
 	// nodes have room; positions in content stay as authored.
 	const Y_SPREAD = 1.4;
@@ -72,12 +72,10 @@
 	/** Nudge (px) that keeps a node's label popup inside the canvas. */
 	function labelShift(nodeX: number): number {
 		const center = canvasCenter + nodeX;
+		const half = LABEL_HALF_WIDTH / fitScale; // in canvas units
 		// On a screen wider than the canvas the label may hang past it (up to the screen edge).
 		const spare = Math.max(0, (viewWidth / fitScale - canvasWidth) / 2);
-		return (
-			Math.max(0, LABEL_HALF_WIDTH - spare - center) +
-			Math.min(0, canvasWidth + spare - center - LABEL_HALF_WIDTH)
-		);
+		return Math.max(0, half - spare - center) + Math.min(0, canvasWidth + spare - center - half);
 	}
 
 	type PathNode = {
@@ -754,15 +752,16 @@
 								<div
 									in:fly={{ y: below ? -10 : 10, duration: 200, easing: backOut }}
 									out:fade={{ duration: 90 }}
-									class="absolute left-1/2 z-10 flex w-44 flex-col {below
+									class="absolute left-1/2 z-10 flex w-56 flex-col {below
 										? 'top-full mt-20'
-										: 'bottom-full mb-3'} gap-3 rounded-2xl bg-surface p-4 pb-6 text-center shadow-xl ring-1 ring-line/70"
-									style="translate: calc(-50% + {labelShift(node.x)}px)"
+										: 'bottom-full mb-3'} gap-3 rounded-2xl bg-surface p-4 pb-6 text-center shadow-2xl ring-2 shadow-ink/25 ring-ink/15"
+									style="translate: calc(-50% + {labelShift(node.x)}px); scale: {1 /
+										fitScale}; transform-origin: {below ? 'top' : 'bottom'} center"
 								>
 									<div class="flex flex-col gap-2">
-										<p class="text-sm font-bold">{i18n.title(node.lesson.id)}</p>
+										<p class="text-base leading-snug font-bold">{i18n.title(node.lesson.id)}</p>
 										{#if required > 1 && completed < required}
-											<p class="text-[11px] font-semibold text-muted">
+											<p class="text-sm font-semibold text-muted">
 												{i18n.dict.lesson.roundsRequiredHint(required)}
 											</p>
 										{/if}

@@ -1,11 +1,20 @@
-<script lang="ts" generics="T extends { key: string | number; text: string; rowClass?: string; words?: WordSpan[] }">
+<script
+	lang="ts"
+	generics="T extends { key: string | number; text: string; rowClass?: string; words?: WordSpan[] }"
+>
 	import { i18n } from '$lib/i18n/index.svelte';
 	import Md from '$lib/components/Md.svelte';
-	import { untrack, type Snippet } from 'svelte';
-	import type { Highlight, MarkColor } from './passageMarks';
+	import { getContext, untrack, type Snippet } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
+	import { MARK_BG, MARK_NAMES, type Highlight, type MarkColor } from './passageMarks';
+	import MarkerBar from './MarkerBar.svelte';
+	import { MarkerTool, PASSAGE_MARKER } from './markerTool.svelte';
 	import WordTip from './WordTip.svelte';
 	import type { WordSpan } from '$lib/quiz/wordHelp/types';
 
+	// On touch screens the passage can't be selected (no copy menu, no handles): a marker
+	// bar replaces it - pick a color (or the eraser), drag over text to paint it. Scrolling is
+	// off while a color is on; the hand brings it back. Mouse screens keep select-then-color.
 	// Reusable "select text, pick a highlight color" tool for reading
 	// passages - shared by the standalone Passage screen (with its
 	// line-number/roman-numeral gutter via `leading`) and exam passage-mcq
@@ -31,25 +40,25 @@
 	let toolbarPos = $state<{ top: number; left: number } | null>(null);
 	let toolbarEl = $state<HTMLElement | null>(null);
 
-	// Static class names (not built from `color` at runtime) so Tailwind's
-	// scanner picks them up - see --color-mark-* in layout.css for the actual
-	// per-theme values.
-	const MARK_BG: Record<MarkColor, string> = {
-		yellow: 'bg-mark-yellow',
-		green: 'bg-mark-green',
-		pink: 'bg-mark-pink',
-		blue: 'bg-mark-blue'
-	};
-	const MARK_NAMES = Object.keys(MARK_BG) as MarkColor[];
+	const touch = new MediaQuery('pointer: coarse');
+	// A quiz provides the marker so its bar sits in the page's own row; anywhere else the
+	// passage brings its own bar.
+	const provided = getContext<MarkerTool | undefined>(PASSAGE_MARKER);
+	const marker = provided ?? new MarkerTool();
+	let tool = $derived(marker.tool);
+	let marking = $derived(touch.current && tool !== 'hand');
+	let drag = $state<{ lineKey: string; start: number; end: number } | null>(null);
+	let dragFrom: { p: Element; at: number } | null = null;
 
-	type Segment = { text: string; color: MarkColor | null; word: WordSpan | null };
+	type Segment = { text: string; color: MarkColor | null; word: WordSpan | null; live: boolean };
 
 	// Cut the line wherever a highlight or a tap-to-translate word starts or ends.
 	function segmentsFor(line: T): Segment[] {
 		const spans = highlights.filter((h) => h.lineKey === String(line.key));
 		const words = line.words ?? [];
-		if (spans.length === 0 && words.length === 0)
-			return [{ text: line.text, color: null, word: null }];
+		const live = drag && drag.lineKey === String(line.key) ? drag : null;
+		if (spans.length === 0 && words.length === 0 && !live)
+			return [{ text: line.text, color: null, word: null, live: false }];
 		const cuts = new Set([0, line.text.length]);
 		for (const h of spans) {
 			cuts.add(Math.min(h.start, line.text.length));
@@ -59,6 +68,10 @@
 			cuts.add(w.start);
 			cuts.add(w.end);
 		}
+		if (live) {
+			cuts.add(Math.min(live.start, line.text.length));
+			cuts.add(Math.min(live.end, line.text.length));
+		}
 		const points = [...cuts].sort((a, b) => a - b);
 		const segs: Segment[] = [];
 		for (let i = 0; i < points.length - 1; i++) {
@@ -66,7 +79,8 @@
 			segs.push({
 				text: line.text.slice(a, b),
 				color: spans.find((h) => h.start <= a && h.end >= b)?.color ?? null,
-				word: words.find((w) => w.start <= a && w.end >= b) ?? null
+				word: words.find((w) => w.start <= a && w.end >= b) ?? null,
+				live: !!live && live.start <= a && live.end >= b
 			});
 		}
 		return segs;
@@ -77,8 +91,9 @@
 	const tipId = `word-tip-${Math.random().toString(36).slice(2, 8)}`;
 
 	function toggleWord(e: Event, word: WordSpan) {
-		// Dragging across words selects text (to highlight): not a tap.
-		if (!window.getSelection()?.isCollapsed) return;
+		// Dragging across words selects text (to highlight): not a tap. With a marker on, a
+		// tap paints instead.
+		if (marking || !window.getSelection()?.isCollapsed) return;
 		const anchor = (e.currentTarget as HTMLElement).getBoundingClientRect();
 		openWord = openWord?.word === word ? null : { word, anchor };
 	}
@@ -149,7 +164,14 @@
 
 	function applyColor(color: MarkColor | null) {
 		if (!pendingSelection) return;
-		const { lineKey, start, end } = pendingSelection;
+		paint(pendingSelection.lineKey, pendingSelection.start, pendingSelection.end, color);
+		window.getSelection()?.removeAllRanges();
+		pendingSelection = null;
+		toolbarPos = null;
+	}
+
+	// Colors a stretch of one line (null clears it), cutting any highlight it overlaps.
+	function paint(lineKey: string, start: number, end: number, color: MarkColor | null) {
 		const otherLines = highlights.filter((h) => h.lineKey !== lineKey);
 		const kept: Highlight[] = [];
 		for (const h of highlights.filter((h) => h.lineKey === lineKey)) {
@@ -164,9 +186,53 @@
 			? [...otherLines, ...kept, { lineKey, start, end, color }]
 			: [...otherLines, ...kept];
 		onMarks?.(highlights);
-		window.getSelection()?.removeAllRanges();
-		pendingSelection = null;
-		toolbarPos = null;
+	}
+
+	// The text position under a finger, as a line and an offset in it.
+	function pointAt(x: number, y: number): { p: Element; at: number } | null {
+		let node: Node | null = null;
+		let offset = 0;
+		if (document.caretPositionFromPoint) {
+			const pos = document.caretPositionFromPoint(x, y);
+			if (pos) [node, offset] = [pos.offsetNode, pos.offset];
+		} else if (document.caretRangeFromPoint) {
+			const r = document.caretRangeFromPoint(x, y);
+			if (r) [node, offset] = [r.startContainer, r.startOffset];
+		}
+		const el = node && (node.nodeType === Node.TEXT_NODE ? node.parentElement : (node as Element));
+		const p = el?.closest('p[data-line-key]');
+		return node && p ? { p, at: textOffset(p, node, offset) } : null;
+	}
+
+	function markDown(e: PointerEvent) {
+		if (!marking) return;
+		const hit = pointAt(e.clientX, e.clientY);
+		if (!hit) return;
+		dragFrom = hit;
+		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+		drag = { lineKey: hit.p.getAttribute('data-line-key')!, start: hit.at, end: hit.at };
+	}
+
+	function markMove(e: PointerEvent) {
+		if (!dragFrom || !drag) return;
+		const hit = pointAt(e.clientX, e.clientY);
+		// Stays on the line it started on.
+		if (!hit || hit.p !== dragFrom.p) return;
+		drag = { ...drag, start: Math.min(dragFrom.at, hit.at), end: Math.max(dragFrom.at, hit.at) };
+	}
+
+	function markUp() {
+		if (!drag || !dragFrom) return;
+		let { lineKey, start, end } = drag;
+		if (start === end) {
+			// A tap marks the word under it.
+			const text = lines.find((l) => String(l.key) === lineKey)?.text ?? '';
+			while (start > 0 && /\S/.test(text[start - 1])) start--;
+			while (end < text.length && /\S/.test(text[end])) end++;
+		}
+		if (start < end) paint(lineKey, start, end, tool === 'erase' ? null : (tool as MarkColor));
+		drag = null;
+		dragFrom = null;
 	}
 
 	function closeToolbar() {
@@ -186,9 +252,20 @@
 <svelte:window onscroll={onScroll} onpointerdown={onWindowPointerDown} />
 <svelte:document onselectionchange={onSelectionChange} />
 
-<div class="flex flex-col" dir="ltr">
+<!-- Painting by finger is an extra on top of the marker bar buttons, which are the accessible control. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+	class="flex flex-col {touch.current ? 'select-none' : ''}"
+	style:touch-action={marking ? 'none' : undefined}
+	dir="ltr"
+	onpointerdown={markDown}
+	onpointermove={markMove}
+	onpointerup={markUp}
+	onpointercancel={markUp}
+	oncontextmenu={(e) => touch.current && e.preventDefault()}
+>
 	{#each lines as line (line.key)}
-		<div class="flex items-start gap-2 {line.rowClass ?? ''}">
+		<div class="flex items-start gap-2 max-sm:gap-1 {line.rowClass ?? ''}">
 			{#if leading}{@render leading(line)}{/if}
 			<p data-line-key={line.key} class="flex-1 leading-relaxed [-webkit-touch-callout:none]">
 				{#each segmentsFor(line) as seg, i (i)}
@@ -200,12 +277,21 @@
 							aria-describedby={openWord?.word === word ? tipId : undefined}
 							onclick={(e) => toggleWord(e, word)}
 							onkeydown={(e) => wordKey(e, word)}
-							class="cursor-pointer rounded-xs underline decoration-muted decoration-dotted decoration-1 underline-offset-4 {openWord?.word === word ? 'bg-brand-soft decoration-brand' : ''} {seg.color
-								? `${MARK_BG[seg.color]} rounded-xs text-mark-ink`
-								: ''}"><Md text={seg.text} /></span
+							class="cursor-pointer rounded-xs underline decoration-muted decoration-dotted decoration-1 underline-offset-4 {openWord?.word ===
+							word
+								? 'bg-brand-soft decoration-brand'
+								: ''} {seg.color ? `${MARK_BG[seg.color]} rounded-xs text-mark-ink` : ''}"
+							><Md text={seg.text} /></span
 						>
 					{:else if seg.color}
-						<span class="{MARK_BG[seg.color]} rounded-xs text-mark-ink"><Md tips text={seg.text} /></span
+						<span class="{MARK_BG[seg.color]} rounded-xs text-mark-ink"
+							><Md tips text={seg.text} /></span
+						>
+					{:else if seg.live}
+						<span
+							class="rounded-xs {tool === 'erase' || tool === 'hand'
+								? 'bg-ink/15'
+								: `${MARK_BG[tool]} text-mark-ink`}"><Md text={seg.text} /></span
 						>
 					{:else}
 						<Md tips text={seg.text} />
@@ -217,7 +303,12 @@
 </div>
 
 {#if openWord}
-	<WordTip he={openWord.word.he} anchor={openWord.anchor} id={tipId} onClose={() => (openWord = null)} />
+	<WordTip
+		he={openWord.word.he}
+		anchor={openWord.anchor}
+		id={tipId}
+		onClose={() => (openWord = null)}
+	/>
 {/if}
 
 {#if pendingSelection && toolbarPos}
@@ -245,5 +336,11 @@
 		>
 			✕
 		</button>
+	</div>
+{/if}
+
+{#if touch.current && !provided}
+	<div class="sticky bottom-0 mt-3 flex justify-center">
+		<MarkerBar {marker} class="shadow-lg" />
 	</div>
 {/if}

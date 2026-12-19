@@ -46,13 +46,15 @@
 	<PassageMark {lines} {marks} {onMarks}>
 		{#snippet leading(line)}
 			{#if gutter}<span
-					class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold {line.roman
+					class="mt-0.5 flex h-6 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold max-sm:w-5 max-sm:text-[10px] {line.roman
 						? 'bg-accent-soft text-ink/70'
 						: ''}"
 				>
 					{line.roman ?? ''}
 				</span>{/if}
-			{#if numbered}<span class="mt-0.5 w-5 shrink-0 text-start text-xs leading-6 text-muted tabular">
+			{#if numbered}<span
+					class="mt-0.5 w-5 shrink-0 text-start text-xs leading-6 text-muted tabular max-sm:w-4 max-sm:text-[10px]"
+				>
 					{line.lineNumber && line.lineNumber % 5 === 0 ? line.lineNumber : ''}
 				</span>{/if}
 		{/snippet}
@@ -64,8 +66,12 @@
 		container-type: inline-size;
 	}
 	/* 4rem: the roman numeral and line-number gutter. 0.49em: the widest exam lines (~25em for 52 characters).
-	   Never below 12px: past that a line may still wrap. --passage-max lets a wide screen grow the text. */
+	   Never below --passage-min (12px; 18px on a phone's reading mode): past that a line wraps. --passage-max lets a wide screen grow the text. */
 	.passage-fit :global(p[data-line-key]) {
-		font-size: clamp(0.75rem, calc((100cqi - 4rem) / (var(--chars) * 0.49)), var(--passage-max, 1rem));
+		font-size: clamp(
+			var(--passage-min, 0.75rem),
+			calc((100cqi - 4rem) / (var(--chars) * 0.49)),
+			var(--passage-max, 1rem)
+		);
 	}
 </style>

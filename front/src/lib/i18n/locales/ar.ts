@@ -154,8 +154,6 @@ export const ar: DictionaryOverride = {
 		viewSolutionLocked: 'حلّوا الامتحان مرة واحدة لفتح الحلول',
 		solutionTitle: 'الحل',
 		correctAnswerLabel: 'الإجابة الصحيحة',
-		showPassage: 'عرض النص',
-		hidePassage: 'إخفاء النص',
 		focusPassage: 'وضع القراءة',
 		exitFocusPassage: 'العودة إلى السؤال',
 		minimizePassage: 'تصغير النص',
