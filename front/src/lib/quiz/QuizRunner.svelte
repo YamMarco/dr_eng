@@ -331,6 +331,19 @@
 		entryIndex = index;
 	}
 
+	// The book button outside a passage's questions (e.g. in the vocabulary part): back to the
+	// first question of the nearest passage at or before here (else the first one), reading mode on.
+	function goToPassage() {
+		const all = [...passageIndices].sort((a, b) => a - b);
+		const passage = [...all].reverse().find((i) => i <= entryIndex) ?? all[0];
+		if (passage === undefined) return;
+		let target = passage + 1;
+		while (passageIndices.has(target)) target += 1;
+		if (target >= allEntries.length) return;
+		setReading(passageIndexOf(target), true);
+		jump(target);
+	}
+
 	// The debug panel's view of this exam (DebugTooltip): jump to any question, ignoring the
 	// exam's navigation rules, or submit now.
 	$effect(() => {
@@ -467,12 +480,13 @@
 				{#if hasNavigator || activePassage}
 					<!-- lg+: the reading-mode toggle leads the row of question chips. -->
 					<div class="flex min-w-0 items-end gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
-						{#if activePassage}
+						{#if quizHasPassage}
 							<button
 								type="button"
 								aria-label={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
 								title={focused ? i18n.dict.quiz.exitFocusPassage : i18n.dict.quiz.focusPassage}
-								onclick={() => setReading(passageEntryIndex, !focused)}
+								onclick={() =>
+									activePassage ? setReading(passageEntryIndex, !focused) : goToPassage()}
 								class="group hidden h-11 min-w-11 shrink-0 items-center justify-center transition active:scale-90 lg:flex"
 							>
 								<span
