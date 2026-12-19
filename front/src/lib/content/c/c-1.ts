@@ -1371,7 +1371,7 @@ export const c1Lessons: LessonNode[] = [
     titleEn: "Eye Catcher: Numbers & Names",
     required: ["c-l03"],
     requiredRounds: 4,
-    position: { x: -100, y: 1020 },
+    position: { x: -130, y: 1020 },
     big: false,
     content: {
       preface: [
@@ -1662,7 +1662,7 @@ export const c1Lessons: LessonNode[] = [
     titleEn: "Numbers & Names: Practice",
     required: ["c-l04"],
     requiredRounds: 3,
-    position: { x: -100, y: 1140 },
+    position: { x: -130, y: 1140 },
     big: false,
     content: {
       preface: [
@@ -2542,7 +2542,7 @@ export const c1Lessons: LessonNode[] = [
     titleEn: "Key Limiters",
     required: ["c-l03"],
     requiredRounds: 4,
-    position: { x: 100, y: 1020 },
+    position: { x: 130, y: 1020 },
     big: false,
     content: {
       preface: [
@@ -2823,7 +2823,7 @@ export const c1Lessons: LessonNode[] = [
     titleEn: "Key Limiters: Practice",
     required: ["c-l07"],
     requiredRounds: 3,
-    position: { x: 100, y: 1140 },
+    position: { x: 130, y: 1140 },
     big: false,
     content: {
       preface: [
@@ -3110,7 +3110,7 @@ export const c1Lessons: LessonNode[] = [
     titleEn: "Contrast Words",
     required: ["c-221188d1"],
     requiredRounds: 4,
-    position: { x: 0, y: 1370 },
+    position: { x: 0, y: 1380 },
     big: false,
     content: {
       preface: [

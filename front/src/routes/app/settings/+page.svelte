@@ -14,7 +14,7 @@
 	import { resolve } from '$app/paths';
 	import { MOBILE_BUILD } from '$lib/platform';
 	import { auth } from '$lib/auth.svelte';
-	import { i18n, type Language } from '$lib/i18n/index.svelte';
+	import { i18n } from '$lib/i18n/index.svelte';
 	import { themeStore, type ThemeMode } from '$lib/theme.svelte';
 	import { sounds } from '$lib/sounds.svelte';
 	import { voicePref } from '$lib/voicePref.svelte';
@@ -30,11 +30,6 @@
 
 	const selectClass =
 		'min-h-11 rounded-xl border-2 border-line bg-canvas px-3 py-2 font-semibold text-ink transition focus:border-brand';
-
-	const languages: { value: Language; label: string }[] = [
-		{ value: 'he', label: 'עברית' },
-		{ value: 'ar', label: 'العربية' }
-	];
 
 	const themeOptions: { value: ThemeMode; label: () => string }[] = [
 		{ value: 'system', label: () => i18n.dict.settings.themeSystem },
@@ -60,22 +55,6 @@
 					label={i18n.dict.settings.theme}
 					onchange={(mode) => themeStore.setMode(mode)}
 				/>
-			</li>
-			<li class="flex items-center justify-between gap-4 px-5 py-4">
-				<span>
-					<span class="block font-semibold">{i18n.dict.settings.interfaceLanguage}</span>
-					<span class="block text-sm text-muted">{i18n.dict.settings.interfaceLanguageEn}</span>
-				</span>
-				<select
-					value={i18n.language}
-					onchange={(e) => i18n.setLanguage(e.currentTarget.value as Language)}
-					aria-label={i18n.dict.settings.interfaceLanguage}
-					class="min-h-11 rounded-xl border-2 border-line bg-canvas px-3 py-2 font-semibold text-ink transition focus:border-brand"
-				>
-					{#each languages as option (option.value)}
-						<option value={option.value}>{option.label}</option>
-					{/each}
-				</select>
 			</li>
 		</ul>
 	</section>

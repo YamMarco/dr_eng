@@ -8,7 +8,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "YES or NO",
     required: ["c-a45c17de"],
-    position: { x: 60, y: 2320 },
+    position: { x: 60, y: 2350 },
     big: false,
     requiredRounds: 2,
     content: {
@@ -219,7 +219,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "because",
     required: ["c-yes-no"],
-    position: { x: 100, y: 2420 },
+    position: { x: 100, y: 2470 },
     big: false,
     requiredRounds: 3,
     content: {
@@ -428,7 +428,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "In addition",
     required: ["c-because"],
-    position: { x: 100, y: 2510 },
+    position: { x: 100, y: 2590 },
     big: false,
     requiredRounds: 4,
     content: {
@@ -631,7 +631,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "For example",
     required: ["c-in-addition"],
-    position: { x: 70, y: 2600 },
+    position: { x: 70, y: 2710 },
     big: false,
     requiredRounds: 5,
     content: {
@@ -924,7 +924,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "In conclusion",
     required: ["c-for-example"],
-    position: { x: 0, y: 2720 },
+    position: { x: 0, y: 2830 },
     big: false,
     requiredRounds: 3,
     content: {
@@ -1175,7 +1175,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "Subject + Verb",
     required: ["c-in-conclusion"],
-    position: { x: -70, y: 2840 },
+    position: { x: -70, y: 2950 },
     big: false,
     requiredRounds: 3,
     content: {
@@ -1403,7 +1403,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "70-90 Words",
     required: ["c-subject-verb"],
-    position: { x: -100, y: 2960 },
+    position: { x: -100, y: 3070 },
     big: false,
     requiredRounds: 2,
     content: {
@@ -1548,7 +1548,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "Do you think? - Volunteer Work",
     required: ["c-word-count"],
-    position: { x: -70, y: 3080 },
+    position: { x: -70, y: 3190 },
     big: false,
     requiredRounds: 5,
     content: {
@@ -1860,7 +1860,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "What do you think? - Vacation",
     required: ["c-topic-volunteer"],
-    position: { x: 0, y: 3200 },
+    position: { x: 0, y: 3310 },
     big: false,
     requiredRounds: 5,
     content: {
@@ -2141,7 +2141,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "What changes? - School",
     required: ["c-topic-vacation"],
-    position: { x: 70, y: 3320 },
+    position: { x: 70, y: 3430 },
     big: false,
     requiredRounds: 3,
     content: {
@@ -2348,7 +2348,7 @@ export const c3Lessons: LessonNode[] = [
     section: "c-3",
     titleEn: "At what age? - Cellphones",
     required: ["c-topic-school"],
-    position: { x: 100, y: 3440 },
+    position: { x: 100, y: 3550 },
     big: false,
     requiredRounds: 3,
     content: {
