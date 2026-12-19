@@ -5,7 +5,14 @@
 
 # workflow
 - avoid screenshot tests if possible
-- medium+ or 2+ modules change => plan in plain pseudo code (user flows, data, conditions, an example; no file/function names), wait for approval; commit when working and done
+- medium+ or 2+ modules change => write a plan, wait for approval; commit when working and done. Plan rules:
+  - human readability first; about one screen, split if longer
+  - the user's flow as numbered steps in the order they meet it, one action or screen per step
+  - plain words: no braces, arrows, file/function/variable names; use what the user sees (titles, button text)
+  - every branch spelled out: "if X, then Y; otherwise Z"
+  - a "what if..." section for edge cases
+  - one worked example with a concrete user
+  - open questions last, each with a recommendation
 - only create Hebrew UI text
 - keep RAM usage < 100% when working
 - Be direct about technical limitations and disagreements.

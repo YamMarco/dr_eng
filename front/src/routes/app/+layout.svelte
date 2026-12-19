@@ -1,7 +1,6 @@
 <script lang="ts">
 	import NavBar from '$lib/components/NavBar.svelte';
 	import LoginScreen from '$lib/components/LoginScreen.svelte';
-	import Paywall from '$lib/components/Paywall.svelte';
 	import Loader from '$lib/components/Loader.svelte';
 	import FeedbackButton from '$lib/components/FeedbackButton.svelte';
 	import StreakModal from '$lib/dashboard/StreakModal.svelte';
@@ -27,7 +26,7 @@
 	// Onboarding (no profile yet) is a focused two-step flow - no nav either.
 	let showNav = $derived(
 		signedIn &&
-			!!(access.active || access.cobe) &&
+			access.active !== null &&
 			progressSync.ready &&
 			!!profile.value &&
 			!noNavPatterns.some((re) => re.test(page.url.pathname))
@@ -43,11 +42,10 @@
 	{:else if access.active === null || access.cobe === null || !progressSync.ready}
 		<!-- Checking the plan, or bringing the account's progress to a new device: same beat. -->
 		<Loader screen />
-	{:else if access.active || access.cobe}
+	{:else}
+		<!-- No plan opens the free version (lib/free.ts): what it lacks shows a lock. -->
 		{@render children()}
 		<StreakModal />
-	{:else}
-		<Paywall />
 	{/if}
 </div>
 

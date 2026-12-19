@@ -5,6 +5,8 @@
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import StatTile from '$lib/components/StatTile.svelte';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
+	import { Lock } from '@lucide/svelte';
 	import LessonRunner from '$lib/lesson-screens/LessonRunner.svelte';
 	import GrowBar from '$lib/dashboard/GrowBar.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
@@ -16,7 +18,9 @@
 		deckStats,
 		deckToday,
 		dueToday,
+		getDecks,
 		localizeDeck,
+		lockedDecks,
 		nextMilestone,
 		type Deck
 	} from '$lib/deck';
@@ -31,12 +35,16 @@
 	let mod = $derived(data.mod);
 
 	const today = dayKey(new Date());
+	// The load checked the module has lists; this follows the plan (the free version gets fewer).
+	let decks = $derived(getDecks(mod.id) ?? data.decks);
+	let locked = $derived(lockedDecks(mod.id));
+	let upgradeOpen = $state(false);
 	let lists = $derived(
-		data.decks.map((deck) => ({ deck, stats: deckStats(deck), today: deckToday(deck) }))
+		decks.map((deck) => ({ deck, stats: deckStats(deck), today: deckToday(deck) }))
 	);
 	let due = $derived(dueToday(mod.id));
 	let known = $derived(
-		data.decks.reduce(
+		decks.reduce(
 			(sum, d) =>
 				sum + Object.values(deckProgress.get(d.id)).filter((s) => s.box > EXAM_BOX).length,
 			0
@@ -113,7 +121,9 @@
 	{/if}
 
 	<section class="mb-6">
-		<p class="mb-3 text-sm text-muted">{t.listsNote}</p>
+		<p class="mb-3 text-sm text-muted">
+			{locked.length ? t.freeNote(decks[0].words.length) : t.listsNote}
+		</p>
 		<ul class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
 				<li
@@ -152,8 +162,23 @@
 					{/if}
 				</li>
 			{/each}
+			{#each locked as deck (deck.id)}
+				<li>
+					<button
+						type="button"
+						onclick={() => (upgradeOpen = true)}
+						aria-label="{listTitle(deck)} · {i18n.dict.paywall.locked}"
+						class="flex min-h-14 w-full items-center justify-between gap-3 rounded-3xl bg-surface p-4 text-start text-muted ring-1 ring-line/70 transition duration-100 active:scale-[0.97]"
+					>
+						<span class="font-bold">{listTitle(deck)}</span>
+						<Lock size={18} aria-hidden="true" />
+					</button>
+				</li>
+			{/each}
 		</ul>
 	</section>
+
+	<UpgradeSheet bind:open={upgradeOpen} />
 </main>
 
 {#if session}
