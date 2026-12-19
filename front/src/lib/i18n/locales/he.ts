@@ -1042,7 +1042,7 @@ export const he = {
 				.filter(Boolean)
 				.join(' · '),
 		allDoneTitle: 'סיימתם להיום!',
-		extra: 'תרגול נוסף',
+		continue: 'ממשיכים',
 		sessionLabel: 'תרגול מילים',
 		listsTitle: 'הרשימות',
 		listsNote:
