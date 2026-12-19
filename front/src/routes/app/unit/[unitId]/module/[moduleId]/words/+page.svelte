@@ -114,7 +114,6 @@
 	{/if}
 
 	<section class="mb-6">
-		<h2 class="mb-1 text-lg font-black">{t.listsTitle}</h2>
 		<p class="mb-3 text-sm text-muted">{t.listsNote}</p>
 		<ul class="flex flex-col gap-3">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
@@ -152,17 +151,6 @@
 						</a>
 					{/if}
 				</li>
-			{/each}
-		</ul>
-	</section>
-
-	<section
-		in:fly={{ y: 12, duration: 300, delay: staggerDelay(lists.length + 3), easing: cubicOut }}
-	>
-		<h2 class="mb-2 text-lg font-black">{t.howTitle}</h2>
-		<ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-muted">
-			{#each t.how as line (line)}
-				<li>{line}</li>
 			{/each}
 		</ul>
 	</section>
