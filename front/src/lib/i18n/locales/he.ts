@@ -1994,7 +1994,7 @@ export const he = {
 				}
 			]
 		} as LegalDoc,
-		/** "מה עוד לא נגיש": update after every accessibility fix (docs/ux-principles.md). */
+		/** "מה עוד לא נגיש": update after every accessibility fix (docs/design.md). */
 		accessibility: {
 			intro:
 				'אנחנו רוצים ש-EngUp תתאים לכל תלמיד ותלמידה, גם לאנשים עם מוגבלות. כאן מוסבר מה כבר נגיש, מה עוד לא, ואיך לפנות אלינו.',

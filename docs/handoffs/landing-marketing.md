@@ -1,6 +1,6 @@
 # Handoff: landing page rethink (marketing, copy, look)
 
-Status: principles drafted with the owner, nothing built. **No code changes until the owner approves a plan** (owner asked: "don't edit code, principles first"). Use the antialgorithm skill for any copy, naming or visual choice in this work (owner asked). Delete this file when the new page ships and its decisions live in `docs/brand.md`, `docs/design-guide.md` and `docs/ux-principles.md`.
+Status: principles drafted with the owner, nothing built. **No code changes until the owner approves a plan** (owner asked: "don't edit code, principles first"). Use the antialgorithm skill for any copy, naming or visual choice in this work (owner asked). Delete this file when the new page ships and its decisions live in `docs/brand.md` and `docs/design.md`.
 
 ## Why
 
@@ -101,9 +101,9 @@ Look, two directions:
   - Leans on Emil's PhD in English literature.
   - It's the expected move and pulls toward the partner's academic prose.
 
-**Colors:** keep sage. The whole app is built on its tokens (`front/src/routes/layout.css`, `docs/design-guide.md`), and color isn't what reads cheap. Change sage's role: it becomes the marking pen on real exam text instead of soft-panel fills. Text near-black. Use the gold accent and pastel fills less.
+**Colors:** keep sage. The whole app is built on its tokens (`front/src/routes/layout.css`, `docs/design.md`), and color isn't what reads cheap. Change sage's role: it becomes the marking pen on real exam text instead of soft-panel fills. Text near-black. Use the gold accent and pastel fills less.
 
-Note: `docs/ux-principles.md` asks for motion on every screen. If the owner picks the calmer look, the landing page's "every section moves" rule in `design-guide.md` needs an owner decision.
+Motion (decided): one orchestrated entrance per page plus at most one small loop per section, not a fade-up on every section (`docs/design.md` section 3).
 
 ## Capacity (decide before copy)
 
@@ -213,7 +213,7 @@ Drop until live: the COBE section and the "בקרוב" parents report.
 ## Next steps (in order)
 
 1. Owner answers the open decisions; update this file.
-2. Write the approved principles into `docs/brand.md` (voice, motto) and `docs/design-guide.md` (look), present-state only.
+2. Write the approved principles into `docs/brand.md` (voice, motto) and `docs/design.md` (look), present-state only.
 3. Plain pseudo-code plan for the new page (flows, sections, conditions, an example), then owner approval.
-4. Copy pass in `he.ts` (Hebrew only), using the antialgorithm skill. Student-facing UI: frontend-design and ui-ux-pro-max skills, then `docs/ux-principles.md` and the ui-review skill.
+4. Copy pass in `he.ts` (Hebrew only), using the antialgorithm skill. Student-facing UI: the ui-review skill.
 5. Separately, each with its own plan: payment provider (`payments.md`), the level check, parent-pays checkout, analytics (privacy-policy line + CSP).
