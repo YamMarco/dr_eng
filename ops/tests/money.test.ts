@@ -23,6 +23,7 @@ test('totals mixed currencies', () => {
 
 test('split: shared cost credits half, transfer credits all', () => {
 	const e = (paidBy: 'yam' | 'emil', amount: number, transfer = false): LedgerEntry => ({
+		id: 'x',
 		paidOn: '2026-12-01',
 		what: 'x',
 		amount,

@@ -1,7 +1,14 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { emilOwesYam, money, toIls, totalIls } from '$lib/money';
-	import { partnerName, type Line, type Origin, type Report, type Status } from '$lib/types';
+	import {
+		partnerName,
+		type LedgerEntry,
+		type Line,
+		type Origin,
+		type Report,
+		type Status
+	} from '$lib/types';
 
 	let { data, form } = $props();
 
@@ -40,6 +47,7 @@
 	let report = $derived(data.report);
 	let total = $derived(totalIls(report.lines, report.rates));
 	let balance = $derived(data.ledger ? emilOwesYam(data.ledger, report.rates) : null);
+	let editing = $state<string | null>(null);
 	const today = new Date().toISOString().slice(0, 10);
 
 	function serviceTotal(r: Report, service: string) {
@@ -179,59 +187,7 @@
 				use:enhance
 				class="mt-4 grid gap-3 rounded-xl bg-canvas p-3 sm:grid-cols-6"
 			>
-				<label class="space-y-1 sm:col-span-2">
-					<span class="text-xs font-medium">מה</span>
-					<input
-						name="what"
-						required
-						maxlength="200"
-						class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
-					/>
-				</label>
-				<label class="space-y-1">
-					<span class="text-xs font-medium">סכום</span>
-					<input
-						name="amount"
-						required
-						type="number"
-						min="0.01"
-						step="0.01"
-						inputmode="decimal"
-						class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
-					/>
-				</label>
-				<label class="space-y-1">
-					<span class="text-xs font-medium">מטבע</span>
-					<select
-						name="currency"
-						class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
-					>
-						<option value="ILS">₪</option>
-						<option value="USD">$</option>
-						<option value="EUR">€</option>
-					</select>
-				</label>
-				<label class="space-y-1">
-					<span class="text-xs font-medium">מי שילם</span>
-					<select name="paidBy" class="w-full rounded-lg border border-line bg-surface px-2.5 py-2">
-						<option value="yam">{partnerName.yam}</option>
-						<option value="emil">{partnerName.emil}</option>
-					</select>
-				</label>
-				<label class="space-y-1">
-					<span class="text-xs font-medium">תאריך</span>
-					<input
-						name="paidOn"
-						required
-						type="date"
-						value={today}
-						class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
-					/>
-				</label>
-				<label class="flex items-center gap-2 text-sm sm:col-span-4">
-					<input name="transfer" type="checkbox" class="size-4" />
-					העברה לשותף (לא הוצאה משותפת)
-				</label>
+				{@render fields()}
 				<button class="min-h-11 rounded-lg bg-brand font-semibold text-canvas sm:col-span-2">
 					הוספה
 				</button>
@@ -241,18 +197,134 @@
 			</form>
 
 			<ul class="mt-4 divide-y divide-line text-sm">
-				{#each data.ledger as e, i (i)}
-					<li class="flex flex-wrap items-baseline gap-x-3 py-2">
-						<span class="text-muted tabular-nums">{e.paidOn}</span>
-						<span>{e.what}</span>
-						<span class="text-muted">
-							{e.transfer ? 'העברה של' : 'שילם/ה'}
-							{partnerName[e.paidBy]}
-						</span>
-						<span class="ms-auto tabular-nums">{money(e.amount, e.currency)}</span>
+				{#each data.ledger as e (e.id)}
+					<li class="py-2">
+						{#if editing === e.id}
+							<form
+								method="POST"
+								action="?/edit"
+								use:enhance={() =>
+									async ({ result, update }) => {
+										await update();
+										if (result.type === 'success') editing = null;
+									}}
+								class="grid gap-3 rounded-xl bg-canvas p-3 sm:grid-cols-6"
+							>
+								<input type="hidden" name="id" value={e.id} />
+								{@render fields(e)}
+								<div class="flex gap-2 sm:col-span-2">
+									<button class="min-h-11 flex-1 rounded-lg bg-brand font-semibold text-canvas">
+										שמירה
+									</button>
+									<button
+										type="button"
+										onclick={() => (editing = null)}
+										class="min-h-11 flex-1 rounded-lg border border-line"
+									>
+										ביטול
+									</button>
+								</div>
+								{#if form?.editError === e.id}<p
+										role="alert"
+										class="text-sm text-clay sm:col-span-6"
+									>
+										יש שדה לא תקין.
+									</p>{/if}
+							</form>
+						{:else}
+							<div class="flex flex-wrap items-baseline gap-x-3">
+								<span class="text-muted tabular-nums">{e.paidOn}</span>
+								<span>{e.what}</span>
+								<span class="text-muted">
+									{e.transfer ? 'העברה של' : 'שילם/ה'}
+									{partnerName[e.paidBy]}
+								</span>
+								<span class="ms-auto tabular-nums">{money(e.amount, e.currency)}</span>
+								<button
+									type="button"
+									onclick={() => (editing = e.id)}
+									class="min-h-11 px-2 text-brand"
+								>
+									עריכה
+								</button>
+								<form
+									method="POST"
+									action="?/remove"
+									use:enhance={({ cancel }) => {
+										if (!confirm(`למחוק את "${e.what}"?`)) cancel();
+									}}
+								>
+									<input type="hidden" name="id" value={e.id} />
+									<button class="min-h-11 px-2 text-clay">מחיקה</button>
+								</form>
+							</div>
+						{/if}
 					</li>
 				{/each}
 			</ul>
 		{/if}
 	</section>
 </div>
+
+{#snippet fields(e?: LedgerEntry)}
+	<label class="space-y-1 sm:col-span-2">
+		<span class="text-xs font-medium">מה</span>
+		<input
+			name="what"
+			required
+			maxlength="200"
+			value={e?.what ?? ''}
+			class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
+		/>
+	</label>
+	<label class="space-y-1">
+		<span class="text-xs font-medium">סכום</span>
+		<input
+			name="amount"
+			required
+			type="number"
+			min="0.01"
+			step="0.01"
+			inputmode="decimal"
+			value={e?.amount ?? ''}
+			class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
+		/>
+	</label>
+	<label class="space-y-1">
+		<span class="text-xs font-medium">מטבע</span>
+		<select
+			name="currency"
+			value={e?.currency ?? 'ILS'}
+			class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
+		>
+			<option value="ILS">₪</option>
+			<option value="USD">$</option>
+			<option value="EUR">€</option>
+		</select>
+	</label>
+	<label class="space-y-1">
+		<span class="text-xs font-medium">מי שילם</span>
+		<select
+			name="paidBy"
+			value={e?.paidBy ?? 'yam'}
+			class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
+		>
+			<option value="yam">{partnerName.yam}</option>
+			<option value="emil">{partnerName.emil}</option>
+		</select>
+	</label>
+	<label class="space-y-1">
+		<span class="text-xs font-medium">תאריך</span>
+		<input
+			name="paidOn"
+			required
+			type="date"
+			value={e?.paidOn ?? today}
+			class="w-full rounded-lg border border-line bg-surface px-2.5 py-2"
+		/>
+	</label>
+	<label class="flex items-center gap-2 text-sm sm:col-span-4">
+		<input name="transfer" type="checkbox" checked={e?.transfer ?? false} class="size-4" />
+		העברה לשותף (לא הוצאה משותפת)
+	</label>
+{/snippet}
