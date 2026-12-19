@@ -1035,7 +1035,7 @@ export const he = {
 		wordsWon: (n: number) => (n === 1 ? 'שלטתם במילה אחת' : `שלטתם ב-${n} מילים`),
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
 		wordsWonNone: '0 מילים',
-		start: 'מתחילים תרגול',
+		start: 'להתחיל תרגול',
 		newOnly: (n: number) => (n === 1 ? 'מילה חדשה אחת' : `${n} מילים חדשות`),
 		sessionSize: (reviews: number, fresh: number) =>
 			[reviews ? `${reviews} לחזרה` : '', fresh ? `${fresh} חדשות` : '']
