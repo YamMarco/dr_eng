@@ -42,6 +42,8 @@
 	import { dueToday, getDecks } from '$lib/deck';
 	import { MOBILE_BUILD } from '$lib/platform';
 	import { auth } from '$lib/auth.svelte';
+	import { isPaidLocked } from '$lib/free';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -358,7 +360,15 @@
 	// Which node's title+start label is showing (click to toggle, not hover).
 	let openLabelId = $state<string | null>(null);
 
+	// The free version: a lesson the plan doesn't cover opens the upgrade sheet instead.
+	let upgradeOpen = $state(false);
+
 	function toggleLabel(lessonId: string) {
+		if (isPaidLocked(lessonId)) {
+			openLabelId = null;
+			upgradeOpen = true;
+			return;
+		}
 		openLabelId = openLabelId === lessonId ? null : lessonId;
 		// Warm the lesson's content, so "start" opens at once.
 		if (openLabelId) loadLesson(lessonId).catch(() => {});
@@ -414,6 +424,7 @@
 					n.lesson.required.includes(node.lesson.id) &&
 					!isDone(n.lesson.id) &&
 					hasContent(n.lesson) &&
+					!isPaidLocked(n.lesson.id) &&
 					// Predict the unlock state right after this lesson gets marked done.
 					n.lesson.required.every((id) => id === node.lesson.id || isDone(id))
 			)
@@ -668,6 +679,7 @@
 					{#each nodes as node, nodeIndex (node.lesson.id)}
 						{@const unlocked = isUnlocked(node)}
 						{@const done = isDone(node.lesson.id)}
+						{@const paid = isPaidLocked(node.lesson.id)}
 						{@const allRounds = isLessonGold(node.lesson)}
 						{@const size = node.isBig ? 'h-20 w-20 text-3xl' : 'h-16 w-16 text-2xl'}
 						<div
@@ -686,8 +698,12 @@
 					     layout.css) — done/locked stay flat (badge, not a pressable CTA). -->
 							<button
 								type="button"
-								disabled={!unlocked}
-								title={unlocked ? undefined : i18n.dict.lesson.lessonLocked}
+								disabled={!unlocked && !paid}
+								title={unlocked
+									? undefined
+									: paid
+										? i18n.dict.paywall.locks.free.title
+										: i18n.dict.lesson.lessonLocked}
 								aria-label={i18n.dict.lessons.nodeLabel(
 									i18n.title(node.lesson.id),
 									done ? 'done' : unlocked ? 'open' : 'locked'
@@ -702,14 +718,14 @@
 											? 'node-gold text-ink'
 											: node.theme.soft
 										: 'node-socket'
-									: 'cursor-not-allowed bg-line/60 text-muted'}"
+									: `bg-line/60 text-muted ${paid ? '' : 'cursor-not-allowed'}`}"
 							>
 								<span
 									class="flex items-center justify-center rounded-full {unlocked && !done
 										? 'node-face'
 										: ''}"
 								>
-									{#if done}
+									{#if done && !paid}
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"
@@ -858,6 +874,8 @@
 		</div>
 	{/if}
 </main>
+
+<UpgradeSheet bind:open={upgradeOpen} />
 
 {#if writingLabOpen}
 	<WritingLab onclose={closeWritingLab} />
