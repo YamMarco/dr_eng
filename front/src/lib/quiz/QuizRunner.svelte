@@ -190,6 +190,16 @@
 		})
 	);
 	let currentChoice = $derived(currentEntry ? choiceParts[currentEntry.partIndex] : undefined);
+	// Every other part: how many of its questions are filled in, shown on each of its screens
+	// (the part's title and instructions are only on its first one, as in the printed exam).
+	let currentFilled = $derived.by(() => {
+		if (!currentEntry || currentChoice) return undefined;
+		const ids = screensWithIds(currentPart).flatMap(({ id, screen }) =>
+			isScored(screen) ? [id] : []
+		);
+		if (ids.length < 2) return undefined;
+		return { total: ids.length, answered: ids.filter((id) => isAnswered(answers[id])).length };
+	});
 	let choiceIndices = $derived(
 		new Set(
 			allEntries.flatMap((entry, i) =>
@@ -460,9 +470,7 @@
 		<!-- One strip under the bar: the question navigator, then passage toggle (phones)
 		     and the part's title on a row, the part's instructions beneath on its first question. -->
 		<div class="border-b border-line/70">
-			<div
-				class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}"
-			>
+			<div class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}">
 				{#if hasNavigator || activePassage}
 					<!-- lg+: the reading-mode toggle leads the row of question chips. -->
 					<div class="flex min-w-0 items-center gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
@@ -491,34 +499,45 @@
 						{/if}
 						{#if hasNavigator}<div class="min-w-0 flex-1">{@render navigator()}</div>{/if}
 						<!-- lg+: the part's name uses the free end of this row instead of a row of its own. -->
-						<h3 class="ms-auto hidden max-w-[40%] shrink-0 truncate ps-3 text-sm font-bold text-muted lg:block">
+						<h3
+							class="ms-auto hidden max-w-[40%] shrink-0 truncate ps-3 text-sm font-bold text-muted lg:block"
+						>
 							{i18n.title(`${quiz.id}.${currentPart.id}`)}
 						</h3>
 					</div>
 				{/if}
 				{#if activePassage || currentEntry?.isFirstOfPart}
-				<div
-					class="flex min-h-9 items-center gap-2 {hasNavigator || activePassage ? 'lg:hidden' : ''}"
-				>
-					{#if activePassage}
-						<button
-							type="button"
-							aria-expanded={passageOpen}
-							onclick={() => (passageOpen = !passageOpen)}
-							class="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:hidden"
-						>
-							{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
-						</button>
-					{/if}
-					{#if currentEntry?.isFirstOfPart}
-						<h3 class="min-w-0 truncate text-sm font-bold text-muted">
-							{i18n.title(`${quiz.id}.${currentPart.id}`)}
-						</h3>
-					{/if}
-				</div>
+					<div
+						class="flex min-h-9 items-center gap-2 {hasNavigator || activePassage
+							? 'lg:hidden'
+							: ''}"
+					>
+						{#if activePassage}
+							<button
+								type="button"
+								aria-expanded={passageOpen}
+								onclick={() => (passageOpen = !passageOpen)}
+								class="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-ink/80 transition active:scale-95 lg:hidden"
+							>
+								{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
+							</button>
+						{/if}
+						{#if currentEntry?.isFirstOfPart}
+							<h3 class="min-w-0 truncate text-sm font-bold text-muted">
+								{i18n.title(`${quiz.id}.${currentPart.id}`)}
+							</h3>
+						{/if}
+					</div>
 				{/if}
 				{#if currentEntry?.isFirstOfPart && currentPart.instructionsHe}
 					<p class="-mt-1.5 text-sm leading-relaxed text-muted">{currentPart.instructionsHe}</p>
+				{/if}
+				{#if currentFilled}
+					<div class="flex items-center text-xs font-semibold">
+						<span class="rounded-full bg-accent-soft px-2.5 py-1 text-ink/80" aria-live="polite">
+							{i18n.dict.quiz.chooseDone(currentFilled.answered, currentFilled.total)}
+						</span>
+					</div>
 				{/if}
 				{#if currentChoice}
 					{@const over = currentChoice.answered > currentChoice.n}
@@ -560,7 +579,7 @@
 			class="app-col flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3 pb-6 {quizHasPassage
 				? FRAME
 				: ''} {activePassage
-				? `lg:grid lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden lg:pb-0 lg:transition-[grid-template-columns] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${focused ? 'lg:grid-cols-[0fr_0rem_1fr]' : passageMin ? 'lg:grid-cols-[1fr_2rem_0fr]' : 'lg:grid-cols-[1fr_2rem_1fr]'}`
+				? `motion-reduce:transition-none lg:grid lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden lg:pb-0 lg:transition-[grid-template-columns] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] ${focused ? 'lg:grid-cols-[0fr_0rem_1fr]' : passageMin ? 'lg:grid-cols-[1fr_2rem_0fr]' : 'lg:grid-cols-[1fr_2rem_1fr]'}`
 				: ''}"
 		>
 			{#if activePassage}
@@ -575,11 +594,11 @@
 							<aside
 								dir="ltr"
 								inert={passageMin && !focused && wide.current}
-								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 lg:mb-0 lg:h-full lg:max-h-none lg:transition-[max-width,padding,opacity] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:[--passage-max:1.25rem] {focused
-										? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.375rem] xl:[--passage-max:1.375rem]'
-										: 'lg:mx-auto lg:max-w-full'} {passageMin && !focused
-										? 'lg:pointer-events-none lg:opacity-0'
-										: ''}"
+								class="mb-4 max-h-[45dvh] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 ring-1 ring-line/70 motion-reduce:transition-none lg:mb-0 lg:h-full lg:max-h-none lg:transition-[max-width,padding,opacity] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] xl:[--passage-max:1.25rem] {focused
+									? 'lg:mx-auto lg:max-w-3xl lg:p-8 lg:[--passage-max:1.375rem] xl:[--passage-max:1.375rem]'
+									: 'lg:mx-auto lg:max-w-full'} {passageMin && !focused
+									? 'lg:pointer-events-none lg:opacity-0'
+									: ''}"
 							>
 								<PassageBody passage={activePassage} />
 							</aside>
@@ -622,7 +641,7 @@
 			<div
 				inert={focused && wide.current}
 				class="{activePassage
-					? 'lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:min-w-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6 lg:transition-opacity lg:duration-300 motion-reduce:transition-none'
+					? 'motion-reduce:transition-none lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:min-w-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-6 lg:transition-opacity lg:duration-300'
 					: ''} {focused ? 'lg:pointer-events-none lg:opacity-0' : ''}"
 			>
 				{#if currentEntry && ScreenComponent}
@@ -641,14 +660,12 @@
 			</div>
 		</main>
 
-		<div
-			class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur"
-		>
+		<div class="sticky bottom-0 border-t border-line/70 bg-canvas/90 px-4 py-3 backdrop-blur">
 			<!-- Lines up under the question column, wherever the passage is. -->
 			<div
 				class="app-col flex gap-2 {quizHasPassage
-						? `${FRAME} lg:*:transition-[width] lg:*:duration-500 ${focused ? 'lg:justify-center lg:*:w-72' : passageMin ? 'lg:*:w-[calc(100%-2rem)]' : 'lg:*:w-[calc(50%-1rem)]'}`
-						: ''}"
+					? `${FRAME} lg:*:transition-[width] lg:*:duration-500 ${focused ? 'lg:justify-center lg:*:w-72' : passageMin ? 'lg:*:w-[calc(100%-2rem)]' : 'lg:*:w-[calc(50%-1rem)]'}`
+					: ''}"
 			>
 				<Button
 					onclick={() =>

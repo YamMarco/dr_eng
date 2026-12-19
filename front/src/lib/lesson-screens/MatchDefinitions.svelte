@@ -143,6 +143,10 @@
 {#if !review}
 	<!-- The printed exam's instruction (English only: one line to read, nothing to cross-check). -->
 	<p class="mt-1 font-semibold" dir="ltr" lang="en">{instruction}</p>
+	<p class="text-sm text-muted" dir="ltr" lang="en">
+		<span class="pointer-fine:hidden">Tap a definition, then the word that matches it.</span>
+		<span class="hidden pointer-fine:inline">Click a word, or drag it onto its definition.</span>
+	</p>
 {/if}
 
 <!-- Wide: the printed exam's layout, words in a numbered list on the left, a blank and its
