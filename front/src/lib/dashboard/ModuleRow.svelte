@@ -7,6 +7,7 @@
 	import ExamNugget from './ExamNugget.svelte';
 	import ProgressValue from './ProgressValue.svelte';
 	import GrowBar from './GrowBar.svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
 
 	// One Bagrut module on home, as concise as it gets: its exam nugget, a single
 	// hook line - the reason to open the module page - and the same two bars for
@@ -57,13 +58,18 @@
 				>{i18n.dict.common.comingSoon}</span
 			>
 		{:else}
-			<span
-				class="truncate text-sm lg:whitespace-normal {hook.tone === 'go'
-					? 'font-bold text-brand-dark'
-					: 'text-muted'}"
-			>
-				{hook.text}
-			</span>
+			<!-- Same height either way, so a locked module's card keeps its shape. -->
+			{#if hook.tone === 'locked'}
+				<span class="flex h-5 items-center"><PlanPill /></span>
+			{:else}
+				<span
+					class="truncate text-sm lg:whitespace-normal {hook.tone === 'go'
+						? 'font-bold text-brand-dark'
+						: 'text-muted'}"
+				>
+					{hook.text}
+				</span>
+			{/if}
 			<span class="mt-1 flex flex-col gap-2 lg:mt-auto lg:gap-3 lg:pt-3">
 				{#if meters.vocab}
 					{@const { today } = meters.vocab}

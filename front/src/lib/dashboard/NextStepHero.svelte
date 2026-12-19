@@ -1,34 +1,32 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ChevronLeft, Play } from '@lucide/svelte';
+	import { ChevronLeft, Lock, Play } from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
 	// The one next step, as the screen's bold element (home's continue card, the module
 	// page's next step): deep sage in both themes, a white play button ringed by how far
 	// into it the student is, and the whole card as the tap target. On desktop the action
-	// also shows as a button at its end.
+	// also shows as a button at its end. `onclick` in place of `href`: a button (the free
+	// version's upgrade card, with a lock in place of play and no ripples).
 	type Props = {
 		title: string;
 		sub?: string;
 		/** Small icon before the detail line. */
 		subIcon?: Component;
 		cta: string;
-		href: string;
+		href?: string;
+		onclick?: () => void;
 		/** 0-1: share done (a lesson's rounds); 0 draws no ring fill. */
 		filled?: number;
 	};
 
-	let { title, sub, subIcon: SubIcon, cta, href, filled = 0 }: Props = $props();
+	let { title, sub, subIcon: SubIcon, cta, href, onclick, filled = 0 }: Props = $props();
 </script>
 
 <!-- href is a runtime-built path or query string into a module page, not a typed route -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<a
-	{href}
-	in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-	class="group flex items-center gap-3 rounded-3xl bg-brand-deep p-3 text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
->
+{#snippet body()}
 	<span class="relative flex size-14 shrink-0 items-center justify-center lg:size-16">
 		<svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
 			<circle cx="24" cy="24" r="22" fill="none" stroke-width="2.5" class="stroke-white/20" />
@@ -48,12 +46,18 @@
 			{/if}
 		</svg>
 		<!-- Two soft rings spreading out from the play button, one after the other. -->
-		<span class="ripple" aria-hidden="true"></span>
-		<span class="ripple" style="animation-delay: 1.2s" aria-hidden="true"></span>
+		{#if href}
+			<span class="ripple" aria-hidden="true"></span>
+			<span class="ripple" style="animation-delay: 1.2s" aria-hidden="true"></span>
+		{/if}
 		<span
 			class="relative flex size-11 items-center justify-center rounded-full bg-white text-brand-deep transition duration-200 group-hover:scale-110 group-hover:shadow-[0_0_0_6px_rgb(255_255_255/0.16)] lg:size-12"
 		>
-			<Play size={20} fill="currentColor" aria-hidden="true" />
+			{#if href}
+				<Play size={20} fill="currentColor" aria-hidden="true" />
+			{:else}
+				<Lock size={20} strokeWidth={2.5} aria-hidden="true" />
+			{/if}
 		</span>
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -79,7 +83,26 @@
 			aria-hidden="true"
 		/>
 	</span>
-</a>
+{/snippet}
+
+{#if href}
+	<a
+		{href}
+		in:fly={{ y: 8, duration: 250, easing: cubicOut }}
+		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
+	>
+		{@render body()}
+	</a>
+{:else}
+	<button
+		type="button"
+		{onclick}
+		in:fly={{ y: 8, duration: 250, easing: cubicOut }}
+		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
+	>
+		{@render body()}
+	</button>
+{/if}
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 

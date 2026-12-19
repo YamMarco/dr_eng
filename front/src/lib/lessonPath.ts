@@ -5,6 +5,7 @@
 // reading) has one progress for both.
 import { getLessonMeta, progressScope, type LessonMeta } from '$lib/content/meta';
 import { debugStore } from '$lib/debug.svelte';
+import { isPaidLocked } from '$lib/free';
 import { lessonProgress } from '$lib/lessonProgress.svelte';
 
 /** No screens written yet anywhere — the node still shows (title only) but never unlocks. */
@@ -40,6 +41,8 @@ export function isLessonGold(lesson: LessonMeta): boolean {
 // never re-lock real progress.
 export function isLessonUnlocked(lesson: LessonMeta): boolean {
 	if (debugStore.unlockAll) return true;
+	// Before "done": a plan that ended keeps the progress, not the lessons.
+	if (isPaidLocked(lesson.id)) return false;
 	if (isLessonDone(lesson.id)) return true;
 	if (!hasContent(lesson)) return false;
 	return lesson.required.every((id) => isLessonDone(id));

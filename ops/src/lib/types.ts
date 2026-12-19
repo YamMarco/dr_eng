@@ -37,6 +37,7 @@ export type Partner = 'yam' | 'emil';
 export const partnerName: Record<Partner, string> = { yam: 'ים', emil: 'אמיל' };
 
 export type LedgerEntry = {
+	id: string;
 	paidOn: string;
 	what: string;
 	amount: number;

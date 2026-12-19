@@ -223,7 +223,6 @@ export const ar: DictionaryOverride = {
 				.filter(Boolean)
 				.join(' · '),
 		allDoneTitle: 'أنهيتم لهذا اليوم!',
-		extra: 'تدريب إضافي',
 		sessionLabel: 'تدريب الكلمات',
 		promptMeaning: 'ما معنى الكلمة؟',
 		promptContext: 'أكملوا الجملة:',

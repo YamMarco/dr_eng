@@ -1,8 +1,8 @@
-# UX principles
+# Design
 
-The product decisions every student-facing screen follows. Authoritative over generic
-guidelines (see `.claude/skills/ui-review`). Each rule is either **[decided]** (agreed with
-the product owner) or **[evidence]** (backed by the research in the last section).
+The product and visual decisions every student-facing screen follows. How to build and check
+a screen against them: the `ui-review` skill. Each product rule is either **[decided]** (agreed
+with the product owner) or **[evidence]** (backed by the research in the last section).
 
 ## 1. Who and what for
 
@@ -22,19 +22,22 @@ the product owner) or **[evidence]** (backed by the research in the last section
 - Celebrate real progress; never shame, never add fake urgency. **[decided]**
 - Address the student in plural (`לכם`, `סיימתם`, `מתחילים`). **[decided]**
 
-## Motion and feedback
+## 3. Motion and feedback
 
-- **Every interaction answers back, and every screen moves.** Entrances, press states,
-  animated numbers and bars, a reward on every success, visible waiting states. This is a
-  requirement on every screen, not polish - the full checklist is in the `ui-review`
-  skill. **[decided]**
+- **Every interaction answers back, and every screen moves.** Press states, animated numbers
+  and bars, a reward on every success, visible waiting states, entrances in the app. A
+  requirement, not polish; the checklist is in the `ui-review` skill. **[decided]**
 - Rewards celebrate; failures stay calm (blue-grey, "almost", never red or shaking).
-  **[decided + evidence: informational feedback beats pay-offs, see section 5]**
-- Motion never delays the next action and respects reduced-motion. **[decided]**
+  **[decided + evidence: informational feedback beats pay-offs, see section 6]**
 - Right / wrong answers on the spot also play a short sound, on by default, one switch in
   settings. **[decided]**
+- The marketing site gets one orchestrated entrance per page, not a fade-up on every
+  section; a section may run one small loop that shows its idea (a word fading and returning,
+  a clock ticking, bars growing). **[decided]**
+- Motion never delays the next action and respects reduced motion. No animation libraries.
+  **[decided]**
 
-## 3. The core loop
+## 4. The core loop
 
 learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand -> work on what's weak.
 
@@ -55,7 +58,7 @@ learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand ->
 - Every screen has **one obvious next step**, and no screen is a dead end - finishing
   something always offers what comes next. **[decided]**
 
-## 4. Devices
+## 5. Devices
 
 - Both desktop and mobile, by design. **[decided]**
 - Desktop = `lg` (1024px+): the bottom nav becomes a slim top bar (`NavBar`), page columns
@@ -70,7 +73,7 @@ learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand ->
   reading questions, reviews) fit the phone. A phone user who reaches a writing step gets
   the note plus a phone-sized alternative, never a block. **[decided]**
 
-## 5. Motivation and gamification
+## 6. Motivation and gamification
 
 - **Feedback that informs beats rewards that pay.** Points or rewards for simply doing a task
   undermine intrinsic motivation; feedback about competence doesn't. **[evidence: SDT]**
@@ -84,11 +87,11 @@ learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand ->
 - **Badges:** a few, for meaningful milestones - first full timed exam, a section mastered,
   finishing an exam without leaving early, coming back after a break. *(planned)*
 
-## 6. Monetization
+## 7. Monetization
 
 - **No ads.** The app needs an active plan, bought or given with a promo code. **[decided]**
 
-## 7. Home and the module page
+## 8. Home and the module page
 
 Two levels, so no screen has to hold everything: **home is concise and entices; the module
 page holds the detail and the actions.** Each fact lives in exactly one place. **[decided]**
@@ -112,7 +115,7 @@ page holds the detail and the actions.** Each fact lives in exactly one place. *
 
 **Module page** (`/app/unit/<level>/module/<id>`), **the same order for every module**:
 
-1. **One big card**: the next step - an exam when it's advised (see section 3), else the
+1. **One big card**: the next step - an exam when it's advised (see section 4), else the
    module's next lesson.
 2. **Exams** row (muted "coming soon" when the module has none yet) with the nugget.
 3. **Vocabulary**, **Reading**, **Writing** rows with progress, in that order; a skill the
@@ -126,20 +129,69 @@ page holds the detail and the actions.** Each fact lives in exactly one place. *
 
 Keep the page to one phone screen where possible (checked at 360x640).
 
-## 8. Accessibility
+## 9. Accessibility
 
 - **Built as we go, not in a later pass:** every screen we build or change meets
-  IS 5568 / WCAG 2.0 AA for what it touches. **[decided]**
-- What a touched screen needs:
-  - Reachable by keyboard, with a visible focus ring (`focus-visible`).
-  - Every input has a label; every meaningful image an `alt` (a word card: the word).
-  - Right / wrong never by color alone: an icon or a word too.
-  - Dialogs and overlays: `role="dialog"`, `aria-modal`, focus moves in, Esc closes.
-  - Text contrast at least 4.5:1 (3:1 for large text), in both themes.
-  - English text gets `lang="en"` (screen readers switch voice); never block zoom.
-  - Status changes (grading done, saved) announced in a live region.
-- Listening and speaking tasks get a written alternative where the task allows.
-- Fixed a known gap? Update "מה עוד לא נגיש" in i18n `legal.accessibility` (`front/src/lib/i18n/locales/he.ts`, live at `/accessibility`).
+  IS 5568 / WCAG 2.0 AA for what it touches (checklist in `ui-review`). Known gaps are listed
+  on `/accessibility`. **[decided]**
+
+## 10. Visual system
+
+Calm, premium, warm. The tokens live in `front/src/routes/layout.css` and apply app-wide.
+
+### Color (tokens, never raw hex in components)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `brand` | `#3f6b57` | `#4a8f70` | primary buttons, selected/correct state, key marks |
+| `brand-dark` | `#2f5444` | `#a8d6bf` | brand-colored text, icons on soft fills |
+| `brand-hover` | `#2f5444` | `#3b7a5f` | hover/press fill of a brand button (never `brand-dark`, which is light text in dark) |
+| `brand-soft` | `#e7f0eb` | `#23382d` | chips, soft panels, correct-answer panel |
+| `brand-deep` | `#2f5444` | same | a filled card with white text (app home's continue card) |
+| `canvas` / `surface` | `#f9f7f4` / `#fff` | `#121815` / `#1a221e` | page / cards |
+| `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |
+| `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |
+| `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
+
+- Dark neutrals are sage-tinted (never blue-grey), like the light scheme. Progress bars fill
+  with the gold `accent` for contrast against sage. Cards use `shadow-card` (sage-tinted; black
+  in dark).
+- One accent (sage). Lesson-path chapters are the exception: each gets its own calm hue (sage,
+  sky, plum, clay, iris; tokens in layout.css), repeating after five. White text on `brand`
+  (6:1 light; large-text 4:1 dark).
+- Dark mode redefines the same tokens; photos dim (`brightness(.7)`), a phone screen inside a
+  photo stays lit.
+
+### Type
+
+- Heebo (variable) for Hebrew and English. Headings 900, tight tracking, `text-balance`.
+- Scale: hero 40/60/72px, section titles 30/48px, card titles 24px, body 18px (min 16px),
+  labels 14px bold.
+- Body text max ~36em wide, `text-pretty`. English inside Hebrew gets `lang="en" dir="ltr"`.
+
+### Shape and layout
+
+- Radius: cards 24px (`rounded-3xl`), buttons 16px, chips full pill. Cards: surface +
+  `ring-1 ring-line` + soft shadow.
+- Site sections alternate canvas / surface, `py-20 lg:py-28`, content `max-w-6xl`, side
+  gutter 16px (24px from `sm`).
+- RTL: text on the start (right) side, visuals on the end; timelines and charts run right to
+  left.
+- Interactions: press scale 0.97, correct = sage + pop, wrong = blue-grey + calm text.
+
+### Imagery
+
+- Photos: Israeli students (18, friends, diverse looks), golden-hour Tel Aviv / Jerusalem
+  settings, looking at the camera, a phone as the only study tool. No books, logos, signs or
+  text in the image.
+- A phone screen in a photo is generated blank and filled in code with real app UI, never
+  AI-drawn UI.
+- Keep a calm, low-detail side of the frame for the headline; WebP, explicit width/height.
+
+### Copy
+
+- Hebrew, plural "you", warm and brief (`docs/brand.md`). Hyphen `-` only, never long dashes.
+- Not-yet-open features show a "בקרוב" badge, never a dead link.
 
 ## Evidence
 

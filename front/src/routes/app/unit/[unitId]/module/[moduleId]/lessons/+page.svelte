@@ -40,6 +40,9 @@
 	import { dueToday, getDecks } from '$lib/deck';
 	import { MOBILE_BUILD } from '$lib/platform';
 	import { auth } from '$lib/auth.svelte';
+	import { isPaidLocked } from '$lib/free';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -354,7 +357,15 @@
 	// Which node's title+start label is showing (click to toggle, not hover).
 	let openLabelId = $state<string | null>(null);
 
+	// The free version: a lesson the plan doesn't cover opens the upgrade sheet instead.
+	let upgradeOpen = $state(false);
+
 	function toggleLabel(lessonId: string) {
+		if (isPaidLocked(lessonId)) {
+			openLabelId = null;
+			upgradeOpen = true;
+			return;
+		}
 		openLabelId = openLabelId === lessonId ? null : lessonId;
 		// Warm the lesson's content, so "start" opens at once.
 		if (openLabelId) loadLesson(lessonId).catch(() => {});
@@ -410,6 +421,7 @@
 					n.lesson.required.includes(node.lesson.id) &&
 					!isDone(n.lesson.id) &&
 					hasContent(n.lesson) &&
+					!isPaidLocked(n.lesson.id) &&
 					// Predict the unlock state right after this lesson gets marked done.
 					n.lesson.required.every((id) => id === node.lesson.id || isDone(id))
 			)
@@ -640,12 +652,15 @@
 					{#each nodes as node, nodeIndex (node.lesson.id)}
 						{@const unlocked = isUnlocked(node)}
 						{@const done = isDone(node.lesson.id)}
+						{@const paid = isPaidLocked(node.lesson.id)}
 						{@const allRounds = isLessonGold(node.lesson)}
 						{@const size = node.isBig ? 'h-20 w-20 text-3xl' : 'h-16 w-16 text-2xl'}
 						<div
 							data-lesson-node
 							data-lesson-node-id={node.lesson.id}
-							class="absolute -translate-x-1/2 scroll-mt-24 transition-opacity {unlocked || done
+							class="absolute -translate-x-1/2 scroll-mt-24 transition-opacity {unlocked ||
+							done ||
+							paid
 								? ''
 								: 'opacity-40'} {openLabelId === node.lesson.id ? 'z-10' : ''}"
 							style="left: {canvasCenter + node.x}px; top: {node.y}px; --puck-border: {node.theme
@@ -658,8 +673,12 @@
 					     layout.css) — done/locked stay flat (badge, not a pressable CTA). -->
 							<button
 								type="button"
-								disabled={!unlocked}
-								title={unlocked ? undefined : i18n.dict.lesson.lessonLocked}
+								disabled={!unlocked && !paid}
+								title={unlocked
+									? undefined
+									: paid
+										? i18n.dict.paywall.locks.free.title
+										: i18n.dict.lesson.lessonLocked}
 								aria-label={i18n.dict.lessons.nodeLabel(
 									i18n.title(node.lesson.id),
 									done ? 'done' : unlocked ? 'open' : 'locked'
@@ -674,14 +693,16 @@
 											? 'node-gold text-ink'
 											: node.theme.soft
 										: 'node-socket'
-									: 'cursor-not-allowed bg-line/60 text-muted'}"
+									: paid
+										? `${node.theme.soft} opacity-70`
+										: 'cursor-not-allowed bg-line/60 text-muted'}"
 							>
 								<span
 									class="flex items-center justify-center rounded-full {unlocked && !done
 										? 'node-face'
 										: ''}"
 								>
-									{#if done}
+									{#if done && !paid}
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"
@@ -723,9 +744,11 @@
 								</span>
 							{/if}
 
-							{#if unlocked || done}
+							{#if unlocked || done || paid}
 								<!-- Title under open/finished nodes so the path reads without tapping;
-								     locked nodes stay icon-only to keep focus on what's playable. -->
+								     locked nodes stay icon-only to keep focus on what's playable. A lesson
+								     the free version locks shows its title and the plan pill: it's
+								     there to see, a subscription away. -->
 								<div
 									class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
 								>
@@ -736,6 +759,7 @@
 									>
 										{i18n.title(node.lesson.id)}
 									</span>
+									{#if paid}<PlanPill />{/if}
 								</div>
 							{/if}
 
@@ -835,6 +859,8 @@
 		</div>
 	{/if}
 </main>
+
+<UpgradeSheet bind:open={upgradeOpen} lesson />
 
 {#if activeNode && loadFailed}
 	<!-- The lesson's content could not load (offline, or a tab left open across a deploy). -->

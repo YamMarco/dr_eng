@@ -183,6 +183,13 @@
       "when": 1797056844427,
       "tag": "0025_ops_staff_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0026_ops_ledger_edit",
+      "breakpoints": true
     }
   ]
 }

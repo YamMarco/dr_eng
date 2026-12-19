@@ -6,6 +6,7 @@ import { listB } from '$lib/content/e/list-b';
 import { listC } from '$lib/content/e/list-c';
 import { listD } from '$lib/content/e/list-d';
 import { eGlossAr } from '$lib/content/e/words.ar';
+import { FREE_WORDS, isFreeUser } from '$lib/free';
 import type { Language } from '$lib/i18n/index.svelte';
 import { deckProgress } from './deckProgress.svelte';
 import { dayKey, dueWords } from './scheduler';
@@ -31,8 +32,25 @@ export const decks: Record<string, Deck[]> = {
 // Progress saved before the split was keyed by module; each word joins every list it is in.
 deckProgress.migrate('e', decks.e);
 
+// The free version's list: the start of the first one, built once so it stays the same object.
+const freeDecks = new Map<string, Deck>();
+
+/** The lists the user may practise: in the free version, only the start of the first.
+ *  Reactive: call from $derived. */
 export function getDecks(moduleId: string): Deck[] | undefined {
-	return decks[moduleId];
+	const all = decks[moduleId];
+	if (!all || !isFreeUser()) return all;
+	let first = freeDecks.get(moduleId);
+	if (!first) {
+		first = { ...all[0], words: all[0].words.slice(0, FREE_WORDS) };
+		freeDecks.set(moduleId, first);
+	}
+	return [first];
+}
+
+/** The lists the free version keeps locked (shown with a lock). Reactive. */
+export function lockedDecks(moduleId: string): Deck[] {
+	return isFreeUser() ? (decks[moduleId] ?? []).slice(1) : [];
 }
 
 /** Each module's meanings in other UI languages, by word id (Hebrew is `he` itself). */

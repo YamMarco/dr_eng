@@ -5,6 +5,8 @@
 	import { MOBILE_BUILD } from '$lib/platform';
 	import StatusChips from '$lib/dashboard/StatusChips.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
+	import { isFreeUser } from '$lib/free';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
 
 	let items = $derived([
 		{
@@ -31,6 +33,10 @@
 	] as const);
 
 	let path = $derived(page.url.pathname);
+	// The free version is named wherever the nav is: a strip above the tabs on the
+	// phone, a pill in the top bar on desktop. Either opens the upgrade sheet.
+	let free = $derived(isFreeUser());
+	let upgradeOpen = $state(false);
 	let scrollY = $state(0);
 	let activeIndex = $derived(
 		Math.max(
@@ -102,6 +108,18 @@
 		: 'lg:shadow-none'}"
 	style="padding-bottom: env(safe-area-inset-bottom)"
 >
+	{#if free}
+		<button
+			type="button"
+			onclick={() => (upgradeOpen = true)}
+			class="flex min-h-10 w-full items-center justify-between gap-3 bg-ink px-4 text-sm text-canvas active:opacity-90 lg:hidden"
+		>
+			<span class="font-bold">{i18n.dict.paywall.badge}</span>
+			<span class="rounded-full bg-canvas px-3 py-0.5 text-xs font-bold text-ink">
+				{i18n.dict.paywall.unlockAll}
+			</span>
+		</button>
+	{/if}
 	<div class="app-wide flex items-stretch px-2 lg:gap-2 lg:px-4 lg:py-2">
 		{#if !MOBILE_BUILD}
 			<a
@@ -149,9 +167,25 @@
 			{/each}
 		</div>
 
-		<StatusChips class="ms-auto max-lg:hidden" />
+		<div class="ms-auto flex items-center gap-3 max-lg:hidden">
+			{#if free}
+				<button
+					type="button"
+					onclick={() => (upgradeOpen = true)}
+					class="flex min-h-10 items-center gap-2 rounded-full bg-ink ps-4 pe-1.5 text-sm font-bold text-canvas transition hover:opacity-90 active:scale-[0.97]"
+				>
+					{i18n.dict.paywall.badge}
+					<span class="rounded-full bg-canvas px-3 py-1 text-xs text-ink">
+						{i18n.dict.paywall.unlockAll}
+					</span>
+				</button>
+			{/if}
+			<StatusChips />
+		</div>
 	</div>
 </nav>
+
+<UpgradeSheet bind:open={upgradeOpen} />
 
 <style>
 	/* The pill's slot is one tab wide; it moves by whole tabs (transform only). */
