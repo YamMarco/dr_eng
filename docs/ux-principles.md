@@ -31,6 +31,8 @@ the product owner) or **[evidence]** (backed by the research in the last section
 - Rewards celebrate; failures stay calm (blue-grey, "almost", never red or shaking).
   **[decided + evidence: informational feedback beats pay-offs, see section 5]**
 - Motion never delays the next action and respects reduced-motion. **[decided]**
+- Right / wrong answers on the spot also play a short sound, on by default, one switch in
+  settings. **[decided]**
 
 ## 3. The core loop
 
@@ -41,6 +43,9 @@ learn (lesson) -> practice (words) -> **prove (exam)** -> see where you stand ->
   **[decided]**
 - **One exam mode**: start, submit, get feedback; after a successful submit it's locked
   for 24h (review stays open). No separate practice run. **[decided]**
+  Reading exams of modules C and G add one choice on the start screen: tap-to-translate help
+  (practice, extra support, or exam simulation with none), kept on the device and fixed for the
+  attempt. **[decided]**
 - **But they're only *suggested* when the student is ready:** an exam left open, or at least
   75% of the module's lessons done (`EXAM_READY` in `dashboard/data.ts`). A student far
   from finishing the lessons is never pushed to an exam; the opening exam is an optional
