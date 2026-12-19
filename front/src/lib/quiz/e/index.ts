@@ -16,7 +16,7 @@ export const eQuizzes: QuizNode[] = [
 		parts: [
 			{
 				id: 'reading',
-				instructionsHe: 'קראו את הכתבה וענו על כל 9 השאלות באנגלית, לפי הטקסט. בלי מילון.',
+				instructionsHe: 'Read the article below and then answer questions 1\u20139.',
 				points: 70,
 				screens: [
 					{
@@ -71,9 +71,18 @@ export const eQuizzes: QuizNode[] = [
 								'How students use chatbots and a question this raises.',
 								'נכון. הפסקה מתארת שימושים בצ’אטבוט לשיעורי בית, ומסתיימת בשאלה של המורים.\n"teachers are asking an important question: does getting an answer quickly always mean that learning has taken place?"'
 							],
-							['Why some students have stopped using textbooks.', 'הפסקה משווה צ’אטבוט לספר לימוד, אבל לא אומרת שתלמידים הפסיקו להשתמש בספרים.'],
-							['That chatbots can give answers within seconds.', 'פרט נכון מהפסקה, אבל משפט אחד ממנה, לא הנושא שלה.'],
-							['Why chatbots sometimes give wrong answers.', 'זה הנושא של פסקה III (information that sounds correct but is actually wrong), לא של פסקה I.']
+							[
+								'Why some students have stopped using textbooks.',
+								'הפסקה משווה צ’אטבוט לספר לימוד, אבל לא אומרת שתלמידים הפסיקו להשתמש בספרים.'
+							],
+							[
+								'That chatbots can give answers within seconds.',
+								'פרט נכון מהפסקה, אבל משפט אחד ממנה, לא הנושא שלה.'
+							],
+							[
+								'Why chatbots sometimes give wrong answers.',
+								'זה הנושא של פסקה III (information that sounds correct but is actually wrong), לא של פסקה I.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -101,9 +110,18 @@ export const eQuizzes: QuizNode[] = [
 								'They do not like asking questions in front of their classmates.',
 								'נכון. "uncomfortable asking questions in front of their classmates" = לא נוח להם לשאול מול הכיתה.\n"This may be especially useful for students who feel uncomfortable asking questions in front of their classmates."'
 							],
-							['They learn better when they study with classmates.', 'השורות אומרות ההפך: מול חברים לכיתה לא נוח להם.'],
-							['They think chatbots explain better than teachers.', 'השורות לא משוות בין צ’אטבוט למורה.'],
-							['They never ask their teachers questions.', 'never חזק מדי. כתוב שלא נוח להם לשאול, לא שהם אף פעם לא שואלים.']
+							[
+								'They learn better when they study with classmates.',
+								'השורות אומרות ההפך: מול חברים לכיתה לא נוח להם.'
+							],
+							[
+								'They think chatbots explain better than teachers.',
+								'השורות לא משוות בין צ’אטבוט למורה.'
+							],
+							[
+								'They never ask their teachers questions.',
+								'never חזק מדי. כתוב שלא נוח להם לשאול, לא שהם אף פעם לא שואלים.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -155,9 +173,18 @@ export const eQuizzes: QuizNode[] = [
 								'The problem the students first solved by themselves.',
 								'נכון. the same מפנה לבעיה שהוזכרה בשורה הקודמת.\n"students first solve a problem by themselves. They then ask a chatbot to solve the same problem"'
 							],
-							['The problem of students who do not understand their own answers.', 'זו בעיה מפסקה III, לא הבעיה שהתלמידים פותרים בפעילות.'],
-							['The problem of chatbots that give wrong information.', 'גם זו בעיה מפסקה III. the same מפנה למשהו שהוזכר ממש לפני כן.'],
-							['The difference between the two answers.', 'ההבדל בין התשובות מוזכר אחרי the same problem, ולא הוא הבעיה שפותרים.']
+							[
+								'The problem of students who do not understand their own answers.',
+								'זו בעיה מפסקה III, לא הבעיה שהתלמידים פותרים בפעילות.'
+							],
+							[
+								'The problem of chatbots that give wrong information.',
+								'גם זו בעיה מפסקה III. the same מפנה למשהו שהוזכר ממש לפני כן.'
+							],
+							[
+								'The difference between the two answers.',
+								'ההבדל בין התשובות מוזכר אחרי the same problem, ולא הוא הבעיה שפותרים.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -174,9 +201,18 @@ export const eQuizzes: QuizNode[] = [
 								'Both teach students to check what a chatbot tells them.',
 								'נכון. בפסקה III משווים מידע למקורות מהימנים, ובפסקה IV בוחנים את תשובת הצ’אטבוט במקום לקבל אותה.\n"The activity encourages them to examine the chatbot’s suggestions instead of accepting them immediately."'
 							],
-							['Both tell students to stop using chatbots.', 'אף אחת מהפסקאות לא אומרת להפסיק. שתיהן מלמדות להשתמש בזהירות.'],
-							['Both take place in a classroom.', 'רק הפעילות בפסקה IV מתוארת בכיתה. העצה בפסקה III כללית.'],
-							['Both help students finish their homework faster.', 'בפעילות התלמידים פותרים פעמיים. המטרה היא בדיקה, לא מהירות.']
+							[
+								'Both tell students to stop using chatbots.',
+								'אף אחת מהפסקאות לא אומרת להפסיק. שתיהן מלמדות להשתמש בזהירות.'
+							],
+							[
+								'Both take place in a classroom.',
+								'רק הפעילות בפסקה IV מתוארת בכיתה. העצה בפסקה III כללית.'
+							],
+							[
+								'Both help students finish their homework faster.',
+								'בפעילות התלמידים פותרים פעמיים. המטרה היא בדיקה, לא מהירות.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -201,7 +237,7 @@ export const eQuizzes: QuizNode[] = [
 			{
 				id: 'vocabulary',
 				instructionsHe:
-					'בכל קבוצה שש מילים ושלוש הגדרות. התאימו לכל הגדרה את המילה שלה (2 נק׳ לכל התאמה).',
+					'In each group there are six words and three definitions. Match each definition to its word (2 points for each match).',
 				points: 30,
 				screens: [
 					{
@@ -298,7 +334,14 @@ export const eQuizzes: QuizNode[] = [
 					},
 					{
 						type: 'match-definitions',
-						items: ['deliberately', 'seldom', 'otherwise', 'besides', 'unfortunately', 'underneath'],
+						items: [
+							'deliberately',
+							'seldom',
+							'otherwise',
+							'besides',
+							'unfortunately',
+							'underneath'
+						],
 						definitions: [
 							{
 								text: 'not often',
@@ -352,14 +395,7 @@ export const eQuizzes: QuizNode[] = [
 									'פירוש ההגדרה באנגלית: להקדיש תשומת לב מיוחדת לדבר מה. הביטוי to focus on פירושו להתמקד ב־, ולכן הוא מתאים להגדרה.'
 							}
 						],
-						itemGlosses: [
-							'להמשיך (לעשות)',
-							'לבלבל',
-							'לצמצם',
-							'להתמקד ב־',
-							'להיפטר מ־',
-							'להחליט'
-						],
+						itemGlosses: ['להמשיך (לעשות)', 'לבלבל', 'לצמצם', 'להתמקד ב־', 'להיפטר מ־', 'להחליט'],
 						points: 6
 					}
 				]
@@ -379,7 +415,7 @@ export const eQuizzes: QuizNode[] = [
 		parts: [
 			{
 				id: 'reading',
-				instructionsHe: 'קראו את הכתבה וענו על כל 9 השאלות באנגלית, לפי הטקסט. בלי מילון.',
+				instructionsHe: 'Read the article below and then answer questions 1\u20139.',
 				points: 70,
 				screens: [
 					{
@@ -434,9 +470,15 @@ export const eQuizzes: QuizNode[] = [
 								'Young people’s growing interest in old objects.',
 								'נכון. מאיה היא דוגמה, והפסקה מרחיבה לכל הצעירים.\n"Maya is part of a growing interest among young people in objects that were popular long before they were born."'
 							],
-							['That Maya’s friends were surprised by her choice.', 'פרט נכון מהפסקה, אבל משפט אחד ממנה, לא הנושא שלה.'],
+							[
+								'That Maya’s friends were surprised by her choice.',
+								'פרט נכון מהפסקה, אבל משפט אחד ממנה, לא הנושא שלה.'
+							],
 							['Why Maya decided to become a photographer.', 'הפסקה לא מדברת על בחירת מקצוע.'],
-							['How listening to a record is different from streaming.', 'החוויה של האזנה לתקליט מתוארת בפסקה II, לא בפסקה I.']
+							[
+								'How listening to a record is different from streaming.',
+								'החוויה של האזנה לתקליט מתוארת בפסקה II, לא בפסקה I.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -458,15 +500,25 @@ export const eQuizzes: QuizNode[] = [
 					},
 					{
 						type: 'mcq',
-						prompt: 'What can we understand from paragraph II about teenagers who use older objects?',
+						prompt:
+							'What can we understand from paragraph II about teenagers who use older objects?',
 						options: [
 							[
 								'They do not mind spending more time on an activity.',
 								'נכון. הצעדים הנוספים לוקחים זמן, ובכל זאת הם הופכים את הפעילות למיוחדת בעיניהם.\n"For some teenagers, these extra steps make an ordinary activity feel more special."'
 							],
-							['They find modern technology too difficult to use.', 'הפסקה לא אומרת שטכנולוגיה מודרנית קשה להם.'],
-							['They often delete unsuccessful photographs.', 'ההפך: במצלמת פילם אי אפשר למחוק מיד.'],
-							['They listen to whole albums every day.', 'כתוב שבוחרים אלבום והופכים אותו. every day לא כתוב.']
+							[
+								'They find modern technology too difficult to use.',
+								'הפסקה לא אומרת שטכנולוגיה מודרנית קשה להם.'
+							],
+							[
+								'They often delete unsuccessful photographs.',
+								'ההפך: במצלמת פילם אי אפשר למחוק מיד.'
+							],
+							[
+								'They listen to whole albums every day.',
+								'כתוב שבוחרים אלבום והופכים אותו. every day לא כתוב.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -494,9 +546,18 @@ export const eQuizzes: QuizNode[] = [
 								'Used items often cost less, but some rare ones are expensive.',
 								'נכון. although מחבר את שני החלקים.\n"Buying used items can also cost less, although rare vintage products sometimes become surprisingly expensive."'
 							],
-							['Vintage products are always cheaper than new ones.', 'always סותר את המשפט: מוצרי וינטג׳ נדירים יכולים להיות יקרים.'],
-							['Popular shopping websites have the lowest prices.', 'אתרי הקניות מוזכרים רק בהקשר של סגנון, לא של מחיר.'],
-							['Teenagers buy second-hand clothes only because they are cheap.', 'only סותר את הפסקה: הסיבה הראשונה היא סגנון אישי.']
+							[
+								'Vintage products are always cheaper than new ones.',
+								'always סותר את המשפט: מוצרי וינטג׳ נדירים יכולים להיות יקרים.'
+							],
+							[
+								'Popular shopping websites have the lowest prices.',
+								'אתרי הקניות מוזכרים רק בהקשר של סגנון, לא של מחיר.'
+							],
+							[
+								'Teenagers buy second-hand clothes only because they are cheap.',
+								'only סותר את הפסקה: הסיבה הראשונה היא סגנון אישי.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -536,9 +597,15 @@ export const eQuizzes: QuizNode[] = [
 								'What old objects really mean to Gen Z.',
 								'נכון. הפסקה מסבירה מה חשוב לצעירים: שילוב תקופות, מה אפשר לעשות עם החפץ ואיך הוא גורם להם להרגיש.\n"What matters to them is not simply how old an object is, but what they can do with it and how it makes them feel."'
 							],
-							['That Gen Z wants to live in the past.', 'הפסקה אומרת את ההפך: does not necessarily mean that Gen Z wants to live in the past.'],
+							[
+								'That Gen Z wants to live in the past.',
+								'הפסקה אומרת את ההפך: does not necessarily mean that Gen Z wants to live in the past.'
+							],
 							['Why companies sell products that look old.', 'זה הנושא של פסקה IV.'],
-							['How old an object must be to become popular.', 'הפסקה אומרת שהגיל של החפץ הוא לא העיקר.']
+							[
+								'How old an object must be to become popular.',
+								'הפסקה אומרת שהגיל של החפץ הוא לא העיקר.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -563,7 +630,7 @@ export const eQuizzes: QuizNode[] = [
 			{
 				id: 'vocabulary',
 				instructionsHe:
-					'בכל קבוצה שש מילים ושלוש הגדרות. התאימו לכל הגדרה את המילה שלה (2 נק׳ לכל התאמה).',
+					'In each group there are six words and three definitions. Match each definition to its word (2 points for each match).',
 				points: 30,
 				screens: [
 					{
@@ -593,7 +660,14 @@ export const eQuizzes: QuizNode[] = [
 								feedback: 'המילה **to squeeze** פירושה לסחוט, ללחוץ, ולכן היא מתאימה להגדרה.'
 							}
 						],
-						itemGlosses: ['לסחוט, ללחוץ', 'לערער על', 'לפחות, לרדת', 'לצוד', 'להציג, להעניק', 'לחתום'],
+						itemGlosses: [
+							'לסחוט, ללחוץ',
+							'לערער על',
+							'לפחות, לרדת',
+							'לצוד',
+							'להציג, להעניק',
+							'לחתום'
+						],
 						points: 6
 					},
 					{
@@ -742,7 +816,7 @@ export const eQuizzes: QuizNode[] = [
 		parts: [
 			{
 				id: 'reading',
-				instructionsHe: 'קראו את הכתבה וענו על כל 9 השאלות באנגלית, לפי הטקסט. בלי מילון.',
+				instructionsHe: 'Read the article below and then answer questions 1\u20139.',
 				points: 70,
 				screens: [
 					{
@@ -797,9 +871,18 @@ export const eQuizzes: QuizNode[] = [
 								'How teenagers use short videos to review school subjects.',
 								'נכון. דניאל הוא דוגמה, והמשפט האחרון מרחיב לכל בני הנוער.\n"Short educational videos have become a common way for teenagers to review school subjects"'
 							],
-							['Which school subject Daniel was reviewing.', 'פרט נכון (mathematics), אבל מילה אחת מהפסקה, לא הנושא שלה.'],
-							['Why some short videos give wrong information.', 'זה הנושא של פסקה III (Others may share incorrect information).'],
-							['How teachers make short educational videos.', 'מוזכר מורה שמסביר בציור, אבל לא איך מכינים סרטונים.']
+							[
+								'Which school subject Daniel was reviewing.',
+								'פרט נכון (mathematics), אבל מילה אחת מהפסקה, לא הנושא שלה.'
+							],
+							[
+								'Why some short videos give wrong information.',
+								'זה הנושא של פסקה III (Others may share incorrect information).'
+							],
+							[
+								'How teachers make short educational videos.',
+								'מוזכר מורה שמסביר בציור, אבל לא איך מכינים סרטונים.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -827,7 +910,10 @@ export const eQuizzes: QuizNode[] = [
 								'Pictures, spoken explanations and examples.',
 								'נכון. המילים שאחרי combination of אומרות מה משולב.\n"The combination of pictures, spoken explanations and examples can also make information easier to understand."'
 							],
-							['A whole lesson and a single idea.', 'השורה הקודמת משווה בין שיעור שלם לרעיון אחד. זה לא שילוב.'],
+							[
+								'A whole lesson and a single idea.',
+								'השורה הקודמת משווה בין שיעור שלם לרעיון אחד. זה לא שילוב.'
+							],
 							['Pausing and replaying a video.', 'אלה שתי פעולות מסוף הפסקה, לא מה שמשולב.'],
 							['Music and images.', 'מוזיקה ותמונות מוזכרות בפסקה III, בהקשר אחר.']
 						],
@@ -857,9 +943,15 @@ export const eQuizzes: QuizNode[] = [
 								'Enjoying a video does not mean learning from it.',
 								'נכון. אפשר לזכור את המוזיקה והתמונות בלי להבין את הרעיון.\n"Students who see an attractive video may remember its music or images without really understanding the idea it presents."'
 							],
-							['Videos with music are easier to understand.', 'השורות אומרות שזוכרים את המוזיקה בלי להבין, לא שמבינים יותר.'],
+							[
+								'Videos with music are easier to understand.',
+								'השורות אומרות שזוכרים את המוזיקה בלי להבין, לא שמבינים יותר.'
+							],
 							['Students should not watch videos with music.', 'אין בשורות האלה עצה כזאת.'],
-							['Most short videos give incorrect information.', 'most חזק מדי, ומידע שגוי מוזכר בשורה 20, לא בשורות 21-23.']
+							[
+								'Most short videos give incorrect information.',
+								'most חזק מדי, ומידע שגוי מוזכר בשורה 20, לא בשורות 21-23.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -899,9 +991,18 @@ export const eQuizzes: QuizNode[] = [
 								'Whether students have really learned the idea.',
 								'נכון. המשימה אחרי הצפייה בודקת הבנה, לא רק זכירה.\n"These activities help teachers find out whether students have actually learned something."'
 							],
-							['Whether students can repeat sentences from a video.', 'הפסקה אומרת שחזרה על משפט מהסרטון לא מוכיחה למידה.'],
-							['Which videos are the most popular with students.', 'הפעילות לא בודקת אילו סרטונים פופולריים.'],
-							['How quickly students can solve a problem.', 'הפעילות בודקת אם התלמידים למדו, לא כמה מהר הם פותרים.']
+							[
+								'Whether students can repeat sentences from a video.',
+								'הפסקה אומרת שחזרה על משפט מהסרטון לא מוכיחה למידה.'
+							],
+							[
+								'Which videos are the most popular with students.',
+								'הפעילות לא בודקת אילו סרטונים פופולריים.'
+							],
+							[
+								'How quickly students can solve a problem.',
+								'הפעילות בודקת אם התלמידים למדו, לא כמה מהר הם פותרים.'
+							]
 						],
 						correctIndex: 0,
 						explanation:
@@ -926,7 +1027,7 @@ export const eQuizzes: QuizNode[] = [
 			{
 				id: 'vocabulary',
 				instructionsHe:
-					'בכל קבוצה שש מילים ושלוש הגדרות. התאימו לכל הגדרה את המילה שלה (2 נק׳ לכל התאמה).',
+					'In each group there are six words and three definitions. Match each definition to its word (2 points for each match).',
 				points: 30,
 				screens: [
 					{
@@ -1097,7 +1198,7 @@ export const eQuizzes: QuizNode[] = [
 		parts: [
 			{
 				id: 'reading',
-				instructionsHe: 'קראו את הכתבה וענו על כל 9 השאלות באנגלית, לפי הטקסט. בלי מילון.',
+				instructionsHe: 'Read the article below and then answer questions 1\u20139.',
 				points: 70,
 				screens: [
 					{
@@ -1152,8 +1253,14 @@ export const eQuizzes: QuizNode[] = [
 								'Why some educators are interested in video games.',
 								'נכון. הסיפור על ארבעת החברים מוביל לשאלה של אנשי החינוך.\n"Situations like this have led some educators to ask whether certain video games can help young people practise skills they also need outside the screen."'
 							],
-							['That the four friends must cooperate to succeed.', 'פרט נכון מהפסקה, אבל הוא רק הדוגמה, לא הנושא.'],
-							['Why online games are replacing school lessons.', 'הפסקה לא אומרת שמשחקים מחליפים שיעורים.'],
+							[
+								'That the four friends must cooperate to succeed.',
+								'פרט נכון מהפסקה, אבל הוא רק הדוגמה, לא הנושא.'
+							],
+							[
+								'Why online games are replacing school lessons.',
+								'הפסקה לא אומרת שמשחקים מחליפים שיעורים.'
+							],
 							['How teachers use games in their lessons.', 'זה הנושא של פסקה III.']
 						],
 						correctIndex: 0,
@@ -1182,8 +1289,14 @@ export const eQuizzes: QuizNode[] = [
 								'They can all involve planning and problem-solving.',
 								'נכון. These activities מסכם את מה שתואר לפניו.\n"These activities can involve planning and problem-solving"'
 							],
-							['They all lead to success in everyday life.', 'הפסקה אומרת את ההפך: success in a game does not automatically mean success in everyday life.'],
-							['They all require quick reactions.', 'תגובות מהירות מוזכרות בפסקה IV, כמשחק שלא מלמד הרבה.'],
+							[
+								'They all lead to success in everyday life.',
+								'הפסקה אומרת את ההפך: success in a game does not automatically mean success in everyday life.'
+							],
+							[
+								'They all require quick reactions.',
+								'תגובות מהירות מוזכרות בפסקה IV, כמשחק שלא מלמד הרבה.'
+							],
 							['They are all played alone.', 'משחקים שיתופיים משוחקים בצוות.']
 						],
 						correctIndex: 0,
@@ -1221,13 +1334,22 @@ export const eQuizzes: QuizNode[] = [
 						prompt:
 							'Why does the teacher ask students to explain their choices after the town-building game?',
 						options: [
-							['To find out who built the best town.', 'הדיון לא נועד לדרג. הוא מחבר החלטות במשחק לרעיונות מהחיים.'],
+							[
+								'To find out who built the best town.',
+								'הדיון לא נועד לדרג. הוא מחבר החלטות במשחק לרעיונות מהחיים.'
+							],
 							[
 								'To help them connect the game to real-life ideas.',
 								'נכון. הדיון מחבר החלטות במשחק למושגים כמו תקציב ואחריות.\n"it helps students connect decisions made in the game with ideas such as budgeting, cooperation and responsibility."'
 							],
-							['To check that students did not spend too much money.', 'הכסף המוגבל הוא חלק מהמשחק. הדיון נועד לחבר את ההחלטות לרעיונות כמו budgeting.'],
-							['To help them design a real town.', 'התלמידים מתכננים עיר קטנה בתוך המשחק, לא עיר אמיתית.']
+							[
+								'To check that students did not spend too much money.',
+								'הכסף המוגבל הוא חלק מהמשחק. הדיון נועד לחבר את ההחלטות לרעיונות כמו budgeting.'
+							],
+							[
+								'To help them design a real town.',
+								'התלמידים מתכננים עיר קטנה בתוך המשחק, לא עיר אמיתית.'
+							]
 						],
 						correctIndex: 1,
 						explanation:
@@ -1249,15 +1371,22 @@ export const eQuizzes: QuizNode[] = [
 					},
 					{
 						type: 'mcq',
-						prompt: 'According to paragraph IV, what makes a difference to how much students learn from a game?',
+						prompt:
+							'According to paragraph IV, what makes a difference to how much students learn from a game?',
 						options: [
-							['The number of hours students play.', 'שעות משחק מוזכרות כבעיה (repeating actions without thinking), לא כגורם שקובע אם המשחק מלמד.'],
+							[
+								'The number of hours students play.',
+								'שעות משחק מוזכרות כבעיה (repeating actions without thinking), לא כגורם שקובע אם המשחק מלמד.'
+							],
 							['How much the game costs.', 'מחיר המשחק לא מוזכר.'],
 							[
 								'The guidance students receive.',
 								'נכון. הדרכה היא אחד משלושת הגורמים שמשפיעים.\n"the type of game, the tasks and the guidance students receive all make a difference."'
 							],
-							['Whether students enjoy the game.', 'פסקה V אומרת שהנאה היא לא העיקר. פסקה IV מונה סוג משחק, משימות והדרכה.']
+							[
+								'Whether students enjoy the game.',
+								'פסקה V אומרת שהנאה היא לא העיקר. פסקה IV מונה סוג משחק, משימות והדרכה.'
+							]
 						],
 						correctIndex: 2,
 						explanation:
@@ -1282,7 +1411,7 @@ export const eQuizzes: QuizNode[] = [
 			{
 				id: 'vocabulary',
 				instructionsHe:
-					'בכל קבוצה שש מילים ושלוש הגדרות. התאימו לכל הגדרה את המילה שלה (2 נק׳ לכל התאמה).',
+					'In each group there are six words and three definitions. Match each definition to its word (2 points for each match).',
 				points: 30,
 				screens: [
 					{

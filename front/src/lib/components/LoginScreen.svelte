@@ -420,7 +420,7 @@
 							</div>
 						{/if}
 						{@render notices()}
-						<Button type="submit" class={span} {busy} disabled={waitingCaptcha}>{busy ? t.busy : submitLabel}</Button>
+						<Button type="submit" class={span} disabled={busy || waitingCaptcha}>{busy ? t.busy : submitLabel}</Button>
 
 						{#if mode === 'signin'}
 							<div class="flex flex-wrap justify-between gap-x-2">

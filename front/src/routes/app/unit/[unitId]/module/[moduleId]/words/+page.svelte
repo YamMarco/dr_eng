@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { Pencil } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import StatTile from '$lib/components/StatTile.svelte';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
 	import LessonRunner from '$lib/lesson-screens/LessonRunner.svelte';
 	import GrowBar from '$lib/dashboard/GrowBar.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
@@ -15,7 +18,9 @@
 		deckStats,
 		deckToday,
 		dueToday,
+		getDecks,
 		localizeDeck,
+		lockedDecks,
 		nextMilestone,
 		type Deck
 	} from '$lib/deck';
@@ -30,12 +35,16 @@
 	let mod = $derived(data.mod);
 
 	const today = dayKey(new Date());
+	// The load checked the module has lists; this follows the plan (the free version gets fewer).
+	let decks = $derived(getDecks(mod.id) ?? data.decks);
+	let locked = $derived(lockedDecks(mod.id));
+	let upgradeOpen = $state(false);
 	let lists = $derived(
-		data.decks.map((deck) => ({ deck, stats: deckStats(deck), today: deckToday(deck) }))
+		decks.map((deck) => ({ deck, stats: deckStats(deck), today: deckToday(deck) }))
 	);
 	let due = $derived(dueToday(mod.id));
 	let known = $derived(
-		data.decks.reduce(
+		decks.reduce(
 			(sum, d) =>
 				sum + Object.values(deckProgress.get(d.id)).filter((s) => s.box > EXAM_BOX).length,
 			0
@@ -86,7 +95,7 @@
 
 <AppBar title="{t.title} - {mod.letter}" back="/app/unit/{data.group.id}/module/{mod.id}" />
 
-<main class="app-col flex-1 px-4 pt-6 pb-12">
+<main class="app-col flex-1 px-4 pt-6 pb-12 lg:max-w-5xl">
 	<p
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(0), easing: cubicOut }}
 		class="mb-4 leading-relaxed text-muted"
@@ -96,7 +105,7 @@
 
 	<section
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}
-		class="mb-6 grid grid-cols-3 gap-3"
+		class="mb-4 grid grid-cols-3 gap-3"
 	>
 		<StatTile value={String(due)} label={t.statDue} />
 		<StatTile value={String(seen - known)} label={t.statLearning} />
@@ -106,26 +115,25 @@
 	{#if next}
 		<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }} class="mb-6">
 			<Button onclick={() => start(next.deck)}>
-				{next.today.reviews + next.today.fresh ? t.start : t.extra} · {t.listTitle(
-					next.deck.letter
-				)}
+				{seen ? `${t.continue} - ${t.listTitle(next.deck.letter)}` : t.start}
 			</Button>
 		</div>
 	{/if}
 
 	<section class="mb-6">
-		<h2 class="mb-1 text-lg font-black">{t.listsTitle}</h2>
-		<p class="mb-3 text-sm text-muted">{t.listsNote}</p>
-		<ul class="flex flex-col gap-3">
+		<p class="mb-3 text-sm text-muted">
+			{locked.length ? t.freeNote(decks[0].words.length) : t.listsNote}
+		</p>
+		<ul class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
 				<li
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(i + 3), easing: cubicOut }}
-					class="flex items-stretch gap-2"
+					class="relative flex"
 				>
 					<button
 						type="button"
 						onclick={() => start(deck)}
-						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card transition duration-100 hover:ring-brand/40 active:scale-[0.97] {deck ===
+						class="min-w-0 flex-1 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card transition hover:bg-brand-soft/50 active:scale-[0.97] {deck ===
 						next?.deck
 							? 'ring-brand/50'
 							: 'ring-line/70'}"
@@ -146,26 +154,30 @@
 						<a
 							href="{resolve('/edit-words')}?deck={deck.id}&unit={data.group.id}"
 							title="עריכת המילים ב{listTitle(deck)}"
-							class="inline-flex min-w-11 items-center justify-center rounded-2xl border border-line px-3 text-xs font-bold transition hover:bg-line/60 active:scale-95"
+							aria-label="עריכת המילים ב{listTitle(deck)}"
+							class="absolute end-3 bottom-3 inline-flex size-7 items-center justify-center rounded-full text-muted transition hover:bg-line/60 hover:text-ink active:scale-90"
 						>
-							✎ עריכה
+							<Pencil class="size-3.5" aria-hidden="true" />
 						</a>
 					{/if}
+				</li>
+			{/each}
+			{#each locked as deck (deck.id)}
+				<li>
+					<button
+						type="button"
+						onclick={() => (upgradeOpen = true)}
+						class="flex min-h-14 w-full items-center justify-between gap-3 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card ring-line/70 transition duration-100 hover:ring-brand/40 active:scale-[0.97]"
+					>
+						<span class="font-bold">{listTitle(deck)}</span>
+						<PlanPill />
+					</button>
 				</li>
 			{/each}
 		</ul>
 	</section>
 
-	<section
-		in:fly={{ y: 12, duration: 300, delay: staggerDelay(lists.length + 3), easing: cubicOut }}
-	>
-		<h2 class="mb-2 text-lg font-black">{t.howTitle}</h2>
-		<ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm leading-relaxed text-muted">
-			{#each t.how as line (line)}
-				<li>{line}</li>
-			{/each}
-		</ul>
-	</section>
+	<UpgradeSheet bind:open={upgradeOpen} />
 </main>
 
 {#if session}

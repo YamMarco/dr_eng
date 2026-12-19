@@ -36,5 +36,5 @@ Choose one (requirements in `payments.md`), then build payment + webhook, renewa
 ## 6. Final checks (after 3)
 
 - Full `docs/security.md` checklist.
-- Accessibility: fix teal-on-white contrast or stop claiming AA.
+- Accessibility: re-check small muted text on the soft sage panel (4.2:1, see `docs/policies.md`) or stop claiming AA.
 - End-to-end on a phone: sign up, buy, use, cancel, refund.

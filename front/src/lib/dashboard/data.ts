@@ -24,6 +24,7 @@ import { getInProgress } from '$lib/quiz/progress';
 import { examStats } from '$lib/quiz/stats';
 import { getQuiz, type Quiz } from '$lib/quizzes';
 import { getDecks, moduleDeckToday, moduleWon, nextMilestone } from '$lib/deck';
+import { isModuleLocked, isSectionLocked } from '$lib/free';
 import { lastEngagement, type Engagement } from '$lib/lastEngagement.svelte';
 
 /** `total` counts only lessons with content written ("ready" to play). */
@@ -76,6 +77,8 @@ export type SkillRow = {
 	kind: 'engine' | 'path';
 	/** For a path skill: the section it opens on. */
 	section?: string;
+	/** The free version opens none of it. */
+	locked?: boolean;
 };
 
 /** A module's rows on its page, always in SKILLS order (vocabulary, reading,
@@ -96,7 +99,15 @@ export function moduleSkills(moduleId: string, route: RouteSection[]): SkillRow[
 		}
 		const sections = route.filter((s) => skillOf(s.id) === skill);
 		if (!sections.length) return [];
-		return [{ skill, kind: 'path', section: sections[0].id, progress: lessonStats(sections) }];
+		return [
+			{
+				skill,
+				kind: 'path',
+				section: sections[0].id,
+				progress: lessonStats(sections),
+				locked: sections.every((s) => isSectionLocked(s.id))
+			}
+		];
 	});
 }
 
@@ -144,13 +155,16 @@ export function homeMeters(moduleId: string, route: RouteSection[]): HomeMeters 
 	};
 }
 
-export type ModuleHook = { text: string; tone: 'go' | 'info' };
+export type ModuleHook = { text: string; tone: 'go' | 'info' | 'locked' };
 
 /** The one line under a module on home - the reason to open it. In order: an exam
  *  left open, an exam worth taking now, how many lessons until the
  *  student is ready for the exam (the goal-gradient), else a plain invitation. */
 export function moduleHook(moduleId: string, route: RouteSection[]): ModuleHook {
 	const t = i18n.dict.home;
+	// The free version with nothing free here: the pill says it.
+	if (isModuleLocked(moduleId, !!getDecks(moduleId)))
+		return { tone: 'locked', text: i18n.dict.paywall.pill };
 	const advice = examAdvice(moduleId);
 	if (advice === 'resume') return { tone: 'go', text: t.hookResume };
 	if (advice) return { tone: 'go', text: t.hookReady };

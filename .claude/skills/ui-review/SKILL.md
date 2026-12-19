@@ -33,7 +33,8 @@ A screen with no motion or feedback fails. Check each:
 2. **State change:** a number, bar or status that changes animates (`transition-[width]`,
    tweens like the lesson score count-up), never snaps.
 3. **Success and progress get a reward:** finishing a lesson/round/exam, a new best, a
-   section done -> confetti, star pop-ins, the node "pop" (`Confetti.svelte`). Failure gets a
+   section done -> confetti, star pop-ins, the node "pop" (`Confetti.svelte`). An on-the-spot
+   right/wrong answer also plays its short sound (on by default, one switch in settings). Failure gets a
    calm response (blue-grey, "כמעט"), never red, a flash or a shake.
 4. **Waiting:** anything async (grading, OCR, fetch) shows motion ("בודקים…", spinner or
    skeleton), never a frozen screen.

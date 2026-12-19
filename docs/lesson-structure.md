@@ -1,10 +1,10 @@
 # Lesson structure
 
-Read this instead of re-reading the source when adding or editing Module C content. Screen types, fields and scoring live in `front/src/lib/lesson-screens/schema.ts` (zod, field docs in `.describe()`): that is the source of truth, this doc only adds rules and gotchas.
+Read this instead of re-reading the source when adding or editing lesson content (any module). Screen types, fields and scoring live in `front/src/lib/lesson-screens/schema.ts` (zod, field docs in `.describe()`): that is the source of truth, this doc only adds rules and gotchas.
 
 ## Model
 
-Flat: one **LessonNode** = one path node = one object in `front/src/lib/content/c/c-<N>.ts` (`export const c<N>Lessons: LessonNode[]`). Nothing is derived at build time: what you write is what renders.
+Flat: one **LessonNode** = one path node = one object in `front/src/lib/content/<module>/<module>-<N>.ts` (`export const <module><N>Lessons: LessonNode[]`, e.g. `c/c-1.ts`, `c1Lessons`). Nothing is derived at build time: what you write is what renders.
 
 ```
 LessonNode ──content──> LessonContent ──preface──> LessonScreen[]   (teaching intro, round 0 only)
@@ -34,7 +34,12 @@ LessonNode ──section──> SectionMeta          (heading + theme color, in 
 }
 ```
 
-- **Positions are manual.** Inserting a node means nudging the `y` of those below. Keep a section's nodes about 120 apart; the old `x` cycle was `[0, 70, 100, 70, 0, -70, -100, -70]`.
+- **Positions are manual, and regular.** A path must read as one rhythm, so never place a node ad hoc:
+  - `y`: every step down a chain is exactly 120 (a `big` node and its next node too). Inserting a node means shifting all nodes below it by 120.
+  - `x`: walk the chain in order and take the next value of the cycle `[0, 70, 100, 70, 0, -70, -100, -70]`, then repeat. Never jump sideways by more than 100 between neighbours, and never make a different pattern for one module.
+  - Parallel nodes in a row (a branch of 2-3): step the `x` by 130, never closer (titles are 112px wide and must not touch). Side-by-side sections: columns 120-130 apart.
+  - Nodes of one chain keep the same step even across sections; a section break adds its own gap at render time, so do not fake it with `y`.
+  - After placing nodes, check the whole path at 1920x1080 and at 390 wide: equal vertical gaps, a steady zigzag, no title touching a neighbour or a line.
 - **Level variant (COBE):** `content5` replaces `content` on the 5-point path (`lessonForUnits`, used by the lessons page). Same rounds count as `content` (progress is per id). `/edit` switches versions with a level toggle (`editModel.level` swaps the two in place; saves always write the stored layout).
 - `preface` holds rule cards, steps and summary intros. Exercises and mid/end-of-round teaching screens go in `rounds[].screens`. Round 0's played list is `[...preface, ...rounds[0].screens]`.
 - **Unlock:** a node opens when every id in `required` has `roundsCompleted >= requiredRounds` (default 1). Round 0 is mandatory; rounds 1+ are optional and affect nothing downstream. To require the first N rounds, set `requiredRounds: N`.
@@ -60,7 +65,7 @@ Scoring: exercises count 1, `passage-mcq` / `passage-quiz` 1 per question (`coun
 - **`match-definitions`** (Module E Part II): numbered `items` (exam uses 6) and `definitions` (3), each pointing at its item by `itemIndex`; pick a definition, then an item; 1 point per definition. `word-card.definitionEn` switches the card to the exam-vocabulary layout: the Hebrew translation large, then two small lines - the example sentence and the exam's line (`**a prize** - definition`).
 - **`mcq.layout: 'honeycomb'`** for fill-the-blank vocab picks where every option is a single word or short phrase; omit for stacked rows. Lessons shuffle `mcq`, `passage-mcq` and `cloze-pick` options on every mount, and exams shuffle `mcq` options once per sitting (the runner keeps the order on revisits; answers stay authored indices), so never refer to an option by number in an `explanation`: quote its words.
 - **Per-option feedback** (`mcq`, `cloze-pick`, `passage-mcq`): an option is `"text"` or `["text", "feedback"]`; the feedback shows when the student picks that option, only if not empty. Plain strings stay valid; do not back-fill existing questions. Not for open-ended questions. `mcq` also has `partialFeedback` (tick-N: some but not all picks right) and `explanation` (the answer key for every answer). Exams show them in the report, never before submit.
-- **`speak`** (COBE): the question (English, with listen buttons), an optional Hebrew `tip`, one take with no pause and a bar to `targetSeconds`, then playback, "record again" (replaces the take), and `modelAnswer` + `checklist`. Never scored in lessons. In an exam it takes `part` (A/B/C) + `points`, hides all feedback, keeps the take between questions and is graded in the report against the COBE rubric (see `docs/material/modules/cobe.md`). Audio stays in memory on the device (`lib/recorder.svelte.ts`); without a microphone it runs as a stopwatch.
+- **`speak`** (COBE): the question (English, with listen buttons), an optional Hebrew `tip`, one take with no pause and a bar to `targetSeconds`, then playback, "record again" (replaces the take), and `modelAnswer` + `checklist`. Never scored in lessons. In an exam it takes `part` (A/B/C) + `points`, hides all feedback, keeps the take between questions and is graded in the report against the COBE rubric (`lib/content/rubrics/cobe.json`). Audio stays in memory on the device (`lib/recorder.svelte.ts`); without a microphone it runs as a stopwatch.
 - **`opener`** ("פתיח סיבוב"): the title card that starts a round or a lesson. `title`, optional `kicker` (pill above, e.g. "סיבוב 2"), `subtitle` (mini-markdown), `level` (1-6 round preset from `openerLevels.ts`, growing with difficulty: 🌱 green, 🌟 amber, 🔥 orange, 💎 blue, 🏆 gold, 👑 violet; sets the badge emoji and colors), `badge` (emoji or 1-3 characters, overrides the level emoji; neither = a flag), `motion` (`full` default: badge pops, rings ripple, lines rise; `soft`: lines rise; `none`). Never scored, left out of the preface recap.
   - **When:** the first screen of a round whose job is to name it: which round, how hard, one goal. Title of a few words, subtitle at most 2 short lines (exam-level instructions fit; a third paragraph does not).
   - **Not when:** the card teaches (rule, worked example, `{p:text}` / `###` content, steps), carries the question text, or is just the next task's instruction ("סמנו כל מילת שלילה" belongs in that exercise's `instruction` / `prompt`) or a bridge line ("בואו ננסה עוד תרגיל"). Keep those as `preface`, or put an opener before them if the round needs a name.

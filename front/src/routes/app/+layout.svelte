@@ -1,7 +1,6 @@
 <script lang="ts">
 	import NavBar from '$lib/components/NavBar.svelte';
 	import LoginScreen from '$lib/components/LoginScreen.svelte';
-	import Paywall from '$lib/components/Paywall.svelte';
 	import Loader from '$lib/components/Loader.svelte';
 	import FeedbackButton from '$lib/components/FeedbackButton.svelte';
 	import StreakModal from '$lib/dashboard/StreakModal.svelte';
@@ -10,6 +9,7 @@
 	import { profile } from '$lib/profile.svelte';
 	import { progressSync } from '$lib/progressSync.svelte';
 	import { page } from '$app/state';
+	import { isFreeUser } from '$lib/free';
 
 	let { children } = $props();
 
@@ -27,14 +27,18 @@
 	// Onboarding (no profile yet) is a focused two-step flow - no nav either.
 	let showNav = $derived(
 		signedIn &&
-			!!(access.active || access.cobe) &&
+			access.active !== null &&
 			progressSync.ready &&
 			!!profile.value &&
 			!noNavPatterns.some((re) => re.test(page.url.pathname))
 	);
 </script>
 
-<div class="flex flex-1 flex-col {showNav ? 'pb-16 lg:pt-14 lg:pb-0 lg:[--nav-top:3.5rem]' : ''}">
+<div
+	class="flex flex-1 flex-col {showNav
+		? `${isFreeUser() ? 'pb-26' : 'pb-16'} lg:pt-14 lg:pb-0 lg:[--nav-top:3.5rem]`
+		: ''}"
+>
 	{#if !auth.ready}
 		<!-- Reading the stored session: the loader waits a beat, so a fast read shows nothing. -->
 		<Loader screen />
@@ -43,11 +47,10 @@
 	{:else if access.active === null || access.cobe === null || !progressSync.ready}
 		<!-- Checking the plan, or bringing the account's progress to a new device: same beat. -->
 		<Loader screen />
-	{:else if access.active || access.cobe}
+	{:else}
+		<!-- No plan opens the free version (lib/free.ts): what it lacks shows a lock. -->
 		{@render children()}
 		<StreakModal />
-	{:else}
-		<Paywall />
 	{/if}
 </div>
 
@@ -56,5 +59,5 @@
 {/if}
 
 {#if auth.ready}
-	<FeedbackButton lift={showNav ? '4.5rem' : inRun ? '11rem' : '1rem'} />
+	<FeedbackButton lift={showNav ? (isFreeUser() ? '7rem' : '4.5rem') : inRun ? '11rem' : '1rem'} />
 {/if}

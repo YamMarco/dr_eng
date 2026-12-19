@@ -438,7 +438,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Question Words: How to Answer",
     required: ["c-q-words-1"],
     requiredRounds: 3,
-    position: { x: -200, y: 310 },
+    position: { x: -200, y: 350 },
     big: false,
     content: {
       preface: [
@@ -1236,7 +1236,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Navigation Words: Examples & Findings",
     required: ["c-nav-words-1"],
     requiredRounds: 2,
-    position: { x: -70, y: 310 },
+    position: { x: -70, y: 350 },
     big: false,
     content: {
       preface: [
@@ -2005,7 +2005,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Content Words: Research & Findings",
     required: ["c-content-2c"],
     requiredRounds: 3,
-    position: { x: 190, y: 310 },
+    position: { x: 190, y: 350 },
     big: false,
     content: {
       preface: [
@@ -2854,7 +2854,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Content Words: Growth & Learning",
     required: ["c-content-1a"],
     requiredRounds: 3,
-    position: { x: 60, y: 220 },
+    position: { x: 60, y: 240 },
     big: false,
     content: {
       preface: [
@@ -3283,7 +3283,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Content Words: Cause & Value",
     required: ["c-content-2a"],
     requiredRounds: 3,
-    position: { x: 60, y: 310 },
+    position: { x: 60, y: 350 },
     big: false,
     content: {
       preface: [
@@ -3702,7 +3702,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Content Words: Social Responsibility",
     required: ["c-content-1c"],
     requiredRounds: 3,
-    position: { x: 190, y: 220 },
+    position: { x: 190, y: 240 },
     big: false,
     content: {
       preface: [
@@ -4115,7 +4115,7 @@ export const c2Lessons: LessonNode[] = [
     titleEn: "Vocabulary Review Test",
     required: ["c-q-words-2", "c-nav-words-2", "c-content-1b", "c-content-2b"],
     requiredRounds: 5,
-    position: { x: 0, y: 430 },
+    position: { x: 0, y: 480 },
     big: true,
     content: {
       preface: [

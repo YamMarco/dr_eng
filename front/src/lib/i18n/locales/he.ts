@@ -610,11 +610,25 @@ export const he = {
 		} as Record<string, string>
 	},
 	paywall: {
-		title: 'עוד צעד אחד',
-		body: 'כדי להתחיל לתרגל צריך מסלול פעיל. קיבלתם קוד? הזינו אותו כאן.',
 		redeem: 'הפעלה',
 		plans: 'לצפייה במסלולים',
+		// The free version (lib/free.ts)
+		badge: 'גרסת ניסיון חינמית',
+		unlockAll: 'לפתיחת הכול',
+		pill: 'במנוי',
+		sheetTitle: 'פותחים את הגרסה המלאה',
+		sheetTitleLesson: 'השיעור הזה כלול במנוי',
+		sheetBody: 'בגרסת הניסיון פתוחים השיעורים הראשונים. במנוי נפתחים:',
+		perks: ['כל השיעורים בכל המודולים', 'מבחני בגרות עם משוב', 'כל אוצר המילים'],
+		haveCode: 'יש לי קוד',
+		heroTitle: (module: string) => `פותחים את ${module}`,
+		heroSub: 'השיעורים והמבחנים של המודול כלולים במנוי',
+		heroCta: 'מה כלול',
 		locks: {
+			free: {
+				title: 'החלק הזה כלול במנוי',
+				body: 'בגרסה החינמית פתוחים השיעורים הראשונים. כדי לפתוח את כל השיעורים, המבחנים והמילים, בחרו מסלול. קיבלתם קוד? הזינו אותו כאן.'
+			},
 			cobe: {
 				title: 'COBE לא כלול במסלול שלכם',
 				body: 'הוסיפו את COBE כדי לתרגל לבחינה בעל פה עם שיחת AI. קיבלתם קוד? הזינו אותו כאן.'
@@ -623,8 +637,7 @@ export const he = {
 				title: 'החלק הזה לא כלול במסלול שלכם',
 				body: 'המסלול שלכם כולל את COBE. כדי לתרגל את שאר החומר, בחרו מסלול. קיבלתם קוד? הזינו אותו כאן.'
 			}
-		},
-		signOut: 'יציאה מהחשבון'
+		}
 	},
 	login: {
 		title: 'התחברות',
@@ -903,6 +916,7 @@ export const he = {
 		} as Record<string, string>,
 		lastAttemptLabel: 'ניסיון אחרון',
 		timeLeftLabel: 'זמן שנותר',
+		timerToggleHint: 'לחצו כדי להסתיר או להציג את הזמן (הוא ממשיך לרוץ)',
 		viewSolutionButton: 'צפייה בפתרונות',
 		viewSolutionLocked: 'פתרו את המבחן פעם אחת כדי לפתוח',
 		solutionTitle: 'פתרון',
@@ -1034,19 +1048,21 @@ export const he = {
 		wordsWon: (n: number) => (n === 1 ? 'שלטתם במילה אחת' : `שלטתם ב-${n} מילים`),
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
 		wordsWonNone: '0 מילים',
-		start: 'מתחילים תרגול',
+		start: 'להתחיל תרגול',
 		newOnly: (n: number) => (n === 1 ? 'מילה חדשה אחת' : `${n} מילים חדשות`),
 		sessionSize: (reviews: number, fresh: number) =>
 			[reviews ? `${reviews} לחזרה` : '', fresh ? `${fresh} חדשות` : '']
 				.filter(Boolean)
 				.join(' · '),
 		allDoneTitle: 'סיימתם להיום!',
-		extra: 'תרגול נוסף',
+		continue: 'המשך תרגול',
 		sessionLabel: 'תרגול מילים',
 		listsTitle: 'הרשימות',
 		listsNote:
 			'ארבע הרשימות הרשמיות יחד הן אוצר המילים של הבגרות, וכולן נבחנות. כל רשימה מתקדמת בקצב שלה.',
 		listTitle: (letter: string) => `רשימה ${letter}`,
+		freeNote: (n: number) =>
+			`בגרסה החינמית פתוחות ${n} המילים הראשונות של רשימה 1. שאר המילים והרשימות כלולים במנוי.`,
 		promptMeaning: 'מה הפירוש?',
 		promptContext: 'השלימו את המשפט:',
 		promptDefinition: 'איזו מילה מתאימה להגדרה?',
@@ -1546,8 +1562,8 @@ export const he = {
 		soundEffectsDesc: 'צליל בתשובה נכונה או שגויה',
 		voice: 'קול המילים',
 		voiceDesc: 'מי מקריא את מילות אוצר המילים',
-		voiceFemale: 'סקיי',
-		voiceMale: 'אדם',
+		voiceFemale: 'סקיי (נקבה)',
+		voiceMale: 'אדם (זכר)',
 		dailyReminders: 'תזכורת יומית',
 		dailyRemindersDesc: 'התראה אחת בשעה שתבחרו, רק בימים שעוד לא תרגלתם',
 		remindersHour: 'שעת התזכורת',
