@@ -466,7 +466,7 @@
 			<div class="app-col flex flex-col gap-1 px-4 pt-3 pb-3 {quizHasPassage ? FRAME : ''}">
 				{#if hasNavigator || activePassage}
 					<!-- lg+: the reading-mode toggle leads the row of question chips. -->
-					<div class="flex min-w-0 items-center gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
+					<div class="flex min-w-0 items-end gap-1 {hasNavigator ? '' : 'max-lg:hidden'}">
 						{#if activePassage}
 							<button
 								type="button"
@@ -493,7 +493,7 @@
 						{#if hasNavigator}<div class="min-w-0 flex-1">{@render navigator()}</div>{/if}
 						<!-- lg+: the part's name uses the free end of this row instead of a row of its own. -->
 						<h3
-							class="ms-auto hidden max-w-[40%] shrink-0 truncate ps-3 text-sm font-bold text-muted lg:block"
+							class="ms-auto mb-3 hidden max-w-[40%] shrink-0 truncate ps-3 text-sm font-bold text-muted lg:block"
 						>
 							{i18n.title(`${quiz.id}.${currentPart.id}`)}
 						</h3>
@@ -524,6 +524,7 @@
 					<!-- Said on the part's first screen only, but its space stays on the others so the
 					     questions below never jump between screens. -->
 					<p
+						dir="auto"
 						class="-mt-1.5 text-sm leading-relaxed text-muted {currentEntry?.isFirstOfPart
 							? ''
 							: 'invisible'}"

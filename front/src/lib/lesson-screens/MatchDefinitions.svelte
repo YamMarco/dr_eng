@@ -48,11 +48,6 @@
 	// eslint-disable-next-line no-useless-assignment
 	disabled = untrack(() => picks.some((p) => p === null));
 
-	const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-	let instruction = $derived(
-		`Match ${NUMBER_WORDS[screen.definitions.length] ?? screen.definitions.length} of the items 1\u2013${screen.items.length} to the definitions on the right.`
-	);
-
 	function place(item: number, d: number) {
 		// An item is written next to one definition at most: move it if reused.
 		picks = picks.map((p, i) => (i === d ? item : p === item ? null : p));
@@ -141,8 +136,7 @@
 	<ExerciseKindBadge label={i18n.dict.exerciseKind.matchDefinitions} />
 {/if}
 {#if !review}
-	<!-- The printed exam's instruction (English only: one line to read, nothing to cross-check). -->
-	<p class="mt-1 font-semibold" dir="ltr" lang="en">{instruction}</p>
+	<!-- How to answer here (the exam's own instruction is the part's, above). -->
 	<p class="text-sm text-muted" dir="ltr" lang="en">
 		<span class="pointer-fine:hidden">Tap a definition, then the word that matches it.</span>
 		<span class="hidden pointer-fine:inline">Click a word, or drag it onto its definition.</span>
