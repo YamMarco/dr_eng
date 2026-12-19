@@ -1,4 +1,4 @@
-# Unit tests, type check and browser tests on every PR (docs/handoffs/testing-plan.md).
+# Unit tests, type check and browser tests on every PR (docs/platform.md "Tests and CI").
 name: ci
 on:
   pull_request:
