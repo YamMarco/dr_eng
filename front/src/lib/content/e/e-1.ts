@@ -95,7 +95,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "The Method in Short",
     required: ["e-bridge"],
     requiredRounds: 3,
-    position: { x: -70, y: 670 },
+    position: { x: 70, y: 670 },
     big: false,
     content: {
       preface: [
@@ -302,7 +302,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "What Are We Told in Paragraph X?",
     required: ["e-method"],
     requiredRounds: 3,
-    position: { x: 70, y: 790 },
+    position: { x: 100, y: 790 },
     big: false,
     content: {
       preface: [
@@ -538,7 +538,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "Topic Questions: Exam Level",
     required: ["e-topic"],
     requiredRounds: 2,
-    position: { x: 100, y: 910 },
+    position: { x: 70, y: 910 },
     big: false,
     content: {
       preface: [
@@ -720,7 +720,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "Complete the Answer",
     required: ["e-topic-q"],
     requiredRounds: 3,
-    position: { x: 70, y: 1030 },
+    position: { x: 0, y: 1030 },
     big: false,
     content: {
       preface: [
@@ -925,7 +925,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "Lines, References and Inferences",
     required: ["e-complete"],
     requiredRounds: 3,
-    position: { x: 0, y: 1150 },
+    position: { x: -70, y: 1150 },
     big: false,
     content: {
       preface: [
@@ -1242,7 +1242,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "Glossary and Time",
     required: ["e-question-kinds"],
     requiredRounds: 2,
-    position: { x: -70, y: 1270 },
+    position: { x: -100, y: 1270 },
     big: false,
     content: {
       preface: [
@@ -1386,7 +1386,7 @@ export const e1Lessons: LessonNode[] = [
     titleEn: "Final Practice",
     required: ["e-glossary-time"],
     requiredRounds: 1,
-    position: { x: 0, y: 1390 },
+    position: { x: -70, y: 1390 },
     big: false,
     content: {
       preface: [

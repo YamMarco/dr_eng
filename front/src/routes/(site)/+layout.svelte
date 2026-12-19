@@ -91,7 +91,7 @@
 			<a
 				href={resolve('/app')}
 				class={home
-					? 'min-h-10 content-center rounded-full px-2 text-sm font-extrabold whitespace-nowrap text-brand-deep underline decoration-brand decoration-2 underline-offset-[6px] transition duration-100 hover:decoration-4 active:scale-[0.98] sm:px-3 dark:font-bold dark:text-brand-dark dark:no-underline dark:hover:bg-brand-soft'
+					? 'min-h-10 content-center rounded-full px-1 text-sm font-semibold whitespace-nowrap text-brand transition duration-100 hover:bg-line/60 active:scale-[0.98] min-[380px]:px-1.5 sm:px-3 dark:text-brand-dark'
 					: 'ms-1 min-h-10 content-center rounded-xl bg-brand px-3 text-sm font-semibold whitespace-nowrap text-white transition duration-100 hover:bg-brand-hover active:scale-[0.98] min-[380px]:px-4'}
 			>
 				<span class="signed-in">{t.navApp}</span>

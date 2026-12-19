@@ -34,7 +34,12 @@ LessonNode ──section──> SectionMeta          (heading + theme color, in 
 }
 ```
 
-- **Positions are manual.** Inserting a node means nudging the `y` of those below. Keep a section's nodes about 120 apart; the old `x` cycle was `[0, 70, 100, 70, 0, -70, -100, -70]`.
+- **Positions are manual, and regular.** A path must read as one rhythm, so never place a node ad hoc:
+  - `y`: every step down a chain is exactly 120 (a `big` node and its next node too). Inserting a node means shifting all nodes below it by 120.
+  - `x`: walk the chain in order and take the next value of the cycle `[0, 70, 100, 70, 0, -70, -100, -70]`, then repeat. Never jump sideways by more than 100 between neighbours, and never make a different pattern for one module.
+  - Parallel nodes in a row (a branch of 2-3): step the `x` by 130, never closer (titles are 112px wide and must not touch). Side-by-side sections: columns 120-130 apart.
+  - Nodes of one chain keep the same step even across sections; a section break adds its own gap at render time, so do not fake it with `y`.
+  - After placing nodes, check the whole path at 1920x1080 and at 390 wide: equal vertical gaps, a steady zigzag, no title touching a neighbour or a line.
 - **Level variant (COBE):** `content5` replaces `content` on the 5-point path (`lessonForUnits`, used by the lessons page). Same rounds count as `content` (progress is per id). `/edit` switches versions with a level toggle (`editModel.level` swaps the two in place; saves always write the stored layout).
 - `preface` holds rule cards, steps and summary intros. Exercises and mid/end-of-round teaching screens go in `rounds[].screens`. Round 0's played list is `[...preface, ...rounds[0].screens]`.
 - **Unlock:** a node opens when every id in `required` has `roundsCompleted >= requiredRounds` (default 1). Round 0 is mandatory; rounds 1+ are optional and affect nothing downstream. To require the first N rounds, set `requiredRounds: N`.
