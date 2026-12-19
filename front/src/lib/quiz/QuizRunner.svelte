@@ -429,6 +429,9 @@
 		{hiddenIndices}
 		{partBreaks}
 		choice={choiceIndices}
+		bubble={currentChoice
+			? { answered: currentChoice.answered, total: currentChoice.n }
+			: currentFilled}
 		uncounted={uncountedIndices}
 	/>
 {/snippet}
@@ -506,7 +509,7 @@
 						</h3>
 					</div>
 				{/if}
-				{#if activePassage || currentEntry?.isFirstOfPart}
+				{#if activePassage || currentEntry}
 					<div
 						class="flex min-h-9 items-center gap-2 {hasNavigator || activePassage
 							? 'lg:hidden'
@@ -522,22 +525,22 @@
 								{passageOpen ? i18n.dict.quiz.hidePassage : i18n.dict.quiz.showPassage}
 							</button>
 						{/if}
-						{#if currentEntry?.isFirstOfPart}
-							<h3 class="min-w-0 truncate text-sm font-bold text-muted">
-								{i18n.title(`${quiz.id}.${currentPart.id}`)}
-							</h3>
-						{/if}
+						<h3 class="min-w-0 truncate text-sm font-bold text-muted">
+							{i18n.title(`${quiz.id}.${currentPart.id}`)}
+						</h3>
 					</div>
 				{/if}
-				{#if currentEntry?.isFirstOfPart && currentPart.instructionsHe}
-					<p class="-mt-1.5 text-sm leading-relaxed text-muted">{currentPart.instructionsHe}</p>
-				{/if}
-				{#if currentFilled}
-					<div class="flex items-center text-xs font-semibold">
-						<span class="rounded-full bg-accent-soft px-2.5 py-1 text-ink/80" aria-live="polite">
-							{i18n.dict.quiz.chooseDone(currentFilled.answered, currentFilled.total)}
-						</span>
-					</div>
+				{#if currentPart.instructionsHe}
+					<!-- Said on the part's first screen only, but its space stays on the others so the
+					     questions below never jump between screens. -->
+					<p
+						class="-mt-1.5 text-sm leading-relaxed text-muted {currentEntry?.isFirstOfPart
+							? ''
+							: 'invisible'}"
+						aria-hidden={currentEntry?.isFirstOfPart ? undefined : 'true'}
+					>
+						{currentPart.instructionsHe}
+					</p>
 				{/if}
 				{#if currentChoice}
 					{@const over = currentChoice.answered > currentChoice.n}
