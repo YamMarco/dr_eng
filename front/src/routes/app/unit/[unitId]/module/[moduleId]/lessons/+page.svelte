@@ -716,17 +716,21 @@
 								</span>
 							</button>
 
+							{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
+								<!-- Beside the node, out of the flow, so the start node's title sits like every other. -->
+								<span
+									class="pointer-events-none absolute start-full top-8 ms-2 -translate-y-1/2 rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-white"
+								>
+									{i18n.dict.lessons.startHere}
+								</span>
+							{/if}
+
 							{#if unlocked || done}
 								<!-- Title under open/finished nodes so the path reads without tapping;
 								     locked nodes stay icon-only to keep focus on what's playable. -->
 								<div
 									class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
 								>
-									{#if node.lesson.id === startNodeId && !sectionHeadings.some((h) => h.column)}
-										<span class="rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white">
-											{i18n.dict.lessons.startHere}
-										</span>
-									{/if}
 									<span
 										class="line-clamp-2 rounded-md bg-canvas/90 px-1.5 text-xs leading-tight font-bold {done
 											? 'text-muted'
