@@ -48,6 +48,11 @@
 	// eslint-disable-next-line no-useless-assignment
 	disabled = untrack(() => picks.some((p) => p === null));
 
+	const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+	let instruction = $derived(
+		`Match ${NUMBER_WORDS[screen.definitions.length] ?? screen.definitions.length} of the items 1\u2013${screen.items.length} to the definitions on the right.`
+	);
+
 	function place(item: number, d: number) {
 		// An item is written next to one definition at most: move it if reused.
 		picks = picks.map((p, i) => (i === d ? item : p === item ? null : p));
@@ -134,16 +139,25 @@
 
 {#if mode === 'lesson' && !review}
 	<ExerciseKindBadge label={i18n.dict.exerciseKind.matchDefinitions} />
-	<p class="mt-1 text-sm text-muted">{i18n.dict.exerciseKind.matchDefinitionsHint}</p>
+{/if}
+{#if !review}
+	<!-- The printed exam's instruction, then how to answer here (a mouse can also drag). -->
+	<p class="mt-2 font-semibold" dir="ltr" lang="en">{instruction}</p>
+	<p class="mt-1 text-sm text-muted">
+		<span class="pointer-fine:hidden">{i18n.dict.exerciseKind.matchDefinitionsHint}</span>
+		<span class="hidden pointer-fine:inline"
+			>{i18n.dict.exerciseKind.matchDefinitionsHintPointer}</span
+		>
+	</p>
 {/if}
 
 <!-- Wide: the printed exam's layout, words in a numbered list on the left, a blank and its
      definition on the right. Narrow: definitions first, then the words below. -->
 <svelte:window onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={dragEnd} />
 
-<div class="@container mt-4" dir="ltr" lang="en">
+<div class="@container mx-auto mt-4 max-w-4xl" dir="ltr" lang="en">
 	<div
-		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @xl:items-start @xl:gap-x-12"
+		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] @xl:items-start @xl:gap-x-10"
 	>
 		<div class="flex flex-col gap-2 @xl:col-start-2 @xl:row-start-1">
 			{#each screen.definitions as definition, d (d)}
@@ -202,7 +216,9 @@
 			{/each}
 		</div>
 
-		<div class="grid grid-cols-2 gap-2 @xl:col-start-1 @xl:row-start-1 @xl:grid-cols-1">
+		<div
+			class="grid grid-cols-2 gap-2 @xl:col-start-1 @xl:row-start-1 @xl:grid-cols-1 @xl:rounded-3xl @xl:bg-surface/60 @xl:p-3 @xl:ring-1 @xl:ring-line/70"
+		>
 			{#each screen.items as item, i (i)}
 				{@const used = picks.includes(i)}
 				<button

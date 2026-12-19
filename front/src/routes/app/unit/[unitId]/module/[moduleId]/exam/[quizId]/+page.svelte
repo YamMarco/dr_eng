@@ -363,13 +363,21 @@
 								{/if}
 							</Button>
 							{#if lockedSolution}
+								<!-- A small speech bubble above the button; always in the DOM (the button's
+								     description), it just fades and floats in. -->
 								<span
 									id="solution-tip"
 									role="tooltip"
-									class={solutionTip
-										? 'pointer-events-none absolute start-1/2 bottom-full z-10 mb-2 w-max max-w-full -translate-x-1/2 rounded-xl bg-ink px-3 py-2 text-center text-sm font-semibold text-canvas shadow-lg'
-										: 'sr-only'}>{t.solutionAfterTry}</span
+									class="pointer-events-none absolute start-1/2 bottom-full z-10 mb-2.5 w-max max-w-[90%] origin-bottom rounded-lg bg-ink px-2.5 py-1 text-center text-xs leading-snug font-semibold text-canvas shadow-md transition duration-200 ease-out motion-reduce:transition-none {solutionTip
+										? '-translate-x-1/2 translate-y-0 scale-100 opacity-100'
+										: '-translate-x-1/2 translate-y-1 scale-90 opacity-0'}"
 								>
+									{t.solutionAfterTry}
+									<span
+										class="absolute start-1/2 top-full -mt-1 size-2 -translate-x-1/2 rotate-45 bg-ink"
+										aria-hidden="true"
+									></span>
+								</span>
 							{/if}
 						</div>
 					{/if}

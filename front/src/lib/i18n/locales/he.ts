@@ -903,6 +903,7 @@ export const he = {
 		} as Record<string, string>,
 		lastAttemptLabel: 'ניסיון אחרון',
 		timeLeftLabel: 'זמן שנותר',
+		timerToggleHint: 'לחצו כדי להסתיר או להציג את הזמן (הוא ממשיך לרוץ)',
 		viewSolutionButton: 'צפייה בפתרונות',
 		viewSolutionLocked: 'פתרו את המבחן פעם אחת כדי לפתוח',
 		solutionTitle: 'פתרון',
@@ -1129,6 +1130,7 @@ export const he = {
 		matchPairs: 'תרגיל: התאימו זוגות',
 		matchDefinitions: 'תרגיל: התאימו מילה להגדרה',
 		matchDefinitionsHint: 'בחרו הגדרה, ואז את המילה שמתאימה לה',
+		matchDefinitionsHintPointer: 'לחצו על מילה או גררו אותה אל ההגדרה שמתאימה לה',
 		answerKeyLabel: 'מפתח התשובה',
 		hintButton: 'לא מבינים את השאלה? עזרה',
 		tryAgain: (left: number) =>
