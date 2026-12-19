@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Pencil } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import AppBar from '$lib/components/AppBar.svelte';
@@ -124,7 +125,7 @@
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
 				<li
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(i + 3), easing: cubicOut }}
-					class="flex items-stretch gap-2"
+					class="relative flex"
 				>
 					<button
 						type="button"
@@ -150,9 +151,10 @@
 						<a
 							href="{resolve('/edit-words')}?deck={deck.id}&unit={data.group.id}"
 							title="עריכת המילים ב{listTitle(deck)}"
-							class="inline-flex min-w-11 items-center justify-center rounded-2xl border border-line px-3 text-xs font-bold transition hover:bg-line/60 active:scale-95"
+							aria-label="עריכת המילים ב{listTitle(deck)}"
+							class="absolute end-3 bottom-3 inline-flex size-7 items-center justify-center rounded-full text-muted transition hover:bg-line/60 hover:text-ink active:scale-90"
 						>
-							✎ עריכה
+							<Pencil class="size-3.5" aria-hidden="true" />
 						</a>
 					{/if}
 				</li>
