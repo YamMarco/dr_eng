@@ -107,7 +107,7 @@
 	{#if next}
 		<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }} class="mb-6">
 			<Button onclick={() => start(next.deck)}>
-				{seen ? `${t.continue} ב${t.listTitle(next.deck.letter)}` : t.start}
+				{seen ? `${t.continue} - ${t.listTitle(next.deck.letter)}` : t.start}
 			</Button>
 		</div>
 	{/if}
