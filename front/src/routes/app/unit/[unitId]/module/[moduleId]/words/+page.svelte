@@ -86,7 +86,7 @@
 
 <AppBar title="{t.title} - {mod.letter}" back="/app/unit/{data.group.id}/module/{mod.id}" />
 
-<main class="app-col flex-1 px-4 pt-6 pb-12">
+<main class="app-col flex-1 px-4 pt-6 pb-12 lg:max-w-5xl">
 	<p
 		in:fly={{ y: 12, duration: 300, delay: staggerDelay(0), easing: cubicOut }}
 		class="mb-4 leading-relaxed text-muted"
@@ -94,28 +94,33 @@
 		{t.intro}
 	</p>
 
-	<section
-		in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}
-		class="mb-6 grid grid-cols-3 gap-3"
-	>
-		<StatTile value={String(due)} label={t.statDue} />
-		<StatTile value={String(seen - known)} label={t.statLearning} />
-		<StatTile value={String(known)} label={t.statKnown} />
-	</section>
+	<div class="mb-6 lg:flex lg:items-stretch lg:gap-4">
+		<section
+			in:fly={{ y: 12, duration: 300, delay: staggerDelay(1), easing: cubicOut }}
+			class="mb-6 grid grid-cols-3 gap-3 lg:mb-0 lg:flex-1"
+		>
+			<StatTile value={String(due)} label={t.statDue} />
+			<StatTile value={String(seen - known)} label={t.statLearning} />
+			<StatTile value={String(known)} label={t.statKnown} />
+		</section>
 
-	{#if next}
-		<div in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }} class="mb-6">
-			<Button onclick={() => start(next.deck)}>
-				{next.today.reviews + next.today.fresh ? t.start : t.extra} · {t.listTitle(
-					next.deck.letter
-				)}
-			</Button>
-		</div>
-	{/if}
+		{#if next}
+			<div
+				in:fly={{ y: 12, duration: 300, delay: staggerDelay(2), easing: cubicOut }}
+				class="lg:flex lg:w-80 lg:items-center"
+			>
+				<Button onclick={() => start(next.deck)}>
+					{next.today.reviews + next.today.fresh ? t.start : t.extra} · {t.listTitle(
+						next.deck.letter
+					)}
+				</Button>
+			</div>
+		{/if}
+	</div>
 
 	<section class="mb-6">
 		<p class="mb-3 text-sm text-muted">{t.listsNote}</p>
-		<ul class="flex flex-col gap-3">
+		<ul class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
 			{#each lists as { deck, stats, today: work }, i (deck.id)}
 				<li
 					in:fly={{ y: 12, duration: 300, delay: staggerDelay(i + 3), easing: cubicOut }}
