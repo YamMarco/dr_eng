@@ -141,23 +141,17 @@
 	<ExerciseKindBadge label={i18n.dict.exerciseKind.matchDefinitions} />
 {/if}
 {#if !review}
-	<!-- The printed exam's instruction, then how to answer here (a mouse can also drag). -->
-	<p class="mt-2 font-semibold" dir="ltr" lang="en">{instruction}</p>
-	<p class="mt-1 text-sm text-muted">
-		<span class="pointer-fine:hidden">{i18n.dict.exerciseKind.matchDefinitionsHint}</span>
-		<span class="hidden pointer-fine:inline"
-			>{i18n.dict.exerciseKind.matchDefinitionsHintPointer}</span
-		>
-	</p>
+	<!-- The printed exam's instruction (English only: one line to read, nothing to cross-check). -->
+	<p class="mt-1 font-semibold" dir="ltr" lang="en">{instruction}</p>
 {/if}
 
 <!-- Wide: the printed exam's layout, words in a numbered list on the left, a blank and its
      definition on the right. Narrow: definitions first, then the words below. -->
 <svelte:window onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={dragEnd} />
 
-<div class="@container mx-auto mt-4 max-w-4xl" dir="ltr" lang="en">
+<div class="@container mx-auto mt-3 max-w-4xl" dir="ltr" lang="en">
 	<div
-		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] @xl:items-center @xl:gap-x-10"
+		class="flex flex-col gap-4 @xl:grid @xl:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] @xl:items-center @xl:gap-x-10"
 	>
 		<div class="flex flex-col gap-2 @xl:col-start-2 @xl:row-start-1">
 			{#each screen.definitions as definition, d (d)}
@@ -170,7 +164,7 @@
 					onclick={() => focus(d)}
 					disabled={checked}
 					aria-pressed={checked ? undefined : active === d}
-					class="flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-start transition {wrong
+					class="flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-start transition @xl:py-2 {wrong
 						? `border-miss bg-miss-soft ${review ? '' : 'motion-safe:animate-shake-wrong'}`
 						: right
 							? `border-brand bg-brand-soft ${review ? '' : 'motion-safe:animate-pop-correct'}`
@@ -183,7 +177,7 @@
 					<span
 						onpointerdown={(e) => pick !== null && dragStart(e, pick, d)}
 						role="presentation"
-						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold {pick !==
+						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold @xl:h-9 @xl:w-9 {pick !==
 							null && !checked
 							? 'cursor-grab'
 							: ''} {pick === null
@@ -217,7 +211,7 @@
 		</div>
 
 		<div
-			class="grid grid-cols-2 gap-2 @xl:col-start-1 @xl:row-start-1 @xl:grid-cols-1 @xl:rounded-3xl @xl:bg-surface/60 @xl:p-3 @xl:ring-1 @xl:ring-line/70"
+			class="grid grid-cols-2 gap-2 @xl:col-start-1 @xl:row-start-1 @xl:grid-cols-1 @xl:gap-1.5 @xl:rounded-3xl @xl:bg-surface/60 @xl:p-2 @xl:ring-1 @xl:ring-line/70"
 		>
 			{#each screen.items as item, i (i)}
 				{@const used = picks.includes(i)}
@@ -226,7 +220,7 @@
 					onclick={() => choose(i)}
 					onpointerdown={(e) => dragStart(e, i, null)}
 					disabled={checked}
-					class="flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-start font-semibold transition select-none active:scale-[0.97] {checked
+					class="flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-start font-semibold transition select-none active:scale-[0.97] @xl:py-1.5 {checked
 						? ''
 						: '@xl:cursor-grab'} {used
 						? 'border-brand/40 bg-brand-soft/40 text-ink/60'

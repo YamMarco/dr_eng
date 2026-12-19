@@ -1130,7 +1130,6 @@ export const he = {
 		matchPairs: 'תרגיל: התאימו זוגות',
 		matchDefinitions: 'תרגיל: התאימו מילה להגדרה',
 		matchDefinitionsHint: 'בחרו הגדרה, ואז את המילה שמתאימה לה',
-		matchDefinitionsHintPointer: 'לחצו על מילה או גררו אותה אל ההגדרה שמתאימה לה',
 		answerKeyLabel: 'מפתח התשובה',
 		hintButton: 'לא מבינים את השאלה? עזרה',
 		tryAgain: (left: number) =>
