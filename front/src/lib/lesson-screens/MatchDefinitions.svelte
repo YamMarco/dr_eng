@@ -48,13 +48,65 @@
 	// eslint-disable-next-line no-useless-assignment
 	disabled = untrack(() => picks.some((p) => p === null));
 
-	function choose(item: number) {
-		if (checked) return;
+	function place(item: number, d: number) {
 		// An item is written next to one definition at most: move it if reused.
-		picks = picks.map((p, d) => (d === active ? item : p === item ? null : p));
+		picks = picks.map((p, i) => (i === d ? item : p === item ? null : p));
 		const nextEmpty = picks.findIndex((p) => p === null);
 		if (nextEmpty !== -1) active = nextEmpty;
 		disabled = nextEmpty !== -1;
+	}
+
+	function choose(item: number) {
+		if (checked || justDragged) return;
+		place(item, active);
+	}
+
+	// Drag and drop (mouse / pen; touch keeps tap-to-place so the page still scrolls):
+	// drag a word, or a filled blank, onto a definition. Dropping a blank elsewhere clears it.
+	let pending: { item: number; from: number | null; x: number; y: number } | null = null;
+	let drag = $state<{
+		item: number;
+		from: number | null;
+		x: number;
+		y: number;
+		over: number | null;
+	} | null>(null);
+	let justDragged = false;
+
+	function dropTarget(x: number, y: number): number | null {
+		const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-def]');
+		return el ? Number(el.dataset.def) : null;
+	}
+	function dragStart(e: PointerEvent, item: number, from: number | null) {
+		if (checked || e.pointerType === 'touch' || e.button !== 0) return;
+		e.preventDefault(); // no text selection while dragging
+		pending = { item, from, x: e.clientX, y: e.clientY };
+	}
+	function dragMove(e: PointerEvent) {
+		if (!pending) return;
+		if (!drag && Math.hypot(e.clientX - pending.x, e.clientY - pending.y) < 6) return;
+		drag = {
+			item: pending.item,
+			from: pending.from,
+			x: e.clientX,
+			y: e.clientY,
+			over: dropTarget(e.clientX, e.clientY)
+		};
+	}
+	function dragEnd(e: PointerEvent) {
+		const current = drag;
+		pending = null;
+		drag = null;
+		if (!current) return;
+		const over = dropTarget(e.clientX, e.clientY);
+		if (over !== null) place(current.item, over);
+		else if (current.from !== null) {
+			picks = picks.map((p, i) => (i === current.from ? null : p));
+			disabled = true;
+		}
+		// the click that follows the pointer-up must not also place the word
+		justDragged = true;
+		setTimeout(() => (justDragged = false));
 	}
 
 	function focus(d: number) {
@@ -85,76 +137,109 @@
 	<p class="mt-1 text-sm text-muted">{i18n.dict.exerciseKind.matchDefinitionsHint}</p>
 {/if}
 
-<div class="mt-4 flex flex-col gap-2" dir="ltr" lang="en">
-	{#each screen.definitions as definition, d (d)}
-		{@const pick = picks[d]}
-		{@const right = checked && pick === definition.itemIndex}
-		{@const wrong = checked && pick !== definition.itemIndex}
-		<button
-			type="button"
-			onclick={() => focus(d)}
-			disabled={checked}
-			aria-pressed={checked ? undefined : active === d}
-			class="flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-start transition {wrong
-				? `border-miss bg-miss-soft ${review ? '' : 'motion-safe:animate-shake-wrong'}`
-				: right
-					? `border-brand bg-brand-soft ${review ? '' : 'motion-safe:animate-pop-correct'}`
-					: active === d
-						? 'border-brand bg-brand-soft/40'
-						: 'border-line bg-surface'}"
-		>
-			<span
-				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold {pick ===
-				null
-					? 'border-2 border-dashed border-line text-muted'
-					: wrong
-						? 'bg-miss text-white'
-						: 'bg-brand text-white'}"
-			>
-				{pick === null ? '' : pick + 1}
-			</span>
-			<span class="leading-snug font-semibold">
-				{definition.text}
-				{#if wrong}
-					<span class="mt-1 block text-sm font-bold text-brand-dark">
-						{definition.itemIndex + 1}. {screen.items[definition.itemIndex]}
+<!-- Wide: the printed exam's layout, words in a numbered list on the left, a blank and its
+     definition on the right. Narrow: definitions first, then the words below. -->
+<svelte:window onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={dragEnd} />
+
+<div class="@container mt-4" dir="ltr" lang="en">
+	<div
+		class="flex flex-col gap-5 @xl:grid @xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @xl:items-start @xl:gap-x-12"
+	>
+		<div class="flex flex-col gap-2 @xl:col-start-2 @xl:row-start-1">
+			{#each screen.definitions as definition, d (d)}
+				{@const pick = picks[d]}
+				{@const right = checked && pick === definition.itemIndex}
+				{@const wrong = checked && pick !== definition.itemIndex}
+				<button
+					type="button"
+					data-def={d}
+					onclick={() => focus(d)}
+					disabled={checked}
+					aria-pressed={checked ? undefined : active === d}
+					class="flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-start transition {wrong
+						? `border-miss bg-miss-soft ${review ? '' : 'motion-safe:animate-shake-wrong'}`
+						: right
+							? `border-brand bg-brand-soft ${review ? '' : 'motion-safe:animate-pop-correct'}`
+							: drag?.over === d
+								? 'border-brand bg-brand-soft'
+								: active === d
+									? 'border-brand bg-brand-soft/40'
+									: 'border-line bg-surface'}"
+				>
+					<span
+						onpointerdown={(e) => pick !== null && dragStart(e, pick, d)}
+						role="presentation"
+						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold {pick !==
+							null && !checked
+							? 'cursor-grab'
+							: ''} {pick === null
+							? 'border-2 border-dashed border-line text-muted'
+							: wrong
+								? 'bg-miss text-white'
+								: 'bg-brand text-white'}"
+					>
+						{pick === null ? '' : pick + 1}
 					</span>
+					<span class="leading-snug font-semibold">
+						{definition.text}
+						{#if wrong}
+							<span class="mt-1 block text-sm font-bold text-brand-dark">
+								{definition.itemIndex + 1}. {screen.items[definition.itemIndex]}
+							</span>
+						{/if}
+					</span>
+					{#if checked}<span class="ms-auto"><AnswerMark {right} /></span>{/if}
+				</button>
+				{#if checked && definition.feedback}
+					<div
+						lang="he"
+						in:fly={{ y: 8, duration: 240, delay: staggerDelay(d) }}
+						class="-mt-1 rounded-2xl bg-accent-soft p-3 text-sm leading-relaxed font-normal"
+					>
+						<Md block text={definition.feedback} />
+					</div>
 				{/if}
-			</span>
-			{#if checked}<span class="ms-auto"><AnswerMark {right} /></span>{/if}
-		</button>
-		{#if checked && definition.feedback}
-			<div
-				lang="he"
-				in:fly={{ y: 8, duration: 240, delay: staggerDelay(d) }}
-				class="-mt-1 rounded-2xl bg-accent-soft p-3 text-sm leading-relaxed font-normal"
-			>
-				<Md block text={definition.feedback} />
-			</div>
-		{/if}
-	{/each}
+			{/each}
+		</div>
+
+		<div class="grid grid-cols-2 gap-2 @xl:col-start-1 @xl:row-start-1 @xl:grid-cols-1">
+			{#each screen.items as item, i (i)}
+				{@const used = picks.includes(i)}
+				<button
+					type="button"
+					onclick={() => choose(i)}
+					onpointerdown={(e) => dragStart(e, i, null)}
+					disabled={checked}
+					class="flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-start font-semibold transition select-none active:scale-[0.97] {checked
+						? ''
+						: '@xl:cursor-grab'} {used
+						? 'border-brand/40 bg-brand-soft/40 text-ink/60'
+						: 'border-line bg-surface hover:border-brand'}"
+				>
+					<span class="text-sm font-extrabold text-muted tabular">{i + 1}.</span>
+					<span class="min-w-0">
+						{item}
+						{#if checked && screen.itemGlosses?.[i]}
+							<span class="block text-sm font-normal text-muted" dir="rtl" lang="he"
+								>{screen.itemGlosses[i]}</span
+							>
+						{/if}
+					</span>
+				</button>
+			{/each}
+		</div>
+	</div>
 </div>
 
-<div class="mt-5 grid grid-cols-2 gap-2" dir="ltr" lang="en">
-	{#each screen.items as item, i (i)}
-		{@const used = picks.includes(i)}
-		<button
-			type="button"
-			onclick={() => choose(i)}
-			disabled={checked}
-			class="flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-start font-semibold transition active:scale-[0.97] {used
-				? 'border-brand/40 bg-brand-soft/40 text-ink/60'
-				: 'border-line bg-surface hover:border-brand'}"
-		>
-			<span class="text-sm font-extrabold text-muted tabular">{i + 1}.</span>
-			<span class="min-w-0">
-				{item}
-				{#if checked && screen.itemGlosses?.[i]}
-					<span class="block text-sm font-normal text-muted" dir="rtl" lang="he"
-						>{screen.itemGlosses[i]}</span
-					>
-				{/if}
-			</span>
-		</button>
-	{/each}
-</div>
+{#if drag}
+	<!-- The word being dragged, following the pointer. -->
+	<div
+		class="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 border-brand bg-surface px-3 py-2.5 font-semibold shadow-lg"
+		style="left: {drag.x}px; top: {drag.y}px"
+		dir="ltr"
+		lang="en"
+		aria-hidden="true"
+	>
+		{drag.item + 1}. {screen.items[drag.item]}
+	</div>
+{/if}

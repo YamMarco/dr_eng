@@ -39,6 +39,14 @@
 	});
 	let running = $state(false);
 	let viewingSolution = $state(false);
+	// The "why is the solution locked" hint: hover on a mouse, tap on touch (hides itself).
+	let solutionTip = $state(false);
+	let solutionTipTimer: ReturnType<typeof setTimeout> | undefined;
+	function showSolutionTip() {
+		solutionTip = true;
+		clearTimeout(solutionTipTimer);
+		solutionTipTimer = setTimeout(() => (solutionTip = false), 3000);
+	}
 	// The guided solution, for exams that have one; the button stays disabled for the rest.
 	let walkthrough = $derived(quizNode ? walkthroughs[quizNode.id] : undefined);
 	// Literature exams (D, F) have their own kind of guided solution (no passage).
@@ -330,22 +338,40 @@
 						</Button>
 					{/if}
 					{#if !cobe}
-						<!-- Open after the first submitted attempt, for exams that have a guided solution. -->
-						<Button
-							variant={lockedUntil && hasSolution && taken ? 'primary' : 'secondary'}
-							disabled={!hasSolution || !taken}
-							onclick={() => (viewingSolution = true)}
+						<!-- Open after the first submitted attempt, for exams that have a guided solution.
+						     While locked, hovering or tapping the button says why (the button itself is
+						     disabled, so the wrapper listens; aria-describedby keeps it readable). -->
+						{@const lockedSolution = hasSolution && !taken}
+						<div
+							role="presentation"
+							class="relative flex flex-col"
+							onpointerenter={(e) => e.pointerType === 'mouse' && (solutionTip = true)}
+							onpointerleave={() => (solutionTip = false)}
+							onclick={() => lockedSolution && showSolutionTip()}
 						>
-							{i18n.dict.quiz.viewSolutionButton}
-							{#if !hasSolution}
-								<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-sm font-bold text-ink"
-									>{i18n.dict.common.comingSoon}</span
+							<Button
+								variant={lockedUntil && hasSolution && taken ? 'primary' : 'secondary'}
+								disabled={!hasSolution || !taken}
+								describedby={lockedSolution ? 'solution-tip' : undefined}
+								onclick={() => (viewingSolution = true)}
+							>
+								{i18n.dict.quiz.viewSolutionButton}
+								{#if !hasSolution}
+									<span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-sm font-bold text-ink"
+										>{i18n.dict.common.comingSoon}</span
+									>
+								{/if}
+							</Button>
+							{#if lockedSolution}
+								<span
+									id="solution-tip"
+									role="tooltip"
+									class={solutionTip
+										? 'pointer-events-none absolute start-1/2 bottom-full z-10 mb-2 w-max max-w-full -translate-x-1/2 rounded-xl bg-ink px-3 py-2 text-center text-sm font-semibold text-canvas shadow-lg'
+										: 'sr-only'}>{t.solutionAfterTry}</span
 								>
 							{/if}
-						</Button>
-						{#if hasSolution && !taken}
-							<p class="-mt-1 text-center text-sm font-semibold text-muted">{t.solutionAfterTry}</p>
-						{/if}
+						</div>
 					{/if}
 				{:else}
 					<Button disabled>{i18n.dict.common.comingSoon}</Button>
