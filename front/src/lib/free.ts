@@ -4,6 +4,7 @@
 // belong here: the AI routes refuse a user without a plan, so such a screen would stall.
 // Each free lesson's prerequisites must be free too, or it can never open.
 import { access } from './access.svelte';
+import { getLessonMeta, getLessonMetaBySection, moduleSections } from './content/meta';
 
 const FREE_LESSONS = new Set([
 	// Module C, Part B - Reading Skills
@@ -30,7 +31,28 @@ export function isFreeUser(): boolean {
 	return access.active === false;
 }
 
+// COBE is its own product: its access is the COBE plan (the module layout), never this list.
+const cobeSections = new Set(moduleSections('cobe').map((s) => s.id));
+
 /** A lesson the user's plan doesn't cover. Reactive. */
 export function isPaidLocked(lessonId: string): boolean {
-	return isFreeUser() && !FREE_LESSONS.has(lessonId);
+	return (
+		isFreeUser() &&
+		!FREE_LESSONS.has(lessonId) &&
+		!cobeSections.has(getLessonMeta(lessonId)?.section ?? '')
+	);
+}
+
+/** A path section with no free lesson: the free version can't open any of it. Reactive. */
+export function isSectionLocked(sectionId: string): boolean {
+	return (
+		isFreeUser() &&
+		!cobeSections.has(sectionId) &&
+		getLessonMetaBySection(sectionId).every((l) => !FREE_LESSONS.has(l.id))
+	);
+}
+
+/** A module with nothing free (no free lesson and no word deck). Reactive. */
+export function isModuleLocked(moduleId: string, hasDeck: boolean): boolean {
+	return isFreeUser() && !hasDeck && moduleSections(moduleId).every((s) => isSectionLocked(s.id));
 }

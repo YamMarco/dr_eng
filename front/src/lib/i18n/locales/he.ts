@@ -612,7 +612,18 @@ export const he = {
 	paywall: {
 		redeem: 'הפעלה',
 		plans: 'לצפייה במסלולים',
-		locked: 'נעול',
+		// The free version (lib/free.ts)
+		badge: 'גרסת ניסיון חינמית',
+		unlockAll: 'לפתיחת הכול',
+		pill: 'במנוי',
+		sheetTitle: 'פותחים את הגרסה המלאה',
+		sheetTitleLesson: 'השיעור הזה כלול במנוי',
+		sheetBody: 'בגרסת הניסיון פתוחים השיעורים הראשונים. במנוי נפתחים:',
+		perks: ['כל השיעורים בכל המודולים', 'מבחני בגרות עם משוב', 'כל אוצר המילים'],
+		haveCode: 'יש לי קוד',
+		heroTitle: (module: string) => `פותחים את ${module}`,
+		heroSub: 'השיעורים והמבחנים של המודול כלולים במנוי',
+		heroCta: 'מה כלול',
 		locks: {
 			free: {
 				title: 'החלק הזה כלול במנוי',

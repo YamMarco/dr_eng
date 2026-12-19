@@ -9,6 +9,7 @@
 	import { profile } from '$lib/profile.svelte';
 	import { progressSync } from '$lib/progressSync.svelte';
 	import { page } from '$app/state';
+	import { isFreeUser } from '$lib/free';
 
 	let { children } = $props();
 
@@ -33,7 +34,11 @@
 	);
 </script>
 
-<div class="flex flex-1 flex-col {showNav ? 'pb-16 lg:pt-14 lg:pb-0 lg:[--nav-top:3.5rem]' : ''}">
+<div
+	class="flex flex-1 flex-col {showNav
+		? `${isFreeUser() ? 'pb-26' : 'pb-16'} lg:pt-14 lg:pb-0 lg:[--nav-top:3.5rem]`
+		: ''}"
+>
 	{#if !auth.ready}
 		<!-- Reading the stored session: the loader waits a beat, so a fast read shows nothing. -->
 		<Loader screen />
@@ -54,5 +59,5 @@
 {/if}
 
 {#if auth.ready}
-	<FeedbackButton lift={showNav ? '4.5rem' : inRun ? '11rem' : '1rem'} />
+	<FeedbackButton lift={showNav ? (isFreeUser() ? '7rem' : '4.5rem') : inRun ? '11rem' : '1rem'} />
 {/if}

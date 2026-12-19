@@ -5,7 +5,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import StatTile from '$lib/components/StatTile.svelte';
 	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
-	import { Lock } from '@lucide/svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
 	import LessonRunner from '$lib/lesson-screens/LessonRunner.svelte';
 	import GrowBar from '$lib/dashboard/GrowBar.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
@@ -168,11 +168,10 @@
 					<button
 						type="button"
 						onclick={() => (upgradeOpen = true)}
-						aria-label="{listTitle(deck)} · {i18n.dict.paywall.locked}"
-						class="flex min-h-14 w-full items-center justify-between gap-3 rounded-3xl bg-surface p-4 text-start text-muted ring-1 ring-line/70 transition duration-100 active:scale-[0.97]"
+						class="flex min-h-14 w-full items-center justify-between gap-3 rounded-3xl bg-surface p-4 text-start ring-1 shadow-card ring-line/70 transition duration-100 hover:ring-brand/40 active:scale-[0.97]"
 					>
 						<span class="font-bold">{listTitle(deck)}</span>
-						<Lock size={18} aria-hidden="true" />
+						<PlanPill />
 					</button>
 				</li>
 			{/each}

@@ -38,6 +38,9 @@
 	import { speakingSummary } from '$lib/takeHistory';
 	import { chatCount } from '$lib/feedback/chatAi';
 	import NextStepHero from '$lib/dashboard/NextStepHero.svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
+	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
+	import { isFreeUser } from '$lib/free';
 	import type { PageProps } from './$types';
 
 	// A module's page: everything about one Bagrut module, in the same order for
@@ -89,6 +92,11 @@
 		return undefined;
 	});
 
+	// The free version: locked rows and the top card open the upgrade sheet instead.
+	let free = $derived(isFreeUser() && mod.id !== 'cobe');
+	let upgradeOpen = $state(false);
+	const openUpgrade = () => (upgradeOpen = true);
+
 	const card = 'flex flex-col rounded-3xl bg-surface p-1.5 shadow-card ring-1 ring-line/70';
 	const heading = 'px-2.5 pt-2 pb-0.5 text-sm font-bold text-muted';
 
@@ -125,6 +133,14 @@
 >
 	{#if hero}
 		<NextStepHero {...hero} />
+	{:else if free}
+		<!-- Nothing free left here: the same big card, so every module page keeps its shape. -->
+		<NextStepHero
+			title={i18n.dict.paywall.heroTitle(moduleName(mod, i18n.dict.unit))}
+			sub={i18n.dict.paywall.heroSub}
+			cta={i18n.dict.paywall.heroCta}
+			onclick={openUpgrade}
+		/>
 	{/if}
 
 	{#if mod.id === 'cobe'}
@@ -193,11 +209,16 @@
 						href={row.kind === 'engine'
 							? `${base}/words`
 							: `${base}/lessons?section=${row.section}`}
+						onclick={row.locked ? openUpgrade : undefined}
 					>
 						{#snippet trailing()}
-							<span class="shrink-0 text-end text-sm font-bold tabular"
-								><ProgressValue p={row.progress} /></span
-							>
+							{#if row.locked}
+								<PlanPill />
+							{:else}
+								<span class="shrink-0 text-end text-sm font-bold tabular"
+									><ProgressValue p={row.progress} /></span
+								>
+							{/if}
 						{/snippet}
 					</HubRow>
 				{/each}
@@ -206,6 +227,8 @@
 		{@render pathLink()}
 	{/if}
 </main>
+
+<UpgradeSheet bind:open={upgradeOpen} />
 
 {#snippet examsCard()}
 	<section class={card}>
@@ -218,8 +241,11 @@
 					: t.examsOpen(exams.total)
 				: t.examsSoonDesc}
 			href={exams.total ? `${base}/exam` : undefined}
+			onclick={free && exams.total ? openUpgrade : undefined}
 		>
-			{#snippet trailing()}<ExamNugget {exams} />{/snippet}
+			{#snippet trailing()}
+				{#if free && exams.total}<PlanPill />{:else}<ExamNugget {exams} />{/if}
+			{/snippet}
 		</HubRow>
 	</section>
 {/snippet}

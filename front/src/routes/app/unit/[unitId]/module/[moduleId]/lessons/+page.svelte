@@ -44,6 +44,7 @@
 	import { auth } from '$lib/auth.svelte';
 	import { isPaidLocked } from '$lib/free';
 	import UpgradeSheet from '$lib/components/UpgradeSheet.svelte';
+	import PlanPill from '$lib/components/PlanPill.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -685,7 +686,9 @@
 						<div
 							data-lesson-node
 							data-lesson-node-id={node.lesson.id}
-							class="absolute -translate-x-1/2 scroll-mt-24 transition-opacity {unlocked || done
+							class="absolute -translate-x-1/2 scroll-mt-24 transition-opacity {unlocked ||
+							done ||
+							paid
 								? ''
 								: 'opacity-40'} {openLabelId === node.lesson.id ? 'z-10' : ''}"
 							style="left: {canvasCenter + node.x}px; top: {node.y}px; --puck-border: {node.theme
@@ -718,7 +721,9 @@
 											? 'node-gold text-ink'
 											: node.theme.soft
 										: 'node-socket'
-									: `bg-line/60 text-muted ${paid ? '' : 'cursor-not-allowed'}`}"
+									: paid
+										? `${node.theme.soft} opacity-70`
+										: 'cursor-not-allowed bg-line/60 text-muted'}"
 							>
 								<span
 									class="flex items-center justify-center rounded-full {unlocked && !done
@@ -758,9 +763,11 @@
 								</span>
 							</button>
 
-							{#if unlocked || done}
+							{#if unlocked || done || paid}
 								<!-- Title under open/finished nodes so the path reads without tapping;
-								     locked nodes stay icon-only to keep focus on what's playable. -->
+								     locked nodes stay icon-only to keep focus on what's playable. A lesson
+								     the free version locks shows its title and the plan pill: it's
+								     there to see, a subscription away. -->
 								<div
 									class="pointer-events-none absolute top-full left-1/2 mt-1.5 flex w-28 -translate-x-1/2 flex-col items-center gap-1 text-center"
 								>
@@ -776,6 +783,7 @@
 									>
 										{i18n.title(node.lesson.id)}
 									</span>
+									{#if paid}<PlanPill />{/if}
 								</div>
 							{/if}
 
@@ -875,7 +883,7 @@
 	{/if}
 </main>
 
-<UpgradeSheet bind:open={upgradeOpen} />
+<UpgradeSheet bind:open={upgradeOpen} lesson />
 
 {#if writingLabOpen}
 	<WritingLab onclose={closeWritingLab} />
