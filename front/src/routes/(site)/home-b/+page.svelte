@@ -15,11 +15,14 @@
 	import MeetingPhoto from '$lib/site/home/MeetingPhoto.svelte';
 	import ParentsFeed from '$lib/site/home/ParentsFeed.svelte';
 	import ScanDemo from '$lib/site/home/ScanDemo.svelte';
+	import TechniqueArt from '$lib/site/home/TechniqueArt.svelte';
 	import TryQuestion from '$lib/site/home/TryQuestion.svelte';
+	import WordMemory from '$lib/site/home/WordMemory.svelte';
 
 	// What both versions share comes from `home`; what is new here from `homeB`.
 	let t = $derived(i18n.dict.site.home);
 	let b = $derived(i18n.dict.site.homeB);
+	let methods = $derived(t.methods.items.filter((m) => m.kind === 'writing' || m.kind === 'words'));
 	const plans = resolve('/plans');
 	const start = `${resolve('/app')}?signup`;
 
@@ -129,6 +132,30 @@
 		>
 			{@render heading(b.try.title, b.try.body)}
 			<TryQuestion t={b.try} href={start} />
+		</div>
+	</section>
+
+	<!-- What the question can't show: how writing is taught, and how words stay. -->
+	<section class="pb-14 sm:pb-20 lg:pb-28">
+		<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
+			<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-5xl">
+				{t.methods.title}
+			</h2>
+			<div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:gap-20">
+				{#each methods as item (item.kind)}
+					<article {@attach reveal} class="flex flex-col gap-3">
+						{#if item.kind === 'words'}
+							<div class="grid h-40 grid-cols-1 place-items-center overflow-hidden px-4 py-2">
+								<div class="w-[17rem] max-w-full"><WordMemory t={t.words} compact /></div>
+							</div>
+						{:else}
+							<TechniqueArt kind={item.kind} art={t.methods.art} />
+						{/if}
+						<h3 class="text-2xl font-black text-balance">{item.title}</h3>
+						<p class="text-pretty text-muted">{item.body}</p>
+					</article>
+				{/each}
+			</div>
 		</div>
 	</section>
 
