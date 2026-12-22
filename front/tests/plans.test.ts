@@ -12,12 +12,12 @@ import {
 	productsOf
 } from '../src/lib/plans.ts';
 
-test('regular prices: 179 a month for the group, 64 for premium, less for longer cycles', () => {
+test('regular prices: 179 a month for the group, 69 for premium, less for longer cycles', () => {
 	const month = (id: string) => planById(id)!.price / planById(id)!.months;
 	assert.deepEqual(['group-month', 'group-pack3', 'group-pack6'].map(month), [17900, 15900, 14900]);
 	assert.deepEqual(
 		['premium-month', 'premium-pack3', 'premium-pack6'].map(month),
-		[6400, 4900, 4400]
+		[6900, 5400, 4900]
 	);
 });
 
@@ -78,7 +78,7 @@ test('the site charges PRICING; launch only lowers the group lessons, to 80 a mo
 		['group-month', 'group-pack3', 'group-pack6'].map(launch),
 		[12900, 11900, 11400]
 	);
-	assert.equal(launch('premium-pack6'), 4400);
+	assert.equal(launch('premium-pack6'), 4900);
 	assert.equal(cart('group', 'pack3', true, 'launch').price, (11900 + COBE_ADDON.pack3) * 3);
 });
 

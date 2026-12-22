@@ -51,7 +51,7 @@ const MONTHLY = Object.fromEntries(
 	(['regular', 'launch'] as const).map((pricing) => [
 		pricing,
 		{
-			premium: split(ladder(6400), per(0, 0, 0)),
+			premium: split(ladder(6900), per(0, 0, 0)),
 			group: split(APP, GROUP_TEACHER[pricing]),
 			cobe: split(per(5900, 5500, 5000), per(0, 0, 0))
 		}
@@ -149,7 +149,17 @@ export function planById(
 	const months = CYCLE_MONTHS[cycle];
 	const app = (cheaper ? COBE_ADDON[cycle] : monthly.app) * months;
 	const teacher = monthly.teacher * months;
-	return { id, offer, cycle, price: app + teacher, app, teacher, months, product, withApp: cheaper };
+	return {
+		id,
+		offer,
+		cycle,
+		price: app + teacher,
+		app,
+		teacher,
+		months,
+		product,
+		withApp: cheaper
+	};
 }
 
 export const planId = (offer: OfferId, cycle: Cycle) => `${offer}-${cycle}`;

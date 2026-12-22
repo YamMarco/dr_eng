@@ -22,8 +22,8 @@
 		{ href: resolve('/plans'), label: t.navPlans, narrow: '' }
 	]);
 
-	// Home: the header floats transparent over the hero photo, links in a frosted pill.
-	let home = $derived(page.url.pathname === resolve('/'));
+	// Home and its version B (by route id: resolve() is relative on the server): it floats transparent over the hero photo, links in a frosted pill.
+	let home = $derived(['/(site)', '/(site)/home-b'].includes(page.route.id ?? ''));
 	// Home: scrolling morphs the header continuously (no switch point, so nothing jumps):
 	// fade 0 at the top (untouched) to 1 after 96px = solid blurred bar, slimmer, no pill outline.
 	// progress = how far down the page you are, drawn as a thin line along the bar.

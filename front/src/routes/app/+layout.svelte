@@ -43,7 +43,7 @@
 		<!-- Reading the stored session: the loader waits a beat, so a fast read shows nothing. -->
 		<Loader screen />
 	{:else if !signedIn}
-		<LoginScreen homeLink />
+		<LoginScreen homeLink startWith={page.url.searchParams.has('signup') ? 'signup' : 'signin'} />
 	{:else if access.active === null || access.cobe === null || !progressSync.ready}
 		<!-- Checking the plan, or bringing the account's progress to a new device: same beat. -->
 		<Loader screen />
