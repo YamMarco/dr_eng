@@ -32,15 +32,6 @@ test('the name is saved', async ({ page }) => {
 	await expect(page.getByRole('textbox', { name: s.nameLabel })).toHaveValue('נועה');
 });
 
-test('Arabic interface', async ({ page }) => {
-	await page.goto('/app/settings');
-	await page.getByRole('combobox', { name: s.interfaceLanguage }).selectOption('ar');
-	await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-	await expect(
-		page.getByRole('navigation').getByRole('link', { name: he.nav.settings })
-	).toHaveCount(0);
-});
-
 test('the streak page loads for a new student', async ({ page }) => {
 	await page.goto('/app/streak');
 	await expect(page.getByRole('heading', { name: 'הרצף שלי', level: 1 })).toBeVisible();

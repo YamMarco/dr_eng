@@ -13,6 +13,7 @@
   - a "what if..." section for edge cases
   - one worked example with a concrete user
   - open questions last, each with a recommendation
+  - set and present quantifible completion criteria
 - only create Hebrew UI text
 - keep RAM usage < 100% when working
 - Be direct about technical limitations and disagreements.
