@@ -4,12 +4,15 @@
 	import { page } from '$app/state';
 	import { auth } from '$lib/auth.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
+	import { siteAr } from '$lib/i18n/locales/landing.ar';
 	import Logo from '$lib/components/Logo.svelte';
 	import ThemeSwitch from '$lib/components/ThemeSwitch.svelte';
 	import { themeStore } from '$lib/theme.svelte';
 
 	let { children } = $props();
-	let t = $derived(i18n.dict.site);
+	// The Arabic lab landing page gets an Arabic header and footer too.
+	let arabic = $derived(page.route.id === '/(site)/lab/home-ar');
+	let t = $derived(arabic ? { ...i18n.dict.site, ...siteAr } : i18n.dict.site);
 
 	// static/boot.js guesses signed-in from storage before paint; auth corrects it.
 	$effect(() => {
@@ -23,7 +26,7 @@
 	]);
 
 	// Home and its version B (by route id: resolve() is relative on the server): it floats transparent over the hero photo, links in a frosted pill.
-	let home = $derived(['/(site)', '/(site)/home-b'].includes(page.route.id ?? ''));
+	let home = $derived(['/(site)', '/(site)/home-b', '/(site)/lab/home-ar'].includes(page.route.id ?? ''));
 	// Home: scrolling morphs the header continuously (no switch point, so nothing jumps):
 	// fade 0 at the top (untouched) to 1 after 96px = solid blurred bar, slimmer, no pill outline.
 	// progress = how far down the page you are, drawn as a thin line along the bar.
@@ -40,6 +43,7 @@
 <svelte:window {onscroll} />
 
 <header
+	lang={arabic ? 'ar' : undefined}
 	style={home ? `--fade: ${fade}` : undefined}
 	class={home
 		? 'landing fixed inset-x-0 top-0 z-30'
@@ -114,6 +118,7 @@
 {@render children()}
 
 <footer
+	lang={arabic ? 'ar' : undefined}
 	class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted sm:px-6"
 >
 	<span class="md:hidden">

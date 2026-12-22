@@ -10,7 +10,7 @@
 		score: string;
 		time: string;
 		now: string;
-		daysAgo: string;
+		daysAgo: (n: number) => string;
 		attempts: { days: number; score: number; time: string }[];
 	};
 	let { t }: { t: Trend } = $props();
@@ -58,7 +58,7 @@
 		}
 		return d;
 	}
-	const ago = (n: number) => t.daysAgo.replace('{n}', String(n));
+	const ago = (n: number) => t.daysAgo(n);
 </script>
 
 <div

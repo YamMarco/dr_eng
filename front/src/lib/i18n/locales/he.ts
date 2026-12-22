@@ -248,7 +248,7 @@ export const he = {
 					score: 'ציון',
 					time: 'זמן',
 					now: 'עכשיו',
-					daysAgo: 'לפני {n} ימים',
+					daysAgo: (n: number) => `לפני ${n} ימים`,
 					attempts: [
 						{ days: 30, score: 62, time: '74:30' },
 						{ days: 23, score: 70, time: '71:10' },
