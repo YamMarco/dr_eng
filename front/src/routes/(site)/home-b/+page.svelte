@@ -7,8 +7,6 @@
 	import Button from '$lib/components/Button.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { staggerDelay } from '$lib/motion';
-	import { GUARANTEE, TUTOR_HOUR, planById } from '$lib/plans';
-	import Faq from '$lib/site/Faq.svelte';
 	import { reveal } from '$lib/site/reveal';
 	import ExamTrend from '$lib/site/home/ExamTrend.svelte';
 	import HeroPhone from '$lib/site/home/HeroPhone.svelte';
@@ -23,23 +21,7 @@
 	let t = $derived(i18n.dict.site.home);
 	let b = $derived(i18n.dict.site.homeB);
 	let methods = $derived(t.methods.items.filter((m) => m.kind === 'writing' || m.kind === 'words'));
-	const plans = resolve('/plans');
 	const start = `${resolve('/app')}?signup`;
-
-	const monthly = (id: string) => planById(id)!.price / 100;
-	const tutorMonth = (TUTOR_HOUR * 4) / 100;
-	const groupMonth = monthly('group-month');
-	let offers = $derived([
-		{ ...b.price.self, price: monthly('premium-month') },
-		{ ...b.price.group, price: groupMonth }
-	]);
-
-	// The three goals climb like stairs: up from the right on desktop, wider on a phone.
-	const STEPS = [
-		'max-lg:me-14 bg-canvas ring-1 ring-line ring-inset lg:min-h-72',
-		'max-lg:me-7 bg-brand-soft lg:min-h-88',
-		'bg-brand-deep text-white lg:min-h-104'
-	];
 
 	function glideToTry(event: MouseEvent) {
 		const target = document.getElementById('try');
@@ -106,23 +88,6 @@
 					<Check size={18} class="shrink-0 text-brand" aria-hidden="true" />{b.freeNote}
 				</p>
 			</div>
-		</div>
-	</section>
-
-	<section class="bg-surface py-14 sm:py-20 lg:py-28">
-		<div {@attach reveal} class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 sm:px-6">
-			{@render heading(b.goals.title, b.goals.body)}
-			<ul class="grid items-end gap-3 lg:grid-cols-3 lg:gap-0">
-				{#each b.goals.items as goal, i (goal.level)}
-					<li
-						class="flex flex-col gap-3 rounded-3xl p-6 sm:p-8 lg:rounded-b-none lg:p-10 {STEPS[i]}"
-					>
-						<h3 class="text-4xl font-black tracking-tight">{goal.level}</h3>
-						<p class="text-xl font-bold text-balance">{goal.title}</p>
-						<p class="text-pretty {i === 2 ? 'text-white/90' : ''}">{goal.body}</p>
-					</li>
-				{/each}
-			</ul>
 		</div>
 	</section>
 
@@ -220,68 +185,12 @@
 
 	<section class="py-14 sm:py-20 lg:py-28">
 		<div
-			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
-		>
-			<div class="flex flex-col gap-8">
-				{@render heading(t.price.title, t.price.body)}
-				<ul {@attach reveal} class="flex flex-col gap-5">
-					{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
-						<li class="flex flex-col gap-2">
-							<div class="flex items-baseline justify-between gap-3">
-								<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
-								<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
-									<span class="text-3xl font-black">{row.value}</span>
-									<span class="text-sm font-semibold">{t.price.perMonth}</span>
-								</span>
-							</div>
-							<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
-								<div
-									class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
-									style="width: {(row.value / tutorMonth) * 100}%"
-								></div>
-							</div>
-						</li>
-					{/each}
-				</ul>
-			</div>
-			<div class="flex flex-col gap-5 rounded-3xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8">
-				<ul class="flex flex-col divide-y divide-line">
-					{#each offers as offer (offer.name)}
-						<li class="flex items-start justify-between gap-4 py-5 first:pt-0">
-							<div class="flex flex-col gap-1">
-								<h3 class="text-2xl font-black">{offer.name}</h3>
-								<p class="text-pretty text-muted">{offer.body}</p>
-							</div>
-							<p class="shrink-0 tabular-nums">
-								<span class="text-3xl font-black">{offer.price}</span>
-								<span class="text-sm font-semibold">{t.price.perMonth}</span>
-							</p>
-						</li>
-					{/each}
-				</ul>
-				<p class="text-pretty text-muted">{b.price.longer}</p>
-				<Button variant="secondary" href={plans}>{t.price.cta}</Button>
-				{#if GUARANTEE}
-					<p class="flex items-start gap-1.5 text-sm text-pretty">
-						<Check size={18} class="shrink-0 text-brand" aria-hidden="true" />{b.price.guarantee}
-					</p>
-				{/if}
-			</div>
-		</div>
-	</section>
-
-	<section class="bg-surface py-14 sm:py-20 lg:py-28">
-		<div
 			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2"
 		>
 			{@render heading(t.parents.title, t.parents.body)}
 			<div {@attach reveal}><ParentsFeed items={t.parents.feed} soon={t.parents.soon} /></div>
 		</div>
 	</section>
-
-	<div class="px-4 pt-14 sm:px-6 sm:pt-20 lg:pt-28">
-		<Faq title={b.faqTitle} items={b.faq} />
-	</div>
 
 	<section
 		class="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 py-14 text-center sm:px-6 sm:py-20 lg:py-28"

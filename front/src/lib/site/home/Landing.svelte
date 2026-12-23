@@ -5,6 +5,7 @@
 	import type { Dictionary } from '$lib/i18n/locales/he';
 	import { staggerDelay } from '$lib/motion';
 	import { GUARANTEE, TUTOR_HOUR, planById } from '$lib/plans';
+	import Faq from '$lib/site/Faq.svelte';
 	import { reveal } from '$lib/site/reveal';
 	import AnywhereMap from '$lib/site/home/AnywhereMap.svelte';
 	import CobeChat from '$lib/site/home/CobeChat.svelte';
@@ -24,6 +25,13 @@
 	const plans = resolve('/plans');
 	const about = resolve('/about');
 
+	// The three goals climb like stairs: up from the right on desktop, wider on a phone.
+	const STEPS = [
+		'max-lg:me-14 bg-canvas ring-1 ring-line ring-inset lg:min-h-72',
+		'max-lg:me-7 bg-brand-soft lg:min-h-88',
+		'bg-brand-deep text-white lg:min-h-104'
+	];
+
 	// "How it works": a gentle glide to the section, not a jump (instant for reduced motion).
 	function glideToPace(event: MouseEvent) {
 		const target = document.getElementById('pace');
@@ -35,7 +43,12 @@
 
 	// Price anchor: a month of weekly private lessons against the group plan's month.
 	const tutorMonth = (TUTOR_HOUR * 4) / 100;
-	const groupMonth = planById('group-month')!.price / 100;
+	const monthly = (id: string) => planById(id)!.price / 100;
+	const groupMonth = monthly('group-month');
+	let offers = $derived([
+		{ ...t.price.self, price: monthly('premium-month') },
+		{ ...t.price.group, price: groupMonth }
+	]);
 </script>
 
 <svelte:head>
@@ -110,6 +123,26 @@
 	</section>
 {/snippet}
 
+<!-- The student's own goal, right after the hero. -->
+{#snippet goals(bg: string)}
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
+		<div {@attach reveal} class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 sm:px-6">
+			{@render heading(t.goals.title, t.goals.body)}
+			<ul class="grid items-end gap-3 lg:grid-cols-3 lg:gap-0">
+				{#each t.goals.items as goal, i (goal.level)}
+					<li
+						class="flex flex-col gap-3 rounded-3xl p-6 sm:p-8 lg:rounded-b-none lg:p-10 {STEPS[i]}"
+					>
+						<h3 class="text-4xl font-black tracking-tight">{goal.level}</h3>
+						<p class="text-xl font-bold text-balance">{goal.title}</p>
+						<p class="text-pretty {i === 2 ? 'text-white/90' : ''}">{goal.body}</p>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+{/snippet}
+
 <!-- Anywhere, at your pace. -->
 {#snippet fits(bg: string)}
 	<section class="{bg} py-14 sm:py-20 lg:py-28">
@@ -168,7 +201,7 @@
 	</section>
 {/snippet}
 
-<!-- First section below the hero: "how it works" lands here. -->
+<!-- "How it works" lands here. -->
 {#snippet exam(bg: string)}
 	<section id="pace" class="{bg} scroll-mt-20 py-14 sm:py-20 lg:py-28">
 		<div
@@ -285,43 +318,57 @@
 	</section>
 {/snippet}
 
-<!-- New: a private tutor's month against the group plan's month. -->
+<!-- A private tutor's month against ours, next to the two ways to join. -->
 {#snippet price(bg: string)}
-	<section class="{bg} py-12 sm:py-16 lg:py-20">
+	<section class="{bg} py-14 sm:py-20 lg:py-28">
 		<div
-			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
+			class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16"
 		>
-			<div {@attach reveal} class="flex flex-col items-start gap-4">
-				<h2 class="text-3xl leading-tight font-black tracking-tight text-balance sm:text-4xl">
-					{t.price.title}
-				</h2>
-				<p class="max-w-[32em] text-lg text-pretty text-muted">{t.price.body}</p>
-				<a
-					href={plans}
-					class="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-dark underline decoration-2 underline-offset-4 hover:decoration-brand"
-				>
-					{t.price.cta}<ArrowLeft size={18} aria-hidden="true" />
-				</a>
+			<div class="flex flex-col gap-8">
+				{@render heading(t.price.title, t.price.body)}
+				<ul {@attach reveal} class="flex flex-col gap-5">
+					{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
+						<li class="flex flex-col gap-2">
+							<div class="flex items-baseline justify-between gap-3">
+								<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
+								<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
+									<span class="text-3xl font-black">{row.value}</span>
+									<span class="text-sm font-semibold">{t.price.perMonth}</span>
+								</span>
+							</div>
+							<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
+								<div
+									class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
+									style="width: {(row.value / tutorMonth) * 100}%"
+								></div>
+							</div>
+						</li>
+					{/each}
+				</ul>
 			</div>
-			<ul {@attach reveal} class="price-bars flex flex-col gap-5">
-				{#each [{ label: t.price.tutor, value: tutorMonth, us: false }, { label: t.price.us, value: groupMonth, us: true }] as row (row.label)}
-					<li class="flex flex-col gap-2">
-						<div class="flex items-baseline justify-between gap-3">
-							<span class={row.us ? 'font-bold' : 'text-muted'}>{row.label}</span>
-							<span class="shrink-0 tabular-nums {row.us ? 'text-brand-dark' : 'text-muted'}">
-								<span class="text-3xl font-black">{row.value}</span>
+			<div class="flex flex-col gap-5 rounded-3xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8">
+				<ul class="flex flex-col divide-y divide-line">
+					{#each offers as offer (offer.name)}
+						<li class="flex items-start justify-between gap-4 py-5 first:pt-0">
+							<div class="flex flex-col gap-1">
+								<h3 class="text-2xl font-black">{offer.name}</h3>
+								<p class="text-pretty text-muted">{offer.body}</p>
+							</div>
+							<p class="shrink-0 tabular-nums">
+								<span class="text-3xl font-black">{offer.price}</span>
 								<span class="text-sm font-semibold">{t.price.perMonth}</span>
-							</span>
-						</div>
-						<div class="h-3 overflow-hidden rounded-full bg-line/60" aria-hidden="true">
-							<div
-								class="price-bar h-full rounded-full {row.us ? 'bg-brand' : 'bg-miss/40'}"
-								style="width: {(row.value / tutorMonth) * 100}%"
-							></div>
-						</div>
-					</li>
-				{/each}
-			</ul>
+							</p>
+						</li>
+					{/each}
+				</ul>
+				<p class="text-pretty text-muted">{t.price.longer}</p>
+				<Button variant="secondary" href={plans}>{t.price.cta}</Button>
+				{#if GUARANTEE}
+					<p class="flex items-start gap-1.5 text-sm text-pretty">
+						<Check size={18} class="shrink-0 text-brand" aria-hidden="true" />{t.price.guarantee}
+					</p>
+				{/if}
+			</div>
 		</div>
 	</section>
 {/snippet}
@@ -365,14 +412,18 @@
 
 <main class="landing flex flex-1 flex-col overflow-x-clip bg-canvas text-ink">
 	{@render hero()}
-	{@render exam('bg-surface')}
-	{@render methods('')}
-	{@render scan('bg-surface')}
-	{@render founder('')}
-	{@render price('bg-surface')}
-	{@render progress('')}
-	{@render fits('bg-surface')}
+	{@render goals('bg-surface')}
+	{@render exam('')}
+	{@render methods('bg-surface')}
+	{@render scan('')}
+	{@render founder('bg-surface')}
+	{@render price('')}
+	{@render progress('bg-surface')}
+	{@render fits('')}
 	{@render cobe('pt-14 sm:pt-20 lg:pt-28')}
 	{@render parents('bg-surface')}
+	<div class="px-4 pt-14 sm:px-6 sm:pt-20 lg:pt-28">
+		<Faq title={t.faqTitle} items={t.faq} />
+	</div>
 	{@render final()}
 </main>
