@@ -2,18 +2,10 @@
 // feedbackEmail.ts. Values come from the catalogue and the DB, never from a user.
 import { he } from '$lib/i18n/locales/he';
 import { formatPrice, planById } from '$lib/plans';
+import { formatDay } from '$lib/israelTime';
 
 const font = "font-family:'Heebo',Arial,Helvetica,sans-serif;";
 const SETTINGS_URL = 'https://www.engup.co.il/app/settings';
-
-/** d/m/yyyy in Israel. */
-const israelDay = (at: Date) =>
-	new Intl.DateTimeFormat('en-GB', {
-		timeZone: 'Asia/Jerusalem',
-		day: 'numeric',
-		month: 'numeric',
-		year: 'numeric'
-	}).format(at);
 
 export function planName(planId: string): string {
 	const plan = planById(planId);
@@ -23,7 +15,7 @@ export function planName(planId: string): string {
 export type Renewal = { planId: string; price: number; at: Date };
 
 export const renewalSubject = (r: Renewal) =>
-	`תזכורת: המנוי ${planName(r.planId)} מתחדש ב-${israelDay(r.at)}`;
+	`תזכורת: המנוי ${planName(r.planId)} מתחדש ב-${formatDay(r.at)}`;
 
 export function renewalHtml(r: Renewal): string {
 	const p = `${font}font-size:16px;line-height:26px;color:#1F2937;margin:0 0 14px;`;
@@ -37,7 +29,7 @@ export function renewalHtml(r: Renewal): string {
 <tr><td style="${font}font-size:22px;font-weight:900;color:#1F2937;padding-bottom:14px;" dir="ltr" align="left">Eng<span style="color:#3F6B57;">Up</span></td></tr>
 <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:20px;border:1px solid #ECE8E1;padding:24px;">
 <p style="${p}font-weight:700;">המנוי שלכם מתחדש בעוד שבוע</p>
-<p style="${p}">ב-${israelDay(r.at)} המסלול ${planName(r.planId)} מתחדש לחודש נוסף, בחיוב של ${formatPrice(r.price)} ₪.</p>
+<p style="${p}">ב-${formatDay(r.at)} המסלול ${planName(r.planId)} מתחדש לחודש נוסף, בחיוב של ${formatPrice(r.price)} ₪.</p>
 <p style="${p}">רוצים להמשיך? לא צריך לעשות כלום. רוצים לבטל? מבטלים בהגדרות, והגישה נשארת עד סוף התקופה.</p>
 <p style="margin:20px 0 0;"><a href="${SETTINGS_URL}" style="${font}display:inline-block;background-color:#23867B;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 22px;">להגדרות המנוי</a></p>
 </td></tr>

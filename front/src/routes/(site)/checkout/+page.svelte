@@ -9,6 +9,7 @@
 	import Confetti from '$lib/components/Confetti.svelte';
 	import LoginScreen from '$lib/components/LoginScreen.svelte';
 	import { cobeVisible } from '$lib/flags';
+	import { formatDay } from '$lib/israelTime';
 	import { auth } from '$lib/auth.svelte';
 	import {
 		access,
@@ -117,7 +118,6 @@
 		)
 	);
 	const money = (agorot: number) => `${formatPrice(agorot)} ${i18n.dict.plans.currency}`;
-	const date = (iso: string) => new Date(iso).toLocaleDateString('he-IL');
 	const row = 'flex justify-between gap-4';
 </script>
 
@@ -142,7 +142,7 @@
 		<div class="flex flex-col gap-3" in:fly={{ y: 16, duration: 300, easing: cubicOut }}>
 			<h1 class="text-3xl font-extrabold tracking-tight">{t.doneTitle}</h1>
 			<p class="text-lg text-muted">{t.doneBody}</p>
-			<p class="text-sm text-muted">{t.until} {date(doneUntil)}</p>
+			<p class="text-sm text-muted">{t.until} {formatDay(doneUntil)}</p>
 			<Button href={resolve('/app')} class="mt-4">{t.toApp}</Button>
 		</div>
 	</main>

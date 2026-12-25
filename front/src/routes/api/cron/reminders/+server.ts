@@ -6,6 +6,7 @@ import { error, json } from '@sveltejs/kit';
 import { and, between, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import { env } from '$env/dynamic/private';
 import { cronAuthorized } from '$lib/server/cron';
+import { israelDayKey, ZONE } from '$lib/israelTime';
 import { db } from '$lib/server/db';
 import { progress, pushSubscriptions } from '$lib/server/db/schema';
 import { pushEnabled, sendPush } from '$lib/server/push';
@@ -20,12 +21,10 @@ const MESSAGES = [
 /** A late or missed run still sends, up to this many hours after the chosen one. */
 const LATE_HOURS = 2;
 
-/** Today in Israel, as `activity-days` stores it (YYYY-MM-DD). */
-const israelDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
 const israelHour = () =>
 	Number(
 		new Date().toLocaleString('en-US', {
-			timeZone: 'Asia/Jerusalem',
+			timeZone: ZONE,
 			hour: 'numeric',
 			hourCycle: 'h23'
 		})
@@ -35,7 +34,8 @@ export const GET: RequestHandler = async ({ request }) => {
 	if (!env.CRON_SECRET || !pushEnabled || !db) error(503, 'reminders are not configured');
 	if (!cronAuthorized(request.headers.get('authorization'))) error(401, 'unauthorized');
 
-	const today = israelDay();
+	// Today in Israel, as `activity-days` stores it (YYYY-MM-DD).
+	const today = israelDayKey(Date.now());
 	const hour = israelHour();
 	const subs = await db
 		.select()

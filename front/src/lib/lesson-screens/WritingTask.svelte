@@ -64,7 +64,6 @@
 	// The text of the single box (quiz essay or lesson paragraph). Revisiting
 	// via the quiz navigator restores whatever was typed before.
 	let essayText = $state(mode === 'quiz' ? ((answerSlot!.get() as string | undefined) ?? '') : '');
-	let essayWords = $derived(essayText.trim() ? essayText.trim().split(/\s+/).length : 0);
 
 	let inputLines = $state<string[]>(untrack(() => Array.from({ length: minSentences }, () => '')));
 	let checked = $state(false);
@@ -77,11 +76,12 @@
 	// is the first quoted part of the prompt; the rest (a draft to extend, hints)
 	// is material the student may reuse.
 	const question = untrack(() => screen.prompt.match(/"([^"]+)"/)?.[1] ?? screen.prompt);
-	let paragraphWords = $derived(paragraph ? countValidWords(essayText, { prompt: question }) : 0);
-	let lineWords = $derived(
-		inputLines.reduce((n, line) => n + (line.trim() ? line.trim().split(/\s+/).length : 0), 0)
+	// The number shown is the number checked. The exam essay is checked against the whole prompt.
+	let essayWords = $derived(
+		countValidWords(essayText, { prompt: paragraph ? question : screen.prompt })
 	);
-	let lengthOk = $derived(!paragraph || paragraphWords >= (screen.minWords ?? 0));
+	let lineWords = $derived(inputLines.reduce((n, line) => n + countValidWords(line), 0));
+	let lengthOk = $derived(!paragraph || essayWords >= (screen.minWords ?? 0));
 
 	// module > section > lesson rules (from the runner), then this screen's own fields on top.
 	const ruleChain = getRuleChain();
@@ -230,7 +230,7 @@
 
 	$effect(() => {
 		if (checked) return;
-		disabled = grading || (mode !== 'quiz' && (paragraph ? essayWords === 0 : !allFilled));
+		disabled = grading || (mode !== 'quiz' && (paragraph ? !essayText.trim() : !allFilled));
 	});
 
 	export function primaryAction() {
@@ -240,7 +240,7 @@
 			return;
 		}
 		if (!checked) {
-			if (paragraph ? essayWords === 0 : !allFilled) return;
+			if (paragraph ? !essayText.trim() : !allFilled) return;
 			if (llmMode) {
 				void submitToLlm();
 				return;
@@ -406,7 +406,7 @@
 			{#if paragraph}
 				<li class="flex items-center gap-2 {lengthOk ? 'text-brand-dark' : 'text-miss'}">
 					<span>{lengthOk ? '✓' : '✗'}</span>
-					{i18n.dict.writingTask.checkLength(screen.minWords ?? 0, paragraphWords)}
+					{i18n.dict.writingTask.checkLength(screen.minWords ?? 0, essayWords)}
 				</li>
 			{/if}
 			{#if hasAccepted}

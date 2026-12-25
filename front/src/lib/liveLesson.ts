@@ -2,6 +2,8 @@
 // lesson screen and the staff schedule use (join window, Israel time, calendar file).
 // Shared by client and server.
 
+import { israelDayKey as dayKey, ZONE } from './israelTime.ts';
+
 /** One lesson: start (ISO) and length. `ended`: a host closed it for everyone. */
 export type LessonSlot = { start: string; minutes: number; ended?: boolean };
 
@@ -64,10 +66,7 @@ export function nextSlot(slots: LessonSlot[], now: number): LessonSlot | null {
 	);
 }
 
-const ZONE = 'Asia/Jerusalem';
-/** The Israel calendar day of a moment: 2026-11-12. */
-export const dayKey = (time: number) =>
-	new Date(time).toLocaleDateString('en-CA', { timeZone: ZONE });
+export { dayKey };
 
 /** The lessons on an Israel calendar day, earliest first. */
 export function lessonsOn<T extends LessonSlot>(lessons: T[], day: string): T[] {

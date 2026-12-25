@@ -2,6 +2,7 @@
 	import { FilePlus, LoaderCircle } from '@lucide/svelte';
 	import Button from '$lib/components/Button.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
+	import { countValidWords } from '$lib/checks/length';
 	import { lockScroll } from '$lib/scrollLock';
 	import { trapFocus } from '$lib/focusTrap';
 
@@ -26,7 +27,7 @@
 
 	$effect(() => lockScroll());
 
-	let words = $derived(text.trim() ? text.trim().split(/\s+/).length : 0);
+	let words = $derived(countValidWords(text));
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && onCancel()} />

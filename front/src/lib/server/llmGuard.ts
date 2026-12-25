@@ -10,6 +10,7 @@ import { dev } from '$app/environment';
 import { error } from '@sveltejs/kit';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { cobeVisible } from '$lib/flags';
+import { israelDayKey } from '$lib/israelTime';
 import { access, billingEnabled } from './billing';
 import { accountsEnabled } from './supabase';
 import { db } from './db';
@@ -25,7 +26,7 @@ import {
 // The app-wide cap cuts AI off for every student: tell the team (Sentry), once a day per instance.
 let capReportedOn = '';
 function reportCapOnce() {
-	const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+	const today = israelDayKey(Date.now());
 	if (capReportedOn === today) return;
 	capReportedOn = today;
 	Sentry.captureMessage(`LLM app-wide daily cap reached (${GLOBAL_DAILY_CAP})`, 'warning');

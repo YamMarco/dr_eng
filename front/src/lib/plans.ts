@@ -8,6 +8,8 @@
 // Two price lists: `regular` and `launch`. The site charges PRICING; the other is only
 // previewed in the /plans debug panel.
 
+import { israelDayKey } from './israelTime.ts';
+
 export type OfferId = 'premium' | 'group' | 'cobe';
 export type Cycle = 'month' | 'pack3' | 'pack6';
 export const CYCLES: Cycle[] = ['month', 'pack3', 'pack6'];
@@ -104,10 +106,7 @@ export type Product = 'app' | 'cobe';
 
 /** Year, month (0-11) and day in Israel. */
 export function israelDate(at: Date) {
-	const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' })
-		.format(at)
-		.split('-')
-		.map(Number);
+	const [y, m, d] = israelDayKey(at.getTime()).split('-').map(Number);
 	return { y, m: m - 1, d };
 }
 

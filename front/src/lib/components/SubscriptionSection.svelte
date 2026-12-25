@@ -7,6 +7,7 @@
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { formatPrice, planById, type Product } from '$lib/plans';
 	import { staggerDelay } from '$lib/motion';
+	import { formatDay as day } from '$lib/israelTime';
 
 	// Settings > manage subscriptions: one row per product with a running paid plan. Each
 	// cancels on its own; "cancel all" shows when 2+ renew. Cancelling stops the renewal;
@@ -29,14 +30,6 @@
 	let cancelling = $state<Target | null>(null);
 	let failed = $state<Target | null>(null);
 	let renewing = $derived(subs.filter((sub) => sub.renews).length);
-
-	const day = (iso: string) =>
-		new Intl.DateTimeFormat('en-GB', {
-			timeZone: 'Asia/Jerusalem',
-			day: 'numeric',
-			month: 'numeric',
-			year: 'numeric'
-		}).format(new Date(iso));
 
 	function name(planId: string) {
 		const plan = planById(planId);

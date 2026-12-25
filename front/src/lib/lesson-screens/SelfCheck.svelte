@@ -6,6 +6,7 @@
 	import WritingCheck from '$lib/checks/WritingCheck.svelte';
 	import PassageText, { hasParagraphMarkers } from './PassageText.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
+	import { countValidWords } from '$lib/checks/length';
 	import { getScreenMode } from './mode.svelte';
 	import { getQuizAnswerSlot } from '$lib/quiz/answers.svelte';
 
@@ -36,7 +37,7 @@
 	// eslint-disable-next-line no-useless-assignment
 	label = i18n.dict.selfCheck.revealButton;
 
-	let words = $derived(answer.trim() ? answer.trim().split(/\s+/).length : 0);
+	let words = $derived(countValidWords(answer));
 	let hasCounter = $derived(screen.minWords !== undefined || screen.maxWords !== undefined);
 	// Traffic light on the word count: green inside the range, amber just
 	// outside it, red when far off — the counter is itself part of the lesson.
