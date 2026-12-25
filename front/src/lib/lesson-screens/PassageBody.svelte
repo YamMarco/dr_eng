@@ -67,7 +67,9 @@
 </script>
 
 {#if passage.title}
-	<h2 class="mb-3 text-center text-lg font-bold xl:text-xl" dir="ltr"><Md text={stripLineAttrs(passage.title)} /></h2>
+	<h2 class="mb-3 text-center text-lg font-bold xl:text-xl" dir="ltr">
+		<Md text={stripLineAttrs(passage.title)} />
+	</h2>
 {/if}
 
 <PassageLines

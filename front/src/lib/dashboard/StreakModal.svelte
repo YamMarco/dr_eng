@@ -82,7 +82,7 @@
 
 			<div class="flex flex-col items-center">
 				<span
-					class="inline-block h-[1em] overflow-hidden text-6xl leading-none font-black text-orange-500"
+					class="inline-block h-[1em] overflow-hidden text-6xl leading-none font-black text-streak"
 					dir="ltr"
 					aria-hidden="true"
 				>
@@ -109,7 +109,7 @@
 					<li class="flex flex-1 flex-col items-center gap-1 text-xs text-muted">
 						<span
 							class="flex h-8 w-8 items-center justify-center rounded-full text-white {done
-								? 'bg-orange-400'
+								? 'bg-streak'
 								: 'bg-line/60'}"
 							class:today-pop={isToday}
 							aria-hidden="true"

@@ -9,8 +9,7 @@ const translations = new Map<string, string>();
 for (const [word, forms, he] of lessonWords)
 	for (const form of [word, ...forms]) translations.set(form.toLowerCase(), he);
 
-const escape = (text: string) =>
-	text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Marks every listed English word in rendered text (never inside a tag) as tappable. */
 export function withWordTips(html: string): string {

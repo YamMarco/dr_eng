@@ -42,7 +42,7 @@ export const poolC: Record<string, WordPool> = {
 			['companies', 'חברות', 'IV'],
 			['hope', 'מקוות', 'IV'],
 			['cheaper', 'זולים יותר', 'IV'],
-			['so that', 'כדי ש־', 'IV'],
+			['so that', 'כדי ש־', 'IV']
 		],
 		support: [
 			['around the world', 'ברחבי העולם', 'I'],
@@ -60,11 +60,11 @@ export const poolC: Record<string, WordPool> = {
 			['buy', 'לקנות', 'III'],
 			['workers', 'עובדים', 'IV'],
 			['buildings', 'בניינים', 'IV'],
-			['daughter\'s', 'של בתו', 'IV'],
+			["daughter's", 'של בתו', 'IV'],
 			['face', 'פנים', 'IV'],
 			['smaller', 'קטנים יותר', 'IV'],
-			['better', 'טובים יותר', 'IV'],
-		],
+			['better', 'טובים יותר', 'IV']
+		]
 	},
 	'c-exam-3': {
 		regular: [
@@ -123,7 +123,7 @@ export const poolC: Record<string, WordPool> = {
 			['near each other', 'זה בקרבת זה', 'I'],
 			['next to each other', 'זה לצד זה', 'II'],
 			['get used to each other', 'מתרגלים זה לזה', 'III'],
-			['the most famous', 'המפורסמות ביותר', 'I'],
+			['the most famous', 'המפורסמות ביותר', 'I']
 		],
 		support: [
 			['most', 'רוב', 'I'],
@@ -146,8 +146,8 @@ export const poolC: Record<string, WordPool> = {
 			['same', 'אותו דבר', 'IV'],
 			['look different', 'נראים שונים', 'IV'],
 			['help', 'לעזור', 'IV'],
-			['Another famous example', 'דוגמה מפורסמת נוספת', 'II'],
-		],
+			['Another famous example', 'דוגמה מפורסמת נוספת', 'II']
+		]
 	},
 	'c-exam-4': {
 		regular: [
@@ -221,7 +221,7 @@ export const poolC: Record<string, WordPool> = {
 			['dangers', 'סכנות', 'IV'],
 			['healthier', 'בריאים יותר', 'IV'],
 			['our bodies', 'הגוף שלנו', 'II'],
-			['wear a seat belt', 'לחגור חגורת בטיחות', 'IV'],
+			['wear a seat belt', 'לחגור חגורת בטיחות', 'IV']
 		],
 		support: [
 			['sitting down', 'ישיבה', 'I'],
@@ -244,7 +244,7 @@ export const poolC: Record<string, WordPool> = {
 			['everyone', 'כולם', 'IV'],
 			['giving', 'מתן', 'IV'],
 			['short', 'קצרות', 'IV'],
-			['understand', 'להבין', 'IV'],
-		],
-	},
+			['understand', 'להבין', 'IV']
+		]
+	}
 };

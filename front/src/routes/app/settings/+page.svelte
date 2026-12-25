@@ -123,7 +123,11 @@
 					<span class="block font-semibold">{i18n.dict.settings.soundEffects}</span>
 					<span class="block text-sm text-muted">{i18n.dict.settings.soundEffectsDesc}</span>
 				</span>
-				<Toggle bind:checked={sounds.on} onchange={(v) => sounds.setOn(v)} label={i18n.dict.settings.soundEffects} />
+				<Toggle
+					bind:checked={sounds.on}
+					onchange={(v) => sounds.setOn(v)}
+					label={i18n.dict.settings.soundEffects}
+				/>
 			</li>
 			<li class="flex items-center justify-between gap-4 px-5 py-4">
 				<span>

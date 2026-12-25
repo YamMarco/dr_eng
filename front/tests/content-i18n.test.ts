@@ -12,7 +12,8 @@ const table = (lang: string): Record<string, string> =>
 		readFileSync(new URL(`../src/lib/content/translations/${lang}.json`, import.meta.url), 'utf8')
 	);
 
-const tokens = (s: string) => (s.match(/\{[a-z]:[^}]*\}|\{\/c\}|\*\*|\+\+|~~|`|^---$|^#{1,3} /gm) ?? []).sort();
+const tokens = (s: string) =>
+	(s.match(/\{[a-z]:[^}]*\}|\{\/c\}|\*\*|\+\+|~~|`|^---$|^#{1,3} /gm) ?? []).sort();
 const lines = (s: string) => s.split('\n').length;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 

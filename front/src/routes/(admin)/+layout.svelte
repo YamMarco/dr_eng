@@ -11,9 +11,7 @@
 
 	let { children } = $props();
 
-	let allowed = $derived(
-		auth.isAdmin || (page.route.id === '/(admin)/lessons' && auth.isHost)
-	);
+	let allowed = $derived(auth.isAdmin || (page.route.id === '/(admin)/lessons' && auth.isHost));
 
 	$effect(() => {
 		if (auth.ready && !allowed) goto(resolve('/app'), { replaceState: true });

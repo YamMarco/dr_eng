@@ -59,6 +59,8 @@
 		const live = drag && drag.lineKey === String(line.key) ? drag : null;
 		if (spans.length === 0 && words.length === 0 && !live)
 			return [{ text: line.text, color: null, word: null, live: false }];
+		// Local to this call, never read reactively.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const cuts = new Set([0, line.text.length]);
 		for (const h of spans) {
 			cuts.add(Math.min(h.start, line.text.length));

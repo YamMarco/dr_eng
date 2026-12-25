@@ -1,7 +1,11 @@
 // Lesson words with a Hebrew translation (the teacher's list: all 365 words).
 // [word, other forms that get the same translation, Hebrew]. Drafted from the lesson
 // sentences; waiting for the owner's / teacher's check.
-export const lessonWords: readonly (readonly [word: string, forms: readonly string[], he: string])[] = [
+export const lessonWords: readonly (readonly [
+	word: string,
+	forms: readonly string[],
+	he: string
+])[] = [
 	['abandon', ['abandoned'], 'לנטוש'],
 	['abroad', [], 'בחו״ל'],
 	['academic', [], 'אקדמי'],
@@ -366,5 +370,5 @@ export const lessonWords: readonly (readonly [word: string, forms: readonly stri
 	['whether', [], 'אם, האם'],
 	['whirl', ['whirling'], 'להסתובב'],
 	['wildlife', [], 'חיות בר'],
-	['worthwhile', [], 'כדאי, שווה'],
+	['worthwhile', [], 'כדאי, שווה']
 ];

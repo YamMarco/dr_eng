@@ -67,9 +67,8 @@
 	/>
 	<div
 		class="absolute top-0 left-0 origin-top-left"
-		style="width: {PHOTO_W}px; height: 896px; transform: scale({width / PHOTO_W}); visibility: {width
-			? 'visible'
-			: 'hidden'}"
+		style="width: {PHOTO_W}px; height: 896px; transform: scale({width /
+			PHOTO_W}); visibility: {width ? 'visible' : 'hidden'}"
 		aria-hidden="true"
 	>
 		<div class="screen" style="transform: {screen}">
@@ -80,7 +79,7 @@
 						<div class="cam" class:speaking={i === 0}>
 							<span class="feed" style="background-position: {(i / 3) * 100}% 0"></span>
 							<span class="name">
-								{#if i === 1}<Hand size={10} class="text-[#fcd34d]" />{/if}{name}
+								{#if i === 1}<Hand size={10} class="text-accent" />{/if}{name}
 							</span>
 						</div>
 					{/each}

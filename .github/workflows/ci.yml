@@ -1,4 +1,4 @@
-# Unit tests, type check and browser tests on every PR (docs/platform.md "Tests and CI").
+# Unit tests, type check, lint and browser tests on every PR (docs/platform.md "Tests and CI").
 name: ci
 on:
   pull_request:
@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
+      - run: npm run lint
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - uses: actions/upload-artifact@v7

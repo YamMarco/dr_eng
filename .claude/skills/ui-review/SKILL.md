@@ -94,7 +94,7 @@ A screen with no motion or feedback fails. Check each:
 - Svelte 5: `onclick`, `bind:value`; the app is client-rendered (no hydration concerns).
   Run the Svelte MCP autofixer on changed components.
 - RTL: logical properties only (`ms-`/`me-`/`ps-`/`pe-`/`start`/`end`), never left/right.
-- Tokens, never raw hex. Columns via `app-col` / `app-wide`, never a raw `max-w-lg`;
+- Tokens, never raw hex or stock Tailwind colors (lint fails on them). Columns via `app-col` / `app-wide`, never a raw `max-w-lg`;
   phone is the base, desktop adds `lg:` rules.
 - Text containers handle long content (`truncate`, `line-clamp-*`, `break-words`); flex
   children that truncate need `min-w-0`. Handle empty data, no broken UI.

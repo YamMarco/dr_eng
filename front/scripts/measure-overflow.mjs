@@ -35,7 +35,9 @@ const mk = async () => {
 };
 let p = await mk();
 await p.goto(URL, { waitUntil: 'networkidle' });
-let ids = await p.$$eval('[data-lesson-node-id]', (els) => [...new Set(els.map((e) => e.getAttribute('data-lesson-node-id')))]);
+let ids = await p.$$eval('[data-lesson-node-id]', (els) => [
+	...new Set(els.map((e) => e.getAttribute('data-lesson-node-id')))
+]);
 if (only) ids = only.split(',');
 const rows = [];
 for (const id of ids) {
@@ -44,7 +46,11 @@ for (const id of ids) {
 		await p.goto(URL, { waitUntil: 'networkidle' });
 		const n = p.locator(`[data-lesson-node-id="${id}"]`).first();
 		await n.scrollIntoViewIfNeeded();
-		await n.locator('button').first().click({ force: true }).catch(() => {});
+		await n
+			.locator('button')
+			.first()
+			.click({ force: true })
+			.catch(() => {});
 		await p.waitForTimeout(400);
 		const st = p.locator(`text=${START}`).first();
 		if (!(await st.count())) break;
@@ -55,7 +61,13 @@ for (const id of ids) {
 			const info = await p.evaluate(() => {
 				const m = document.querySelector('div.fixed main');
 				if (!m) return null;
-				const foot = document.querySelector('div.fixed .sticky.bottom-0 button'); return { btn: foot ? foot.innerText.trim() : '', over: m.scrollHeight - m.clientHeight, text: m.innerText.replace(/\s+/g, ' ').slice(0, 110), len: m.innerText.length };
+				const foot = document.querySelector('div.fixed .sticky.bottom-0 button');
+				return {
+					btn: foot ? foot.innerText.trim() : '',
+					over: m.scrollHeight - m.clientHeight,
+					text: m.innerText.replace(/\s+/g, ' ').slice(0, 110),
+					len: m.innerText.length
+				};
 			});
 			if (!info) break;
 			const key = info.text;

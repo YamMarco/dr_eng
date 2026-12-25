@@ -10,7 +10,8 @@ function paragraphs(examId: string) {
 	const quiz = cQuizzes.find((q) => q.id === examId)!;
 	for (const part of quiz.parts)
 		for (const screen of part.screens)
-			if (screen.type === 'passage') return screen.paragraphs.map((p) => p.text.replace(/\n/g, ' '));
+			if (screen.type === 'passage')
+				return screen.paragraphs.map((p) => p.text.replace(/\n/g, ' '));
 	throw new Error('no passage in ' + examId);
 }
 

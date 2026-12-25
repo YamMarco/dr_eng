@@ -34,7 +34,9 @@
 		</div>
 
 		<div class="msg m1 flex items-center gap-1.5 self-end">
-			<span class="flex items-center gap-2 rounded-2xl rounded-tr-sm bg-brand px-3 py-1.5 text-white">
+			<span
+				class="flex items-center gap-2 rounded-2xl rounded-tr-sm bg-brand px-3 py-1.5 text-white"
+			>
 				<span class="flex h-4 items-center gap-[2px]">
 					{#each bars as b, i (i)}
 						<span class="wave w-[2px] rounded-full bg-white" style="height: {b * 10}%; --i: {i}"

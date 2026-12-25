@@ -38,7 +38,7 @@
 			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition active:scale-90 {myPhrases.has(
 				phrase
 			)
-				? 'text-amber-500'
+				? 'text-star'
 				: 'text-ink/30 hover:text-ink/60'}"
 		>
 			<Star size={18} fill={myPhrases.has(phrase) ? 'currentColor' : 'none'} aria-hidden="true" />
@@ -58,7 +58,7 @@
 	<div class="flex max-h-[60dvh] flex-col gap-4 overflow-y-auto pb-2">
 		{#if myPhrases.list.length}
 			<section>
-				<h3 class="mb-1 text-xs font-bold text-amber-600">{t.mine}</h3>
+				<h3 class="mb-1 text-xs font-bold text-star-ink">{t.mine}</h3>
 				<ul class="divide-y divide-line/60">
 					{#each myPhrases.list as phrase (phrase)}{@render row(phrase)}{/each}
 				</ul>

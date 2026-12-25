@@ -79,7 +79,7 @@
 						type="button"
 						in:fly={{ y: 12, duration: 250, delay: staggerDelay(i), easing: cubicOut }}
 						onclick={() => start('banter', [topic.id])}
-						class="{tile} bg-neutral-800 ring-black/10 hover:ring-brand active:scale-[0.98]"
+						class="{tile} bg-overlay ring-black/10 hover:ring-brand active:scale-[0.98]"
 					>
 						<img
 							src={topicPhoto(topic.id)}

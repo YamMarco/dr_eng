@@ -47,9 +47,9 @@ Old app URLs (`/unit/...`, `/settings`, `/streak`) 308 to `/app/...` (`hooks.ser
 ## Tests and CI
 
 - **Unit** (`front/tests/*.test.ts`, `npm test`, Node's test runner): content shape and rules, grading and exam lock, plans and refunds, progress merge, word lists, guided-solution scripts. Rebuilds the lesson meta first.
-- **Types and lint:** `npm run check`, `npm run lint`.
+- **Types and lint:** `npm run check`, `npm run lint` (Prettier + ESLint; `@shadcn/lint` rejects colors that are not tokens, except in the staff editors). `npm run verify` = lint + types + unit tests; run it when merging a branch, not for every change.
 - **Browser** (`front/e2e/`, Playwright): `npm run e2e` (phone + desktop projects: smoke, journeys, exams, settings, words, robustness), and on demand `e2e:content`, `e2e:persona`, `e2e:accounts`, `e2e:realai` (real AI calls, never in CI).
-- **CI** (`.github/workflows/ci.yml`, every PR and push to `main`): `npm test`, `npm run check`, `npm run e2e` in `front/`, plus the staff panel's own checks. The hourly reminder job is `reminders.yml`.
+- **CI** (`.github/workflows/ci.yml`, every PR and push to `main`): `npm test`, `npm run check`, `npm run lint`, `npm run e2e` in `front/`, plus the staff panel's own checks. The hourly reminder job is `reminders.yml`.
 
 ## Accounts (Supabase Auth, email + password)
 

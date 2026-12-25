@@ -82,7 +82,7 @@
 							class="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold transition active:scale-95 {myPhrases.has(
 								phrase
 							)
-								? 'bg-amber-100 text-amber-700'
+								? 'bg-accent-soft text-star-ink'
 								: 'bg-surface text-brand ring-1 ring-brand/40'}"
 						>
 							{myPhrases.has(phrase) ? i18n.dict.phraseBank.added : i18n.dict.phraseBank.save}

@@ -41,7 +41,7 @@
 					pathLength="100"
 					stroke-dasharray="100"
 					stroke-dashoffset={100 - filled * 100}
-					class="ring-fill stroke-white"
+					class="progress-ring stroke-white"
 				/>
 			{/if}
 		</svg>
@@ -89,7 +89,7 @@
 	<a
 		{href}
 		in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
+		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-brand-deep-hover active:scale-[0.97] lg:gap-5 lg:p-6"
 	>
 		{@render body()}
 	</a>
@@ -98,7 +98,7 @@
 		type="button"
 		{onclick}
 		in:fly={{ y: 8, duration: 250, easing: cubicOut }}
-		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-[color-mix(in_oklab,var(--color-brand-deep),white_9%)] active:scale-[0.97] lg:gap-5 lg:p-6"
+		class="group flex w-full items-center gap-3 rounded-3xl bg-brand-deep p-3 text-start text-white shadow-lg shadow-overlay/10 transition duration-200 hover:bg-brand-deep-hover active:scale-[0.97] lg:gap-5 lg:p-6"
 	>
 		{@render body()}
 	</button>
@@ -136,16 +136,16 @@
 		}
 	}
 	/* The ring fills once on entry, from empty to where the student is. */
-	.ring-fill {
-		animation: ring-fill 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	.progress-ring {
+		animation: progress-ring 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 	}
-	@keyframes ring-fill {
+	@keyframes progress-ring {
 		from {
 			stroke-dashoffset: 100;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.ring-fill,
+		.progress-ring,
 		.ripple {
 			animation: none;
 		}

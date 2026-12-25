@@ -2,14 +2,22 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { keywordMatch, quizResults, readingRequest } from '../src/lib/lesson-screens/passageQuiz.ts';
+import {
+	keywordMatch,
+	quizResults,
+	readingRequest
+} from '../src/lib/lesson-screens/passageQuiz.ts';
 import type { PassageQuizScreen } from '../src/lib/lesson-screens/types.ts';
 
 const screen: PassageQuizScreen = {
 	type: 'passage-quiz',
 	text: 'Birds near roads changed the pitch of their calls.',
 	questions: [
-		{ prompt: 'What did Rosen discover?', keywords: ['chang|higher'], answerHint: 'They changed their calls.' },
+		{
+			prompt: 'What did Rosen discover?',
+			keywords: ['chang|higher'],
+			answerHint: 'They changed their calls.'
+		},
 		{ prompt: 'TWO advantages?', keywords: ['money', 'waste'], answerHint: 'Money and waste.' }
 	]
 };
@@ -43,7 +51,16 @@ test('verdict: full points only; missing answer or no verdict falls back to keyw
 		[true, false]
 	);
 	const verdict = {
-		answers: [{ id: 'q1', score: 1, marks: [{ span: '', tag: 'incomplete' }, { span: 'x', tag: 'tense' }] }]
+		answers: [
+			{
+				id: 'q1',
+				score: 1,
+				marks: [
+					{ span: '', tag: 'incomplete' },
+					{ span: 'x', tag: 'tense' }
+				]
+			}
+		]
 	};
 	const r = quizResults(screen, answers, verdict);
 	assert.deepEqual(r[0], { correct: false, tags: ['incomplete'] });

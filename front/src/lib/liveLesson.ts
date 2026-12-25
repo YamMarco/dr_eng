@@ -59,9 +59,8 @@ export function joinOpen(slot: LessonSlot, now: number): boolean {
 /** The first lesson still ahead or still joinable. */
 export function nextSlot(slots: LessonSlot[], now: number): LessonSlot | null {
 	return (
-		slots
-			.filter((slot) => !lessonOver(slot, now))
-			.sort((a, b) => startOf(a) - startOf(b))[0] ?? null
+		slots.filter((slot) => !lessonOver(slot, now)).sort((a, b) => startOf(a) - startOf(b))[0] ??
+		null
 	);
 }
 

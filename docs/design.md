@@ -147,15 +147,19 @@ Calm, premium, warm. The tokens live in `front/src/routes/layout.css` and apply 
 | `brand-dark` | `#2f5444` | `#a8d6bf` | brand-colored text, icons on soft fills |
 | `brand-hover` | `#2f5444` | `#3b7a5f` | hover/press fill of a brand button (never `brand-dark`, which is light text in dark) |
 | `brand-soft` | `#e7f0eb` | `#23382d` | chips, soft panels, correct-answer panel |
-| `brand-deep` | `#2f5444` | same | a filled card with white text (app home's continue card) |
+| `brand-deep` / `brand-deep-hover` | `#2f5444` / 9% lighter | same | a filled card with white text (app home's continue card) / its hover |
 | `canvas` / `surface` | `#f9f7f4` / `#fff` | `#121815` / `#1a221e` | page / cards |
 | `ink` / `muted` / `line` | as in layout.css | as in layout.css | text / secondary text / borders |
 | `miss` / `miss-soft` | as in layout.css | as in layout.css | wrong answers ("כמעט"): calm blue-grey, never red |
+| `streak` | `#f97316` | same | the practice streak: big number, practiced days |
+| `star` / `star-ink` | `#f59e0b` / `#92400e` | same / `#fcd34d` | saved phrase and round stars / the same meaning as small text, also on `accent-soft` |
 | `accent-soft` | as in layout.css | as in layout.css | warm note panels (hints, answer keys) and "בקרוב" badges |
 
 - Dark neutrals are sage-tinted (never blue-grey), like the light scheme. Progress bars fill
   with the gold `accent` for contrast against sage. Cards use `shadow-card` (sage-tinted; black
   in dark).
+- Lint enforces this (`front/eslint.config.js`): a stock Tailwind color or a hex class fails. Need a new
+  meaning? Add a token to layout.css and a row here. The staff editors are exempt.
 - One accent (sage). Lesson-path chapters are the exception: each gets its own calm hue (sage,
   sky, plum, clay, iris; tokens in layout.css), repeating after five. White text on `brand`
   (6:1 light; large-text 4:1 dark).

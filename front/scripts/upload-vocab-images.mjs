@@ -7,7 +7,12 @@ import { extname, join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 
 const BUCKET = 'vocab-images';
-const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png' };
+const TYPES = {
+	'.jpg': 'image/jpeg',
+	'.jpeg': 'image/jpeg',
+	'.webp': 'image/webp',
+	'.png': 'image/png'
+};
 
 const folder = process.argv[2];
 if (!folder) throw new Error('usage: upload-vocab-images.mjs <folder>');

@@ -1,6 +1,7 @@
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
 import js from '@eslint/js';
+import { plugin as shadcn } from '@shadcn/lint';
 import svelte from 'eslint-plugin-svelte';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
@@ -31,6 +32,17 @@ export default defineConfig(
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser
 			}
+		}
+	},
+	{
+		// Colors come from the tokens in src/routes/layout.css (docs/design.md, "Color").
+		// The staff authoring tools are exempt: they use stock Tailwind colors on purpose.
+		files: ['src/**/*.svelte'],
+		ignores: ['src/lib/content-edit/**', 'src/routes/(admin)/**'],
+		plugins: { shadcn },
+		rules: {
+			'shadcn/no-raw-colors': 'error',
+			'shadcn/no-arbitrary-values': ['error', { deny: ['color'] }]
 		}
 	},
 	{

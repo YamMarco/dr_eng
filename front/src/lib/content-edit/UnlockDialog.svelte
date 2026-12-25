@@ -52,7 +52,11 @@
 			<p id="unlock-wrong" class="text-sm text-red-700" role="alert">הסיסמה שגויה</p>
 		{/if}
 		<div class="flex gap-2">
-			<button type="submit" class="rounded-lg bg-gray-900 px-4 py-2 text-white" disabled={!password}>
+			<button
+				type="submit"
+				class="rounded-lg bg-gray-900 px-4 py-2 text-white"
+				disabled={!password}
+			>
 				שמירה
 			</button>
 			<button type="button" class="rounded-lg px-4 py-2" onclick={() => answer(null)}>

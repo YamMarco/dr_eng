@@ -35,10 +35,12 @@ export async function hebrewMarkAllTexts() {
 	const visit = (v) => {
 		if (Array.isArray(v)) v.forEach(visit);
 		else if (v && typeof v === 'object') {
-			if (v.type === 'mark-all' && typeof v.text === 'string' && HEBREW.test(v.text)) out.add(v.text);
+			if (v.type === 'mark-all' && typeof v.text === 'string' && HEBREW.test(v.text))
+				out.add(v.text);
 			Object.values(v).forEach(visit);
 		}
 	};
-	for (const [path, name] of sources) visit((await import(new URL(path, import.meta.url).href))[name]);
+	for (const [path, name] of sources)
+		visit((await import(new URL(path, import.meta.url).href))[name]);
 	return [...out];
 }

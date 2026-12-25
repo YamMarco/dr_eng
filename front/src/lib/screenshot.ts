@@ -7,7 +7,11 @@ const MAX_WIDTH = 1280;
 function overlay(): HTMLElement | null {
 	for (const el of document.elementsFromPoint(innerWidth / 2, innerHeight / 2)) {
 		if (!(el instanceof HTMLElement) || el.closest('[data-no-screenshot]')) continue;
-		for (let node: HTMLElement | null = el; node && node !== document.body; node = node.parentElement) {
+		for (
+			let node: HTMLElement | null = el;
+			node && node !== document.body;
+			node = node.parentElement
+		) {
 			const box = node.getBoundingClientRect();
 			if (
 				getComputedStyle(node).position === 'fixed' &&
@@ -40,8 +44,6 @@ export async function captureScreen(): Promise<string> {
 	const view = document.createElement('canvas');
 	view.width = Math.round(innerWidth * scale);
 	view.height = Math.round(innerHeight * scale);
-	view
-		.getContext('2d')!
-		.drawImage(page, 0, -Math.round(scrollY * scale));
+	view.getContext('2d')!.drawImage(page, 0, -Math.round(scrollY * scale));
 	return view.toDataURL('image/jpeg', 0.75);
 }

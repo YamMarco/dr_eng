@@ -64,7 +64,7 @@
 				<li class="flex flex-1 flex-col items-center gap-1 text-xs text-muted">
 					<span
 						class="flex h-8 w-8 items-center justify-center rounded-full {done
-							? 'bg-orange-400 text-white'
+							? 'bg-streak text-white'
 							: 'bg-line/60'} {isToday
 							? 'ring-2 ring-brand ring-offset-2 ring-offset-surface'
 							: ''}"
@@ -95,7 +95,7 @@
 							class="h-3 w-full rounded-sm {date > today
 								? 'bg-transparent'
 								: activity.practiced(date)
-									? 'bg-orange-400'
+									? 'bg-streak'
 									: 'bg-line/60'}"
 						></span>
 					{/each}

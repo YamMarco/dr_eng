@@ -281,7 +281,12 @@
 							{t.wrongAddress}
 						</button>
 						{#if sentKind === 'confirm'}
-							<button type="button" class="{linkBtn} self-start" disabled={busy || waitingCaptcha} onclick={resend}>
+							<button
+								type="button"
+								class="{linkBtn} self-start"
+								disabled={busy || waitingCaptcha}
+								onclick={resend}
+							>
 								{t.resendConfirm}
 							</button>
 						{/if}
@@ -420,7 +425,9 @@
 							</div>
 						{/if}
 						{@render notices()}
-						<Button type="submit" class={span} disabled={busy || waitingCaptcha}>{busy ? t.busy : submitLabel}</Button>
+						<Button type="submit" class={span} disabled={busy || waitingCaptcha}
+							>{busy ? t.busy : submitLabel}</Button
+						>
 
 						{#if mode === 'signin'}
 							<div class="flex flex-wrap justify-between gap-x-2">

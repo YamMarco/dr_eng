@@ -28,12 +28,19 @@
 	/* Fixed deep sage (not redefined in dark): a filled card with white text that reads
 	   the same in both themes - home's "way back in" card. */
 	--color-brand-deep: #2f5444;
+	--color-brand-deep-hover: color-mix(in oklab, #2f5444, white 9%);
 	/* Bottom lip of the primary puck button: in dark mode the lighter brand would
 	   read as a second base under the deep ring, so it matches the ring there. */
 	--color-brand-lip: #3f6b57;
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #fbf1da;
+
+	/* Practice-streak orange, and the gold star (saved phrase, round played).
+	   star-ink is the readable star color for small text, also on accent-soft. */
+	--color-streak: #f97316;
+	--color-star: #f59e0b;
+	--color-star-ink: #92400e;
 
 	/* Lesson-path chapters beyond the first: calm hues next to the sage. Face takes
 	   white text; deep is the rim; soft/ink are the finished-node chip. */
@@ -103,6 +110,7 @@
 
 	--color-accent: #e9c46a;
 	--color-accent-soft: #3a331d;
+	--color-star-ink: #fcd34d;
 
 	--color-sky-soft: #1d3340;
 	--color-sky-ink: #a9d3e8;

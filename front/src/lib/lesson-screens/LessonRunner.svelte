@@ -421,7 +421,7 @@
 							<span in:fly={{ y: 8, duration: 250, delay: 300 + i * 120, easing: backOut }}>
 								<Star
 									size={28}
-									class={i < roundsPlayed ? 'text-amber-500' : 'text-line'}
+									class={i < roundsPlayed ? 'text-star' : 'text-line'}
 									fill="currentColor"
 								/>
 							</span>

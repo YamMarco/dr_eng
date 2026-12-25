@@ -10,7 +10,7 @@
 		<path
 			d="M9.5 24.5 16 18l6.5 6.5"
 			fill="none"
-			stroke="white"
+			class="stroke-white"
 			stroke-opacity="0.55"
 			stroke-width="3.4"
 			stroke-linecap="round"
@@ -19,7 +19,7 @@
 		<path
 			d="M9.5 16.5 16 10l6.5 6.5"
 			fill="none"
-			stroke="white"
+			class="stroke-white"
 			stroke-width="3.4"
 			stroke-linecap="round"
 			stroke-linejoin="round"

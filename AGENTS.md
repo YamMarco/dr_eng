@@ -18,6 +18,8 @@
 - keep RAM usage < 100% when working
 - Be direct about technical limitations and disagreements.
 - Do not assume an implementation is correct simply because it was AI-generated.
+- one logic per behavior: before writing a feature, search for code that already does the same or something similar; extend or extract it, never copy it. A rule or constant is defined once and imported. If you still write a second version, say so and why.
+- each change: `npx eslint` + `npx prettier --check` on the changed files, plus the unit tests that cover them. `npm run verify` in front/ (all lint, types, unit tests) only when merging a branch, not for every change; GitHub runs everything on each push to main
 
 
 # persona
@@ -29,6 +31,10 @@
 
 # stack
 - front/: SvelteKit + Svelte 5 (runes), TypeScript, Tailwind, npm
+
+<!-- webui -->
+# UI lint
+- colors only from the design tokens in `front/src/routes/layout.css`: no stock Tailwind colors (`bg-amber-100`) or hex classes. Lint (`@shadcn/lint`) fails on them; the staff editors are exempt. New meaning = new token there + a row in `docs/design.md`
 
 # read on demand (plain paths, don't preload)
 - editing content (lessons, exams, modules, COBE): read `docs/content.md`
