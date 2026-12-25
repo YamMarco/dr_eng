@@ -1,7 +1,6 @@
 // localStorage persistence for quiz attempts. Attempts and results sync to the
 // account ($lib/progressSync); the in-progress marker stays on the device.
 
-import '$lib/legacyIds';
 import { RETAKE_WAIT_MS } from './retake';
 import { scorePercent, type QuizScore } from './scoring';
 import type { ExamGrade } from '$lib/feedback/types';

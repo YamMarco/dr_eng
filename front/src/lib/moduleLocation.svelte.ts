@@ -5,7 +5,6 @@
 // someone is deep in). The timestamp lets the home page find the single most
 // recently touched lesson across every module, for its "continue" card.
 
-import './legacyIds';
 import { onSyncedChange, saveSynced } from './progressSync.svelte';
 import { isRecord } from './storedJson';
 

@@ -43,14 +43,7 @@ Shift to free-drag). Drag the **+** circle under a node onto another node =
 add/flip a prerequisite; click an edge = cut it. Toolbar (labeled, colour-
 coded): ➕ שיעור חדש · ⧉ שכפול · 🗑 מחיקה · 🔗 מיזוג (only with 2+ Ctrl-picked) ·
 ✂️ פיצול · 🏷 שינוי מזהה · **✏️ פתיחה לעריכת תוכן**. Double-click a node opens
-it in the lesson editor. A small QA float sits beside every node
-(**`ReviewFloat.svelte`**): tick "תקציר" (preface reviewed), one tick per
-round, and a "כל השאלות" master box that ticks/clears every round at once —
-plus a one-line comment. State lives in `reviewNotes.svelte.ts`, autosaved
-(debounced) to `review-notes.json` via `/api/content-edit/review` — same
-disk/GitHub split as the main save, but kept out of the `LessonNode` schema:
-it's QA scratch state, not curriculum content, so it never touches
-`c-*.ts`.
+it in the lesson editor.
 
 ### Lesson editor — `LessonEditorView.svelte` (PowerPoint-style)
 
@@ -144,8 +137,7 @@ shared helpers in `fileEmit.ts`: `splitArrayHead`/`extractArrayLiteral`/
 _current_ content (nodes/exams nobody in this session touched pass through
 untouched) rather than replacing the whole thing, so two people editing
 different entries in the same file never clobber each other — in the file or
-in git history. It also still accepts the older `{ lessonId, content }` shape
-(single-lesson replace).
+in git history.
 
 `validate.ts` runs on every change: empty screens, `mark-all` indices out of
 range, `timerKey` with no producing screen, missing/​self `required`,

@@ -5,8 +5,7 @@ import { test, expect } from '@playwright/test';
 const lesson = { kind: 'lesson', question: 'q', text: 'hello' };
 
 test('staff APIs refuse when accounts are off outside dev', async ({ request }) => {
-	for (const path of ['/api/content-edit/rules', '/api/content-edit/review'])
-		expect((await request.get(path)).status(), path).toBe(403);
+	expect((await request.get('/api/content-edit/rules')).status()).toBe(403);
 });
 
 test('AI grading is closed without accounts and a database', async ({ request }) => {

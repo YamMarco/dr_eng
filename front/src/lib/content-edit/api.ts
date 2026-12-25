@@ -2,7 +2,7 @@
 // signed-in staff session; the server checks the role.
 import { apiFetch } from '$lib/api';
 import { editFetch } from './unlock.svelte';
-import type { LessonContent, LessonNode } from '$lib/content';
+import type { LessonNode } from '$lib/content';
 import type { QuizNode } from '$lib/quiz';
 import type { RulesFile } from '$lib/content/rules';
 import type { WordPatch } from './wordsFile';
@@ -29,11 +29,6 @@ async function post(
 	});
 	if (!res.ok) throw new Error(await res.text());
 	return res.json();
-}
-
-/** Replaces a lesson's whole content (preface + all rounds) in one write/commit. */
-export function saveLessonContent(lessonId: string, content: LessonContent) {
-	return post({ lessonId, content });
 }
 
 /** Merges only the changed/removed nodes into a section file in one

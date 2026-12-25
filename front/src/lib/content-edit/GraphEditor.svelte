@@ -2,16 +2,10 @@
 	// The whole module's lesson map, editable: drag to move, link/unlink
 	// prerequisites, add / duplicate / delete / merge / split nodes. Every
 	// section is shown at once, colour-coded. Detachable — src/lib/content-edit/.
-	import { onMount } from 'svelte';
 	import { editModel } from './editModel.svelte';
-	import { reviewNotes } from './reviewNotes.svelte';
 	import { sectionMeta } from '$lib/content';
 
 	let { onOpenLesson }: { onOpenLesson: (id: string) => void } = $props();
-
-	onMount(() => {
-		reviewNotes.load();
-	});
 
 	const CANVAS_WIDTH = 520;
 	const CENTER = CANVAS_WIDTH / 2;
@@ -367,8 +361,6 @@
 
 				{#each nodes as n (n.id)}
 					{@const sel = n.id === selectedId}
-					{@const reviewDone = reviewNotes.isFullyDone(n.id, n.content.rounds.length)}
-					{@const hasComment = !!reviewNotes.notes[n.id]?.comment?.trim()}
 					<div
 						role="button"
 						tabindex="0"
@@ -404,30 +396,6 @@
 						>
 							+
 						</span>
-					</div>
-
-					<!-- svelte-ignore a11y_no_static_element_interactions -->
-					<div
-						class="absolute z-20 flex gap-0.5"
-						style="left:{cx(n) + (n.big ? 104 : 92) / 2 - 14}px; top:{n.position.y - 6}px"
-						onpointerdown={(e) => e.stopPropagation()}
-					>
-						{#if hasComment}
-							<span
-								class="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-amber-400 text-[8px] leading-none text-white shadow"
-								title="יש הערה"
-							>
-								💬
-							</span>
-						{/if}
-						{#if reviewDone}
-							<span
-								class="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-[9px] leading-none font-bold text-white shadow"
-								title="נבדק במלואו"
-							>
-								✓
-							</span>
-						{/if}
 					</div>
 				{/each}
 

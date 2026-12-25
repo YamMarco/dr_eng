@@ -39,7 +39,7 @@ Old app URLs (`/unit/...`, `/settings`, `/streak`) 308 to `/app/...` (`hooks.ser
 - **Code:** short feature branches -> `dev`. Never push to `main` directly.
 - **Content:** edited on `dev.engup.co.il/edit`; every save is a commit on `dev`.
 - **Release (Yam only):** check dev, then a GitHub PR `dev` -> `main`, merge. Rollback: Vercel "Instant Rollback".
-- **Production editor is locked:** on production (`VERCEL_ENV=production`) a git-committing save (`/api/content-edit`, `/review`, `/rules`) also needs `CONTENT_EDIT_PASSWORD` (ASCII, header `x-edit-password`, 423 otherwise; unset = always locked). The editor asks for it in a dialog (`content-edit/unlock.svelte.ts`). A save there commits to `main`, so after one: merge `main` into `dev`.
+- **Production editor is locked:** on production (`VERCEL_ENV=production`) a git-committing save (`/api/content-edit`, `/rules`) also needs `CONTENT_EDIT_PASSWORD` (ASCII, header `x-edit-password`, 423 otherwise; unset = always locked). The editor asks for it in a dialog (`content-edit/unlock.svelte.ts`). A save there commits to `main`, so after one: merge `main` into `dev`.
 - **One database for both:** staging writes real rows; test with a staff/test account. A migration hits production at once, so it must work with the code already live (add, never rename/drop before the release).
 - **Env vars:** server secrets are Production + Preview (`GITHUB_TOKEN/OWNER/REPO`, `DATABASE_URL`, `AI_GATEWAY_API_KEY`, `RESEND_API_KEY`, ...). `GITHUB_BRANCH` is set only for production (`main`) and Preview branch `dev` (`dev`); `server/github.ts` has no fallback, so other previews can't commit. All previews, `dev.engup.co.il` included, need a Vercel login (Hobby: team members only); staff without a Vercel seat edit on production with the password until the Pro plan.
 - **External allow-lists include `dev.engup.co.il`:** Turnstile hostnames, Supabase Auth redirect URLs.
@@ -129,7 +129,7 @@ Progress follows the account (needs accounts and `DATABASE_URL`; otherwise it st
 - **Merge** (`progressMerge.ts`, same code on client and `/api/progress`): never loses work. Max rounds per lesson, later review per word, union of days / phrases / results, newer `ts` / `submittedAt`; profile and last engagement keep the newer copy (`at`, the device clock). `{ replace: true }` overwrites (debug reset).
 - **Sign-in:** pull, merge, push what differs. On a device the account used before, the app opens at once and merges in the background; on a new one it waits for the pull (max 4 s). Another account signing in on the device clears the previous one's local progress first (`progress-owner`).
 - **Limits** (`/api/progress`): known keys only, 100 keys a request, 100 KB a value, 1 MB a body, 400 rows per user.
-- **Renaming a lesson or exam id** (`legacyIds.ts`) now also needs the same rename on the `progress` rows.
+- **Renaming a lesson or exam id** needs the same rename on the `progress` rows and in devices' stored progress.
 - New synced key: add it to `isSyncedKey` and give it a merge in `mergeFor` (else newer copy wins).
 
 ## Install and daily reminder (web)

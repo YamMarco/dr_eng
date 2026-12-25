@@ -26,13 +26,9 @@ function persist(map: ProgressMap, replace = false) {
 
 class DeckProgressStore {
 	private map = $state<ProgressMap>(load());
-	private migrations: (() => void)[] = [];
 
 	constructor() {
-		onSyncedChange(STORAGE_KEY, () => {
-			this.map = load();
-			for (const run of this.migrations) run();
-		});
+		onSyncedChange(STORAGE_KEY, () => (this.map = load()));
 	}
 
 	get(deckId: string): DeckProgress {
@@ -48,30 +44,6 @@ class DeckProgressStore {
 		for (const id of ids) deck[id] = review(deck[id], results[id], today);
 		this.map = { ...this.map, [deckId]: deck };
 		persist(this.map);
-	}
-
-	/** Moves progress saved under an old key (a module) to every deck holding
-	 *  the word, without overwriting newer state. Runs again whenever synced
-	 *  data arrives, since an older device may still send the old key. */
-	migrate(oldKey: string, decks: { id: string; words: { id: string }[] }[]) {
-		const run = () => {
-			const old = this.map[oldKey];
-			if (!old) return;
-			const map = { ...this.map };
-			delete map[oldKey];
-			for (const deck of decks) {
-				const moved = deck.words.filter((w) => old[w.id] && !map[deck.id]?.[w.id]);
-				if (moved.length)
-					map[deck.id] = {
-						...map[deck.id],
-						...Object.fromEntries(moved.map((w) => [w.id, old[w.id]]))
-					};
-			}
-			this.map = map;
-			persist(map);
-		};
-		this.migrations.push(run);
-		run();
 	}
 
 	resetAll() {

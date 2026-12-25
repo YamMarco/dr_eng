@@ -39,8 +39,6 @@ export const SCREEN_TYPE_GROUPS: { label: string; types: LessonScreen['type'][] 
 	}
 ];
 
-export const SCREEN_TYPES: LessonScreen['type'][] = SCREEN_TYPE_GROUPS.flatMap((g) => g.types);
-
 export function blankScreen(type: LessonScreen['type']): LessonScreen {
 	switch (type) {
 		case 'preface':

@@ -35,7 +35,6 @@ export const he = {
 		siteNav: 'ניווט באתר',
 		navAbout: 'אודות',
 		navPlans: 'מסלולים',
-		navSchools: 'מוסדות',
 		navEnter: 'כניסה',
 		navApp: 'לאפליקציה',
 		navSignOut: 'יציאה',
@@ -751,7 +750,6 @@ export const he = {
 		consentPrivacy: 'מדיניות הפרטיות',
 		consentAge: '. אני בן/בת 18 ומעלה, או שהורה או אפוטרופוס שלי מסכים.',
 		signUp: 'יצירת חשבון',
-		toSignIn: 'יש לכם חשבון? כניסה',
 		forgotTitle: 'איפוס סיסמה',
 		forgotSubtitle: 'נשלח לכם קישור לבחירת סיסמה חדשה.',
 		sendLink: 'שליחת קישור',
@@ -850,7 +848,6 @@ export const he = {
 	liveLesson: {
 		title: 'שיעור קבוצתי',
 		liveTitle: 'השיעור עכשיו',
-		noDate: 'מועד השיעור הבא יפורסם כאן בקרוב',
 		today: 'היום',
 		tomorrow: 'מחר',
 		join: 'הצטרפות לשיעור',
@@ -863,7 +860,6 @@ export const he = {
 		opensTab: '(נפתח בחלון חדש)',
 		recordingFailed: 'ההקלטה לא נפתחה. נסו שוב בעוד רגע.',
 		upsellTitle: 'שיעור קבוצתי עם מורה',
-		upsellSub: 'כל שבוע, בשידור חי',
 		upsellCta: 'לפרטים'
 	},
 	monthCalendar: {
@@ -879,13 +875,11 @@ export const he = {
 		empty: 'עוד אין שיעורים בלוח. המועדים יופיעו כאן.',
 		inMinutes: (n: number) => (n <= 1 ? 'בעוד דקה' : `בעוד ${n} דקות`),
 		inHours: (n: number) => (n === 1 ? 'בעוד שעה' : n === 2 ? 'בעוד שעתיים' : `בעוד ${n} שעות`),
-		inDays: (n: number) => (n === 1 ? 'מחר' : n === 2 ? 'בעוד יומיים' : `בעוד ${n} ימים`),
 		joinHint: 'הכניסה נפתחת 10 דקות לפני תחילת השיעור.',
 		with: 'עם ד״ר אמיל הלון',
 		dayEmpty: 'אין שיעור ביום הזה.',
 		status: { cancelled: 'בוטל', over: 'הסתיים', live: 'עכשיו' },
 		manage: 'ניהול לוח השיעורים',
-		recordingTitle: 'הקלטה',
 		lockedSub: 'שיעור חי עם מורה בכל שבוע, בתוך האפליקציה. כלול במסלול הקבוצתי.',
 		unavailable: 'השיעורים לא זמינים כרגע. נסו שוב בעוד רגע.'
 	},
@@ -962,7 +956,6 @@ export const he = {
 		exitLabel: 'יציאה מהמבחן',
 		nextButton: 'הבא',
 		submitButton: 'הגשת המבחן',
-		partProgress: (current: number, total: number) => `חלק ${current} מתוך ${total}`,
 		questionProgress: (current: number, total: number) => `שאלה ${current} מתוך ${total}`,
 		exitPromptTitle: 'לצאת מהמבחן?',
 		exitPromptDesc: 'אם תצאו עכשיו, כל מה שעשיתם במבחן יימחק ולא יישמר.',
@@ -973,8 +966,6 @@ export const he = {
 		autoScoreLabel: 'ציון אוטומטי',
 		byPartTitle: 'פירוט לפי חלק',
 		manualTitle: 'ממתין לבדיקה',
-		manualDesc: 'המשימות האלה נבדקות ע״י מורה ולא נכללות בציון האוטומטי.',
-		manualItem: (points: number) => `${points} נק׳`,
 		backToQuizzes: 'חזרה למבחנים',
 		totalScoreLabel: 'ציון',
 		grading: 'בודקים את התשובות הפתוחות...',
@@ -1008,13 +999,9 @@ export const he = {
 			'not-english': 'התשובה לא באנגלית.',
 			'too-short': 'פחות מהמינימום של המילים - המשימה כולה מקבלת 0.'
 		} as Record<string, string>,
-		lastAttemptLabel: 'ניסיון אחרון',
 		timeLeftLabel: 'זמן שנותר',
 		timerToggleHint: 'לחצו כדי להסתיר או להציג את הזמן (הוא ממשיך לרוץ)',
 		viewSolutionButton: 'צפייה בפתרונות',
-		viewSolutionLocked: 'פתרו את המבחן פעם אחת כדי לפתוח',
-		solutionTitle: 'פתרון',
-		correctAnswerLabel: 'תשובה נכונה',
 		focusPassage: 'מצב קריאה',
 		exitFocusPassage: 'חזרה לשאלה',
 		markerBar: 'סימון בטקסט',
@@ -1152,7 +1139,6 @@ export const he = {
 		wordsWonShort: (n: number) => `שלטתם ב-${n}`,
 		wordsWonNone: '0 מילים',
 		start: 'להתחיל תרגול',
-		newOnly: (n: number) => (n === 1 ? 'מילה חדשה אחת' : `${n} מילים חדשות`),
 		sessionSize: (reviews: number, fresh: number) =>
 			[reviews ? `${reviews} לחזרה` : '', fresh ? `${fresh} חדשות` : '']
 				.filter(Boolean)
@@ -1160,7 +1146,6 @@ export const he = {
 		allDoneTitle: 'סיימתם להיום!',
 		continue: 'המשך תרגול',
 		sessionLabel: 'תרגול מילים',
-		listsTitle: 'הרשימות',
 		listsNote:
 			'ארבע הרשימות הרשמיות יחד הן אוצר המילים של הבגרות, וכולן נבחנות. כל רשימה מתקדמת בקצב שלה.',
 		listTitle: (letter: string) => `רשימה ${letter}`,
@@ -1170,7 +1155,6 @@ export const he = {
 		promptContext: 'השלימו את המשפט:',
 		promptDefinition: 'איזו מילה מתאימה להגדרה?',
 		gatewayDue: (n: number) => (n ? `${n} לחזרה` : 'פתוח לתרגול'),
-		howTitle: 'איך זה עובד?',
 		how: [
 			'מילה חדשה: כרטיס, שאלה קצרה והעתקה, כמו בשיעורי המילים במודול C.',
 			'עניתם נכון? המילה תחזור בעוד כמה ימים, וכל פעם בעוד יותר.',
@@ -1247,7 +1231,6 @@ export const he = {
 		sentenceCompletion: 'תרגיל: השלמת משפט',
 		matchPairs: 'תרגיל: התאימו זוגות',
 		matchDefinitions: 'תרגיל: התאימו מילה להגדרה',
-		matchDefinitionsHint: 'בחרו הגדרה, ואז את המילה שמתאימה לה',
 		answerKeyLabel: 'מפתח התשובה',
 		hintButton: 'לא מבינים את השאלה? עזרה',
 		tryAgain: (left: number) =>
@@ -1525,7 +1508,6 @@ export const he = {
 		selectAll: 'הכול',
 		deleteSelected: (n: number) => `מחיקה (${n})`,
 		read: (n: number) => (n === 1 ? 'קריאת העמוד' : `קריאת ${n} עמודים`),
-		scanning: 'קוראים את הכתב...',
 		hint: 'כתבתם על דף? צלמו אותו (אפשר כמה עמודים), בדקו ותקנו, והטקסט ייכנס לתשובה.',
 		failed: 'לא הצלחנו לקרוא את התמונה. נסו שוב או הקלידו.',
 		limit: 'נגמרה מכסת סריקת התמונות להיום. אפשר להקליד, או לסרוק שוב מחר.',

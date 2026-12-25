@@ -10,8 +10,6 @@
 // rounds (default 1) are done — later rounds are optional further practice
 // and don't affect anything downstream.
 
-import './legacyIds';
-import { progressScope } from '$lib/content/meta';
 import { activity } from './activity.svelte';
 import { onSyncedChange, saveSynced } from './progressSync.svelte';
 
@@ -23,27 +21,10 @@ function load(): ProgressMap {
 	if (typeof localStorage === 'undefined') return {};
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY);
-		return raw ? rescope(JSON.parse(raw)) : {};
+		return raw ? JSON.parse(raw) : {};
 	} catch {
 		return {};
 	}
-}
-
-/** Moves any entry saved under a key that is no longer its lesson's scope (C reading
- *  progress saved under 'c' before 'reading' existed), keeping the higher count. */
-function rescope(map: ProgressMap): ProgressMap {
-	let moved = false;
-	for (const [key, lessons] of Object.entries(map)) {
-		for (const [lessonId, rounds] of Object.entries(lessons)) {
-			const scope = progressScope(lessonId);
-			if (!scope || scope === key) continue;
-			map[scope] = { ...map[scope], [lessonId]: Math.max(map[scope]?.[lessonId] ?? 0, rounds) };
-			delete lessons[lessonId];
-			moved = true;
-		}
-	}
-	if (moved) persist(map);
-	return map;
 }
 
 function persist(map: ProgressMap, replace = false) {

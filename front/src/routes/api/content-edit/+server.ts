@@ -1,5 +1,4 @@
-// Replaces a lesson's `content` ({ lessonId, content }), merges a patch of
-// changed/removed nodes into a lesson section ({ sectionId, upserts,
+// Merges a patch of changed/removed nodes into a lesson section ({ sectionId, upserts,
 // deletes }), or merges a patch of changed/removed exams into a module's
 // quiz-content file ({ examModuleId, upserts, deletes }), or merges changed/
 // removed Hebrew titles by key into the locale file ({ titles: { upserts,
@@ -23,7 +22,6 @@ import { join } from 'node:path';
 import prettier from 'prettier';
 import * as z from 'zod';
 import { isRecord } from '$lib/storedJson';
-import { getLesson } from '$lib/content';
 import { assertWriteUnlocked, checkAuth } from '$lib/content-edit/auth';
 import { getGithubFile, putGithubFile } from '$lib/server/github';
 import {
@@ -39,56 +37,24 @@ import {
 	wordListFile,
 	type WordPatch
 } from '$lib/content-edit/wordsFile';
-import { lessonContentSchema, lessonNodeSchema, quizNodeSchema } from '$lib/lesson-screens/schema';
+import { lessonNodeSchema, quizNodeSchema } from '$lib/lesson-screens/schema';
 import { cobeProblems } from '$lib/cobe/rules';
 import type { QuizNode } from '$lib/quiz/types';
 import type { RequestHandler } from './$types';
 
-// One request either replaces a single lesson's `content` ({ lessonId,
-// content }), merges a patch of changed/removed nodes into a lesson section
-// ({ sectionId, upserts, deletes }), or merges a patch of changed/removed
-// exams into a module's quiz-content file ({ examModuleId, upserts,
-// deletes }) — each array-literal-shaped file (one lesson section, one
-// module's exams) is patched the same way. Merging (rather than replacing
-// the whole array) means a save only ever touches the nodes it actually
-// changed: two people editing different nodes in the same file never stomp
-// on each other, in the file or in git history.
-type Body =
-	| { wordDeckId: string; words: WordPatch[] }
-	| { wordGlossesAr: Record<string, string> }
-	| {
-			titles: { upserts: Record<string, string>; deletes: string[] };
-			lessonId?: undefined;
-			sectionId?: undefined;
-			examModuleId?: undefined;
-			content?: undefined;
-			upserts?: undefined;
-			deletes?: undefined;
-	  }
-	| {
-			lessonId: string;
-			content: unknown;
-			sectionId?: undefined;
-			examModuleId?: undefined;
-			upserts?: undefined;
-			deletes?: undefined;
-	  }
-	| {
-			sectionId: string;
-			upserts: unknown[];
-			deletes: string[];
-			lessonId?: undefined;
-			examModuleId?: undefined;
-			content?: undefined;
-	  }
-	| {
-			examModuleId: string;
-			upserts: unknown[];
-			deletes: string[];
-			lessonId?: undefined;
-			sectionId?: undefined;
-			content?: undefined;
-	  };
+// Merging (rather than replacing the whole array) means a save only ever touches the nodes it
+// actually changed: two people editing different nodes in the same file never stomp on each
+// other, in the file or in git history.
+type Body = {
+	wordDeckId?: string;
+	words?: WordPatch[];
+	wordGlossesAr?: Record<string, string>;
+	titles?: { upserts: Record<string, string>; deletes: string[] };
+	sectionId?: string;
+	examModuleId?: string;
+	upserts?: unknown[];
+	deletes?: string[];
+};
 
 const MAX_TEXT = 400;
 /** A save goes live as is: anything the app can't render is refused here (400). */
@@ -127,7 +93,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	let label: string;
 	let transform: (raw: string) => string;
 
-	if ('wordDeckId' in body) {
+	if (body.wordDeckId !== undefined) {
 		const { wordDeckId, words } = body;
 		if (!Array.isArray(words) || !words.length) throw error(400, 'missing words[]');
 		for (const p of words)
@@ -148,7 +114,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				file.arrayName,
 				words.map(({ id, defEn, he, exampleEn }) => ({ id, defEn, he, exampleEn }))
 			);
-	} else if ('wordGlossesAr' in body) {
+	} else if (body.wordGlossesAr !== undefined) {
 		const upserts = body.wordGlossesAr;
 		if (!upserts || typeof upserts !== 'object') throw error(400, 'missing wordGlossesAr{}');
 		for (const [id, value] of Object.entries(upserts))
@@ -156,7 +122,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		relPath = 'src/lib/content/e/words.ar.ts';
 		label = 'words (ar)';
 		transform = (raw) => patchGlosses(raw, 'eGlossAr', upserts);
-	} else if ('titles' in body) {
+	} else if (body.titles) {
 		const { upserts, deletes } = body.titles;
 		if (!upserts || typeof upserts !== 'object' || !Array.isArray(deletes))
 			throw error(400, 'missing titles.upserts{}/deletes[]');
@@ -215,26 +181,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			const merged = mergeById(fresh, upserts, deletes);
 			return `${head}${emit(merged, 0)}${tail}`;
 		};
-	} else {
-		const { lessonId, content } = body;
-		if (!lessonId || !content) throw error(400, 'missing lessonId/content');
-		assertValid(lessonContentSchema, content, 'lesson content');
-		const meta = getLesson(lessonId);
-		if (!meta) throw error(404, `unknown lesson: ${lessonId}`);
-		const file = sectionFile(meta.section);
-		relPath = file.relPath;
-		label = lessonId;
-		transform = (raw) => {
-			const head = splitArrayHead(raw, file.arrayName);
-			const { arrayText, tail } = extractArrayLiteral(raw, head);
-			const lessons = parseArrayLiteral(arrayText);
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			const lesson = lessons.find((l: any) => l.id === lessonId);
-			if (!lesson) throw error(404, `lesson ${lessonId} not found in ${relPath}`);
-			lesson.content = content;
-			return `${head}${emit(lessons, 0)}${tail}`;
-		};
-	}
+	} else throw error(400, 'unknown save');
 
 	// `emit` gets it into house style; Prettier makes it exact (quotes, final
 	// line-width calls, trailing commas) so a save never trips `npm run lint`.

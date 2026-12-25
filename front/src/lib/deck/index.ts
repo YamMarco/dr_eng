@@ -29,9 +29,6 @@ export const decks: Record<string, Deck[]> = {
 	]
 };
 
-// Progress saved before the split was keyed by module; each word joins every list it is in.
-deckProgress.migrate('e', decks.e);
-
 // The free version's list: the start of the first one, built once so it stays the same object.
 const freeDecks = new Map<string, Deck>();
 
