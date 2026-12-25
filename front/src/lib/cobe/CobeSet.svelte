@@ -2,6 +2,7 @@
 	// One COBE set: its two questions, the record button and every recording so far, each playable.
 	// A take auto-stops at MAX_TAKE_SECONDS. Recording again never deletes: the student picks one
 	// at submit.
+	import { formatClock } from '$lib/quiz/time';
 	import { onDestroy } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { Mic, Square } from '@lucide/svelte';
@@ -45,11 +46,6 @@
 	const live = $derived(recorder.state === 'recording' ? recorder.elapsedMs : 0);
 	const seconds = $derived(Math.floor(live / 1000));
 	const share = $derived(Math.min(live / (MAX_TAKE_SECONDS * 1000), 1));
-	const clock = (s: number) => {
-		const r = Math.round(s);
-		return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
-	};
-
 	function finish() {
 		if (recorder.blob) onTake(recorder.blob, recorder.elapsedMs / 1000);
 	}
@@ -116,9 +112,9 @@
 			></span>
 		</div>
 		<div class="mt-1 flex justify-between text-xs font-semibold text-ink/70 tabular">
-			<span dir="ltr">{clock(seconds)}</span>
-			<span>{t.minMark(clock(markSeconds))}</span>
-			<span dir="ltr">{clock(MAX_TAKE_SECONDS)}</span>
+			<span dir="ltr">{formatClock(seconds)}</span>
+			<span>{t.minMark(formatClock(markSeconds))}</span>
+			<span dir="ltr">{formatClock(MAX_TAKE_SECONDS)}</span>
 		</div>
 	</div>
 
@@ -130,7 +126,7 @@
 		{:else if !recorder.micAvailable}
 			<span class="text-miss">{t.noMic}</span>
 		{:else}
-			<span class="font-normal text-muted">{t.maxNote(clock(MAX_TAKE_SECONDS))}</span>
+			<span class="font-normal text-muted">{t.maxNote(formatClock(MAX_TAKE_SECONDS))}</span>
 		{/if}
 	</div>
 </div>
@@ -152,7 +148,9 @@
 									>{t.tooShortTag}</span
 								>
 							{/if}
-							<span class="font-semibold text-ink/70 tabular" dir="ltr">{clock(take.seconds)}</span>
+							<span class="font-semibold text-ink/70 tabular" dir="ltr"
+								>{formatClock(take.seconds)}</span
+							>
 						</span>
 					</div>
 					{#if take.url}<audio controls preload="none" src={take.url} class="w-full"></audio>{/if}

@@ -12,6 +12,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import { cobeVisible } from '$lib/flags';
 import { israelDayKey } from '$lib/israelTime';
 import { access, billingEnabled } from './billing';
+import { rateLimiter } from './rateLimit';
 import { accountsEnabled } from './supabase';
 import { db } from './db';
 import { israelToday, llmUsage } from './db/schema';
@@ -34,16 +35,7 @@ function reportCapOnce() {
 
 const BURST_WINDOW_MS = 5 * 60_000;
 const BURST_MAX = 30;
-const calls = new Map<string, number[]>();
-
-function burstLimited(key: string): boolean {
-	const now = Date.now();
-	const recent = (calls.get(key) ?? []).filter((t) => now - t < BURST_WINDOW_MS);
-	const limited = recent.length >= BURST_MAX;
-	if (!limited) recent.push(now);
-	calls.set(key, recent);
-	return limited;
-}
+const withinBurst = rateLimiter(BURST_WINDOW_MS, BURST_MAX);
 
 const callsSum = sql<number>`coalesce(sum(${llmUsage.calls}), 0)::int`;
 
@@ -95,7 +87,7 @@ export async function guardLlm(
 	// Without accounts or the database there's no plan or quota to check: deny.
 	if (!dev && (!accountsEnabled || !db)) throw error(503, 'accounts are not configured');
 	if (accountsEnabled && !userId) throw error(401, 'sign in required');
-	if (burstLimited(userId ?? clientAddress)) throw error(429, 'too many requests');
+	if (!withinBurst(userId ?? clientAddress)) throw error(429, 'too many requests');
 	if (!dev && cobe && !cobeVisible(isAdmin)) throw error(403, 'not open yet');
 	if (!userId || isAdmin || !db || calls === 0) return;
 	if (billingEnabled && !(await access(userId))[cobe ? 'cobe' : 'app'])

@@ -3,6 +3,7 @@
 	// button starts, stops, then moves on; "record again" replaces the take.
 	// Lessons: not scored, the student listens back and ticks the checklist.
 	// Exams: the take is the answer (graded in the report), no feedback here.
+	import { formatClock } from '$lib/quiz/time';
 	import { onDestroy } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { Mic, RotateCcw } from '@lucide/svelte';
@@ -60,10 +61,6 @@
 					? i18n.dict.lesson.nextQuestionButton
 					: t.start;
 	});
-
-	function clock(s: number) {
-		return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-	}
 
 	// Lessons: this question's first take from before, to hear the progress.
 	let progress = $state<{ first?: SavedTake } | null>(null);
@@ -161,8 +158,8 @@
 			></div>
 		</div>
 		<div class="mt-1 flex justify-between text-sm font-bold text-ink/70 tabular">
-			<span dir="ltr">{clock(seconds)}</span>
-			<span>{t.target(clock(screen.targetSeconds))}</span>
+			<span dir="ltr">{formatClock(seconds)}</span>
+			<span>{t.target(formatClock(screen.targetSeconds))}</span>
 		</div>
 	</div>
 
@@ -181,7 +178,7 @@
 					? 'bg-brand-soft text-brand-dark motion-safe:animate-pop-correct'
 					: 'bg-miss-soft text-miss'}"
 			>
-				{reached ? t.reached(clock(seconds)) : t.short(clock(seconds))}
+				{reached ? t.reached(formatClock(seconds)) : t.short(formatClock(seconds))}
 			</p>
 		{/if}
 

@@ -2,6 +2,7 @@
 	// Before submitting: every set's recordings, each playable; the student taps the one to send
 	// (the newest is picked to start with). Warns about what the rubric will cost: a missing or
 	// too-short recording, Part B under a minute, no Part C at all (no grade for the exam).
+	import { formatClock } from '$lib/quiz/time';
 	import { Check } from '@lucide/svelte';
 	import { cobeRubric } from '$lib/content/rubrics';
 	import { i18n } from '$lib/i18n/index.svelte';
@@ -18,10 +19,6 @@
 
 	const t = $derived(i18n.dict.cobeExam);
 	const minSeconds = cobeRubric.deductions.minSeconds;
-	const clock = (s: number) => {
-		const r = Math.round(s);
-		return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
-	};
 	const partTitle = (index: number) => i18n.title(`${run.quiz.id}.${run.quiz.parts[index].id}`);
 	const noPartC = $derived(
 		run.answerSets.filter((s) => s.part === 'C').every((s) => !run.takes[s.id]?.length)
@@ -89,7 +86,7 @@
 										>
 									{/if}
 									<span class="font-semibold text-ink/70 tabular" dir="ltr"
-										>{clock(take.seconds)}</span
+										>{formatClock(take.seconds)}</span
 									>
 								</span>
 							</button>

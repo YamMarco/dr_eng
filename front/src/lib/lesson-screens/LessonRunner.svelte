@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PassIcon from '$lib/components/PassIcon.svelte';
 	import { trapFocus } from '$lib/focusTrap';
 	import { setContext, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -372,35 +373,7 @@
 						? 'bg-brand-soft text-brand'
 						: 'bg-miss-soft text-miss'}"
 				>
-					{#if passed}
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							class="h-8 w-8"
-							aria-hidden="true"
-						>
-							<path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" />
-							<path d="m9 12 2 2 4-4" />
-						</svg>
-					{:else}
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							class="h-8 w-8"
-							aria-hidden="true"
-						>
-							<circle cx="12" cy="12" r="9" />
-							<path d="M12 8v5M12 16v.01" />
-						</svg>
-					{/if}
+					<PassIcon {passed} />
 				</span>
 				<h2 class="mt-4 text-2xl font-extrabold">
 					{passed ? i18n.dict.lesson.completeTitle : i18n.dict.lesson.failTitle}

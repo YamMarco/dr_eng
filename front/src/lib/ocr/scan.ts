@@ -1,6 +1,6 @@
 // Client side of /api/ocr: shrinks the photo (phone cameras shoot 10+ MB;
 // handwriting reads fine at ~1600px) and returns the transcribed text.
-import { ApiError, apiFetch } from '$lib/api';
+import { apiOk } from '$lib/api';
 
 const MAX_SIDE = 1600;
 
@@ -34,12 +34,11 @@ export async function previewUrl(file: File, rotation: number): Promise<string> 
 
 /** `rotation` (0/90/180/270, clockwise) is the student's fix for a sideways photo. */
 export async function scanHandwriting(file: File, rotation = 0): Promise<string> {
-	const res = await apiFetch('/api/ocr', {
+	const res = await apiOk('/api/ocr', {
 		method: 'POST',
 		headers: { 'Content-Type': 'image/jpeg' },
 		body: await toJpeg(file, rotation)
 	});
-	if (!res.ok) throw new ApiError(res.status);
 	return ((await res.json()) as { text: string }).text;
 }
 

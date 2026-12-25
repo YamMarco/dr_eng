@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import Loader from '$lib/components/Loader.svelte';
-	import { apiFetch } from '$lib/api';
+	import { apiFetch, jsonInit } from '$lib/api';
 	import { auth } from '$lib/auth.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { profile } from '$lib/profile.svelte';
@@ -56,11 +56,9 @@
 		}
 		busy = true;
 		failed = null;
-		const response = await apiFetch('/api/lessons/join', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ name: value })
-		}).catch(() => null);
+		const response = await apiFetch('/api/lessons/join', jsonInit({ name: value })).catch(
+			() => null
+		);
 		busy = false;
 		if (!response?.ok) {
 			const errors: Record<number, string> = {

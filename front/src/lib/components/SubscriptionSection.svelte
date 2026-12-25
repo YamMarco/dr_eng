@@ -3,7 +3,7 @@
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import HoldToConfirm from '$lib/components/HoldToConfirm.svelte';
-	import { apiFetch } from '$lib/api';
+	import { apiFetch, jsonInit } from '$lib/api';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { formatPrice, planById, type Product } from '$lib/plans';
 	import { staggerDelay } from '$lib/motion';
@@ -45,11 +45,9 @@
 	async function cancel(product: Target) {
 		cancelling = product;
 		failed = null;
-		const res = await apiFetch('/api/subscription', {
-			method: 'DELETE',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ product })
-		}).catch(() => null);
+		const res = await apiFetch('/api/subscription', jsonInit({ product }, 'DELETE')).catch(
+			() => null
+		);
 		if (res?.ok) subs = await res.json();
 		else failed = product;
 		cancelling = null;

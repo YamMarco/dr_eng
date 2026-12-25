@@ -14,29 +14,35 @@ export async function toWavBase64(blob: Blob, maxSeconds = 120): Promise<string>
 	source.connect(offline.destination);
 	source.start();
 	const pcm = (await offline.startRendering()).getChannelData(0);
+	return bytesBase64(wavBytes(pcm, RATE));
+}
 
-	const bytes = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+/** Mono samples as a 16-bit PCM WAV file. */
+export function wavBytes(pcm: Float32Array, rate: number): Uint8Array<ArrayBuffer> {
+	const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
 	const text = (at: number, s: string) =>
-		[...s].forEach((c, i) => bytes.setUint8(at + i, c.charCodeAt(0)));
+		[...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
 	text(0, 'RIFF');
-	bytes.setUint32(4, 36 + pcm.length * 2, true);
+	view.setUint32(4, 36 + pcm.length * 2, true);
 	text(8, 'WAVE');
 	text(12, 'fmt ');
-	bytes.setUint32(16, 16, true); // PCM header size
-	bytes.setUint16(20, 1, true); // PCM
-	bytes.setUint16(22, 1, true); // mono
-	bytes.setUint32(24, RATE, true);
-	bytes.setUint32(28, RATE * 2, true); // byte rate
-	bytes.setUint16(32, 2, true); // block align
-	bytes.setUint16(34, 16, true); // bits per sample
+	view.setUint32(16, 16, true); // PCM header size
+	view.setUint16(20, 1, true); // PCM
+	view.setUint16(22, 1, true); // mono
+	view.setUint32(24, rate, true);
+	view.setUint32(28, rate * 2, true); // byte rate
+	view.setUint16(32, 2, true); // block align
+	view.setUint16(34, 16, true); // bits per sample
 	text(36, 'data');
-	bytes.setUint32(40, pcm.length * 2, true);
-	pcm.forEach((v, i) => bytes.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
+	view.setUint32(40, pcm.length * 2, true);
+	pcm.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
+	return new Uint8Array(view.buffer);
+}
 
+export function bytesBase64(bytes: Uint8Array): string {
 	// btoa takes a binary string; build it in chunks to stay under the argument limit.
-	const raw = new Uint8Array(bytes.buffer);
 	let binary = '';
-	for (let i = 0; i < raw.length; i += 0x8000)
-		binary += String.fromCharCode(...raw.subarray(i, i + 0x8000));
+	for (let i = 0; i < bytes.length; i += 0x8000)
+		binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
 	return btoa(binary);
 }

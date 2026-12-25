@@ -4,7 +4,7 @@
 	import Button from './Button.svelte';
 	import Loader from './Loader.svelte';
 	import Toggle from './Toggle.svelte';
-	import { apiFetch } from '$lib/api';
+	import { apiFetch, jsonInit } from '$lib/api';
 	import { auth } from '$lib/auth.svelte';
 	import { i18n } from '$lib/i18n/index.svelte';
 	import { captureScreen } from '$lib/screenshot';
@@ -44,17 +44,16 @@
 	async function send(event: SubmitEvent) {
 		event.preventDefault();
 		status = 'sending';
-		const res = await apiFetch('/api/feedback', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
+		const res = await apiFetch(
+			'/api/feedback',
+			jsonInit({
 				message,
 				...context,
 				viewport: `${innerWidth}x${innerHeight}@${devicePixelRatio}`,
 				language: i18n.language,
 				screenshot: attach && screenshot ? screenshot : undefined
 			})
-		}).catch(() => null);
+		).catch(() => null);
 		status = res?.ok ? 'sent' : res?.status === 429 ? 'limit' : 'failed';
 		if (res?.ok) message = '';
 	}

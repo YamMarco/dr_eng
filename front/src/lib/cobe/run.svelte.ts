@@ -1,7 +1,7 @@
 // A COBE exam being taken, on the client: the part, Part A's topic, every recording on this
 // device (cobe/takes) and each set's cloud copy (the latest, uploaded on stop, so another
 // device can continue). The server's session (/api/cobe/session) holds the clock and the part.
-import { ApiError, apiFetch } from '$lib/api';
+import { apiOk, jsonInit } from '$lib/api';
 import type { QuizNode } from '$lib/quiz/types';
 import type { SpeakingVerdict } from '$lib/feedback/types';
 import { cobeSets, examMs } from './exam';
@@ -11,27 +11,13 @@ import type { CobeExpired, CobeSessionView, CobeSet } from './types';
 /** One recording of a set: on this device (`local`) or only the cloud copy (another device). */
 export type RunTake = { id: number; seconds: number; url: string; local: boolean };
 
-async function call(path: string, init: RequestInit = {}): Promise<Response> {
-	const res = await apiFetch(path, init);
-	if (!res.ok) throw new ApiError(res.status);
-	return res;
-}
-
-const jsonInit = (method: string, body: unknown): RequestInit => ({
-	method,
-	headers: { 'Content-Type': 'application/json' },
-	body: JSON.stringify(body)
-});
-
 export async function fetchSession(quizId: string): Promise<CobeSessionView | CobeExpired | null> {
-	return (await call(`/api/cobe/session?quizId=${encodeURIComponent(quizId)}`)).json();
+	return (await apiOk(`/api/cobe/session?quizId=${encodeURIComponent(quizId)}`)).json();
 }
 
 export async function startSession(quizId: string): Promise<CobeSessionView> {
 	await deleteTakes(quizId); // an earlier attempt's leftovers on this device
-	return (
-		await call('/api/cobe/session', jsonInit('POST', { quizId, attempt: Date.now() }))
-	).json();
+	return (await apiOk('/api/cobe/session', jsonInit({ quizId, attempt: Date.now() }))).json();
 }
 
 /** The cloud copy's id: it has no take id, so it sorts after nothing local. */
@@ -122,7 +108,7 @@ export class CobeRun {
 				`setId=${encodeURIComponent(setId)}`,
 				`seconds=${Math.round(take.seconds)}`
 			].join('&');
-			await call(`/api/cobe/audio?${q}`, {
+			await apiOk(`/api/cobe/audio?${q}`, {
 				method: 'PUT',
 				headers: { 'Content-Type': blob.type.split(';')[0] },
 				body: blob
@@ -135,14 +121,17 @@ export class CobeRun {
 
 	async #move(): Promise<void> {
 		if (this.preview) return;
-		await call(
+		await apiOk(
 			'/api/cobe/session',
-			jsonInit('PATCH', {
-				quizId: this.quiz.id,
-				attempt: this.attempt,
-				part: this.part,
-				topic: this.topic
-			})
+			jsonInit(
+				{
+					quizId: this.quiz.id,
+					attempt: this.attempt,
+					part: this.part,
+					topic: this.topic
+				},
+				'PATCH'
+			)
 		);
 	}
 
@@ -194,9 +183,9 @@ export class CobeRun {
 
 	/** Grades sets from their cloud copies (a retry sends only the failed ones). */
 	async grade(setIds: string[], level: '4' | '5'): Promise<Record<string, SpeakingVerdict | null>> {
-		const res = await call(
+		const res = await apiOk(
 			'/api/cobe/grade',
-			jsonInit('POST', { quizId: this.quiz.id, attempt: this.attempt, level, sets: setIds })
+			jsonInit({ quizId: this.quiz.id, attempt: this.attempt, level, sets: setIds })
 		);
 		return (await res.json()).results;
 	}

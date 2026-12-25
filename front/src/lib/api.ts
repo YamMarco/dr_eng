@@ -12,6 +12,20 @@ export function apiFetch(path: string, init: RequestInit = {}): Promise<Response
 	return fetch(API_BASE + path, { ...init, headers });
 }
 
+/** A request that sends `body` as JSON. */
+export const jsonInit = (body: unknown, method = 'POST'): RequestInit => ({
+	method,
+	headers: { 'Content-Type': 'application/json' },
+	body: JSON.stringify(body)
+});
+
+/** apiFetch that throws an ApiError unless the answer is ok. */
+export async function apiOk(path: string, init?: RequestInit): Promise<Response> {
+	const res = await apiFetch(path, init);
+	if (!res.ok) throw new ApiError(res.status);
+	return res;
+}
+
 /** A failed call to our server, with its HTTP status. */
 export class ApiError extends Error {
 	constructor(readonly status: number) {

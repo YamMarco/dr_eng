@@ -3,6 +3,7 @@
 // CRON_SECRET itself and fails closed. Once per order (renewalRemindedAt). Per product, only
 // the latest-ending paid order renews, so each product gets its own reminder.
 // The renewal charge itself waits for the payment provider (docs/handoffs/payments.md).
+import { sendEmail } from '$lib/server/email';
 import { error, json } from '@sveltejs/kit';
 import { and, eq, gt, isNull, lte, sql } from 'drizzle-orm';
 import { env } from '$env/dynamic/private';
@@ -45,22 +46,14 @@ export const GET: RequestHandler = async ({ request }) => {
 		const to = data.user?.email;
 		if (!to) continue;
 		const renewal = { planId: sub.renewPlanId, price: sub.renewPrice, at: sub.until };
-		const res = await fetch('https://api.resend.com/emails', {
-			method: 'POST',
-			headers: {
-				Authorization: `Bearer ${env.RESEND_API_KEY}`,
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify({
-				from: FROM,
-				to: [to],
-				reply_to: [REPLY_TO],
-				subject: renewalSubject(renewal),
-				html: renewalHtml(renewal)
-			}),
-			signal: AbortSignal.timeout(15_000)
-		}).catch(() => null);
-		if (!res?.ok) continue; // the next hourly run retries
+		const delivered = await sendEmail({
+			from: FROM,
+			to: [to],
+			reply_to: [REPLY_TO],
+			subject: renewalSubject(renewal),
+			html: renewalHtml(renewal)
+		});
+		if (!delivered) continue; // the next hourly run retries
 		await db.update(orders).set({ renewalRemindedAt: new Date() }).where(eq(orders.id, order.id));
 		sent++;
 	}

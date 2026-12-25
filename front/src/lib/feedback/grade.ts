@@ -1,5 +1,5 @@
 // Client side of the loop: Layer 1 -> (gate | /api/grade) -> one Feedback.
-import { ApiError, apiFetch, isLimit } from '$lib/api';
+import { apiOk, isLimit, jsonInit } from '$lib/api';
 import { applyFixes, locateMarks, mergeMarks } from './merge';
 import { runLayer1, type Layer1Options } from './layer1';
 import type { RuleSet } from './rules';
@@ -7,12 +7,7 @@ import type { ExamRequest, Feedback, GradeRequest, LessonVerdict } from './types
 
 /** POST /api/grade; throws when the LLM is unavailable, rate-limited or the reply is bad. */
 export async function postGrade<T>(body: GradeRequest | ExamRequest): Promise<T> {
-	const res = await apiFetch('/api/grade', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(body)
-	});
-	if (!res.ok) throw new ApiError(res.status);
+	const res = await apiOk('/api/grade', jsonInit(body));
 	return res.json();
 }
 

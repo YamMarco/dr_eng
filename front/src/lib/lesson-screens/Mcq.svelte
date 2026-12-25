@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { answerMotion, optionTone } from './optionTone';
 	import { scale } from 'svelte/transition';
 	import Md from '$lib/components/Md.svelte';
 	import { textDir, textLang } from './miniMarkdown';
@@ -181,12 +182,7 @@
 			{@const option = optText(screen.options[i])}
 			{@const isCorrect = right.includes(i)}
 			{@const isSelected = picks.includes(i)}
-			{@const feedback =
-				checked && isSelected
-					? isCorrect
-						? 'motion-safe:animate-pop-correct'
-						: 'motion-safe:animate-shake-wrong'
-					: ''}
+			{@const feedback = answerMotion(checked, isSelected, isCorrect)}
 			{@const pos = positions[slot]}
 			{@const isMissed = !checked && missed.includes(i)}
 			<button
@@ -226,12 +222,7 @@
 			{@const option = optText(screen.options[i])}
 			{@const isCorrect = right.includes(i)}
 			{@const isSelected = picks.includes(i)}
-			{@const feedback =
-				checked && isSelected
-					? isCorrect
-						? 'motion-safe:animate-pop-correct'
-						: 'motion-safe:animate-shake-wrong'
-					: ''}
+			{@const feedback = answerMotion(checked, isSelected, isCorrect)}
 			{@const isMissed = !checked && missed.includes(i)}
 			<button
 				type="button"
@@ -240,17 +231,12 @@
 				onclick={() => pick(i)}
 				dir={textDir(option)}
 				lang={textLang(option)}
-				class="flex items-center gap-2 rounded-2xl border-2 px-4 py-3 text-start font-semibold transition active:scale-[0.97] {feedback} {checked
-					? isCorrect
-						? 'border-brand bg-brand-soft text-brand-dark'
-						: isSelected
-							? 'border-miss bg-miss-soft text-miss'
-							: 'border-line bg-surface opacity-50'
-					: isMissed
-						? 'border-miss bg-miss-soft/60 text-miss line-through opacity-70'
-						: isSelected
-							? 'border-brand bg-brand-soft/60'
-							: 'border-line bg-surface hover:border-brand'}"
+				class="flex items-center gap-2 rounded-2xl border-2 px-4 py-3 text-start font-semibold transition active:scale-[0.97] {feedback} {optionTone(
+					checked,
+					isSelected,
+					isCorrect,
+					isMissed
+				)}"
 			>
 				<span class="min-w-0 flex-1"><Md text={option} /></span>
 				{#if (checked && (isCorrect || isSelected)) || isMissed}

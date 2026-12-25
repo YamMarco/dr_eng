@@ -2,7 +2,7 @@
 // subscription is the on/off state; the server keeps a copy to send to (/api/reminders),
 // with the hour (Israel time) chosen on this device.
 // iPhone: push exists only inside the installed app (Add to Home Screen).
-import { apiFetch } from './api';
+import { apiFetch, jsonInit } from './api';
 import { install } from './install.svelte';
 import { MOBILE_BUILD } from './platform';
 
@@ -120,11 +120,7 @@ class RemindersStore {
 	}
 
 	async #save(sub: PushSubscription): Promise<boolean> {
-		const res = await apiFetch('/api/reminders', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ ...sub.toJSON(), hour: this.hour })
-		});
+		const res = await apiFetch('/api/reminders', jsonInit({ ...sub.toJSON(), hour: this.hour }));
 		return res.ok;
 	}
 
@@ -137,11 +133,9 @@ class RemindersStore {
 			const sub = await currentSubscription();
 			if (sub) {
 				// Best effort: if the server misses this, its next send gets a 410 and drops the row.
-				await apiFetch('/api/reminders', {
-					method: 'DELETE',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ endpoint: sub.endpoint })
-				}).catch(() => null);
+				await apiFetch('/api/reminders', jsonInit({ endpoint: sub.endpoint }, 'DELETE')).catch(
+					() => null
+				);
 				await sub.unsubscribe();
 			}
 			if (this.status === 'on') this.status = 'off';

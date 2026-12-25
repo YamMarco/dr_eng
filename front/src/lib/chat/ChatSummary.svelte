@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The end of a chat: a celebration, how much they spoke, what went well,
 	// phrases to take into the next chat. No score - this is about confidence.
+	import { formatClock } from '$lib/quiz/time';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { Check, Volume2 } from '@lucide/svelte';
@@ -29,11 +30,6 @@
 
 	const t = $derived(i18n.dict.chat);
 	const enter = (i: number) => ({ y: 12, duration: 300, delay: staggerDelay(i), easing: cubicOut });
-
-	function clock(s: number) {
-		const n = Math.round(s);
-		return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
-	}
 </script>
 
 <div class="relative flex flex-1 flex-col gap-4">
@@ -43,7 +39,7 @@
 	</h2>
 
 	<div class="grid grid-cols-2 gap-2.5" in:fly={enter(1)}>
-		<StatTile value={clock(seconds)} label={t.spoke} />
+		<StatTile value={formatClock(seconds)} label={t.spoke} />
 		<StatTile value={String(turns)} label={t.turns} />
 	</div>
 

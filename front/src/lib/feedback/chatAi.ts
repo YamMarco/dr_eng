@@ -1,7 +1,7 @@
 // Client side of /api/chat-speak: one spoken turn -> what the AI heard and its
 // next line. Works from the mobile build too (apiFetch). Also the chat count
 // (synced) for the module page.
-import { apiFetch } from '$lib/api';
+import { apiFetch, jsonInit } from '$lib/api';
 import { toWavBase64 } from '$lib/audioWav';
 import { saveSynced } from '$lib/progressSync.svelte';
 import type { ChatLine, ChatMode, ChatTurnReply } from './chat';
@@ -22,10 +22,9 @@ export async function sendChatTurn(input: {
 	audioUrl: string;
 }): Promise<ChatTurnReply> {
 	const blob = await (await fetch(input.audioUrl)).blob();
-	const res = await apiFetch('/api/chat-speak', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({
+	const res = await apiFetch(
+		'/api/chat-speak',
+		jsonInit({
 			mode: input.mode,
 			level: input.level,
 			topics: input.topics,
@@ -33,7 +32,7 @@ export async function sendChatTurn(input: {
 			seconds: input.seconds,
 			audio: await toWavBase64(blob)
 		})
-	}).catch(() => undefined);
+	).catch(() => undefined);
 	if (!res?.ok) throw new ChatTurnError(res?.status === 429);
 	return res.json();
 }

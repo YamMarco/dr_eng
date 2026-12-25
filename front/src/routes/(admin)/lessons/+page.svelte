@@ -4,7 +4,7 @@
 	import { LoaderCircle } from '@lucide/svelte';
 	import AppBar from '$lib/components/AppBar.svelte';
 	import MonthCalendar from '$lib/components/MonthCalendar.svelte';
-	import { apiFetch } from '$lib/api';
+	import { apiFetch, jsonInit } from '$lib/api';
 	import {
 		dayKey,
 		dayLabel,
@@ -60,11 +60,10 @@
 
 	async function send(path: string, method: string, body?: object): Promise<boolean> {
 		failed = null;
-		const res = await apiFetch(`/api/lessons/schedule${path}`, {
-			method,
-			headers: body ? { 'Content-Type': 'application/json' } : undefined,
-			body: body ? JSON.stringify(body) : undefined
-		}).catch(() => null);
+		const res = await apiFetch(
+			`/api/lessons/schedule${path}`,
+			body ? jsonInit(body, method) : { method }
+		).catch(() => null);
 		if (!res?.ok) failed = 'השמירה נכשלה. נסו שוב.';
 		return !!res?.ok;
 	}

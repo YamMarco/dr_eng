@@ -2,6 +2,7 @@
 	// One spoken chat with the AI: it speaks (text hidden - listening first),
 	// the student answers in one take, the AI hears it and replies, until the
 	// last turn brings the summary. Nothing is saved but the chat count.
+	import { formatClock } from '$lib/quiz/time';
 	import { onDestroy, onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { AudioLines, Mic, RotateCcw, ScrollText, Square } from '@lucide/svelte';
@@ -131,11 +132,6 @@
 	function toggleMic() {
 		if (phase === 'recording') void stop();
 		else if (phase === 'ready' || phase === 'speaking') void record();
-	}
-
-	function clock(s: number) {
-		const n = Math.floor(s);
-		return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 	}
 </script>
 
@@ -267,7 +263,7 @@
 					</span>
 				</button>
 				<p class="h-5 text-sm font-semibold tabular" dir="ltr">
-					{#if phase === 'recording'}{clock(seconds)}{/if}
+					{#if phase === 'recording'}{formatClock(Math.floor(seconds))}{/if}
 				</p>
 				<p class="h-5 text-center text-sm font-semibold" aria-live="polite">
 					{#if phase === 'recording' && share >= 1}
