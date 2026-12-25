@@ -11,8 +11,7 @@ import type { LessonNode, LessonScreen } from '$lib/content';
 import { blankScreen } from './screenSkeletons';
 import type { ScreenPath } from './screenPath';
 import type { Bucket, EditModelLike } from './editModelTypes';
-import { EditHistory } from './editHistory.svelte';
-import { TitleEdits } from './titleEdits.svelte';
+import { EditorModel } from './editorModel.svelte';
 
 /** Deep, plain clone — content nodes are pure JSON so this is safe and cheap. */
 function clone<T>(v: T): T {
@@ -38,11 +37,10 @@ function screenList(node: LessonNode, bucket: LessonBucket): LessonScreen[] {
 	return bucket === 'preface' ? node.content.preface : node.content.rounds[bucket].screens;
 }
 
-class EditModel implements EditModelLike {
+class EditModel extends EditorModel implements EditModelLike {
 	/** The module being edited; its path's sections are what load and save cover. */
 	moduleId = $state('c');
 	nodes = $state<LessonNode[]>([]);
-	#dirty = $state(false);
 	/** Which node the lesson pane is showing. */
 	selectedNodeId = $state<string | null>(null);
 	/** Which screen inside that node the form/preview is showing. */
@@ -78,40 +76,14 @@ class EditModel implements EditModelLike {
 			this.selectedPath = null;
 	}
 
-	/** Hebrew titles by node id - nodes themselves carry no title text. */
-	readonly titles = new TitleEdits();
-
 	/** sectionId -> JSON of that section's nodes at load / last save. */
 	#baseline = new Map<string, string>();
 
-	#history = new EditHistory(
-		() => JSON.stringify({ nodes: this.#stored(), titles: this.titles.map }),
-		(snapshot) => this.#restore(snapshot)
-	);
-
-	/** Setting true records an undo step; every mutator ends with `dirty = true`. */
-	get dirty() {
-		return this.#dirty;
-	}
-	set dirty(v: boolean) {
-		this.#dirty = v;
-		if (v) this.#history.commit();
+	protected serialize(): string {
+		return JSON.stringify({ nodes: this.#stored(), titles: this.titles.map });
 	}
 
-	get canUndo() {
-		return this.#history.canUndo;
-	}
-	get canRedo() {
-		return this.#history.canRedo;
-	}
-	undo() {
-		this.#history.undo();
-	}
-	redo() {
-		this.#history.redo();
-	}
-
-	#restore(snapshot: string) {
+	protected restore(snapshot: string) {
 		const parsed = JSON.parse(snapshot) as { nodes: LessonNode[]; titles: Record<string, string> };
 		if (this.level === 5) swapLevels(parsed.nodes);
 		this.nodes = parsed.nodes;
@@ -123,7 +95,6 @@ class EditModel implements EditModelLike {
 			!this.screenAt(this.selectedNodeId, this.selectedPath)
 		)
 			this.selectedPath = null;
-		this.#dirty = this.hasChanges;
 	}
 
 	get sectionIds(): string[] {
@@ -135,15 +106,15 @@ class EditModel implements EditModelLike {
 		this.level = 4;
 		this.nodes = clone(this.sectionIds.flatMap((id) => getLessonsBySection(id)));
 		this.titles.load();
-		this.#snapshotBaseline();
+		this.snapshotBaseline();
 		this.dirty = false;
 		this.selectedNodeId = this.nodes[0]?.id ?? null;
 		this.selectedPath = null;
-		this.#history.reset();
+		this.history.reset();
 		this.setLevel(level);
 	}
 
-	#snapshotBaseline() {
+	protected snapshotBaseline() {
 		const plain = this.#stored();
 		this.#baseline = new Map(
 			this.sectionIds.map((id) => [id, JSON.stringify(plain.filter((n) => n.section === id))])
@@ -176,18 +147,6 @@ class EditModel implements EditModelLike {
 	/** Anything a save would write: section node changes or title changes. */
 	get hasChanges(): boolean {
 		return this.changedSections.length > 0 || this.titles.changed;
-	}
-
-	markClean() {
-		this.#snapshotBaseline();
-		this.titles.markClean();
-		this.dirty = false;
-	}
-
-	/** Flag a mutation done in place on a node/screen object (e.g. an inline
-	 *  prose edit on the screen canvas). */
-	touch() {
-		if (this.#history.commit()) this.#dirty = true;
 	}
 
 	/** The section a new/edited node belongs to (near the selection, else first). */

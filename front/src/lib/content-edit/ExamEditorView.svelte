@@ -6,6 +6,7 @@
 	import { examEditModel } from './examEditModel.svelte';
 	import SlideFilmstrip from './SlideFilmstrip.svelte';
 	import SlideStage from './SlideStage.svelte';
+	import SplitPane from './SplitPane.svelte';
 	import type { Issue } from './validate';
 	import { cobeProblems } from '$lib/cobe/rules';
 
@@ -29,30 +30,6 @@
 		const partIndex = quiz.parts.findIndex((p) => p.id === path.bucket);
 		if (partIndex < 0) return;
 		onPlay(quiz.id, partIndex, path.index);
-	}
-
-	let filmstripWidth = $state(288);
-	let splitWrap = $state<HTMLDivElement>();
-	let dragging = $state(false);
-
-	function startDrag(e: PointerEvent) {
-		e.preventDefault();
-		dragging = true;
-		const startX = e.clientX;
-		const startWidth = filmstripWidth;
-		const containerW = splitWrap?.getBoundingClientRect().width ?? 900;
-
-		function onMove(ev: PointerEvent) {
-			const next = startWidth - (ev.clientX - startX);
-			filmstripWidth = Math.max(180, Math.min(next, containerW - 320));
-		}
-		function onUp() {
-			dragging = false;
-			window.removeEventListener('pointermove', onMove);
-			window.removeEventListener('pointerup', onUp);
-		}
-		window.addEventListener('pointermove', onMove);
-		window.addEventListener('pointerup', onUp);
 	}
 </script>
 
@@ -200,30 +177,20 @@
 			</div>
 		{/if}
 
-		<div class="flex min-h-0 flex-1" bind:this={splitWrap}>
-			<div class="shrink-0 overflow-hidden" style="width: {filmstripWidth}px">
+		<SplitPane>
+			{#snippet side(width)}
 				<SlideFilmstrip
 					model={examEditModel}
 					nodeId={quiz.id}
 					{issues}
 					onSelect={() => {}}
-					width={filmstripWidth}
+					{width}
 				/>
-			</div>
-			<div
-				role="separator"
-				aria-orientation="vertical"
-				aria-label="גרירה לשינוי הרוחב בין רשימת המסכים לעריכה"
-				title="גררו לשינוי הרוחב"
-				class="w-1.5 shrink-0 cursor-col-resize bg-line/50 transition hover:bg-brand/60 {dragging
-					? 'bg-brand'
-					: ''}"
-				onpointerdown={startDrag}
-			></div>
-			<div class="min-h-0 flex-1">
+			{/snippet}
+			{#snippet main()}
 				<SlideStage model={examEditModel} nodeId={quiz.id} {path} isExam />
-			</div>
-		</div>
+			{/snippet}
+		</SplitPane>
 	</div>
 {:else}
 	<p class="p-6 text-center text-sm text-muted">בחרו מבחן מהרשימה.</p>

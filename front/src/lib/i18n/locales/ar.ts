@@ -105,7 +105,6 @@ export const ar: DictionaryOverride = {
 		exitLabel: 'الخروج من الامتحان',
 		nextButton: 'التالي',
 		submitButton: 'تسليم الامتحان',
-		partProgress: (current: number, total: number) => `جزء ${current} من ${total}`,
 		questionProgress: (current: number, total: number) => `سؤال ${current} من ${total}`,
 		exitPromptTitle: 'الخروج من الامتحان؟',
 		exitPromptDesc: 'الخروج سيلغي التقدم في المحاولة الحالية.',
@@ -116,8 +115,6 @@ export const ar: DictionaryOverride = {
 		autoScoreLabel: 'علامة تلقائية',
 		byPartTitle: 'التفاصيل حسب الجزء',
 		manualTitle: 'بانتظار الفحص',
-		manualDesc: 'هذه المهام يفحصها معلم، ولا تدخل في العلامة التلقائية.',
-		manualItem: (points: number) => `${points} نقاط`,
 		backToQuizzes: 'العودة إلى الامتحانات',
 		totalScoreLabel: 'العلامة',
 		grading: 'نفحص الإجابات المفتوحة...',
@@ -148,12 +145,8 @@ export const ar: DictionaryOverride = {
 			'not-english': 'الإجابة ليست بالإنجليزية.',
 			'too-short': 'أقل من الحد الأدنى للكلمات - المهمة كلها تحصل على 0.'
 		} as Record<string, string>,
-		lastAttemptLabel: 'آخر محاولة',
 		timeLeftLabel: 'الوقت المتبقي',
 		viewSolutionButton: 'عرض الحلول',
-		viewSolutionLocked: 'حلّوا الامتحان مرة واحدة لفتح الحلول',
-		solutionTitle: 'الحل',
-		correctAnswerLabel: 'الإجابة الصحيحة',
 		focusPassage: 'وضع القراءة',
 		exitFocusPassage: 'العودة إلى السؤال',
 		minimizePassage: 'تصغير النص',
@@ -217,7 +210,6 @@ export const ar: DictionaryOverride = {
 		wordsWonShort: (n: number) => `أتقنتم ${n}`,
 		wordsWonNone: 'نبدأ!',
 		start: 'بدء التدريب',
-		newOnly: (n: number) => `${n} كلمات جديدة`,
 		sessionSize: (reviews: number, fresh: number) =>
 			[reviews ? `${reviews} للمراجعة` : '', fresh ? `${fresh} جديدة` : '']
 				.filter(Boolean)
@@ -228,7 +220,6 @@ export const ar: DictionaryOverride = {
 		promptContext: 'أكملوا الجملة:',
 		promptDefinition: 'أي كلمة تناسب التعريف؟',
 		gatewayDue: (n: number) => (n ? `${n} للمراجعة` : 'مفتوح للتدريب'),
-		howTitle: 'كيف يعمل هذا؟',
 		how: [
 			'كلمة جديدة: بطاقة، سؤال قصير ونسخ، كما في دروس الكلمات في موديول C.',
 			'أجبتم بشكل صحيح؟ ستعود الكلمة بعد بضعة أيام، وفي كل مرة بعد مدة أطول.',
@@ -296,7 +287,6 @@ export const ar: DictionaryOverride = {
 		sentenceCompletion: 'تمرين: إكمال جملة',
 		matchPairs: 'تمرين: صِلوا الأزواج',
 		matchDefinitions: 'تمرين: صِلوا الكلمة بالتعريف',
-		matchDefinitionsHint: 'اختاروا تعريفًا، ثم الكلمة المناسبة له',
 		answerKeyLabel: 'مفتاح الإجابة',
 		hintButton: 'لم تفهموا السؤال؟ مساعدة',
 		tryAgain: (left: number) =>
@@ -420,7 +410,6 @@ export const ar: DictionaryOverride = {
 		selectAll: 'الكل',
 		deleteSelected: (n: number) => `حذف (${n})`,
 		read: (n: number) => (n === 1 ? 'قراءة الصفحة' : `قراءة ${n} صفحات`),
-		scanning: 'نقرأ الخط...',
 		hint: 'كتبتم على ورقة؟ صوّروها (يمكن عدة صفحات)، افحصوا وصححوا، وسيدخل النص إلى الإجابة.',
 		failed: 'لم ننجح في قراءة الصورة. حاولوا مرة أخرى أو اكتبوا بأنفسكم.',
 		empty: 'لم نجد نصًا بالإنجليزية في الصورة. صوّروا عن قرب وفي ضوء جيد.',

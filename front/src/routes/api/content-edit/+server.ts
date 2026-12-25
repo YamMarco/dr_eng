@@ -14,16 +14,13 @@
 // - Elsewhere (the deployed site): requires a staff account (checkAuth) and
 //   commits through the GitHub API instead — there's no writable local
 //   filesystem in production. See src/lib/content-edit/README.md.
-import { dev } from '$app/environment';
-import { env } from '$env/dynamic/private';
 import { error, json } from '@sveltejs/kit';
-import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import prettier from 'prettier';
 import * as z from 'zod';
 import { isRecord } from '$lib/storedJson';
 import { assertWriteUnlocked, checkAuth } from '$lib/content-edit/auth';
-import { getGithubFile, putGithubFile } from '$lib/server/github';
+import { writeContentFile } from '$lib/server/contentFile';
 import {
 	splitArrayHead,
 	extractArrayLiteral,
@@ -80,6 +77,14 @@ function sectionFile(sectionId: string) {
 		arrayName: `${module}${num}Lessons`
 	};
 }
+
+/** Merges changed / removed nodes into the file's `arrayName` array, leaving the rest as it is. */
+const patchNodes = (arrayName: string, upserts: unknown[], deletes: string[]) => (raw: string) => {
+	const head = splitArrayHead(raw, arrayName);
+	const { arrayText, tail } = extractArrayLiteral(raw, head);
+	const merged = mergeById(parseArrayLiteral(arrayText), upserts, deletes);
+	return `${head}${emit(merged, 0)}${tail}`;
+};
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!checkAuth(locals)) throw error(403, 'staff only');
@@ -152,13 +157,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		const file = sectionFile(sectionId);
 		relPath = file.relPath;
 		label = `section ${sectionId}`;
-		transform = (raw) => {
-			const head = splitArrayHead(raw, file.arrayName);
-			const { arrayText, tail } = extractArrayLiteral(raw, head);
-			const fresh = parseArrayLiteral(arrayText);
-			const merged = mergeById(fresh, upserts, deletes);
-			return `${head}${emit(merged, 0)}${tail}`;
-		};
+		transform = patchNodes(file.arrayName, upserts, deletes);
 	} else if (body.examModuleId) {
 		const { examModuleId, upserts, deletes } = body;
 		if (!/^[a-z]+$/.test(examModuleId)) throw error(400, `bad exam module id: ${examModuleId}`);
@@ -174,13 +173,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			}
 		relPath = `src/lib/quiz/${examModuleId}/index.ts`;
 		label = `exams (${examModuleId})`;
-		transform = (raw) => {
-			const head = splitArrayHead(raw, `${examModuleId}Quizzes`);
-			const { arrayText, tail } = extractArrayLiteral(raw, head);
-			const fresh = parseArrayLiteral(arrayText);
-			const merged = mergeById(fresh, upserts, deletes);
-			return `${head}${emit(merged, 0)}${tail}`;
-		};
+		transform = patchNodes(`${examModuleId}Quizzes`, upserts, deletes);
 	} else throw error(400, 'unknown save');
 
 	// `emit` gets it into house style; Prettier makes it exact (quotes, final
@@ -189,32 +182,6 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const rewrite = async (raw: string) =>
 		prettier.format(transform(raw), { ...(prettierCfg ?? {}), parser: 'typescript' });
 
-	if (dev) {
-		const abs = join(process.cwd(), relPath);
-		writeFileSync(abs, await rewrite(readFileSync(abs, 'utf8')));
-		return json({ ok: true, file: relPath, committed: false });
-	}
-
-	// Production: read -> replace -> commit via the GitHub API. One retry if
-	// another save landed in between and made our sha stale.
-	const githubPath = `front/${relPath}`;
-	let lastError: unknown;
-	for (let attempt = 0; attempt < 2; attempt++) {
-		const { content: raw, sha } = await getGithubFile(githubPath);
-		const next = await rewrite(raw);
-		try {
-			const author = env.CONTENT_EDIT_AUTHOR;
-			const prefix = author ? `[${author}] ` : '';
-			await putGithubFile(githubPath, next, sha, `${prefix}content-edit: ${label}`);
-			return json({ ok: true, file: relPath, committed: true });
-		} catch (e) {
-			lastError = e;
-			if (!String(e).includes('409')) break;
-			// else: stale sha, loop and retry once with a fresh fetch
-		}
-	}
-	throw error(
-		502,
-		`GitHub commit failed: ${lastError instanceof Error ? lastError.message : String(lastError)}`
-	);
+	const { committed } = await writeContentFile(relPath, rewrite, `content-edit: ${label}`);
+	return json({ ok: true, file: relPath, committed });
 };

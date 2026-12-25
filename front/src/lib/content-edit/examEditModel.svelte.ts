@@ -16,8 +16,7 @@ import type { LessonScreen } from '$lib/lesson-screens/types';
 import { blankScreen } from './screenSkeletons';
 import type { ScreenPath } from './screenPath';
 import type { Bucket, EditModelLike } from './editModelTypes';
-import { EditHistory } from './editHistory.svelte';
-import { TitleEdits } from './titleEdits.svelte';
+import { EditorModel } from './editorModel.svelte';
 
 function clone<T>(v: T): T {
 	return JSON.parse(JSON.stringify(v)) as T;
@@ -31,46 +30,19 @@ function freezeSetIds(quiz: QuizNode) {
 			if (screen.type === 'speak') screen.setId ??= id;
 }
 
-class ExamEditModel implements EditModelLike {
+class ExamEditModel extends EditorModel implements EditModelLike {
 	moduleId = $state('');
 	quizzes = $state<QuizNode[]>([]);
-	#dirty = $state(false);
 	selectedQuizId = $state<string | null>(null);
 	selectedPath = $state<ScreenPath | null>(null);
 
 	#baseline = '';
 
-	/** Hebrew titles: `<examId>`, `<examId>.description`, `<examId>.<partId>`. */
-	readonly titles = new TitleEdits();
-
-	#history = new EditHistory(
-		() => JSON.stringify({ quizzes: this.quizzes, titles: this.titles.map }),
-		(snapshot) => this.#restore(snapshot)
-	);
-
-	/** Setting true records an undo step; every mutator ends with `dirty = true`. */
-	get dirty() {
-		return this.#dirty;
-	}
-	set dirty(v: boolean) {
-		this.#dirty = v;
-		if (v) this.#history.commit();
+	protected serialize(): string {
+		return JSON.stringify({ quizzes: this.quizzes, titles: this.titles.map });
 	}
 
-	get canUndo() {
-		return this.#history.canUndo;
-	}
-	get canRedo() {
-		return this.#history.canRedo;
-	}
-	undo() {
-		this.#history.undo();
-	}
-	redo() {
-		this.#history.redo();
-	}
-
-	#restore(snapshot: string) {
+	protected restore(snapshot: string) {
 		const parsed = JSON.parse(snapshot) as { quizzes: QuizNode[]; titles: Record<string, string> };
 		this.quizzes = parsed.quizzes;
 		this.titles.restore(parsed.titles);
@@ -83,7 +55,6 @@ class ExamEditModel implements EditModelLike {
 			!this.screenAt(this.selectedQuizId, this.selectedPath)
 		)
 			this.selectedPath = null;
-		this.#dirty = this.hasChanges;
 	}
 
 	load(moduleId: string) {
@@ -91,30 +62,20 @@ class ExamEditModel implements EditModelLike {
 		this.quizzes = clone(getQuizNodesByModule(moduleId));
 		if (moduleId === 'cobe') for (const q of this.quizzes) freezeSetIds(q);
 		this.titles.load();
-		this.#snapshotBaseline();
+		this.snapshotBaseline();
 		this.dirty = false;
 		this.selectedQuizId = this.quizzes[0]?.id ?? null;
 		this.selectedPath = null;
-		this.#history.reset();
+		this.history.reset();
 	}
 
-	#snapshotBaseline() {
+	protected snapshotBaseline() {
 		this.#baseline = JSON.stringify(this.quizzes);
 	}
 
 	/** Anything a save would write: exam changes or title changes. */
 	get hasChanges(): boolean {
 		return JSON.stringify(this.quizzes) !== this.#baseline || this.titles.changed;
-	}
-
-	markClean() {
-		this.#snapshotBaseline();
-		this.titles.markClean();
-		this.dirty = false;
-	}
-
-	touch() {
-		if (this.#history.commit()) this.#dirty = true;
 	}
 
 	/** Node-level diff against the last-loaded/saved baseline - same
